@@ -9,7 +9,7 @@ test-results/
 playwright-report/
 eval/
 
-# R6 G23: soft-deleted CMS entries (content/trash/<mode>/<slug>.md); recoverable on disk, never published or committed
+# R6 G23: soft-deleted CMS entries (content/trash/<mode>/<slug>.md); never on the site. The live admin does commit them
 web/content/trash/
 .vercel
 .env*

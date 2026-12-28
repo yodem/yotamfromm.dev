@@ -12,6 +12,7 @@ export interface TopicFormCopy {
   busy: string;
   error: string;
   conflict: string;
+  safety: string;
 }
 
 export interface TopicControlsCopy {
@@ -25,6 +26,7 @@ export interface TopicControlsCopy {
   busy: string;
   error: string;
   conflict: string;
+  safety: string;
 }
 
 export function topicFormCopy(edit: boolean): TopicFormCopy {
@@ -44,6 +46,7 @@ export function topicFormCopy(edit: boolean): TopicFormCopy {
     busy: t("busy"),
     error: t("error"),
     conflict: t("conflict"),
+    safety: t("safety"),
   };
 }
 
@@ -58,5 +61,6 @@ export function topicControlsCopy(topic: Topic): TopicControlsCopy {
     busy: t("busy"),
     error: t("error"),
     conflict: t("conflict"),
+    safety: t("safety"),
   };
 }

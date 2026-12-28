@@ -1,6 +1,7 @@
-// The publish-time safety gate for bulk publish: the same patterns as scripts/safety-check.sh
+// The safety gate for every admin write of typed text (saves, drafts included, topics, upload names) and for bulk
+// publish: the same patterns as scripts/safety-check.sh
 // (scripts/safety-patterns.txt, grep -E, case-insensitive). Fails closed: a missing or unreadable pattern file, or
-// a pattern JavaScript cannot compile, blocks every publish rather than letting one through unchecked.
+// a pattern JavaScript cannot compile, blocks every such write rather than letting one through unchecked.
 import fs from "node:fs";
 import path from "node:path";
 
@@ -49,7 +50,7 @@ export function loadAllow(): Set<string> {
 }
 
 /**
- * Checks the text a publish would put on the site. `patterns` null (unloadable) is a failure. Line by line, as grep -E
+ * Checks text that is about to be written or published. `patterns` null (unloadable) is a failure. Line by line, as grep -E
  * reads the same patterns in the shell scans; a line whose trimmed text is exactly an allowlist entry is skipped.
  */
 export function checkSafety(text: string, patterns: RegExp[] | null, allow: Set<string> = loadAllow()): SafetyVerdict {
@@ -60,6 +61,14 @@ export function checkSafety(text: string, patterns: RegExp[] | null, allow: Set<
   for (const line of [...kept, kept.join("\n")]) for (const p of patterns) if (p.test(line)) return { ok: false, pattern: p.source };
   return { ok: true };
 }
+
+/** A field and the text the repo already holds for it. */
+export type Written = [next: string, stored: string | undefined];
+const plain = (s: string) => s.replace(/\r\n?/g, "\n").trim();
+
+/** The fields that a save would change: text the repo already holds adds nothing, and must not stop a take-down. */
+export const changedText = (fields: Written[]): string =>
+  fields.filter(([next, stored]) => plain(next) !== plain(stored ?? "")).map(([next]) => next).join("\n");
 
 export function loadPatterns(): RegExp[] | null {
   try {

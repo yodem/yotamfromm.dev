@@ -88,7 +88,7 @@ export default function TopicForm({ csrf, topic, copy: C }: { csrf: string; topi
       <span aria-live="polite">
         {state === "busy" ? ` ${C.busy}` : state === "done" ? ` ${C.done}` : ""}
       </span>
-      {state === "error" || state === "conflict" ? <p role="alert">{state === "conflict" ? C.conflict : C.error}</p> : null}
+      {state === "error" || state === "conflict" || state === "safety" ? <p role="alert">{C[state]}</p> : null}
     </form>
   );
 }

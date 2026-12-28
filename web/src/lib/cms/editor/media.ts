@@ -4,7 +4,7 @@
 //   - published: public/media/<slug>/cover.webp (an item's cover, already public);
 //   - staged: web/scripts/images/proposed/<slug>/cover.webp, a generated cover waiting for its item to be published
 //     (Phase 4's staging rule: never copied to public/ here; syncCover promotes it on publish). Shown in the admin
-//     only, through the guarded /api/admin/media/file/ route, with its prompt (prompts never go public);
+//     only, through the guarded /api/admin/media/file/ route, with its prompt (prompts are never shown on the site);
 //   - library: any other image under public/media (uploads go to public/media/library/<name>.webp).
 // Writes: uploads only, into public/media/library/. Regeneration is the pipeline's own script. Server-only.
 import { createHash } from "node:crypto";

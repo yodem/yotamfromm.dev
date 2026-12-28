@@ -1,6 +1,7 @@
 import { otherMethod } from "@/lib/admin-guard";
 import { editorRead, editorWrite } from "@/lib/cms/editor/guard";
 import { flushStore } from "@/lib/cms/editor/flush";
+import { checkSafety, loadPatterns } from "@/lib/cms/safety";
 import { createBufferedStore, getContentStore } from "@/lib/content-store";
 import { filterMedia, listMedia, saveUpload, UPLOAD_MAX_BYTES } from "@/lib/cms/editor/media";
 import { json } from "@/lib/http";
@@ -38,9 +39,13 @@ export async function POST(req: Request) {
   const file = form.get("file");
   if (!(file instanceof Blob) || file.size === 0) return json({ ok: false, error: "empty" }, 400);
   if (file.size > UPLOAD_MAX_BYTES) return json({ ok: false, error: "size" }, 413);
+  const original = "name" in file && typeof file.name === "string" ? file.name : "";
+  const given = String(form.get("name") ?? "");
+  // The name becomes a path and a commit message in the public content repo.
+  if (!checkSafety(`${given}\n${original}`, loadPatterns()).ok) return json({ ok: false, error: "name" }, 400);
   const bytes = new Uint8Array(await file.arrayBuffer());
   const store = createBufferedStore(getContentStore());
-  const result = await saveUpload({ bytes, name: "name" in file && typeof file.name === "string" ? file.name : "", given: String(form.get("name") ?? "") }, undefined, undefined, store);
+  const result = await saveUpload({ bytes, name: original, given }, undefined, undefined, store);
   if (!result.ok) return json(result, result.error === "size" ? 413 : result.error === "type" ? 415 : result.error === "encode" ? 422 : 400);
   const flushed = await flushStore(store, `content(admin): upload media/library/${result.entry.id.replace(/^public:library\//, "")}`);
   if (!flushed.ok) return json({ ok: false, error: flushed.error }, flushed.status);
