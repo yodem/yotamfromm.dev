@@ -190,7 +190,10 @@ export async function saveEntry(
   const f = toItemForm(d, intent);
   // The same gate as bulk publish, for drafts too: the content repo is public, so a saved draft can be read at once and
   // stays in its history. Credentials or private infrastructure never reach it through the editor.
-  const text = [d.title, d.summary, d.abstract, d.category, ...d.tags, d.coverAlt, d.sourceNote, d.body].join("\n");
+  // The cover prompt counts when it is new or changed: an old one that only resembles a pattern must not lock its item.
+  const stored = intent === "edit" ? await readItemFrom(deps.store ?? getContentStore(), d.mode, d.slug).catch(() => undefined) : undefined;
+  const prompt = d.coverPrompt === (stored?.image?.prompt ?? "") ? "" : d.coverPrompt;
+  const text = [d.title, d.summary, d.abstract, d.category, ...d.tags, d.coverSrc, d.coverAlt, prompt, d.sourceNote, d.body].join("\n");
   const verdict = checkSafety(text, deps.patterns === undefined ? loadPatterns() : deps.patterns);
   if (!verdict.ok) return { ok: false, error: "safety", pattern: verdict.pattern };
   let cover: "promoted" | "withdrawn" | "none" | "failed" = "none";

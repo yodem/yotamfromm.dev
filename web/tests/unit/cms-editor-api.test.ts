@@ -187,6 +187,15 @@ describe("POST /api/admin/entries/", () => {
     expect(readItemFile("al-hazman").content).not.toContain("10.1.2.3");
   });
 
+  it("a new cover prompt is scanned too: a key in it is refused, also in a draft", async () => {
+    const POST = await entries();
+    const draft = { ...baseDraft, coverSrc: "/media/al-hazman/cover.webp", coverAlt: "x", coverPrompt: "a desk, api_key=abc123", status: "draft" };
+    const res = await POST(jsonReq("/api/admin/entries/", { csrf: CSRF, intent: "edit", collection: "philosopher-posts", draft }));
+    expect(res.status).toBe(422);
+    expect(await res.json()).toMatchObject({ ok: false, error: "safety" });
+    expect(JSON.stringify(readItemFile("al-hazman").data)).not.toContain("abc123");
+  });
+
   it("another item's managed cover cannot be saved as this item's cover", async () => {
     const POST = await entries();
     const draft = { ...baseDraft, coverSrc: "/media/other-item/cover.webp", coverAlt: "x" };
