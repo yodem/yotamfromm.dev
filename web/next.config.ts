@@ -98,8 +98,8 @@ const nextConfig: NextConfig = {
     "/api/cv/pdf": ["./content/items/**", "./content/tags.json", "./content/cv-facts.json"],
     // E1: the topic backlog is read at request time; without it readTopics() would quietly show an empty backlog.
     "/admin/topics": ["./content/topics.yaml"],
-    "/api/admin/topics": ["./content/topics.yaml"],
-    "/api/admin/topics/[id]": ["./content/topics.yaml"],
+    "/api/admin/topics": ["./content/topics.yaml", "./scripts/safety-patterns.txt"],
+    "/api/admin/topics/[id]": ["./content/topics.yaml", "./scripts/safety-patterns.txt"],
   },
   // R3: /between/* → /together/* (308), and the old between feed → the together feed.
   // R6 G26: "<page>.md" is the Markdown twin of every public page; app/api/md serves it (lib/agents/twin.ts).

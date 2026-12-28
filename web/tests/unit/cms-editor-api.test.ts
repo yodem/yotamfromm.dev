@@ -173,7 +173,7 @@ describe("POST /api/admin/entries/", () => {
     expect(fs.existsSync(path.join(pub, "al-hazman", "cover.webp"))).toBe(false);
   });
 
-  it("publishing through the editor runs the safety gate (bulk publish's patterns), drafts do not", async () => {
+  it("publishing through the editor runs the safety gate (bulk publish's patterns), and so does saving a draft", async () => {
     const POST = await entries();
     const bad = { ...baseDraft, body: "גוף\nשרת 10.1.2.3 בפנים", status: "published" };
     const res = await POST(jsonReq("/api/admin/entries/", { csrf: CSRF, intent: "edit", collection: "philosopher-posts", draft: bad }));
@@ -181,8 +181,10 @@ describe("POST /api/admin/entries/", () => {
     expect(await res.json()).toMatchObject({ ok: false, error: "safety" });
     expect(readItemFile("al-hazman").data.status).toBe("draft");
     expect(readItemFile("al-hazman").content).not.toContain("10.1.2.3");
-    const ok = await POST(jsonReq("/api/admin/entries/", { csrf: CSRF, intent: "edit", collection: "philosopher-posts", draft: { ...bad, status: "draft" } }));
-    expect(ok.status).toBe(200);
+    const draft = await POST(jsonReq("/api/admin/entries/", { csrf: CSRF, intent: "edit", collection: "philosopher-posts", draft: { ...bad, status: "draft" } }));
+    expect(draft.status).toBe(422);
+    expect(await draft.json()).toMatchObject({ ok: false, error: "safety" });
+    expect(readItemFile("al-hazman").content).not.toContain("10.1.2.3");
   });
 
   it("another item's managed cover cannot be saved as this item's cover", async () => {

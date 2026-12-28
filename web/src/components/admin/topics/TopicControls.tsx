@@ -51,7 +51,7 @@ export default function TopicControls({
         </button>
       </div>
       <span aria-live="polite">{busy ? C.busy : ""}</span>
-      {state === "error" || state === "conflict" ? <p role="alert">{state === "conflict" ? C.conflict : C.error}</p> : null}
+      {state === "error" || state === "conflict" || state === "safety" ? <p role="alert">{C[state]}</p> : null}
     </div>
   );
 }

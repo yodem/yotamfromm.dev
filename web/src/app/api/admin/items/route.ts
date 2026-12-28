@@ -16,7 +16,7 @@ const back = (qs: string) =>
   new Response(null, { status: 303, headers: { location: `/admin/content/item/?${qs}`, "cache-control": "no-store" } });
 
 /**
- * Save one v3 content item (HTML form post). authorize → csrf → validate (field allowlist) → safety gate (publish) →
+ * Save one v3 content item (HTML form post). authorize → csrf → validate (field allowlist) → safety gate →
  * version (stale form) → ContentItem → write.
  */
 export async function POST(req: Request) {
@@ -60,11 +60,10 @@ export async function POST(req: Request) {
   }
   const f = parsed.data;
   const here = `mode=${f.mode}${f.intent === "edit" ? `&slug=${f.slug}` : ""}`;
-  if (f.status === "published") {
-    // The same gate as the CMS editor and bulk publish, before anything is written (fails closed without patterns).
-    const live = [f.title, f.summary, f.abstract, f.category, f.tags, f.body].join("\n");
-    if (!checkSafety(live, loadPatterns()).ok) return back(`${here}&error=safety`);
-  }
+  // The same gate as the CMS editor, before anything is written (fails closed without patterns). Drafts too: the
+  // content repo is public, so a saved draft can be read at once.
+  const written = [f.title, f.summary, f.abstract, f.category, f.tags, f.body].join("\n");
+  if (!checkSafety(written, loadPatterns()).ok) return back(`${here}&error=safety`);
   // Unpublish: the public cover comes down FIRST. If that fails, nothing is saved, so the item never ends up a draft
   // with its cover still public. (Publish promotes after the save: a failure there only leaves the cover missing.)
   const store = createBufferedStore(getContentStore()); // one admin save = one commit

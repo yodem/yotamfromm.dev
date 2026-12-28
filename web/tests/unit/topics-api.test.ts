@@ -137,3 +137,16 @@ describe("writes", () => {
     expect(together.map((t) => t.priority).sort()).toEqual([1, 2, 3, 4, 5]);
   });
 });
+
+describe("safety gate", () => {
+  it("a password, key or private address in a topic is refused with 422 on create and edit; the file is untouched", async () => {
+    const before = file();
+    const { list, one } = await routes();
+    const add = await list.POST(req("POST", "/api/admin/topics/", { topic: "רעיון", mode: "developer", sources: ["password: hunter2"] }));
+    expect(add.status).toBe(422);
+    expect(await add.json()).toEqual({ error: "safety" });
+    const edit = await one.PATCH(req("PATCH", "/api/admin/topics/gap-kabbalah/", { action: "edit", angle: "שרת 10.1.2.3" }), ctx("gap-kabbalah"));
+    expect(edit.status).toBe(422);
+    expect(file()).toBe(before);
+  });
+});

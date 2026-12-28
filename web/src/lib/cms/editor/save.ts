@@ -171,7 +171,7 @@ export type SaveEntryResult =
 
 export interface SaveDeps {
   revalidate: () => void;
-  /** Safety patterns (default: loaded from scripts/safety-patterns.txt; null = unavailable, which blocks a publish). */
+  /** Safety patterns (default: loaded from scripts/safety-patterns.txt; null = unavailable, which blocks every save). */
   patterns?: RegExp[] | null;
   /** Where the writes go (default: the configured ContentStore). The admin route passes a buffered one and flushes once. */
   store?: ContentStore;
@@ -188,12 +188,11 @@ export async function saveEntry(
   const fields = checkEntry(d, intent, c, takenSlugs);
   if (Object.keys(fields).length) return { ok: false, error: "invalid", fields };
   const f = toItemForm(d, intent);
-  if (f.status === "published") {
-    // The same gate as bulk publish: credentials or private infrastructure never reach the site through the editor.
-    const live = [d.title, d.summary, d.abstract, d.category, ...d.tags, d.coverAlt, d.sourceNote, d.body].join("\n");
-    const verdict = checkSafety(live, deps.patterns === undefined ? loadPatterns() : deps.patterns);
-    if (!verdict.ok) return { ok: false, error: "safety", pattern: verdict.pattern };
-  }
+  // The same gate as bulk publish, for drafts too: the content repo is public, so a saved draft can be read at once and
+  // stays in its history. Credentials or private infrastructure never reach it through the editor.
+  const text = [d.title, d.summary, d.abstract, d.category, ...d.tags, d.coverAlt, d.sourceNote, d.body].join("\n");
+  const verdict = checkSafety(text, deps.patterns === undefined ? loadPatterns() : deps.patterns);
+  if (!verdict.ok) return { ok: false, error: "safety", pattern: verdict.pattern };
   let cover: "promoted" | "withdrawn" | "none" | "failed" = "none";
   if (f.status === "draft") {
     try {
