@@ -196,6 +196,28 @@ describe("POST /api/admin/entries/", () => {
     expect(JSON.stringify(readItemFile("al-hazman").data)).not.toContain("abc123");
   });
 
+  it("text the repo already holds does not stop a take-down or an edit; new text beside it is still scanned", async () => {
+    const f = path.join(dir, "content", "items", "philosopher", "al-hazman.md");
+    const { data } = matter(fs.readFileSync(f, "utf8"));
+    const image = { src: "/media/al-hazman/cover.webp", alt: "x", prompt: "a wiki page about sefaria", provider: "manual" };
+    fs.writeFileSync(f, matter.stringify("שרת 10.1.2.3 בפנים\n", { ...data, status: "published", image }));
+    const POST = await entries();
+    const save = (draft: object) =>
+      POST(jsonReq("/api/admin/entries/", { csrf: CSRF, intent: "edit", collection: "philosopher-posts", draft: { ...baseDraft, coverSrc: image.src, coverAlt: "x", coverPrompt: image.prompt, ...draft } }));
+    expect((await save({ status: "published", body: "שרת 10.1.2.3 בפנים" })).status).toBe(422);
+    expect((await save({ status: "draft", body: "שרת 10.1.2.3 בפנים", summary: "password: hunter2" })).status).toBe(422);
+    expect((await save({ status: "draft", body: "שרת 10.1.2.3 בפנים" })).status).toBe(200);
+    expect(readItemFile("al-hazman").data.status).toBe("draft");
+    expect((await save({ status: "draft", body: "גוף נקי" })).status).toBe(200); // the old prompt does not lock the item
+  });
+
+  it("without the patterns file every save is refused", async () => {
+    vi.stubEnv("SAFETY_PATTERNS_FILE", path.join(dir, "missing.txt"));
+    const POST = await entries();
+    const res = await POST(jsonReq("/api/admin/entries/", { csrf: CSRF, intent: "edit", collection: "philosopher-posts", draft: baseDraft }));
+    expect(res.status).toBe(422);
+  });
+
   it("another item's managed cover cannot be saved as this item's cover", async () => {
     const POST = await entries();
     const draft = { ...baseDraft, coverSrc: "/media/other-item/cover.webp", coverAlt: "x" };
@@ -293,6 +315,13 @@ describe("Media Library", () => {
     fd.set("file", good, "x.png");
     expect((await POST(new Request("http://127.0.0.1:4400/api/admin/media/", { method: "POST", headers: H, body: fd }))).status).toBe(403);
     expect(fs.existsSync(path.join(pub, "library")) ? fs.readdirSync(path.join(pub, "library")) : []).toEqual([]);
+  });
+
+  it("an upload whose name holds a key is refused", async () => {
+    const { POST } = await import("../../src/app/api/admin/media/route");
+    const res = await POST(upload(new Blob([new Uint8Array(await png())], { type: "image/png" }), { name: "sk-abcdefghij1234567890" }));
+    expect(res.status).toBe(400);
+    expect(await res.json()).toMatchObject({ ok: false, error: "name" });
   });
 
   it("a hostile upload name stays inside public/media/library", async () => {

@@ -9,7 +9,7 @@ export const maxDuration = 900;
 
 /**
  * "Regenerate cover": runs the local image pipeline (scripts/images/regenerate.mjs <mode> <slug>) as a child process
- * with an allowlisted env. The new cover is staged (never public) until the item is published.
+ * with an allowlisted env. The new cover is staged (not on the site) until the item is published.
  * 503 when the configured provider is not available on this machine. Body: { csrf, mode, slug }.
  */
 export async function POST(req: Request) {

@@ -15,7 +15,7 @@ import { ContentItem, type Item } from "@/lib/schema";
 import { COVER_PROVIDERS, ENTRY_MODES, ENTRY_TYPES, SLUG_RE, validateDraft, type EntryDraft, type FieldErrors } from "./fields";
 import { EDITOR_COPY } from "./copy";
 import type { EntryCollection } from "./registry";
-import { checkSafety, loadPatterns } from "../safety";
+import { changedText, checkSafety, loadPatterns } from "../safety";
 
 /** An item as the form edits it. */
 export function draftFromItem(i: Item): EntryDraft {
@@ -190,10 +190,18 @@ export async function saveEntry(
   const f = toItemForm(d, intent);
   // The same gate as bulk publish, for drafts too: the content repo is public, so a saved draft can be read at once and
   // stays in its history. Credentials or private infrastructure never reach it through the editor.
-  // The cover prompt counts when it is new or changed: an old one that only resembles a pattern must not lock its item.
+  // A draft is scanned for what this save changes, so an item with a match already in the repo can still be taken down;
+  // a published one in full, except an unchanged cover prompt (never shown on the site).
   const stored = intent === "edit" ? await readItemFrom(deps.store ?? getContentStore(), d.mode, d.slug).catch(() => undefined) : undefined;
-  const prompt = d.coverPrompt === (stored?.image?.prompt ?? "") ? "" : d.coverPrompt;
-  const text = [d.title, d.summary, d.abstract, d.category, ...d.tags, d.coverSrc, d.coverAlt, prompt, d.sourceNote, d.body].join("\n");
+  const prompt = changedText([[d.coverPrompt, stored?.image?.prompt]]);
+  const text =
+    f.status === "published"
+      ? [d.title, d.summary, d.abstract, d.category, ...d.tags, d.coverSrc, d.coverAlt, prompt, d.sourceNote, d.body].join("\n")
+      : changedText([
+          [d.title, stored?.title], [d.summary, stored?.summary], [d.abstract, stored?.abstract], [d.category, stored?.category],
+          [d.tags.join("\n"), stored?.tags.join("\n")], [d.coverSrc, stored?.image?.src], [d.coverAlt, stored?.image?.alt],
+          [d.coverPrompt, stored?.image?.prompt], [d.sourceNote, stored?.source?.note], [d.body, stored?.body],
+        ]);
   const verdict = checkSafety(text, deps.patterns === undefined ? loadPatterns() : deps.patterns);
   if (!verdict.ok) return { ok: false, error: "safety", pattern: verdict.pattern };
   let cover: "promoted" | "withdrawn" | "none" | "failed" = "none";

@@ -92,6 +92,7 @@ const nextConfig: NextConfig = {
     "/admin/content/[collection]/[id]": ["./content/items/**", "./content/tags.json", "./content/labels.json", "./content/cv-facts.json", "./content/topics.yaml", "./scripts/safety-patterns.txt"],
     "/admin/content/[collection]/new": ["./content/items/**", "./content/tags.json", "./content/labels.json", "./content/topics.yaml"],
     "/admin/media": ["./content/items/**", "./content/tags.json"],
+    "/api/admin/media": ["./scripts/safety-patterns.txt"],
     "/api/admin/cms/bulk": ["./content/items/**", "./content/tags.json", "./content/labels.json", "./content/cv-facts.json", "./content/topics.yaml", "./scripts/safety-patterns.txt"],
     "/api/admin/cms/list": ["./content/items/**", "./content/tags.json", "./content/labels.json", "./content/cv-facts.json", "./content/topics.yaml"],
     // R6 G25: the CV PDF reads the project items at request time.
