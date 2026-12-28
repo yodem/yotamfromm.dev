@@ -3,6 +3,7 @@ import { MODE_NAME } from "@/components/admin/labels";
 import { heT } from "@/i18n/he";
 import type { AnalyticsReport, Range, SourceState } from "@/lib/analytics/types";
 import { RANGES } from "@/lib/analytics/types";
+import type { VercelAnalytics } from "@/lib/analytics/vercel-api";
 import { MODES } from "@/lib/schema";
 
 const C = heT("admin.analytics");
@@ -92,6 +93,65 @@ export function TopItems({ report, range }: { report: AnalyticsReport; range: Ra
           </div>
         );
       })}
+    </section>
+  );
+}
+
+export function VercelBlock({ data }: { data: VercelAnalytics }) {
+  return (
+    <section aria-labelledby="an-vercel" data-analytics-vercel={data.status}>
+      <h2 id="an-vercel">{C("vercelHeading")}</h2>
+      {data.status === "off" ? <p className="admin-hint">{C("vercelOff")}</p> : null}
+      {data.status === "error" ? <p className="admin-hint" role="status">{C("vercelError")}</p> : null}
+      {data.status === "ok" ? (
+        <>
+          <p className="admin-hint">{C("vercelIntro")}</p>
+          <table className="admin-table">
+            <caption>{C("vercelCaption")}</caption>
+            <thead>
+              <tr>
+                <th scope="col">{C("vercelColRange")}</th>
+                <th scope="col">{C("vercelColVisitors")}</th>
+                <th scope="col">{C("vercelColPageviews")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {(["week", "month"] as const).map((r) => (
+                <tr key={r}>
+                  <th scope="row">{C(r === "week" ? "vercelRowWeek" : "vercelRowMonth")}</th>
+                  <td>{n(data[r].visitors)}</td>
+                  <td>{n(data[r].pageviews)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {data.topPaths.length ? (
+            <table className="admin-table" tabIndex={0}>
+              <caption>{C("vercelTopCaption")}</caption>
+              <thead>
+                <tr>
+                  <th scope="col">{C("vercelColPath")}</th>
+                  <th scope="col">{C("vercelColVisitors")}</th>
+                  <th scope="col">{C("vercelColPageviews")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {data.topPaths.map((p) => (
+                  <tr key={p.path}>
+                    <th scope="row">
+                      <bdi dir="ltr">{p.path}</bdi>
+                    </th>
+                    <td>{n(p.visitors)}</td>
+                    <td>{n(p.pageviews)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          ) : (
+            <p>{C("noItems")}</p>
+          )}
+        </>
+      ) : null}
     </section>
   );
 }

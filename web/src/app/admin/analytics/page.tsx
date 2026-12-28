@@ -6,10 +6,12 @@ import {
   RangeNav,
   StubBanner,
   TopItems,
+  VercelBlock,
 } from "@/components/admin/analytics/AnalyticsSections";
 import { adminMetadata, adminPage } from "@/lib/admin-guard";
 import { heT } from "@/i18n/he";
 import { loadAnalyticsReport } from "@/lib/analytics/report";
+import { loadVercelAnalytics } from "@/lib/analytics/vercel-api";
 import type { Range } from "@/lib/analytics/types";
 
 export const dynamic = "force-dynamic";
@@ -24,7 +26,7 @@ export default async function AdminAnalytics({ searchParams }: { searchParams: P
   if (gate.kind !== "ok") return <AdminBlocked gate={gate} />;
   const q = await searchParams;
   const range: Range = q.range === "month" ? "month" : "week";
-  const report = await loadAnalyticsReport();
+  const [report, vercel] = await Promise.all([loadAnalyticsReport(), loadVercelAnalytics()]);
 
   return (
     <main className="admin-main" data-analytics-range={range}>
@@ -35,6 +37,7 @@ export default async function AdminAnalytics({ searchParams }: { searchParams: P
       <StubBanner report={report} />
       <RangeNav range={range} />
       <TopItems report={report} range={range} />
+      <VercelBlock data={vercel} />
       <NewsletterGrowth report={report} />
       <CommentActivity report={report} />
       <p className="admin-hint">
