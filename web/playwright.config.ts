@@ -45,8 +45,8 @@ export default defineConfig({
         "shell.spec.ts", "developer.spec.ts", "philosopher.spec.ts", "analytics.spec.ts", "layout.spec.ts",
         // R3: /between/* → /together/* (308).
         "redirects.spec.ts",
-        // R5: the door rectangle sets its own viewports (row, touch, 375), so it runs here once.
-        "home-story.spec.ts", "home-column.spec.ts", "home-hero.spec.ts", "home-hero-doors.spec.ts",
+        // The home's sections and hero set their own viewports, so they run here once.
+        "home-modes.spec.ts", "home-column.spec.ts", "home-hero.spec.ts", "home-hero-doors.spec.ts",
         // R4 H4-11/H4-12: wide reading layout and justified text (sets its own viewports).
         "reading-wide.spec.ts",
         // R6 G26-G28: llms.txt, the Markdown twins and the export panel (published content only).
@@ -65,6 +65,8 @@ export default defineConfig({
         "developer-english.spec.ts",
         // r14 (reader): the phone drawer has a home link and its mode row fits (sets its own viewports).
         "r14-drawer.spec.ts",
+        // The section openers and the long indexes (sets its own viewports).
+        "openers.spec.ts",
         // r12 B: the article-and-sidebar reading page (gap to the sidebar, prose read time, prompt copy; own viewports).
         "developer-reading.spec.ts",
         // r12 wide: the reading page is a centred block that grows from 96rem; the sidebar is always one column.

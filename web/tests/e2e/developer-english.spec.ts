@@ -71,8 +71,8 @@ async function chromeText(page: Page, kind: "item" | "list"): Promise<string[]> 
     take(".item-head .meta", []);
     take(".dev-story-head", []);
     if (k === "list") {
-      take(".page-head", []);
-      take(".cards-section-head, .dev-series-strip-title, .dev-series-strip .dev-series-count, .dev-series-go, .how-lead, .how-updated, .dev-hero-action, .employer, .home-panel-title, .home-panel-text", []);
+      take(".page-head, .scene-text, .more-items", []);
+      take(".cards-section-head, .dev-series-strip-title, .dev-series-strip .dev-series-count, .dev-series-go, .how-lead, .how-updated, .scene-lead-meta, .scene-lead-go", []);
       take(".cv-intro, .cv-section-title, .cv-hint, .cv-download, .cv-more", [".cv-project-title"]);
       take(".card-type, .card-meta, .proj-badge, .cv-timeline", []);
       take(".guide-hint", []);

@@ -1,0 +1,5 @@
+/* A long index opens with twelve cards (MoreItems.tsx, INDEX_STEP). Only where script ran: without it nothing is folded
+   and there is no button. */
+.more-items { display: none; justify-content: center; margin: var(--sp-6) var(--sp-0) var(--sp-0); }
+[data-theme] .more-items { display: flex; }
+[data-theme] .card-grid[data-step] > li:nth-child(n + 13):not([data-shown]) { display: none; }

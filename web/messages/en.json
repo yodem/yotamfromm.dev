@@ -2,7 +2,7 @@
   "_scope": [
     "header", "modes", "nav", "footer", "content", "labels", "developer", "writing", "cv",
     "employer", "breadcrumbs", "notFound", "howIWork", "guide", "slots", "export", "agents", "seo",
-    "home.doors.developer", "home.explain.developer", "home.more.developer", "home.fan", "philosopher.ui.contents", "philosopher.ui.chapterTime",
+    "home.doors.developer", "home.explain.developer", "philosopher.ui.contents", "philosopher.ui.chapterTime",
     "philosopher.ui.nextReading", "errors.developer", "mail.sentFrom", "share", "notify.digest"
   ],
   "header": {
@@ -51,6 +51,7 @@
     "seriesPart": "{n}",
     "abstract": "Abstract",
     "nextToRead": "Next to read",
+    "more": "Show {count} more",
     "empty": "Nothing here yet.",
     "type": {
       "post": "Post",
@@ -118,6 +119,7 @@
     "lead": "Claude Code plugins, multi-agent workflows and a writing pipeline that checks every quote against its source. Most were built for research on Jewish texts.",
     "projectsTitle": "What I built",
     "writingTitle": "Latest from the blog",
+    "readNewest": "Read the latest post",
     "allWriting": "The whole blog",
     "contactLine": "Want to talk about this?",
     "contactLink": "Get in touch",
@@ -435,15 +437,6 @@
       "philosopher": "The guide reading a book on a pile of books"
     },
     "hints": {
-      "developerHome": "This is the developer side: projects and a blog. You can start with the projects.",
-      "togetherHome": "Together is where the two sides meet. You can start with the newest post or with a series.",
-      "philosopherHome": "Here are Jewish thought and philosophy: articles and a blog. You can start with the newest reading.",
-      "developerWriting": "The whole developer blog, newest first.",
-      "developerProjects": "All the projects. Each project's page tells the problem, what was built and what changed.",
-      "togetherPosts": "All the posts of Together, newest first.",
-      "series": "A series is a few parts worth reading in order.",
-      "philosopherBlog": "Posts and study notes. You can also enter through a series or a topic.",
-      "philosopherArticles": "Long articles, with an abstract and chapters.",
       "articleEnd": "You have finished reading. Want to keep going?",
       "articleEndNext": "Read the next one",
       "articleEndSubscribe": "Subscribe to the newsletter"
@@ -532,23 +525,6 @@
     },
     "explain": {
       "developer": "I build tools for AI agents: Claude Code plugins and workflows in which several agents work together. Many of them are made for research: writing, quoting and reading Jewish texts."
-    },
-    "more": {
-      "developer": {
-        "p1": "I'm a Full Stack engineer at Sefaria. I build tools that help AI agents work precisely.",
-        "p2": "Claude Code plugins, workflows where several agents work together, and a writing pipeline that checks every quote against its source. Most of them were built for research on Jewish texts.",
-        "p3": "Each project page covers the problem, what was built and what changed. The blog has short posts on how and why I work the way I do."
-      }
-    },
-    "fan": {
-      "label": "Newest: {mode}",
-      "total": "{count, plural, one {One piece} other {# pieces}} so far",
-      "types": {
-        "post": "{count, plural, one {one post} other {# posts}}",
-        "article": "{count, plural, one {one article} other {# articles}}",
-        "study": "{count, plural, one {one study note} other {# study notes}}",
-        "project": "{count, plural, one {one project} other {# projects}}"
-      }
     }
   },
   "philosopher": {

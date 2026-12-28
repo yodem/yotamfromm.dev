@@ -7,16 +7,8 @@ import { categoryItems, categoriesOf, seriesItems, seriesOf } from "@/lib/conten
 import { categoryPath, seriesPath } from "@/lib/routes";
 import { partsCount, piecesCount } from "./copy";
 
-// "Then my general interests" (Yotam): categories and series as large serif entry points, a list with thread rules
-// between the entries, not cards. Each entry names how many published pieces it holds (counted, never invented).
-function Arrow() {
-  return (
-    <svg className="ph-entry-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-      <path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
+// "Then my general interests" (Yotam): categories and series as a compact index in columns, names in the
+// serif with their count beside them. Each entry names how many published pieces it holds (counted, never invented).
 /** `series={false}`: the categories only (the home lists the series as cards in their own section, R6). */
 export default async function Interests({ series: withSeries = true }: { series?: boolean } = {}) {
   const t = await getTranslations({ locale: LOCALE, namespace: "philosopher" });
@@ -32,13 +24,12 @@ export default async function Interests({ series: withSeries = true }: { series?
       <div className="ph-interests-groups">
         {categories.length ? (
           <div className="ph-interest-group">
-            <h3>{t("categoriesTitle")}</h3>
+            {series.length ? <h3>{t("categoriesTitle")}</h3> : null}
             <ul className="ph-entries">
               {categories.map((x) => (
                 <li key={x}>
                   <AppLink href={categoryPath("philosopher", x)!} className="ph-entry">
                     <span className="ph-entry-name">{names.category(x)}</span>
-                    <Arrow />
                   </AppLink>
                   <span className="ph-entry-note">{piecesCount(categoryItems("philosopher", x).length)}</span>
                 </li>
@@ -54,7 +45,6 @@ export default async function Interests({ series: withSeries = true }: { series?
                 <li key={s}>
                   <AppLink href={seriesPath("philosopher", s)!} className="ph-entry">
                     <span className="ph-entry-name">{names.series(s)}</span>
-                    <Arrow />
                   </AppLink>
                   <span className="ph-entry-note">{partsCount(seriesItems("philosopher", s).length)}</span>
                 </li>

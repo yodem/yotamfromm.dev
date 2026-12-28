@@ -1,289 +1,108 @@
-/* Home "/" (r8 H1-H3, r9b H5): four sections: the hero (hero.css), the three-mode story (below, 2026-10-28), the recent content per mode, the newsletter.
+/* Home "/" (2026-12-23): the hero (hero.css), one section per mode (HomeModes.tsx), the newsletter.
    Only DESIGN.md tokens; logical properties. <main> loses its top and bottom padding on the home so the hero's bottom is
    the viewport's bottom (R-UX-28). */
 
 main.container:has(> .home) { max-inline-size: none; padding-block: var(--sp-0); padding-inline: var(--sp-0); }
-/* the hero (hero.css) is full-bleed; every other section keeps the page's gutter on a phone, and from 48rem up a centred 80%
-   column (the story's columns, the header pill and the footer do the same, below, so their edges still line up: r6 G9) */
-.home > section:not([data-home-section="hero"]):not(.home-story) { padding-inline: max(var(--gutter), 2.5%); }
+.home { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-0); min-inline-size: 0; }
+/* the hero and the sections' grounds are full-bleed; the content keeps the page's gutter on a phone, and from 48rem up a
+   centred 80% column (the header pill and the footer do the same, so their edges line up: r6 G9) */
+.home-mode, .home-subscribe { padding-inline: max(var(--gutter), 2.5%); }
 @media (min-width: 48rem) {
-  .home > section:not([data-home-section="hero"]):not(.home-story) { padding-inline: 10%; }
+  .home-mode, .home-subscribe { padding-inline: 10%; }
   body:has(main > .home) .site-header[data-mode="home"] { inset-inline: 10%; } /* the (home) group's other pages share data-mode="home" */
   body:has(main > .home) .site-footer .footer-inner { padding-inline: 10%; }
 }
-.home { display: grid; gap: var(--sp-0); min-inline-size: 0; }
 
+/* ---------- the three modes: one section each, on its scene's ground ----------
+   A phone: a compact picture beside the name, then the text, then three cards with the cover beside the title.
+   From 64rem: the character on one side, as tall as the section's content; the text and a row of three equal cards beside it.
+   The together section mirrors the other two. */
+.home-modes { display: grid; grid-template-columns: minmax(0, 1fr); min-inline-size: 0; }
+.home-mode {
+  position: relative; isolation: isolate; display: grid; min-inline-size: 0; color: var(--text); font-family: var(--body-font);
+  grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); padding-block: var(--sp-8);
+}
+/* the ground: from the bottom padding of the section before, transparent, to whole before this section's text starts, so no
+   text sits on a mix of two grounds */
+.home-mode-ground {
+  position: absolute; z-index: -1; inset-inline: var(--sp-0); inset-block: calc(var(--sp-8) * -1) var(--sp-0); pointer-events: none;
+  background-image: linear-gradient(to bottom, transparent, var(--soft) calc(var(--sp-8) * 2 - var(--sp-3)));
+}
+.home-mode:first-child .home-mode-ground { inset-block-start: var(--sp-0); background-image: none; background-color: var(--soft); }
+/* a ground runs on under the next one's fade until that one is whole (DOM order paints the next above it) */
+.home-mode:first-child .home-mode-ground { inset-block-end: calc(var(--sp-9) * -1); }
+/* the developer's night ground ends on a clean edge of its own: the biggest change of lightness is not smeared into a grey */
+.home-mode[data-mode="developer"] .home-mode-ground { inset-block-start: var(--sp-0); background-image: none; background-color: var(--band-deep); }
 
-/* ---------- 2. the story (2026-10-28, replacing the pinned stage): the three modes as chapters ----------
-   One layout from 390px up (HomeStory.tsx). The section is a grid: the chapters run full width, one row each, and lay
-   their text in the middle column (subgrid); the guide character (.home-story-rail) spans every row and is sticky in it.
-   On a phone and a tablet the rail is a small pill at the top (the current pose and a thin bar of three steps); from
-   64rem it is the large pose at the inline start, centred on the screen, with three dots at the inline end. Nothing is
-   pinned and nothing holds the scroll. The current chapter (data-current, from StoryScroll.tsx) only picks the pose and
-   the indicator step; without script the first is marked. Each chapter paints its own scene's ground, and every ground
-   after the first fades in over the bottom padding of the one before, so the page blends from scene to scene as it
-   scrolls (the developer's is the terminal --band-deep, so its ink is --on-band). The text sits in static cards (r14, reader);
-   only the fan below opens with a native scroll-driven animation, where it exists and motion is welcome. */
-.home > section.home-story {
-  position: relative; isolation: isolate; display: grid; min-inline-size: 0; padding-inline: var(--sp-0); color: var(--text);
-  grid-template-columns: [full-start] max(var(--gutter), 2.5%) [main-start] minmax(0, 1fr) [main-end] max(var(--gutter), 2.5%) [full-end];
-  grid-template-rows: repeat(3, auto); /* one row per chapter (home/config.ts HOME_MODES) */
+.home-mode-figure { min-inline-size: 0; }
+.home-mode-figure .guide-figure-glow { display: none; }
+.home-mode-figure .guide-figure { aspect-ratio: var(--image-ratio); }
+.home-mode-figure .guide-figure-img { object-position: 50% 35%; animation: none; }
+
+.home-mode-head { display: grid; justify-items: start; align-content: end; gap: var(--sp-2); min-inline-size: 0; }
+.home-mode-head > * { margin: var(--sp-0); min-inline-size: 0; max-inline-size: var(--measure); overflow-wrap: break-word; }
+.home-mode-title {
+  font-family: var(--head-font); font-weight: var(--w-bold); font-size: var(--display); line-height: var(--lh-head);
+  letter-spacing: var(--track-none); color: var(--text);
 }
-.home-chapter {
-  position: relative; grid-column: full; display: grid; grid-template-columns: subgrid; min-inline-size: 0;
-  padding-block: var(--sp-9); color: var(--text);
-}
-.home-chapter:nth-of-type(1) { grid-row: 1; }
-.home-chapter:nth-of-type(2) { grid-row: 2; }
-.home-chapter:nth-of-type(3) { grid-row: 3; }
-/* the ground: from the bottom padding of the chapter before, transparent, to whole a little into this chapter's own top
-   padding (the text starts below that, so no text ever sits on a mix of two grounds). The gradient's colour stop is
-   absolute, so after it the ground is the scene colour all the way down. */
-.home-chapter-ground {
-  position: absolute; z-index: 0; inset-inline: var(--sp-0); inset-block: calc(var(--sp-9) * -1) var(--sp-0); pointer-events: none;
-  background-image: linear-gradient(to bottom, transparent, var(--soft) calc(var(--sp-9) + var(--sp-7)));
-}
-.home-chapter:first-of-type .home-chapter-ground { inset-block-start: var(--sp-0); background-image: none; background-color: var(--soft); }
-/* every ground but the last runs on under the next one's fade, until that one is whole (DOM order paints it above) */
-.home-chapter:not(:last-of-type) .home-chapter-ground { inset-block-end: calc(var(--sp-9) * -2); }
-/* the developer's terminal ground is the one big change of lightness (most of all in the light theme), so it comes in
-   slowly: its chapter has twice the top padding and the fade runs over all of it; and it fades out again over a doubled
-   bottom padding into the page's own ground, where the "recent" section starts */
-.home-chapter[data-mode="developer"] { padding-block: calc(var(--sp-9) * 2); }
-.home-chapter[data-mode="developer"] .home-chapter-ground {
-  background-image: linear-gradient(to bottom, transparent, var(--band-deep) calc(var(--sp-9) * 3 - var(--sp-5)),
-    var(--band-deep) calc(100% - var(--sp-9) * 2 + var(--sp-5)), transparent);
-}
-.home-chapter-body {
-  position: relative; z-index: 1; grid-column: main; display: grid; align-content: start; gap: var(--sp-4);
-  min-inline-size: 0; max-inline-size: var(--measure); padding-block-start: var(--sp-6);
-}
-.home-chapter-body > * { margin: var(--sp-0); min-inline-size: 0; overflow-wrap: break-word; }
-/* r14 (reader): the text is static cards again (the r12 look, 3b86c93): a primary card (.home-chapter-card) with the mode's icon,
-   its name, its short line and its description, then three small cards (.home-more-card), each with its own icon and
-   paragraph. Every card is the scene's --raised surface with its ink, in both themes (the developer's too, on its terminal
-   ground: the chapter's own ink rules below stop at the cards). All of them are shown at once: no reveal, no motion. */
-.home-chapter-card, .home-more-card {
-  box-sizing: border-box; min-inline-size: 0; border-radius: var(--r-card); background-color: var(--raised);
-  box-shadow: var(--shadow-soft); color: var(--text);
-}
-.home-chapter-card {
-  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--sp-2) var(--sp-3);
-  padding: var(--sp-4); border-inline-start: var(--sp-1) solid var(--accent);
-}
-.home-chapter-card > :is(.home-chapter-short, .home-chapter-lead) { grid-column: 1 / -1; }
-.home-chapter-more { display: grid; gap: var(--sp-3); min-inline-size: 0; }
-.home-more-card { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: var(--sp-3); padding: var(--sp-4); }
-.home-card-icon {
-  display: grid; place-items: center; flex: none; inline-size: calc(var(--tap) * 0.9); block-size: calc(var(--tap) * 0.9);
-  border-radius: var(--r-pill); background-color: var(--sel); color: var(--accent);
-}
-.home-card-icon > svg { inline-size: 60%; block-size: 60%; }
-.home-card-icon-lead { inline-size: var(--tap); block-size: var(--tap); }
-.home-chapter-title {
-  margin: var(--sp-0); font-family: var(--head-font); font-weight: var(--w-bold); font-size: var(--step-3);
-  line-height: var(--lh-body); letter-spacing: var(--track-head); color: var(--text);
-}
-.home-chapter-short { margin: var(--sp-0); font-family: var(--font-body); font-weight: var(--w-bold); font-size: var(--step-1); line-height: var(--lh-head); color: var(--accent); }
-.home-chapter-lead { font-family: var(--body-font); font-size: var(--step-0); line-height: var(--lh-body); color: var(--text); }
-.home-chapter-para { font-family: var(--body-font); font-size: var(--step-0); line-height: var(--lh-body); color: var(--text); }
-/* the description and the paragraphs are justified between words (Hebrew: no hyphenation); the last line starts at the start */
-.home-chapter-lead, .home-chapter-para { text-align: justify; text-justify: inter-word; text-align-last: start; hyphens: none; }
-.home-chapter-lead:lang(en), .home-chapter-para:lang(en) { text-align: start; }
-@media (min-width: 48rem) {
-  .home-chapter-card { padding: var(--sp-5) var(--sp-6); gap: var(--sp-3) var(--sp-4); }
-  .home-chapter-more { gap: var(--sp-4); }
-  .home-more-card { padding: var(--sp-4) var(--sp-5); gap: var(--sp-4); }
-  .home-card-icon { inline-size: var(--tap); block-size: var(--tap); }
-  .home-card-icon-lead { inline-size: calc(var(--tap) * 1.3); block-size: calc(var(--tap) * 1.3); }
-  .home-chapter-title { font-size: var(--display); }
-  .home-chapter-lead { font-size: var(--step-1); }
-}
-.home-chapter-go { padding-block-start: var(--sp-3); }
-.home-chapter-link {
-  display: inline-flex; align-items: center; min-block-size: var(--tap); padding-block: var(--sp-2); padding-inline: var(--sp-5);
+.home-mode-short { font-family: var(--font-body); font-weight: var(--w-bold); font-size: var(--step-1); line-height: var(--lh-head); color: var(--accent); }
+.home-mode-lead { font-size: var(--step-0); line-height: var(--lh-body); color: var(--text); text-wrap: pretty; }
+.home-mode-go { padding-block-start: var(--sp-3); }
+.home-mode-link {
+  display: inline-flex; align-items: center; gap: var(--sp-2); min-block-size: var(--tap); padding-block: var(--sp-2); padding-inline: var(--sp-5);
   border-radius: var(--r-button); background-color: var(--accent); color: var(--on-accent);
   font-family: var(--font-body); font-weight: var(--w-bold); font-size: var(--step-0); text-decoration-line: none;
 }
-.home-chapter-link:hover { text-decoration-line: underline; text-decoration-thickness: var(--hair); text-underline-offset: var(--underline-offset); }
-.home-chapter-link:focus-visible { outline: var(--ring) solid var(--text); outline-offset: var(--ring-offset); }
-/* the developer chapter sits on the terminal: its ink is the terminal's, but its cards are --raised surfaces with their own ink (r14) */
-.home-chapter[data-mode="developer"] .home-chapter-link { background-color: var(--term-ok); color: var(--term-bg); }
-.home-chapter[data-mode="developer"] .home-chapter-link:focus-visible { outline-color: var(--on-band); }
+.home-mode-link::after { content: "\2190" / ""; }
+.home-mode-link:hover { text-decoration-line: underline; text-decoration-thickness: var(--hair); text-underline-offset: var(--underline-offset); }
+.home-mode-link:focus-visible { outline: var(--ring) solid var(--text); outline-offset: var(--ring-offset); }
+.home-mode-empty { margin: var(--sp-0); color: var(--muted); }
 
-/* the rail: on a phone a pill at the top, sticky over the chapters (the first chapter's top padding leaves it room) */
-.home-story-rail {
-  position: sticky; inset-block-start: var(--sp-3); z-index: 2; grid-column: main; grid-row: 1 / -1; align-self: start;
-  display: flex; align-items: center; gap: var(--sp-4); margin-block-start: var(--sp-4);
-  padding: var(--sp-1); padding-inline-end: var(--sp-5); border-radius: var(--r-pill);
-  background-color: var(--surface); box-shadow: var(--shadow-soft); pointer-events: none;
+/* the developer's own ink on the night ground, in both themes (the cards keep their surface and its ink) */
+.home-mode[data-mode="developer"] :is(.home-mode-title, .home-mode-lead) { color: var(--on-band); }
+.home-mode[data-mode="developer"] :is(.home-mode-short) { color: var(--term-ok); }
+.home-mode[data-mode="developer"] .home-mode-empty { color: var(--term-muted); }
+.home-mode[data-mode="developer"] .home-mode-link { background-color: var(--term-ok); color: var(--term-bg); }
+.home-mode[data-mode="developer"] .home-mode-link:focus-visible { outline-color: var(--on-band); }
+
+/* the three newest pieces: the site's card (cards.css), in one row of equals; on a phone the cover sits beside the title */
+.home-mode-cards { list-style: none; margin: var(--sp-0); padding: var(--sp-0); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); min-inline-size: 0; }
+.home-mode-cards > li { display: flex; min-inline-size: 0; margin: var(--sp-0); }
+@media (max-width: 47.999rem) {
+  .home-mode-cards .card { flex-direction: row; align-items: stretch; }
+  .home-mode-cards .card-cover { flex: none; inline-size: 36%; }
+  .home-mode-cards .card-cover .image-slot { block-size: 100%; aspect-ratio: auto; }
+  .home-mode-cards .card-title { font-size: var(--step-0); }
+  .home-mode-cards .card-body { padding: var(--sp-3) var(--sp-4); }
 }
-.home-story-poses { display: grid; flex: none; inline-size: var(--sp-7); }
-.home-story-pose { grid-area: 1 / 1; min-inline-size: 0; opacity: 0; }
-.home-story-pose[data-current] { opacity: 1; }
-.home-story-rail .guide-figure { aspect-ratio: 1; }
-.home-story-rail .guide-figure-img { border-radius: var(--r-pill); }
-.home-story-rail .guide-figure-glow { display: none; }
-.home-story-bar { flex: 1; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--sp-1); }
-.home-story-bar-step { block-size: var(--sp-1); border-radius: var(--r-pill); background-color: var(--line); }
-.home-story-bar-step:is([data-current], [data-done]) { background-color: var(--accent); }
-.home-story-dots-wrap { display: none; }
-.home-fan { display: none; }
-
 @media (min-width: 48rem) {
-  .home > section.home-story { grid-template-columns: [full-start] 10% [main-start] minmax(0, 1fr) [main-end] 10% [full-end]; }
+  .home-mode-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4); }
 }
-
-/* from 64rem: the large pose at the inline start, centred on the screen; the dots at the inline end */
+@media (min-width: 48rem) and (max-width: 63.999rem) {
+  .home-mode { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--sp-6); }
+  .home-mode-figure .guide-figure { aspect-ratio: 1; }
+  .home-mode-head { align-content: center; }
+  .home-mode-cards, .home-mode-empty { grid-column: 1 / -1; }
+}
 @media (min-width: 64rem) {
-  .home > section.home-story {
-    grid-template-columns:
-      [full-start] 10% [rail-start] min(calc(var(--photo-max) * 1.4), 28%) [rail-end] var(--sp-8)
-      [main-start] minmax(0, 1fr) [main-end] var(--sp-6) [dots-start] var(--sp-6) [dots-end] 10% [full-end];
+  .home-mode {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); grid-template-rows: 1fr auto; grid-template-areas: "figure head" "figure cards";
+    gap: var(--sp-6) var(--sp-7); padding-block: var(--sp-9);
   }
-  .home-chapter { padding-block: calc(var(--sp-9) * 1.5); align-content: center; } /* no one-screen minimum: the text (and from 80rem the fan) sets the height */
-  .home-chapter-body { padding-block-start: var(--sp-0); }
-  .home-story-rail {
-    grid-column: rail; display: block; margin-block: var(--sp-9); padding: var(--sp-0); border-radius: var(--r-0);
-    background-color: transparent; box-shadow: none;
-    inset-block-start: max(var(--sp-6), calc((var(--screen-h) - var(--photo-max) * 1.75) / 2)); /* the pose is up to 1.4 x --photo-max wide, 4:5 */
-  }
-  .home-story-poses { inline-size: 100%; }
-  .home-story-rail .guide-figure { aspect-ratio: var(--photo-ratio); }
-  .home-story-rail .guide-figure-img { border-radius: var(--r-image); }
-  .home-story-rail .guide-figure-glow { display: block; }
-  .home-story-bar { display: none; }
-  .home-story-dots-wrap { display: block; position: relative; z-index: 2; grid-column: dots; grid-row: 1 / -1; }
-  .home-story-dots-pill {
-    position: sticky; inset-block-start: calc(var(--screen-h) / 2 - var(--sp-7)); margin-block: var(--sp-9);
-    display: grid; justify-items: center; padding-block: var(--sp-3); padding-inline: var(--sp-0);
-    border-radius: var(--r-pill); background-color: var(--surface); box-shadow: var(--shadow-soft);
-  }
-  .home-story-dots { display: grid; justify-items: center; gap: var(--sp-3); }
-  .home-story-dots-step { inline-size: var(--dot); block-size: var(--dot); border-radius: var(--r-pill); background-color: var(--line); }
-  .home-story-dots-step[data-done] { background-color: var(--muted); }
-  .home-story-dots-step[data-current] { block-size: calc(var(--dot) * 2.4); background-color: var(--accent); }
+  .home-mode[data-mode="together"] { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); grid-template-areas: "head figure" "cards figure"; }
+  .home-mode-ground { inset-block-start: calc(var(--sp-9) * -1); background-image: linear-gradient(to bottom, transparent, var(--soft) calc(var(--sp-9) * 2 - var(--sp-3))); }
+  .home-mode:first-child .home-mode-ground { inset-block-start: var(--sp-0); background-image: none; }
+  .home-mode[data-mode="developer"] .home-mode-ground { inset-block-start: var(--sp-0); background-image: none; }
+  .home-mode-figure { grid-area: figure; display: grid; }
+  .home-mode-figure .guide-figure { aspect-ratio: auto; block-size: 100%; min-block-size: 100%; }
+  .home-mode-figure .guide-figure-img { position: absolute; inset: var(--sp-0); object-position: 50% 50%; border-radius: var(--r-block); }
+  .home-mode-head { grid-area: head; align-content: center; gap: var(--sp-3); }
+  .home-mode-cards, .home-mode-empty { grid-area: cards; }
+  .home-mode-lead { font-size: var(--step-1); }
+}
+@media (min-width: 96rem) {
+  .home-mode-title { font-size: calc(var(--step-6) * 1.2); }
 }
 
-/* from 80rem: the composition is centred (image | text | fan, the dots in the end margin), and each chapter's empty end
-   side holds the fan (StoryFan.tsx): the mode's newest pieces as a deck of cards under a count of everything it holds.
-   --fan (0 closed, 1 open; registered below) spreads the deck: each card moves down by its index and turns a little.
-   It rests at 1, so the fan is open without script, without scroll-driven animations and with reduced motion. */
-@media (min-width: 80rem) {
-  .home > section.home-story {
-    grid-template-columns:
-      [full-start] minmax(var(--sp-8), 1fr) [rail-start] min(calc(var(--photo-max) * 1.4), 23%) [rail-end] var(--sp-6)
-      [main-start] minmax(0, var(--measure)) [main-end] var(--sp-6) [fan-start] min(calc(var(--photo-max) * 1.5), 21%) [fan-end]
-      minmax(var(--sp-8), 1fr) [full-end];
-  }
-  .home-story-dots-wrap { grid-column: fan-end / full-end; justify-self: center; }
-  .home-fan { position: relative; z-index: 1; grid-column: fan; align-self: center; display: grid; gap: var(--sp-5); min-inline-size: 0; }
-}
-.home-fan-count { display: grid; gap: var(--sp-1); margin: var(--sp-0); font-family: var(--font-body); }
-.home-fan-total { font-family: var(--head-font); font-weight: var(--w-bold); font-size: var(--step-2); line-height: var(--lh-head); color: var(--text); }
-.home-fan-parts { font-size: var(--step--1); line-height: var(--lh-body); color: var(--muted); }
-.home-chapter[data-mode="developer"] .home-fan-total { color: var(--on-band); }
-.home-chapter[data-mode="developer"] .home-fan-parts { color: var(--term-muted); }
-.home-fan-cards {
-  list-style: none; margin: var(--sp-0); padding: var(--sp-0); display: grid; min-inline-size: 0;
-  padding-block-end: calc(4 * (var(--sp-8) + var(--sp-2))); /* room for the open deck: four steps below the first card */
-}
-.home-fan-card {
-  grid-area: 1 / 1; z-index: calc(10 - var(--i)); min-inline-size: 0;
-  translate: calc((var(--i) - 2) * var(--sp-2) * var(--fan)) calc(var(--i) * (var(--sp-8) + var(--sp-2)) * var(--fan));
-  rotate: calc((var(--i) - 2) * 2.5deg * var(--fan));
-}
-.home-fan-link {
-  display: grid; grid-template-columns: var(--sp-9) minmax(0, 1fr); align-items: center; gap: var(--sp-3);
-  padding: var(--sp-3); border-radius: var(--r-card); background-color: var(--surface); color: var(--text);
-  box-shadow: var(--shadow-soft); text-decoration-line: none;
-}
-.home-fan-thumb { display: block; min-inline-size: 0; }
-.home-fan-thumb .image-slot { max-inline-size: none; border-radius: var(--r-1); }
-.home-fan-text { display: grid; gap: var(--sp-1); min-inline-size: 0; }
-.home-fan-type { font-family: var(--font-body); font-weight: var(--w-bold); font-size: var(--step--1); line-height: var(--lh-head); color: var(--muted); }
-.home-fan-title {
-  font-family: var(--head-font); font-weight: var(--w-bold); font-size: var(--step-0); line-height: var(--lh-head); overflow-wrap: break-word;
-  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
-}
-.home-fan-card:is(:hover, :focus-within) { z-index: 20; }
-.home-fan-card:is(:hover, :focus-within) .home-fan-link { box-shadow: var(--shadow-lift); }
-.home-fan-link:hover .home-fan-title { text-decoration-line: underline; text-decoration-thickness: var(--hair); text-underline-offset: var(--underline-offset); }
-.home-fan-link:focus-visible { outline: var(--ring) solid var(--accent); outline-offset: var(--ring-offset); }
-@property --fan { syntax: "<number>"; inherits: true; initial-value: 1; }
-
-@media (prefers-reduced-motion: no-preference) {
-  .home-story-pose { transition: opacity var(--dur-step) var(--ease); }
-  .home-story-bar-step, .home-story-dots-step { transition: background-color var(--dur-enter) var(--ease); }
-  .home-chapter-link { transition: box-shadow var(--dur-hover) var(--ease); }
-  .home-chapter-link:hover { box-shadow: var(--shadow-lift); }
-  /* a card under the pointer or with focus lifts and turns a little */
-  .home-fan-link { transition: translate var(--dur-hover) var(--ease), rotate var(--dur-hover) var(--ease), box-shadow var(--dur-hover) var(--ease); }
-  .home-fan-card:is(:hover, :focus-within) .home-fan-link { translate: 0 calc(var(--rise) * -1); rotate: -1.5deg; }
-}
-/* the fan opens as it enters: native scroll-driven animations only (no script, no library); the cards (r14) do not animate */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    /* the deck opens into the fan as it scrolls in */
-    .home-fan-cards {
-      animation-name: home-fan-open; animation-timing-function: linear; animation-fill-mode: both;
-      animation-timeline: view(); animation-range: entry 0% cover 45%;
-    }
-  }
-}
-@keyframes home-fan-open { from { --fan: 0; } to { --fan: 1; } }
-
-/* ---------- 3. recent content per mode (H2): the section's own design ----------
-   One band per mode on the mode's own scene colours (data-mode): a heading row with the link to the mode, then up
-   to three cards. A card is a raised tile with the cover on top, the title and one line (clamped to two). */
-.home-recent { display: grid; gap: var(--sp-6); min-inline-size: 0; padding-block: var(--sp-8); }
-.home-recent-title {
-  margin: var(--sp-0); font-family: var(--font-display); font-weight: var(--w-bold); font-size: var(--step-3);
-  line-height: var(--lh-head); letter-spacing: var(--track-none); color: var(--text);
-}
-.home-recent-modes { display: grid; gap: var(--sp-6); min-inline-size: 0; }
-.home-recent-mode {
-  display: grid; gap: var(--sp-4); min-inline-size: 0; padding: var(--sp-4); border-radius: var(--r-block);
-  background-color: var(--soft); color: var(--text); font-family: var(--body-font);
-  border-block-start: var(--sp-1) solid var(--accent);
-}
-.home-recent-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--sp-2) var(--sp-4); }
-.home-recent-mode-title {
-  margin: var(--sp-0); font-family: var(--head-font); font-weight: var(--w-bold); font-size: var(--step-2);
-  line-height: var(--lh-head); color: var(--text);
-}
-.home-recent-all {
-  display: inline-flex; align-items: center; min-block-size: var(--tap); color: var(--text); font-family: var(--font-body);
-  font-weight: var(--w-bold); font-size: var(--step-0); text-decoration-line: underline; text-decoration-thickness: var(--hair);
-  text-underline-offset: var(--underline-offset);
-}
-.home-recent-all:hover { text-decoration-thickness: var(--rule); }
-.home-recent-all:focus-visible { outline: var(--ring) solid var(--accent); outline-offset: var(--ring-offset); border-radius: var(--r-image); }
-.home-recent-cards { list-style: none; margin: var(--sp-0); padding: var(--sp-0); display: grid; gap: var(--sp-4); grid-template-columns: minmax(0, 1fr); }
-.home-recent-card {
-  display: grid; align-content: start; min-inline-size: 0; margin: var(--sp-0); border-radius: var(--r-card);
-  background-color: var(--surface); box-shadow: var(--shadow-soft); overflow: clip;
-}
-.home-recent-link {
-  display: grid; align-content: start; gap: var(--sp-2); min-inline-size: 0; padding-block-end: var(--sp-4);
-  color: var(--text); text-decoration-line: none;
-}
-.home-recent-cover { display: block; min-inline-size: 0; }
-.home-recent-cover .image-slot { max-inline-size: none; border-radius: var(--r-0); }
-.home-recent-title-line, .home-recent-line { min-inline-size: 0; padding-inline: var(--sp-4); overflow-wrap: break-word; }
-.home-recent-title-line { font-family: var(--head-font); font-weight: var(--w-bold); font-size: var(--step-1); line-height: var(--lh-head); }
-.home-recent-line {
-  color: var(--muted); font-size: var(--step--1); line-height: var(--lh-body);
-  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
-}
-.home-recent-link:hover .home-recent-title-line { text-decoration-line: underline; text-decoration-thickness: var(--hair); text-underline-offset: var(--underline-offset); }
-.home-recent-link:focus-visible { outline: var(--ring) solid var(--accent); outline-offset: calc(var(--ring) * -1 - var(--ring-offset)); border-radius: var(--r-card); }
-.home-recent-empty { margin: var(--sp-0); color: var(--muted); font-size: var(--step-0); }
-@media (min-width: 48rem) {
-  .home-recent-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .home-recent-mode { padding: var(--sp-6); }
-}
-
-/* ---------- 3. the one newsletter (H3), then the footer ---------- */
-.home-subscribe { display: grid; justify-items: center; padding-block: var(--sp-6) var(--sp-8); }
-.home-subscribe .slot-subscribe { inline-size: 100%; max-inline-size: var(--measure); }
+/* ---------- the one newsletter (H3), then the footer ---------- */
+.home-subscribe { display: grid; justify-items: center; padding-block: var(--sp-8) var(--sp-0); }

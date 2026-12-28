@@ -149,3 +149,44 @@ export function revokeGa(gaId: string, win: WindowLike, doc: DocumentLike): void
     }
   }
 }
+
+/** One stay on one route. `id` grows with every route change, so two visits to the same path are two visits. */
+export interface Visit {
+  path: string | null;
+  id: number;
+}
+
+/** The visit the current render belongs to: the same object while the path is unchanged, a new id when it changes. */
+export const visitOf = (last: Visit, path: string | null): Visit => (last.path === path ? last : { path, id: last.id + 1 });
+
+/**
+ * Whether the consent question may be on screen. Only the home has a hero to protect; there, only once the hero of this
+ * very visit was passed (`passedVisit` is the id watchPastHero reported for), so nothing carries over from another route
+ * or an earlier stay.
+ */
+export const mayAsk = (visit: Visit, passedVisit: number | null): boolean => visit.path !== "/" || passedVisit === visit.id;
+
+/** The parts of the page watchPastHero reads (so it runs in a unit test without a browser). */
+export interface HeroDoc {
+  querySelector(sel: string): Element | null;
+  documentElement: { scrollHeight: number; clientHeight: number };
+}
+type ObserverCtor = new (cb: (entries: { isIntersecting: boolean }[]) => void, init: { rootMargin: string }) => { observe(el: Element): void; disconnect(): void };
+
+/**
+ * Tells `onChange(true)` when the consent question may show. On a page with the home hero that is once the hero has left
+ * the lower half of the screen, where the banner sits (rootMargin cuts the root to that half), so the question never
+ * covers the verse; scrolling back up tells `false` again. A page without a hero, or too short to scroll, or a browser without IntersectionObserver, asks at once.
+ * Returns the cleanup.
+ */
+export function watchPastHero(doc: HeroDoc, Observer: ObserverCtor | undefined, onChange: (past: boolean) => void): () => void {
+  const hero = doc.querySelector(".home-hero");
+  const { scrollHeight, clientHeight } = doc.documentElement;
+  if (!hero || !Observer || scrollHeight <= clientHeight) {
+    onChange(true);
+    return () => {};
+  }
+  const seen = new Observer((entries) => onChange(!entries[entries.length - 1].isIntersecting), { rootMargin: "-50% 0px 0px 0px" });
+  seen.observe(hero);
+  return () => seen.disconnect();
+}

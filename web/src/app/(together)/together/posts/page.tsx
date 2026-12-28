@@ -1,7 +1,5 @@
-import { GuideHint } from "@/components/guide/Guide";
-import { GUIDE_COPY } from "@/components/guide/copy";
 import { getTranslations } from "next-intl/server";
-import PageHead from "@/components/PageHead";
+import SceneHead from "@/components/scene/SceneHead";
 import ItemGrid from "@/components/ui/ItemGrid";
 import { newestFirst } from "@/components/ui/ItemGridSections";
 import { LOCALE } from "@/i18n/routing";
@@ -21,9 +19,8 @@ export default async function Posts() {
   const t = await getTranslations({ locale: LOCALE, namespace: "together" });
   return (
     <div className="bt-home bt-index wide-index">
-      <PageHead title={t("postsTitle")} lead={t("postsLead")} />
-      <GuideHint id="together-posts" place="index" text={GUIDE_COPY.hints.togetherPosts} />
-      <ItemGrid items={newestFirst(togetherPosts())} look="together" headingLevel={2} priority />
+      <SceneHead mode="together" title={t("postsTitle")} intro={t("postsLead")} />
+      <ItemGrid items={newestFirst(togetherPosts())} look="together" headingLevel={2} priority moreId="posts-list" />
     </div>
   );
 }

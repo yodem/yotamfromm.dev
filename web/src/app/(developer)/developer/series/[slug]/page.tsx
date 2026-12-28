@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import AppLink from "@/components/AppLink";
 import { labelNames } from "@/components/labels";
-import PageHead from "@/components/PageHead";
+import SceneHead from "@/components/scene/SceneHead";
 import ItemGrid from "@/components/ui/ItemGrid";
 import { developerSeries, developerSeriesParts } from "@/lib/agents/dev-series";
 import { pageMetadata } from "@/lib/metadata";
@@ -32,7 +32,7 @@ export default async function Page({ params }: P) {
   const names = await labelNames("en");
   return (
     <div className="dev dev-index wide-index dev-series-page">
-      <PageHead title={t("pageTitle", { name: names.series(slug) })} lead={t("lead", { count: parts.length })} />
+      <SceneHead mode="developer" title={t("pageTitle", { name: names.series(slug) })} intro={t("lead", { count: parts.length })} />
       <ItemGrid
         items={parts}
         look="developer"

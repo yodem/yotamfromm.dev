@@ -47,7 +47,7 @@ test("P2/P8: the masthead lead is the newest Jewish-philosophy piece, never a Ta
   expect(expected, "some published Jewish-philosophy piece exists").toBeTruthy();
   expect(NEVER_LEADS.has(expected.category)).toBe(false);
   await page.goto("/philosopher/");
-  await expect(page.locator(".ph-newest a.ph-cta")).toHaveAttribute("href", itemPath(expected));
+  await expect(page.locator(".scene-lead a.scene-cta")).toHaveAttribute("href", itemPath(expected));
   await expect(page.locator(".ph-interests")).toHaveCount(1);
 });
 

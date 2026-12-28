@@ -11,10 +11,14 @@ import {
   loadGa,
   readConsent,
   revokeGa,
+  mayAsk,
+  visitOf,
+  watchPastHero,
   writeConsent,
   type DocumentLike,
   type ScriptLike,
   type StorageLike,
+  type Visit,
   type WindowLike,
 } from "../../src/components/engagement/AnalyticsCore";
 import { ConsentBanner } from "../../src/components/engagement/ConsentBanner";
@@ -188,5 +192,113 @@ describe("banner and settings markup", () => {
   it("the settings control renders only when analytics is on", () => {
     expect(renderToStaticMarkup(createElement(ConsentSettings, { enabled: false }))).toBe("");
     expect(renderToStaticMarkup(createElement(ConsentSettings, { enabled: true }))).toContain("<button");
+  });
+});
+
+describe("the consent question waits for the home hero", () => {
+  const hero = {} as Element;
+  const setup = (el: Element | null, scrollHeight = 4000) => {
+    const calls: boolean[] = [];
+    let fire: (e: { isIntersecting: boolean }[]) => void = () => {};
+    const observed: Element[] = [];
+    let stopped = 0;
+    class Fake {
+      constructor(cb: typeof fire) {
+        fire = cb;
+      }
+      observe(e: Element) {
+        observed.push(e);
+      }
+      disconnect() {
+        stopped++;
+      }
+    }
+    const stop = watchPastHero({ querySelector: () => el, documentElement: { scrollHeight, clientHeight: 900 } }, Fake, (v) => calls.push(v));
+    return { calls, observed, fire: (v: boolean) => fire([{ isIntersecting: v }]), stop, stopped: () => stopped };
+  };
+
+  it("over the hero it is held; past it, it shows; back up, it is held again", () => {
+    const s = setup(hero);
+    expect(s.observed).toEqual([hero]);
+    expect(s.calls, "nothing is shown before the observer reports").toEqual([]);
+    s.fire(true);
+    s.fire(false);
+    s.fire(true);
+    expect(s.calls).toEqual([false, true, false]);
+    s.stop();
+    expect(s.stopped()).toBe(1);
+  });
+
+  it("a page without a hero, or one that cannot scroll, asks at once", () => {
+    expect(setup(null).calls).toEqual([true]);
+    expect(setup(hero, 900).calls).toEqual([true]);
+  });
+
+  it("a browser without IntersectionObserver asks at once instead of throwing", () => {
+    const calls: boolean[] = [];
+    const stop = watchPastHero({ querySelector: () => hero, documentElement: { scrollHeight: 4000, clientHeight: 900 } }, undefined, (v) => calls.push(v));
+    expect(calls).toEqual([true]);
+    expect(stop).not.toThrow();
+  });
+});
+
+// The client's own state machine, step by step: the visit is derived in the same render as the path, and the observer of
+// a visit reports under that visit's id (AnalyticsClient.tsx).
+describe("the consent question across route changes", () => {
+  const walk = (start: string) => {
+    let visit: Visit = { path: start, id: 0 };
+    let passed: number | null = null;
+    return {
+      /** the first render on the new route, before any effect ran */
+      go: (path: string) => mayAsk((visit = visitOf(visit, path)), passed),
+      /** what this visit's observer reports, then the next render */
+      report: (past: boolean) => {
+        passed = past ? visit.id : null;
+        return mayAsk(visit, passed);
+      },
+      shown: () => mayAsk(visit, passed),
+    };
+  };
+
+  it("a page without a hero asks from its first render", () => {
+    expect(walk("/about/").shown()).toBe(true);
+  });
+
+  it("from an open question on /about/ to the home: nothing on the first render, then it shows past the hero", () => {
+    const w = walk("/about/");
+    expect(w.shown()).toBe(true);
+    expect(w.go("/")).toBe(false);
+    expect(w.report(false)).toBe(false);
+    expect(w.report(true)).toBe(true);
+    expect(w.report(false), "back up over the hero").toBe(false);
+  });
+
+  it("home, past the hero, /about/, and back: every stay on the home starts hidden", () => {
+    const w = walk("/");
+    expect(w.shown()).toBe(false);
+    expect(w.report(true)).toBe(true);
+    expect(w.go("/about/")).toBe(true);
+    expect(w.go("/")).toBe(false);
+    expect(w.report(true)).toBe(true);
+    expect(w.go("/privacy/")).toBe(true);
+    expect(w.go("/")).toBe(false);
+  });
+
+  it("the same path is the same visit, so a re-render keeps what was seen", () => {
+    const v: Visit = { path: "/", id: 3 };
+    expect(visitOf(v, "/")).toBe(v);
+    expect(mayAsk(visitOf(v, "/"), 3)).toBe(true);
+  });
+
+  it("no observer, or no hero on the home: that visit is reported passed at once, and only that visit", () => {
+    for (const [el, Observer] of [[{} as Element, undefined], [null, class { observe() {} disconnect() {} }]] as const) {
+      const w = walk("/about/");
+      expect(w.go("/")).toBe(false);
+      let shown = false;
+      watchPastHero({ querySelector: () => el, documentElement: { scrollHeight: 4000, clientHeight: 900 } }, Observer, (past) => (shown = w.report(past)));
+      expect(shown).toBe(true);
+      w.go("/about/");
+      expect(w.go("/")).toBe(false);
+    }
   });
 });

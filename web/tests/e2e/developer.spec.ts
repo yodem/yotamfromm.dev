@@ -20,11 +20,11 @@ test.describe("developer home", () => {
     expect(sampleTags).toBeLessThanOrEqual(sampleItems);
   });
 
-  test("the hero shows the developer figure and description with one contact button (<= 360px, not a strip)", async ({ page }) => {
+  test("the hero shows the developer seat and description with one contact button (<= 360px, not a strip)", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto("/developer/");
     const hero = page.locator(".dev-hero");
-    await expect(hero.locator("[data-guide-pose='developer']")).toBeVisible();
+    await expect(hero.locator(".scene-pic img")).toBeVisible();
     const buttons = hero.locator("a[href*='/contact']");
     await expect(buttons).toHaveCount(1);
     await expect(buttons).toHaveAttribute("href", /mode=developer/);
@@ -32,6 +32,7 @@ test.describe("developer home", () => {
     const h = (await hero.boundingBox())!;
     expect(b.width, "contact button width").toBeLessThanOrEqual(360);
     expect(b.width / h.width, "contact button vs its container").toBeLessThan(0.9);
+    expect(await buttons.evaluate((e) => { const r = document.createRange(); r.selectNodeContents(e); return new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size; }), "the button's words are on one line").toBe(1);
     // nothing else on the page is a contact call to action
     await expect(page.locator("main a[href*='/contact']")).toHaveCount(1);
   });

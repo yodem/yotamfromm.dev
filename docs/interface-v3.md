@@ -44,9 +44,8 @@ goes through its owner below.
 - There is no site search (r7 S1): no `/search/` page (404), no header icon, no `search.json`, no query log. `lib/search/normalize.ts`
   stays only for the CMS's own list and media search.
 - `components/ui/DraftTag`, `components/ui/DraftBanner`: preview-only marks.
-- Home (r6): `components/home/Hero` is only the Ecclesiastes 7:18 quote (`HeroQuote`). `ModePicker` (one gradient,
-  three modes) and `EntryStage` (one panel per mode, `.home-panel-<mode>`, the guide character as the entry link
-  `.home-panel-figure`) follow it. The guide character: `components/guide/Guide.tsx` (`GuideHint`, `ModeFigure`),
+- Home (2026-12-23): `components/home/HomeHero`, then `HomeModes` (one section per mode). The mode homes and indexes open with
+  `components/scene/SceneHead`. The guide character: `components/guide/Guide.tsx` (`GuideHint`, `ModeFigure`),
   `character-manifest.ts`, `public/media/character/{base,together,developer,philosopher,hint}.webp`, written by
   `scripts/images/character.mjs` from the style sheet `content/character.md`. The r3 `me-<side>.webp` photos of
   Yotam are retired (G19); `scripts/images/hero-from-photos.mjs` stays unused.

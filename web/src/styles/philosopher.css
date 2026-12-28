@@ -38,60 +38,8 @@
   .ph-band-inner { padding-block: var(--sp-7); padding-inline: calc(var(--sp-5) + var(--sp-7)) var(--sp-7); }
 }
 
-/* the one action on the cloth: the binding red with a gold edge */
-.ph-cta, .ph-cta:hover {
-  background-color: var(--band-deep); color: var(--on-band); border-color: var(--thread);
-}
-.ph-cta:hover { text-decoration: underline; text-decoration-thickness: var(--hair); }
-.ph-cta-arrow, .ph-entry-arrow { inline-size: var(--sp-4); block-size: var(--sp-4); flex: none; }
-@media (prefers-reduced-motion: no-preference) {
-  .ph-cta-arrow, .ph-entry-arrow { transition: transform var(--dur-hover) var(--ease); }
-  /* forward in RTL is toward the inline end (the left) */
-  .ph-cta:hover .ph-cta-arrow, .ph-cta:focus-visible .ph-cta-arrow,
-  .ph-entry:hover .ph-entry-arrow, .ph-entry:focus-visible .ph-entry-arrow { transform: translateX(calc(var(--nudge) * -1)); }
-}
-
-/* ---- signature moment: the newest piece's image is uncovered once ----
-   A binding-red cover lifts off the image on first paint while the picture settles (motion.css `settle`).
-   Resting state: no cover. Transform only; nothing exists of it under reduced motion. */
-.ph-reveal { position: relative; overflow: hidden; border-radius: var(--r-image); }
-@keyframes ph-uncover { from { transform: scaleY(1); } }
-@media (prefers-reduced-motion: no-preference) {
-  .ph-reveal::after {
-    content: ""; position: absolute; inset: 0; pointer-events: none;
-    background-color: var(--band-deep); border-block-end: var(--rule) solid var(--thread);
-    transform-origin: top; transform: scaleY(0);
-    animation: ph-uncover var(--dur-step) var(--ease) var(--dur-exit) backwards;
-  }
-  .ph-reveal .image-slot > img, .ph-reveal .image-slot-art { animation: settle var(--dur-step) var(--ease) var(--dur-exit) backwards; }
-}
-
 /* ---- Philosopher home ---- */
 .ph-home { display: grid; gap: var(--sp-8); }
-.ph-masthead-name {
-  display: grid; gap: var(--sp-2); padding-block-end: var(--sp-4); margin-block-end: var(--sp-6);
-  border-block-end: var(--hair) solid var(--thread);
-}
-.ph-masthead-name h1 { font-family: var(--font-display); font-size: var(--display); font-weight: var(--w-bold); }
-.ph-masthead-line { max-inline-size: var(--measure); font-family: var(--font-body); font-size: var(--step-0); line-height: var(--lh-body); }
-
-.ph-newest { display: grid; gap: var(--sp-5); }
-.ph-newest .image-slot { max-inline-size: none; }
-.ph-newest-text { display: grid; gap: var(--sp-4); align-content: start; }
-.ph-newest-title { font-family: var(--font-display); font-size: var(--step-4); font-weight: var(--w-medium); line-height: var(--lh-head); }
-.ph-newest-opening {
-  max-inline-size: var(--measure); font-family: var(--font-serif-body); font-size: var(--step-long); line-height: var(--lh-long);
-}
-.ph-newest-meta {
-  display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-4);
-  font-family: var(--font-body); font-size: var(--step--1); line-height: var(--lh-body);
-}
-@media (min-width: 64rem) {
-  .ph-newest { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-7); align-items: center; }
-  /* text in the first scan column (the right), the picture beside it */
-  .ph-newest-figure { order: 2; }
-}
-
 .ph-section-title {
   font-family: var(--font-display); font-size: var(--step-3); padding-block-end: var(--sp-3); margin-block-end: var(--sp-2);
   border-block-end: var(--hair) solid var(--thread);
@@ -105,33 +53,26 @@
 }
 .ph-part + .item-row { padding-block-start: var(--sp-1); }
 
-/* interests: large serif entry points in a ruled list, not cards */
-.ph-interests-groups { display: grid; gap: var(--sp-6); }
-@media (min-width: 48rem) { .ph-interests-groups { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-7); } }
+/* interests: a compact index in columns, each name in the serif with its count beside it */
+.ph-interests-groups { display: grid; gap: var(--sp-5); }
 .ph-interest-group h3 { font-family: var(--font-body); font-size: var(--step-0); font-weight: var(--w-bold); color: var(--muted); margin-block-end: var(--sp-2); }
-.ph-entries { list-style: none; margin: var(--sp-0); padding: var(--sp-0); }
-.ph-entries li {
-  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--sp-1) var(--sp-4);
-  padding-block: var(--sp-4); border-block-end: var(--hair) solid var(--line);
+.ph-entries {
+  list-style: none; margin: var(--sp-0); padding: var(--sp-0); display: grid; gap: var(--sp-0) var(--sp-6);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--margin-w)), 1fr));
 }
+.ph-entries li { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-inline-size: 0; }
 .ph-entry {
-  display: inline-flex; align-items: center; gap: var(--sp-3); color: var(--text); text-decoration: none;
-  font-family: var(--font-display); font-size: var(--step-3); font-weight: var(--w-medium); line-height: var(--lh-head);
+  display: inline-flex; align-items: center; min-block-size: var(--tap); min-inline-size: 0; color: var(--text); text-decoration: none;
+  font-family: var(--font-display); font-size: var(--step-1); font-weight: var(--w-medium); line-height: var(--lh-head);
 }
-.ph-entry .ph-entry-arrow { color: var(--mark); }
 .ph-entry:hover { color: var(--accent); }
 .ph-entry:hover .ph-entry-name { text-decoration: underline; text-decoration-thickness: var(--hair); text-underline-offset: var(--underline-offset); }
-.ph-entry:focus-visible .ph-entry-arrow { color: inherit; }
-.ph-entry-note { color: var(--muted); font-family: var(--font-body); font-size: var(--step--1); line-height: var(--lh-body); }
+.ph-entry-note { flex: none; color: var(--muted); font-family: var(--font-body); font-size: var(--step--1); line-height: var(--lh-body); }
 
-/* the one newsletter, on the endpaper (slots.css), with the display face */
-.ph-subscribe .slot-subscribe { max-inline-size: var(--measure-wide); }
-.ph-subscribe .slot-subscribe h2, .read-end .slot-subscribe h2 { font-family: var(--font-display); }
+/* the one newsletter, with the display face */
+.ph-close .slot-subscribe h2, .read-end .slot-subscribe h2 { font-family: var(--font-display); }
 
 /* ---- index and label pages ---- */
-.ph-listhead { margin-block-end: var(--sp-5); }
-.ph-listhead h1 { font-family: var(--font-display); font-size: var(--display); }
-.ph-listhead-lead { margin-block-start: var(--sp-3); max-inline-size: var(--measure); font-size: var(--step-1); line-height: var(--lh-body); }
 
 /* ---- Read mode, Philosopher accents ---- */
 .read-head .ph-band-inner { padding-block-end: var(--sp-6); }

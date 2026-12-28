@@ -87,9 +87,17 @@ describe("no card, button or newsletter rule uses radius 0", () => {
     const guarded = rules.filter((r) => GUARDED.test(r.selector) && radiusDecls(r.body).length);
     expect(guarded.length).toBeGreaterThan(5);
   });
+  // 2026-12-23: a card's cover is flush with the card's edges, so it has no corners of its own (--r-0 is the inner edge of a
+  // rounded parent that clips it). That holds only while the card itself is rounded and clips.
+  const FLUSH_COVER = ".card-cover .image-slot";
+  it("the flush cover sits in a card that is rounded and clips it", () => {
+    const card = rules.find((r) => r.selector === ".card" && /border-radius/.test(r.body))!;
+    expect(card.body).toMatch(/border-radius:\s*var\(--r-card\)/);
+    expect(card.body).toMatch(/overflow:\s*hidden/);
+  });
   it("every guarded border-radius resolves to a non-zero value", () => {
     const bad = rules
-      .filter((r) => GUARDED.test(r.selector))
+      .filter((r) => GUARDED.test(r.selector) && r.selector !== FLUSH_COVER)
       .flatMap((r) =>
         radiusDecls(r.body)
           .filter((d) => resolve(d.value).some(isZero))

@@ -17,7 +17,7 @@ export async function generateMetadata() {
 export default async function SeriesIndex() {
   const t = await getTranslations({ locale: LOCALE, namespace: "philosopher" });
   return (
-    <div className="ph-list wide-index">
+    <div className="ph-list wide-index cards-wide">
       <ListHead title={t("seriesIndexTitle")} lead={t("seriesIndexLead")} />
       <SeriesGrid mode="philosopher" slugs={seriesOf("philosopher")} look="philosopher" headingLevel={2} />
     </div>

@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { modeTagPath, modesOfTag, tagPath } from "@/lib/routes";
 import type { Mode } from "@/lib/schema";
 import AppLink from "./AppLink";
-import PageHead from "./PageHead";
+import SceneHead from "./scene/SceneHead";
 import ListHead from "./philosopher/ListHead";
 import ItemGrid from "./ui/ItemGrid";
 
@@ -49,7 +49,7 @@ export default async function ModeTagPage({ mode, params }: { mode: Mode } & Tag
     return (
       <div className="ph-list">
         <ListHead title={title} lead={lead} />
-        <ItemGrid items={items} look="philosopher" headingLevel={2} priority />
+        <ItemGrid items={items} look="philosopher" headingLevel={2} priority moreId="tag-list" />
         {more}
       </div>
     );
@@ -57,8 +57,8 @@ export default async function ModeTagPage({ mode, params }: { mode: Mode } & Tag
   const wrap = mode === "developer" ? "dev dev-index wide-index" : "bt-home bt-index wide-index";
   return (
     <div className={wrap}>
-      <PageHead title={title} lead={lead} />
-      <ItemGrid items={items} look={mode} headingLevel={2} priority />
+      <SceneHead mode={mode} title={title} intro={lead} />
+      <ItemGrid items={items} look={mode} headingLevel={2} priority moreId="tag-list" />
       {more}
     </div>
   );

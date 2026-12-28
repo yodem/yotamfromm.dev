@@ -6,11 +6,6 @@
 /* One track that may shrink below its content (minmax(0, 1fr)): a long row must never widen the page. */
 .bt-home, .bt-post, .bt-series-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-7); }
 
-/* ---------- hero: title, lead ---------- */
-.bt-hero { display: grid; gap: var(--sp-3); min-inline-size: 0; max-inline-size: min(100%, var(--measure-wide)); }
-.bt-title { font-family: var(--font-display); font-size: var(--display); font-weight: var(--w-bold); line-height: var(--lh-head); }
-.bt-lead { font-size: var(--step-1); line-height: var(--lh-body); color: var(--text); max-inline-size: var(--measure); }
-
 /* Part marks: the ordinal only (R-AP-28). */
 .bt-part { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-2); color: var(--text); font-size: var(--step--1); line-height: var(--lh-body); font-weight: var(--w-bold); }
 

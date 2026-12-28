@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 // r10 (was r9c H7): the hero is the whole screen, one viewport tall and full width: the picture fills it, with a headline
-// (r12: the page's h1; the name line is gone) and one line; nothing clipped or interactive; the sections are hero, stage, recent, newsletter.
+// (r12: the page's h1; the name line is gone) and one line; nothing clipped or interactive; the sections are hero, modes, newsletter.
 // r11: one still picture per band (HomeHero.tsx BANDS: a breakpoint and a screen shape), each tested at its common screens and
 // at both sides of every edge: 32rem, 48rem and 80rem wide; 3:4, 4:5, 7:5, 5:3 and 12:5 in shape; 35rem tall when wide.
 const BANDS = {
@@ -68,7 +68,7 @@ for (const [pose, sizes] of Object.entries(BANDS) as [Pose, readonly (readonly [
       const scale = Math.max(r.heroW / r.nw, r.heroH / r.nh);
       const tips = (r.heroH - r.nh * scale) * (parseFloat(py) / 100) + TIPS[pose] * r.nh * scale;
       expect(r.textBottom, `headline ends at ${Math.round(r.textBottom)}px, the antennae start at ${Math.round(tips)}px`).toBeLessThanOrEqual(tips + 1);
-      expect(r.sections).toEqual(["hero", "story", "recent", "newsletter"]);
+      expect(r.sections).toEqual(["hero", "modes", "newsletter"]);
       expect(r.sw).toBeLessThanOrEqual(width);
     });
   }

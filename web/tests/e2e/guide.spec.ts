@@ -4,8 +4,8 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
-const PAGE = "/developer/";
-const note = (page: Page) => page.locator('[role="note"][data-guide-hint="developer-home"]');
+const PAGE = "/contact/"; // homes and indexes show the character in their opener; the hints are on contact, about, the CV and an article's end
+const note = (page: Page) => page.locator('[role="note"][data-guide-hint="contact"]');
 
 test.describe("guide hint", () => {
   test("is a named note, closes with its button, and stays closed after a reload", async ({ page }) => {

@@ -150,6 +150,13 @@
   .menu-panel[data-ready][data-collapsed="true"] { transition: translate var(--dur-exit) var(--ease), visibility var(--dur-exit) var(--ease); }
 }
 
+/* The narrowest phones: the longer English name and "Menu" still share one row with the theme button. */
+@media (max-width: 31.999rem) {
+  .site-header .header-inner { padding-inline: var(--sp-3) var(--sp-2); gap: var(--sp-1); }
+  .site-header .brand:lang(en) { font-size: var(--step-0); }
+  .menu-button { padding-inline: var(--sp-3); }
+}
+
 /* From 64rem: one row across the viewport: name, the sections (taking the free space), the mode switch, the theme toggle. */
 @media (min-width: 64rem) {
   .header-inner { flex-wrap: nowrap; }

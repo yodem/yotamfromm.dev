@@ -1,0 +1,129 @@
+/* The openers (components/scene/SceneHead.tsx, 2026-12-23): every mode opens at its own seat at the home picture's desk.
+   The band's ground is the colour of the picture's wall (or the philosopher's rose cloth), and a mask dissolves the
+   picture into it, so no edge shows. Tokens only, logical properties; the mask's direction is physical because the
+   Hebrew modes are RTL and the developer's is LTR, and each picture sits at its own page's inline end. */
+
+.scene {
+  --text: var(--seat-night-text); --muted: var(--seat-night-muted); --accent: var(--seat-night-accent); --on-accent: var(--seat-night);
+  --line: var(--seat-night-muted); --soft: transparent; --sel: var(--band-deep);
+  position: relative; isolation: isolate; overflow: clip; display: grid; grid-template-columns: minmax(0, 1fr); min-inline-size: 0;
+  border-radius: var(--r-block); background-color: var(--seat-night); color: var(--text); box-shadow: var(--shadow-soft);
+}
+.scene[data-seat="philosopher"] {
+  background-color: var(--band);
+  --text: var(--on-band); --muted: var(--on-band); --accent: var(--on-band); --on-accent: var(--band); --line: var(--thread); --accent-2: var(--on-band);
+}
+.scene[data-seat="together"] {
+  background-color: var(--seat-lamp);
+  --text: var(--seat-lamp-text); --muted: var(--seat-lamp-muted); --accent: var(--seat-lamp-text); --on-accent: var(--seat-lamp);
+}
+
+/* ---- the picture: on top on a phone, its foot dissolved into the ground ---- */
+.scene-pic { block-size: var(--seat-pic); min-inline-size: 0; overflow: clip; mask-image: linear-gradient(to bottom, black 72%, transparent); }
+/* cropped from the foot, so the head and its pen nib are always whole */
+.scene-pic img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: 50% 25%; }
+.scene[data-size="index"] .scene-pic { block-size: var(--seat-pic-index); }
+.scene[data-size="index"] .scene-pic img { object-position: 50% 0; }
+.scene[data-seat="together"] .scene-pic img, .scene[data-size="index"][data-seat="together"] .scene-pic img { object-position: 50% 36%; }
+[data-theme="dark"] .scene-pic img { filter: brightness(0.86); }
+
+/* ---- the words ---- */
+.scene-text, .scene-lead { position: relative; z-index: 1; display: grid; align-content: start; gap: var(--sp-3); min-inline-size: 0; padding-inline: var(--sp-5); }
+.scene-text { padding-block: var(--sp-3) var(--sp-5); }
+.scene-title {
+  margin: var(--sp-0); color: var(--text); font-family: var(--head-font); font-weight: var(--w-bold); font-size: var(--display);
+  line-height: var(--lh-head); letter-spacing: var(--track-none); text-wrap: balance; overflow-wrap: break-word;
+}
+.scene-intro { margin: var(--sp-0); max-inline-size: var(--measure); font-family: var(--font-body); font-size: var(--step-0); line-height: var(--lh-body); text-wrap: pretty; }
+
+/* ---- the newest piece ---- */
+.scene-lead { padding-block: var(--sp-5) var(--sp-6); }
+.scene-lead::before { content: ""; position: absolute; inset-block-start: 0; inset-inline: var(--sp-5); block-size: var(--hair); background-color: var(--line); }
+.scene-lead > * { margin: var(--sp-0); }
+.scene-lead-title { color: var(--text); font-family: var(--head-font); font-weight: var(--w-bold); font-size: var(--step-2); line-height: var(--lh-head); text-wrap: balance; }
+.scene-lead-opening {
+  font-family: var(--body-font); font-size: var(--step-0); line-height: var(--lh-body);
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden;
+}
+.scene-lead-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-4); color: var(--muted); font-family: var(--font-body); font-size: var(--step--1); line-height: var(--lh-body); }
+.scene-lead-meta .read-type { font-weight: var(--w-bold); }
+.scene-lead-meta :is(.sample-tag, .chip-sample, .draft-tag) { color: inherit; border-color: currentColor; background-color: transparent; }
+.scene-lead-go { padding-block-start: var(--sp-2); }
+.scene-cta, .scene-cta:hover { background-color: var(--seat-night-text); border-color: var(--seat-night-text); color: var(--seat-night); white-space: nowrap; }
+.scene[data-seat="philosopher"] .scene-cta, .scene[data-seat="philosopher"] .scene-cta:hover { background-color: var(--band-deep); border-color: var(--thread); color: var(--on-band); }
+.scene-cta:hover { text-decoration: underline; text-decoration-thickness: var(--hair); }
+.scene .btn:focus-visible { outline: var(--ring) solid var(--text); outline-offset: var(--ring-offset); }
+.scene-cta-arrow { inline-size: var(--sp-4); block-size: var(--sp-4); flex: none; }
+.scene-cta-arrow:dir(ltr) { scale: -1 1; }
+
+/* together: the lower half of the band is the night side (the inline-end third from 64rem) */
+.scene[data-seat="together"] .scene-lead {
+  --text: var(--seat-night-text); --muted: var(--seat-night-muted); --accent: var(--seat-night-accent); --on-accent: var(--seat-night);
+  background-color: var(--seat-night); color: var(--text);
+}
+.scene[data-seat="together"] .scene-lead::before { display: none; }
+
+/* developer: the contact button is the one filled button, so the way into the newest post is outlined */
+.scene[data-seat="developer"] .scene-cta, .scene[data-seat="developer"] .scene-cta:hover { background-color: transparent; border-color: var(--text); color: var(--text); }
+
+/* the developer's opener also holds the contact row, so its newest post is told shorter, and by its title alone on a phone */
+.scene[data-seat="developer"] .scene-lead-opening { display: none; -webkit-line-clamp: 2; line-clamp: 2; }
+
+@media (min-width: 48rem) {
+  .scene[data-seat="developer"] .scene-lead-opening { display: -webkit-box; }
+  .scene-text, .scene-lead { padding-inline: var(--sp-7); }
+  .scene-lead::before { inset-inline: var(--sp-7); }
+}
+
+/* ---- from 64rem: the words beside the picture ---- */
+@media (min-width: 64rem) {
+  .scene { grid-template-columns: minmax(0, 41%) minmax(0, 1fr); align-content: center; }
+  .scene[data-size="home"] { min-block-size: var(--seat-h); padding-block: var(--sp-6); }
+  .scene[data-size="index"] { min-block-size: var(--seat-h-index); }
+  .scene-text, .scene-lead { grid-column: 1; padding-inline: var(--sp-7) var(--sp-0); }
+  .scene-lead::before { inset-inline: var(--sp-7) var(--sp-0); }
+  .scene-text { padding-block: var(--sp-0) var(--sp-5); }
+  .scene[data-size="index"] .scene-text { padding-block: var(--sp-6); }
+  .scene-lead { padding-block: var(--sp-5) var(--sp-0); }
+  .scene-intro { font-size: var(--step-1); }
+  .scene-pic, .scene[data-size="index"] .scene-pic { position: absolute; z-index: 0; inset-block: 0; inset-inline-end: 0; inline-size: 62%; block-size: auto; }
+  .scene[data-size="index"] .scene-pic { inline-size: 38%; }
+  /* two ramps over each other ease the fade at both ends, so no vertical line shows where it starts or stops */
+  .scene[data-seat="philosopher"] .scene-pic { mask-image: linear-gradient(to right, black 58%, transparent), linear-gradient(to right, black 72%, transparent 97%); mask-composite: intersect; }
+  .scene[data-seat="developer"] .scene-pic { mask-image: linear-gradient(to left, black 56%, transparent), linear-gradient(to left, black 68%, transparent 97%); mask-composite: intersect; }
+  .scene[data-size="index"][data-seat="together"] .scene-pic { inline-size: 42%; mask-image: linear-gradient(to right, black 88%, transparent); }
+
+  /* together: the picture in the middle, the lamp's side at the start and the night's at the end */
+  .scene[data-size="home"][data-seat="together"] {
+    grid-template-columns: minmax(0, 29%) minmax(0, 1fr) minmax(0, 29%); align-items: center;
+    background-image: linear-gradient(to left, var(--seat-lamp) 46%, var(--seat-night) 54%);
+  }
+  .scene[data-size="home"][data-seat="together"] .scene-pic {
+    inset-inline: 27%; inline-size: auto; mask-image: linear-gradient(to right, transparent, black 20%, black 84%, transparent), linear-gradient(to right, transparent 3%, black 14%, black 90%, transparent 98%); mask-composite: intersect;
+  }
+  .scene[data-seat="together"] .scene-lead { grid-column: 3; background-color: transparent; padding-block: var(--sp-0); padding-inline: var(--sp-4) var(--sp-6); }
+  .scene[data-seat="together"] .scene-text { padding-inline-start: var(--sp-6); }
+}
+
+/* the one movement: the picture settles in once (motion.css) */
+@media (prefers-reduced-motion: no-preference) {
+  .scene[data-size="home"] .scene-pic img { animation: settle calc(var(--dur-step) * 1.5) var(--ease) backwards; }
+}
+
+/* ---- the rows under an opener ---- */
+/* two blocks that share a row: a list (series or topics) and the newsletter, so neither leaves half a screen empty */
+.pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-7); min-inline-size: 0; }
+.pair > .slot-subscribe { box-sizing: border-box; inline-size: 100%; max-inline-size: var(--measure); }
+@media (min-width: 64rem) {
+  .pair:has(> :nth-child(2)) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; }
+  .pair > .slot-subscribe { justify-self: end; }
+  /* one or two series fill the row as wide cards: the cover beside the words */
+  .cards-wide .card-grid:not(:has(> li:nth-child(3))) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cards-wide .card-grid:not(:has(> li:nth-child(3))) .card { flex-direction: row; align-items: center; }
+  .cards-wide .card-grid:not(:has(> li:nth-child(3))) .card-cover { flex: none; inline-size: 44%; }
+}
+/* one distance from an index's head to its first block, whatever the page's own rhythm is */
+.scene[data-size="index"] { margin-block-end: var(--sp-7); }
+.bt-home > .scene[data-size="index"], .ph-blog > .scene[data-size="index"] { margin-block-end: var(--sp-0); } /* their grid gap is that distance */
+.ph-list:not(.ph-blog) > .scene[data-size="index"] { margin-block-end: calc(var(--sp-7) - var(--sp-3)); }
+.dev-series-page > .scene[data-size="index"] { margin-block-end: calc(var(--sp-7) - var(--sp-6)); }

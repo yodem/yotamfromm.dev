@@ -4,7 +4,7 @@
 // "לאשר", and reopens on CONSENT_OPEN_EVENT (ConsentSettings) so the choice can be changed at any time.
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { actionFor, CONSENT_OPEN_EVENT, loadGa, readConsent, revokeGa, writeConsent, type ConsentChoice, type StorageLike } from "./AnalyticsCore";
+import { actionFor, CONSENT_OPEN_EVENT, loadGa, mayAsk, readConsent, revokeGa, visitOf, watchPastHero, writeConsent, type ConsentChoice, type StorageLike, type Visit } from "./AnalyticsCore";
 import { ConsentBanner } from "./ConsentBanner";
 import { clickEvent, type ElLike } from "@/lib/analytics/click-map";
 import { nextScrollMilestones } from "@/lib/analytics/scroll-depth";
@@ -22,6 +22,13 @@ export function AnalyticsClient({ gaId, locale = "he" }: { gaId: string; locale?
   const [open, setOpen] = useState(false);
   const returnFocus = useRef<HTMLElement | null>(null);
   const pathname = usePathname();
+  // On the home the question waits until the visitor has scrolled past the hero, so it never covers the verse there.
+  // What the observer saw belongs to one visit: the visit is derived while rendering (React re-renders at once, before
+  // anything reaches the screen), so a new route never shows what an earlier one allowed.
+  const [lastVisit, setLastVisit] = useState<Visit>({ path: pathname, id: 0 });
+  const visit = visitOf(lastVisit, pathname);
+  if (visit !== lastVisit) setLastVisit(visit);
+  const [passedVisit, setPassedVisit] = useState<number | null>(null);
 
   useEffect(() => {
     const param = internalParamOf(window.location.search);
@@ -57,6 +64,11 @@ export function AnalyticsClient({ gaId, locale = "he" }: { gaId: string; locale?
       window.removeEventListener("storage", onStorage);
     };
   }, [gaId]);
+
+  useEffect(() => {
+    if (!open || visit.path !== "/") return;
+    return watchPastHero(document, window.IntersectionObserver, (past) => setPassedVisit(past ? visit.id : null));
+  }, [open, visit.path, visit.id]);
 
   // One delegated listener for RSS feed links (modifier clicks count: they open the feed in a new tab).
   useEffect(() => {
@@ -120,7 +132,7 @@ export function AnalyticsClient({ gaId, locale = "he" }: { gaId: string; locale?
     [gaId],
   );
 
-  if (!open) return null;
+  if (!open || !mayAsk(visit, passedVisit)) return null;
   return <ConsentBanner onAccept={() => decide("granted")} onDecline={() => decide("denied")} locale={locale} />;
 }
 

@@ -99,6 +99,14 @@
   --shadow-lift: 0 2px 6px #2A211B14, 0 14px 36px #2A211B1F;
   --glow-mark: 0 0 0 3px #C0545D33, 0 10px 30px #C0545D29;
 
+  /* the seats (2026-12-23): the section openers' grounds, sampled from the walls of the home picture, and their sizes */
+  --seat-night: #22384A; --seat-night-text: #EEF3F7; --seat-night-muted: #C3D0DB; --seat-night-accent: #7EE2C0;
+  --seat-lamp: #EBCB9F; --seat-lamp-text: #2A211B; --seat-lamp-muted: #54402F;
+  --seat-h: 36rem;
+  --seat-h-index: 15rem;
+  --seat-pic: 15rem;
+  --seat-pic-index: 11.5rem;
+
   /* motion: transforms and opacity only; nothing rests invisible */
   --dur-hover: 180ms;
   --dur-enter: 250ms;
@@ -137,6 +145,7 @@
   --shadow-lift: 0 0 0 1px #FFFFFF14, 0 16px 40px #00000073;
   --glow-mark: 0 0 0 3px #E07B8340, 0 10px 32px #E07B8333;
   --term-bg: #0A0F14; --term-bar: #121920;
+  --seat-night: #152736; --seat-lamp: #3A291C; --seat-lamp-text: #EFE5D6; --seat-lamp-muted: #CDBBA5;
   --diff-add-bg: #0F2A22; --diff-add-ink: #7EE2C0; --diff-del-bg: #3A1519; --diff-del-ink: #F2A0A6;
   --lh-body: var(--lh-body-dark); --lh-long: var(--lh-long-dark); --track-body: var(--track-dark);
 }
@@ -221,6 +230,7 @@ html[data-mode="developer"] { --font-body: var(--font-body-en); }
   --shadow-lift: 0 0 0 1px #FFFFFF14, 0 16px 40px #00000073;
   --glow-mark: 0 0 0 3px #E07B8340, 0 10px 32px #E07B8333;
   --term-bg: #0A0F14; --term-bar: #121920;
+  --seat-night: #152736; --seat-lamp: #3A291C; --seat-lamp-text: #EFE5D6; --seat-lamp-muted: #CDBBA5;
   --diff-add-bg: #0F2A22; --diff-add-ink: #7EE2C0; --diff-del-bg: #3A1519; --diff-del-ink: #F2A0A6;
   --lh-body: var(--lh-body-dark); --lh-long: var(--lh-long-dark); --track-body: var(--track-dark);
 }
