@@ -1,0 +1,21 @@
+{
+  "slug": "planning-in-claude-code",
+  "mode": "developer",
+  "date": "2026-11-18",
+  "checks": {
+    "fact-check": {"exit": 0, "verified": 10, "unverified": 0},
+    "commands-trace": {"exit": 0, "lines": 6, "sources": ["yodem/claude-skills/drive/SKILL.md", "yodem/claude-skills/drive/planning.md"]},
+    "prose-shape-en": {"pass": true, "headings": 10, "proseWords": 2421, "paragraphs": 36, "dashes": 0},
+    "thesis-check": {"exit": 0},
+    "verify-quotes": {"exit": 0, "match": 14}
+  },
+  "rewritten_once": [
+    "Anthropic cost sentence: exact dollars replaced by 'less than a dollar of a run that cost more than a hundred' (numbers had no countable noun)",
+    "Superpowers trial: '41 and 42 minutes' -> 'about the same wall time'",
+    "Pocock changelog: quote replaced by a paraphrase in words (its trailing 13 has no noun, so it can never bind)",
+    "deep-interview round numbers written in words",
+    "arXiv ids and PR number moved into link targets; DRV-43 in code format"
+  ],
+  "needs_review": [],
+  "claims_read_by_hand": "No-number claims checked against sources.md (READMEs, Trove docs mirror, drive skill files); none unbacked."
+}

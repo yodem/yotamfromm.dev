@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>יותם פרום — שלושה שולחנות (ספר נפתח בדפדוף)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Miriam+Libre:wght@400;700&family=Noto+Serif+Hebrew:wght@300;400;600;700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            ground: '#191210',
+            surface: '#251E1C',
+            'surface-dark': '#1C1513',
+            'surface-mid': '#271D1A',
+            text: '#F2E9DF',
+            muted: '#B9AA9C',
+            gold: '#D3AE62',
+            'gold-dim': 'rgba(211, 174, 98, 0.15)',
+            rose: '#E07A82',
+            'rose-mark': '#C0545D',
+            binding: '#7A1F2B',
+            teal: '#3FB79B',
+            'dev-dark': '#0F1419',
+            'dev-surface': '#1B2025'
+          },
+          fontFamily: {
+            display: ['"Frank Ruhl Libre"', 'serif'],
+            serif: ['"Noto Serif Hebrew"', 'serif'],
+            ui: ['"Miriam Libre"', 'sans-serif'],
+            code: ['"JetBrains Mono"', 'monospace'],
+            sans: ['"Public Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #191210;
+      color: #F2E9DF;
+      font-family: 'Noto Serif Hebrew', serif;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(ellipse 65% 55% at 50% -10%, rgba(211, 174, 98, 0.08), transparent 70%),
+        radial-gradient(ellipse 50% 40% at 85% 70%, rgba(224, 122, 130, 0.05), transparent 70%),
+        radial-gradient(ellipse 45% 45% at 15% 80%, rgba(63, 183, 155, 0.04), transparent 70%);
+    }
+
+    /* 3D Book & Spine Realism */
+    .book-perspective {
+      perspective: 2200px;
+      perspective-origin: center 42%;
+    }
+
+    .book-shadow {
+      box-shadow: 
+        0 35px 70px -15px rgba(0, 0, 0, 0.85),
+        0 15px 35px -10px rgba(0, 0, 0, 0.7),
+        inset 0 0 0 1px rgba(211, 174, 98, 0.18);
+    }
+
+    .book-gutter-crease {
+      background: linear-gradient(
+        to right,
+        rgba(0, 0, 0, 0.65) 0%,
+        rgba(0, 0, 0, 0.25) 4%,
+        rgba(255, 255, 255, 0.03) 6%,
+        rgba(0, 0, 0, 0.0) 12%,
+        transparent 88%,
+        rgba(255, 255, 255, 0.03) 94%,
+        rgba(0, 0, 0, 0.25) 96%,
+        rgba(0, 0, 0, 0.65) 100%
+      );
+    }
+
+    /* Deckled / Folio edges */
+    .page-edges-left {
+      box-shadow: 
+        -4px 0 0 0 #181210,
+        -8px 2px 0 0 #211917,
+        -12px 3px 0 0 #1c1412,
+        -16px 5px 12px 0 rgba(0,0,0,0.6);
+    }
+
+    .page-edges-right {
+      box-shadow: 
+        4px 0 0 0 #181210,
+        8px 2px 0 0 #211917,
+        12px 3px 0 0 #1c1412,
+        16px 5px 12px 0 rgba(0,0,0,0.6);
+    }
+
+    /* Curled leaf turning effect */
+    .turning-leaf-curl {
+      transform-origin: right center;
+      transform: rotateY(-36deg) skewY(-2deg) translateZ(18px);
+      box-shadow: 
+        -25px 20px 45px rgba(0, 0, 0, 0.75),
+        -5px 5px 15px rgba(0, 0, 0, 0.5),
+        inset 4px 0 16px rgba(0,0,0,0.45);
+      filter: drop-shadow(-12px 8px 18px rgba(0,0,0,0.6));
+    }
+
+    .curl-highlight {
+      background: linear-gradient(
+        105deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(211, 174, 98, 0.08) 60%,
+        rgba(255, 255, 255, 0.15) 75%,
+        rgba(0, 0, 0, 0.45) 92%,
+        rgba(0, 0, 0, 0.8) 100%
+      );
+    }
+
+    /* Underneath revealed page lighting */
+    .revealed-page-shadow {
+      background: linear-gradient(
+        to left,
+        rgba(0,0,0,0.7) 0%,
+        rgba(0,0,0,0.3) 18%,
+        rgba(0,0,0,0.05) 45%,
+        transparent 100%
+      );
+    }
+
+    /* Paper texture simulation */
+    .folio-grain {
+      background-image: radial-gradient(rgba(211, 174, 98, 0.04) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-rose/25 selection:text-text">
+
+  <!-- ==================== PAGE HEADER ==================== -->
+  <header class="w-full border-b border-[#2B211E]/80 bg-[#191210]/90 backdrop-blur-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      
+      <!-- Brand & Name -->
+      <div class="flex items-center gap-4">
+        <a href="#" class="group flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-surface border border-gold/30 flex items-center justify-center text-gold group-hover:border-gold transition-colors shadow-inner">
+            <span class="font-display font-black text-xl leading-none">י</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-display font-black text-2xl tracking-tight text-text group-hover:text-gold transition-colors">
+              יותם פרום
+            </span>
+            <span class="text-[11px] font-ui text-muted tracking-wider">
+              מחשבת ישראל · טכנולוגיה · סוכני AI
+            </span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Navigation & Mode Indicator -->
+      <div class="flex items-center gap-6">
+        <div class="hidden md:flex items-center gap-2 bg-[#211917] px-3.5 py-1.5 rounded-full border border-[#352925] text-xs font-ui">
+          <span class="w-2 h-2 rounded-full bg-rose animate-pulse"></span>
+          <span class="text-rose font-medium">דפדוף דינמי:</span>
+          <span class="text-text font-bold">פילוסוף</span>
+          <span class="text-muted/60">←</span>
+          <span class="text-teal font-bold">יחד</span>
+          <span class="text-muted/40 font-code mr-1">(Scroll Pin)</span>
+        </div>
+
+        <!-- Menu Button -->
+        <button class="flex items-center gap-2.5 px-4 py-2 rounded-xl bg-surface hover:bg-[#2F2522] border border-[#3A2D29] hover:border-gold/40 text-text font-ui text-sm transition-all duration-200 shadow-sm active:scale-95 group">
+          <span class="font-medium text-muted group-hover:text-text">תפריט</span>
+          <svg class="w-5 h-5 text-gold group-hover:rotate-90 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT: PINNED OPEN BOOK ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 md:px-8 py-6 flex flex-col justify-center items-center">
+    
+    <!-- Context Indicator / Stage Label -->
+    <div class="mb-5 flex flex-wrap items-center justify-center gap-3 text-center">
+      <div class="inline-flex items-center gap-2 bg-[#251E1C]/90 border border-gold/25 px-4 py-1.5 rounded-full text-xs font-ui tracking-wide">
+        <svg class="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+        </svg>
+        <span class="text-gold font-bold">שלושה שולחנות · תצוגת דפדוף נעולה לגלילה</span>
+        <span class="text-muted/40">•</span>
+        <span class="text-muted">שלב מעבר: 35% גלילה</span>
+      </div>
+    </div>
+
+    <!-- 3D Perspective Stage -->
+    <div class="w-full max-w-5xl book-perspective relative py-2">
+      
+      <!-- Realistic Book Container -->
+      <div class="relative w-full rounded-2xl bg-[#1C1513] book-shadow border border-[#3A2D29] overflow-hidden flex min-h-[530px] md:min-h-[560px]">
+        
+        <!-- Book Binding Leather Spine Background & Trim -->
+        <div class="absolute inset-x-0 -top-1 h-3 bg-gradient-to-r from-binding via-[#8E2837] to-binding opacity-90"></div>
+        <div class="absolute inset-x-0 -bottom-1 h-3 bg-gradient-to-r from-binding via-[#8E2837] to-binding opacity-90"></div>
+
+        <!-- ==================== LEFT PAGE (דמות המצב: פילוסוף) ==================== -->
+        <!-- In RTL open book, Left page (דף שמאל) holds the character visual / illustration -->
+        <div class="w-1/2 bg-[#211917] relative flex flex-col justify-between p-6 md:p-9 border-l border-[#2F2420] folio-grain page-edges-left z-10">
+          
+          <!-- Page Header & Number -->
+          <div class="flex items-center justify-between border-b border-[#352824] pb-3 text-xs font-ui text-muted">
+            <span class="font-code tracking-wider text-[11px] text-rose/80">FOLIO 01 · פילוסוף</span>
+            <div class="flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-rose"></span>
+              <span class="text-[11px] text-muted">דמות המדריך</span>
+            </div>
+          </div>
+
+          <!-- Character Card & Illustration -->
+          <div class="my-auto py-3 flex flex-col items-center">
+            <div class="relative w-full max-w-[340px] aspect-[4/3] rounded-xl overflow-hidden border-2 border-[#3F2F2A] shadow-2xl group">
+              <!-- Actual Character Illustration -->
+              <img 
+                src="https://lh3.googleusercontent.com/aida/AEtjO1VrqRUByzTlT0K62jN2AqdXnWBRUppnLFkp567ER1dpJ_bp7gomnMLQiTQbQG-axUq-t3dsXrmLFlnznklxwUhPWQs1wyL2Su0y_PCw5rTtHe3R6NRL2zZO72tVP45k5--A8ffUFyazhQarDzLUZc9eCyJATedy3-SOMB0tgVTHJRz8ygAV7-6qGYLaaSa15B1qJtOEhQ55iXfYkURoe-82anRPDa0zPMNfgK5tK1GaP3o6fJMOcSJpDQ" 
+                alt="דמות: פילוסוף - רובוט רטרו קורא ספר עברי עתיק עם צעיף אדום" 
+                class="w-full h-full object-cover object-center filter saturate-[0.95] contrast-[1.05] group-hover:scale-105 transition-transform duration-500"
+              />
+              
+              <!-- Subtle vignette overlay -->
+              <div class="absolute inset-0 bg-gradient-to-t from-[#1C1513]/90 via-transparent to-transparent pointer-events-none"></div>
+
+              <!-- Mandatory Labelled Image Placeholder Badge -->
+              <div class="absolute bottom-3 right-3 bg-[#1C1513]/90 backdrop-blur-md border border-rose/40 px-3 py-1.5 rounded-lg flex items-center gap-2 shadow-lg">
+                <span class="w-2 h-2 rounded-full bg-rose animate-pulse"></span>
+                <span class="text-xs font-ui font-bold text-text">דמות: פילוסוף</span>
+              </div>
+            </div>
+
+            <!-- Character caption/context -->
+            <p class="mt-3.5 text-xs text-center text-muted font-ui flex items-center justify-center gap-1.5">
+              <span class="text-rose font-display">§</span>
+              <span>רובוט מלומד עוטה צעיף אדום, שקוע בעיון בספרות המחשבה העתיקה</span>
+            </p>
+          </div>
+
+          <!-- Left Page Footer -->
+          <div class="pt-3 border-t border-[#352824] flex items-center justify-between text-[11px] font-ui text-muted/70">
+            <span>מחשבת ישראל ופילוסופיה</span>
+            <span class="font-code text-gold/70">עמ' 01</span>
+          </div>
+
+          <!-- Gutter shadow on inner left edge -->
+          <div class="absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-transparent to-black/40 pointer-events-none"></div>
+        </div>
+
+        <!-- ==================== BOOK GUTTER & SEAM (תפר אמצע הספר) ==================== -->
+        <div class="w-8 z-30 relative book-gutter-crease flex items-center justify-center shrink-0">
+          <div class="w-[1.5px] h-full bg-gradient-to-b from-[#110B0A] via-[#D3AE62]/20 to-[#110B0A]"></div>
+          <!-- Silk Bookmark Ribbon (סימניית משי) -->
+          <div class="absolute -top-1 w-2.5 h-36 bg-gradient-to-b from-binding via-rose-mark to-binding rounded-b-sm shadow-lg border-x border-[#9E2A39] transform -rotate-1 pointer-events-none"></div>
+        </div>
+
+        <!-- ==================== RIGHT SIDE: UNDERNEATH REVEALED PAGE (יחד) ==================== -->
+        <!-- This is the underlying page being revealed underneath the curled page -->
+        <div class="absolute top-0 right-0 w-[calc(50%-16px)] h-full bg-[#181D1B] p-6 md:p-9 flex flex-col justify-between border-r border-[#24332D] folio-grain page-edges-right z-0">
+          
+          <!-- Revealed Page Top -->
+          <div class="flex items-center justify-between border-b border-[#273832] pb-3 text-xs font-ui">
+            <span class="font-code tracking-wider text-[11px] text-teal">FOLIO 02 · יחד</span>
+            <div class="flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-teal animate-pulse"></span>
+              <span class="text-teal font-bold">הדף הנחשף (הבא בתור)</span>
+            </div>
+          </div>
+
+          <!-- Revealed Page Content preview (יחד) -->
+          <div class="my-auto py-2 flex flex-col items-start pr-2">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal/15 border border-teal/40 text-teal text-xs font-ui mb-3 font-medium">
+              <span>מפגש שני העולמות</span>
+              <span class="text-teal/40">•</span>
+              <span class="font-display">יחד</span>
+            </div>
+
+            <h2 class="font-display font-black text-3xl md:text-4xl text-text leading-tight mb-2">
+              יחד
+            </h2>
+
+            <p class="font-display text-base md:text-lg text-teal font-medium mb-4">
+              "טכנולוגיה ומחשבה יהודית נפגשות"
+            </p>
+
+            <p class="font-serif text-sm md:text-base text-muted leading-relaxed mb-5 max-w-sm">
+              הרבה מהכלים שאני בונה התחילו בשאלה מהשולחן הראשון.
+            </p>
+
+            <!-- Revealed character preview card -->
+            <div class="w-full bg-[#1E2623] p-3 rounded-xl border border-teal/30 flex items-center gap-3 shadow-inner">
+              <div class="w-14 h-14 rounded-lg overflow-hidden border border-teal/50 shrink-0">
+                <img src="https://lh3.googleusercontent.com/aida/AEtjO1W-JPJtDBeUvn4WfjbzDJO82w5kR6n1HfvtEzFavfsI30LxfHnXZE3g3TdWL9nCSuLhinKi26L8e1umdAMpnaVUBWvWSgrTNwcsYA0PSHk-uurnDKOqWVwU_f_WRnawO5wsLb4jlXfRdKmgzKwv3UVgfnsbsXJdi-KlRJozodOwyl5KTTx1urPvJKNMBe7g8YHKaSgJhGyVZ6KC8G5RCLw9tJOUN19gY2IuFZUhsD6-e60jkPX_yEue" alt="דמות: יחד" class="w-full h-full object-cover">
+              </div>
+              <div>
+                <span class="text-xs font-ui font-bold text-teal block">דמות: יחד</span>
+                <span class="text-[11px] font-ui text-muted block">קלף עתיק עם מעגלי בינה מלאכותית זוהרים</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Revealed Page Footer -->
+          <div class="pt-3 border-t border-[#273832] flex items-center justify-between text-[11px] font-ui text-muted/60">
+            <span>טכנולוגיה ומחשבה יהודית נפגשות</span>
+            <span class="font-code text-teal">עמ' 02</span>
+          </div>
+
+          <!-- Cast shadow from the curl onto this underlying page -->
+          <div class="absolute inset-y-0 right-0 w-28 revealed-page-shadow pointer-events-none"></div>
+        </div>
+
+        <!-- ==================== RIGHT SIDE: CURLING PAGE MID-TURN (פילוסוף) ==================== -->
+        <!-- This represents the current top page mid page-turn (גלילה מקלפת את הדף) -->
+        <div class="w-1/2 bg-[#251E1C] relative flex flex-col justify-between p-6 md:p-9 border-r border-[#3A2D29] folio-grain page-edges-right z-20 turning-leaf-curl">
+          
+          <!-- Page Header & Number -->
+          <div class="flex items-center justify-between border-b border-[#3A2D29] pb-3 text-xs font-ui text-muted">
+            <div class="flex items-center gap-2">
+              <span class="font-code tracking-wider text-[11px] text-rose/90">FOLIO 01</span>
+              <span class="px-2 py-0.5 rounded bg-rose/15 text-rose text-[10px] font-bold">המצב הנוכחי</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-ui text-gold">דפדוף בתנועה</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-gold animate-ping"></span>
+            </div>
+          </div>
+
+          <!-- Right Page Main Content: פילוסוף Real Copy -->
+          <div class="my-auto py-2 flex flex-col items-start pr-1">
+            
+            <!-- Category Badge -->
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose/15 border border-rose/30 text-rose text-xs font-ui mb-3.5 font-bold tracking-wide">
+              <span>השולחן הראשון</span>
+              <span class="text-rose/50">•</span>
+              <span>עיון ומסורת</span>
+            </div>
+
+            <!-- Mode Name -->
+            <h1 class="font-display font-black text-4xl md:text-5xl text-text leading-none tracking-tight mb-3">
+              פילוסוף
+            </h1>
+
+            <!-- One-line subtitle (Real copy) -->
+            <div class="relative mb-4 pb-2 border-b border-[#3B2D29] w-full">
+              <p class="font-display text-lg md:text-xl text-rose font-medium leading-snug">
+                "מחשבת ישראל ופילוסופיה"
+              </p>
+            </div>
+
+            <!-- Short paragraph (Real copy) -->
+            <p class="font-serif text-base md:text-lg text-text/90 leading-relaxed max-w-md">
+              "ליד השולחן הראשון אני לומד מחשבת ישראל ופילוסופיה בבר-אילן."
+            </p>
+
+            <!-- Mode Details Micro-Grid -->
+            <div class="mt-6 w-full grid grid-cols-2 gap-2.5 pt-3 text-xs font-ui">
+              <div class="bg-[#1D1614] p-2.5 rounded-lg border border-[#352723]">
+                <span class="text-muted block text-[11px]">מוקד המחקר:</span>
+                <span class="text-text font-medium">הרמב״ם, קבלה ופילוסופיה של הדעת</span>
+              </div>
+              <div class="bg-[#1D1614] p-2.5 rounded-lg border border-[#352723]">
+                <span class="text-muted block text-[11px]">אווירה ומצב:</span>
+                <span class="text-rose font-medium">עיון עמוק, ספריה וכתבי יד</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Page Footer -->
+          <div class="pt-3 border-t border-[#3A2D29] flex items-center justify-between text-[11px] font-ui text-muted">
+            <span class="font-serif">יותם פרום · שולחן מחשבת ישראל</span>
+            <div class="flex items-center gap-1">
+              <span class="font-code text-gold">עמ' 01</span>
+              <span class="text-muted/40">/ 03</span>
+            </div>
+          </div>
+
+          <!-- Dynamic lighting gradient simulating curled edge specular & shadow -->
+          <div class="absolute inset-0 curl-highlight pointer-events-none rounded-r-xl"></div>
+          
+          <!-- Page Curl Tip (מתאר קצה הדף המתקפל) -->
+          <div class="absolute -left-3 inset-y-0 w-4 bg-gradient-to-r from-transparent via-white/10 to-black/50 pointer-events-none"></div>
+        </div>
+
+      </div>
+
+      <!-- Book Base Stand / Deep Desk Ambient Shadow -->
+      <div class="w-11/12 mx-auto h-5 bg-black/60 filter blur-xl -mt-2 rounded-full"></div>
+    </div>
+
+    <!-- ==================== THREE TABS WITH ACTIVE PROGRESS LINE ==================== -->
+    <div class="w-full max-w-xl mt-6 flex flex-col items-center">
+      
+      <div class="w-full bg-[#1F1715] p-1.5 rounded-2xl border border-[#352723] shadow-lg">
+        <div class="grid grid-cols-3 gap-1 relative">
+          
+          <!-- Tab 1: פילוסוף (Currently Transitioning Out) -->
+          <button class="relative py-2.5 px-3 rounded-xl flex flex-col items-center justify-center text-center transition-all bg-[#2A201D] text-text border border-rose/30 shadow-sm">
+            <div class="flex items-center gap-1.5 mb-0.5">
+              <span class="w-2 h-2 rounded-full bg-rose"></span>
+              <span class="font-display font-black text-sm md:text-base">פילוסוף</span>
+            </div>
+            <span class="text-[10px] font-ui text-muted tracking-tight truncate max-w-full">
+              מחשבת ישראל
+            </span>
+            <!-- Progress line: actively turning (at 60% completion) -->
+            <div class="absolute bottom-0 inset-x-2 h-0.5 bg-[#3A2D29] overflow-hidden rounded-full">
+              <div class="h-full bg-rose w-3/5 rounded-full transition-all"></div>
+            </div>
+          </button>
+
+          <!-- Tab 2: יחד (Currently Being Revealed / Incoming) -->
+          <button class="relative py-2.5 px-3 rounded-xl flex flex-col items-center justify-center text-center transition-all hover:bg-[#251D1A] text-muted hover:text-text border border-teal/20 bg-teal/5">
+            <div class="flex items-center gap-1.5 mb-0.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-teal"></span>
+              <span class="font-display font-black text-sm md:text-base text-teal">יחד</span>
+            </div>
+            <span class="text-[10px] font-ui text-teal/80 tracking-tight truncate max-w-full">
+              מפגש העולמות
+            </span>
+            <!-- Incoming progress line indicator -->
+            <div class="absolute bottom-0 inset-x-2 h-0.5 bg-[#25332E] overflow-hidden rounded-full">
+              <div class="h-full bg-teal w-2/5 rounded-full transition-all"></div>
+            </div>
+          </button>
+
+          <!-- Tab 3: Developer (Written in English letters) -->
+          <button class="relative py-2.5 px-3 rounded-xl flex flex-col items-center justify-center text-center transition-all hover:bg-[#251D1A] text-muted/80 hover:text-text">
+            <div class="flex items-center gap-1.5 mb-0.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-muted/40"></span>
+              <span class="font-sans font-bold text-sm md:text-base text-muted tracking-normal">Developer</span>
+            </div>
+            <span class="text-[10px] font-ui text-muted/60 tracking-tight truncate max-w-full">
+              סוכני AI · EN
+            </span>
+            <div class="absolute bottom-0 inset-x-2 h-0.5 bg-transparent rounded-full"></div>
+          </button>
+
+        </div>
+      </div>
+
+      <!-- Interactive Cue / Helper Note -->
+      <div class="mt-3 flex items-center justify-center gap-2 text-xs font-ui text-muted/70">
+        <svg class="w-3.5 h-3.5 animate-bounce text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+        </svg>
+        <span>גלול מטה לדפדוף מלא לתוך <strong>יחד</strong> ואז אל <strong>Developer</strong></span>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- ==================== FOOTER / SYSTEM NOTES ==================== -->
+  <footer class="w-full border-t border-[#291F1C] py-3.5 bg-[#140D0B] text-xs font-ui text-muted/60">
+    <div class="max-w-7xl mx-auto px-6 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="font-code text-gold/80">3-DOOR PINNED FOLIO</span>
+        <span>•</span>
+        <span>עיצוב מותאם עברית RTL</span>
+      </div>
+      <div class="flex items-center gap-4 text-[11px]">
+        <span>גופנים: Frank Ruhl Libre · Noto Serif Hebrew · JetBrains Mono</span>
+        <span>•</span>
+        <span>איורים: 3 דמויות רובוט ייעודיות (פילוסוף, יחד, Developer)</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

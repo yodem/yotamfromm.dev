@@ -1,0 +1,13 @@
+/* The site's CSS, in cascade order. Tokens first (DESIGN.md v1's css block, byte for byte), then base, the shell,
+   the shared components, the slots, the interim page styles, the admin, and motion last (its reduced-motion block
+   must win). Surface agents add styles/surfaces/<surface>.css and import it from their page or component.
+   Every value is a token (scripts/check-tokens.mjs). Logical properties only. Plain CSS. */
+@import "../styles/tokens.css";
+@import "../styles/base.css";
+@import "../styles/shell.css";
+@import "../styles/breadcrumbs.css";
+@import "../styles/ui.css";
+@import "../styles/slots.css";
+@import "../styles/pages.css";
+@import "../styles/admin.css";
+@import "../styles/motion.css";

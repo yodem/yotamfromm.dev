@@ -1,0 +1,995 @@
+{
+  "$comment": "Image briefs, one per item in content/items/<mode>/<slug>.md (source). R1 (round 3): concreteImage names one thing the piece itself discusses (an object, scene or metaphor from its own text, never a generic mode motif such as a terminal panel, a gold seam thread, endpaper or circles); why is the one line naming the sentence or idea it illustrates (it goes into the prompt and cover.prompt.txt); anchor is a short verbatim quote from the item that the image comes from (tests check it is in the source). mode is the item's mode and picks the colours. alt is the Hebrew alt text describing the concrete image.",
+  "items": {
+    "abraham-hegel-kierkegaard": {
+      "mode": "philosopher",
+      "source": "content/items/philosopher/abraham-hegel-kierkegaard.md",
+      "title": "אברהם: בין חז\"ל, הגל וקירקגור",
+      "centralIdea": "Three thinkers use the figure of Abraham and the binding of Isaac to ground an intellectual ideal: the rational seeker of the Sages, Hegel's estranged father of a nation, and Kierkegaard's paradoxical knight of faith.",
+      "concreteImage": "a tall palace on a hilltop with flames rising from its windows, seen from the end of a dusty road that leads up to it",
+      "why": "the midrash of the burning palace: a passer-by sees a palace aflame and concludes it cannot be without an owner",
+      "anchor": "בירה אחת דולקת",
+      "alt": "ארמון גבוה על ראש גבעה ולהבות עולות מחלונותיו, נראה מקצה דרך מאובקת שעולה אליו"
+    },
+    "academic-writer": {
+      "mode": "developer",
+      "source": "content/items/developer/academic-writer.md",
+      "title": "academic-writer",
+      "centralIdea": "A Claude Code plugin that takes a humanities researcher from a rough topic to a footnoted article, drafting in the writer's own style and checking every citation against the sources.",
+      "concreteImage": "a manuscript page with a column of footnote marks along its foot, a magnifying glass resting on one footnote, and beside the page the open source book that footnote cites",
+      "why": "it checks every citation against the sources it cites",
+      "anchor": "checks every citation against those sources",
+      "alt": "A handwritten page with a column of footnotes at the bottom, a magnifying glass resting on one footnote, and beside it the open source book that the footnote cites"
+    },
+    "agentic-label-engineering": {
+      "mode": "developer",
+      "source": "content/items/developer/agentic-label-engineering.md",
+      "title": "agentic-label-engineering (ALE)",
+      "centralIdea": "A command-line tool for multi-agent coding work: each task gets a typed label, and only the tool, by running the task's acceptance commands itself, can mark the task done.",
+      "concreteImage": "a row of small cardboard boxes, each with a paper luggage tag tied to it, and one rubber stamp pressing a teal tick onto a single tag",
+      "why": "every task gets a typed label, and only ale verify, which runs the task's acceptance commands itself, can mark it done",
+      "anchor": "only `ale verify` can mark a task accepted, and only after it runs the task's acceptance commands itself",
+      "alt": "A row of small cardboard boxes, each with a paper label tied to it, and a rubber stamp pressing a turquoise check mark onto one label only"
+    },
+    "anki": {
+      "mode": "developer",
+      "source": "content/items/developer/anki.md",
+      "title": "anki",
+      "centralIdea": "Turns academic books into study material: the book is parsed into plain text, then into flashcards.",
+      "concreteImage": "an open book whose pages lift off one by one and settle beside it into a neat stack of blank flashcards",
+      "why": "the book is parsed into plain Markdown and then into Anki flashcards",
+      "anchor": "turns political philosophy readings into Anki flashcards",
+      "alt": "An open book whose pages lift one after another and stack beside it as a neat pile of index cards"
+    },
+    "ashkenazi-necessity-creation-limits-of-knowledge": {
+      "mode": "philosopher",
+      "source": "content/items/philosopher/ashkenazi-necessity-creation-limits-of-knowledge.md",
+      "title": "מעילת העילות לכתר עליון: חיוב, חידוש וגבול הידיעה אצל ר׳ יוסף אשכנזי",
+      "centralIdea": "In R. Joseph Ashkenazi's commentaries the Supreme Crown flows of necessity from the Cause of Causes, which supports a reading that the world's foundation is eternal despite his declaration of creation by will.",
+      "concreteImage": "an old brass armillary sphere on a stand, its outermost band turned by a single rod reaching down from above, all the inner bands moving with it",
+      "why": "the first intellect depends on its cause and moves the first sphere: an order that follows of necessity, with no beginning in time",
+      "anchor": "השכל הראשון תלוי באל ומניע את הגלגל הראשון",
+      "alt": "כדור ארמילרי עתיק מפליז על כן, טבעות בתוך טבעות סביב כדור קטן במרכז"
+    },
+    "bilaam-and-moses": {
+      "mode": "philosopher",
+      "source": "content/items/philosopher/bilaam-and-moses.md",
+      "title": "בין בלעם למשה",
+      "centralIdea": "Balaam knows the knowledge of the Most High yet remains wicked, an intellectual riddle about the gap between the highest spiritual gift and moral failure, set against Moses.",
+      "concreteImage": "an open palace gate leading into an empty inner courtyard, and across the courtyard a further closed inner door",
+      "why": "Maimonides' palace parable: even the inner court is the threshold, not the goal; Bilaam reached it but never stood before the king",
+      "anchor": "החצר אינה היעד אלא הסף",
+      "alt": "שער ארמון פתוח המוביל אל חצר פנימית ריקה, ומעבר לחצר דלת פנימית נוספת, סגורה"
+    },
+    "claude-writes-codex-reviews": {
+      "mode": "developer",
+      "source": "content/items/developer/claude-writes-codex-reviews.md",
+      "title": "Claude writes, Codex reviews",
+      "centralIdea": "Two coding agents: one is the default executor that writes, the other is the reviewer from another model family that reviews what the first wrote.",
+      "concreteImage": "two different pens lying across one handwritten page: a dark pen that wrote the lines and a teal pen whose small marks sit in the margin beside a few of them",
+      "why": "one model family writes and a different one reviews, because a model does not check its own work",
+      "anchor": "If Claude wrote it, Codex reviews it.",
+      "alt": "Two different pens lying on a written page: a dark pen that wrote the lines and a teal pen whose small marks sit in the margins"
+    },
+    "design-ab-stitch": {
+      "mode": "developer",
+      "source": "content/items/developer/design-ab-stitch.md",
+      "title": "Stitch against Claude Design, and the correction after the score",
+      "centralIdea": "Blind judges preferred the Stitch route, then reading the transcripts showed Stitch had barely produced any screens; the win belonged to the route's process, not its screens.",
+      "concreteImage": "three small wooden trays of slots for screen mock-up cards: the first with seven slots and only one card in it, the second with five slots and one card, the third with four empty slots, beside an hourglass whose sand has run out",
+      "why": "most of Stitch's screen generations timed out: one of 7, one of 5 and none of 4",
+      "anchor": "Run c-1 got back 1 screen of the 7 it requested. Run c-2 got 1 of 5. Run c-3 got 0 of 4.",
+      "alt": "Three wooden trays with slots for screen cards, most of the slots empty and only one card in two of the trays, beside an hourglass that has run out"
+    },
+    "design-ab-trove": {
+      "mode": "developer",
+      "source": "content/items/developer/design-ab-trove.md",
+      "title": "Do my design books make Opus a better designer? A blind trial",
+      "centralIdea": "Two routes built this site from the same prompt three times each; access to the design books bought polish and order, cost more time and money, and took away personality; the plain route won the blind vote.",
+      "concreteImage": "a short stack of three closed design books with paper slips marking pages, and beside it two sheets of paper laid side by side: one ruled, tidy and evenly finished, the other plainer and looser with livelier marks",
+      "why": "the design books bought polish and order but took away personality, and the plainer route won the blind vote",
+      "anchor": "design guidance buys polish and costs personality",
+      "alt": "A short stack of three closed design books beside two identical white cards, and a little further off two cards in contrasting red and teal"
+    },
+    "design-bakeoff-five-routes": {
+      "mode": "developer",
+      "source": "content/items/developer/design-bakeoff-five-routes.md",
+      "title": "Five routes to a site design, and plain Opus won",
+      "centralIdea": "The home page was built five times, by Opus alone and with four design tools; plain Opus with no tool scored highest at the lowest time and cost.",
+      "concreteImage": "five small paper models of the same house front in a row, four of them with a tool fastened on (a clamp, a stencil, a ruler, a gear), and the plainest one, with nothing attached, wearing a small ribbon rosette",
+      "why": "Opus with no tool got the highest score, at the lowest time and cost",
+      "anchor": "Plain Opus with no design tool scored highest.",
+      "alt": "Five small paper models of the same house front in a row, four of them with a tool fastened on, and the plainest one, with nothing attached, wearing a small ribbon rosette"
+    },
+    "deterministic-gates": {
+      "mode": "developer",
+      "source": "content/items/developer/deterministic-gates.md",
+      "title": "Caps, gates and routing belong in code",
+      "centralIdea": "When a step can be a script, a hook or an exit code, it is written as code and the model is kept out of the decision; a script, not the model, picks the lane a task runs in.",
+      "concreteImage": "a small mechanical boom barrier across a narrow track, its arm locked down by a toothed ratchet and a steel pin, and beside it on the ground a crumpled blank advice note",
+      "why": "if an agent's judgement can change the outcome, it is not a gate but a recommendation",
+      "anchor": "Its test: could an agent's judgment change the outcome? If it could, what you wrote is a suggestion.",
+      "alt": "A small mechanical boom barrier blocks a narrow track, its arm locked by a toothed ratchet, and beside it on the ground lies a crumpled blank note"
+    },
+    "ethics-beyond-the-divide": {
+      "mode": "philosopher",
+      "source": "content/items/philosopher/ethics-beyond-the-divide.md",
+      "title": "מעבר לחלוקה: דאונטולוגיה, תועלתנות ואריסטו",
+      "centralIdea": "The split between deontology and consequentialism is artificial: utilitarianism must assume a value in advance and Kant cuts morality off from the world, while Aristotle joins the good with the useful and the outcome with the intention behind the act.",
+      "concreteImage": "a brass balance scale on a worn wooden shop counter, its two pans resting level, a few coins in one pan and a small cloth sack of grain in the other",
+      "why": "Kant's example of the shopkeeper who charges every customer a fair and equal price, honest in deed yet, for Kant, without moral worth because his own benefit required it",
+      "anchor": "החנווני הגובה מחיר הוגן",
+      "alt": "מאזני נחושת על דלפק עץ שחוק בחנות, שתי הכפות מאוזנות, בכף אחת כמה מטבעות ובשנייה שק בד קטן של גרעינים"
+    },
+    "fact-and-baggage-after-simchat-torah-massacre": {
+      "mode": "philosopher",
+      "source": "content/items/philosopher/fact-and-baggage-after-simchat-torah-massacre.md",
+      "title": "העובדה והמטען: היחס אל העובדה בשיח שלאחר טבח שמחת תורה",
+      "centralIdea": "Since the Simchat Torah massacre, the emotional baggage we bring to every fact has grown so heavy that our words come from the baggage rather than from the fact, so healing language starts by identifying the baggage.",
+      "concreteImage": "a small plain stone set on a table, almost hidden behind a pile of heavy suitcases and tied bundles stacked in front of it",
+      "why": "the baggage we bring has grown so large that our words to each other are heard from the baggage, not from the fact",
+      "anchor": "המילים שאנו אומרים זה לזה נשמעות מתוך המטען ולא מתוך העובדה",
+      "alt": "אבן קטנה ופשוטה מונחת על שולחן, כמעט מוסתרת מאחורי ערימה של מזוודות כבדות וצרורות קשורים הנערמים לפניה"
+    },
+    "from-another-place-esther-4-14": {
+      "mode": "philosopher",
+      "source": "content/items/philosopher/from-another-place-esther-4-14.md",
+      "title": "ממקום אחר: שכבות פרשניות בפירוש אסתר ד יד",
+      "centralIdea": "The phrase 'from another place' in Esther 4:14 is read in several layers of commentary, each redefining the relation between Mordecai, Esther and God around the gap the verse leaves.",
+      "concreteImage": "a partly unrolled Esther scroll with columns of plain lines and one blank gap left in a column, four thin translucent sheets laid over it one atop another",
+      "why": "God's name is absent from the scroll; 'from another place' is a gap that each layer of interpretation fills differently",
+      "anchor": "היעדרו של שם האל מן הכתוב",
+      "alt": "מגילת אסתר פתוחה בחלקה, עמודות של שורות ובאחת מהן רווח ריק, וארבעה גיליונות שקופים דקים מונחים עליה זה על גבי זה"
+    },
+    "hidden-tests-trial": {
+      "mode": "developer",
+      "source": "content/items/developer/hidden-tests-trial.md",
+      "title": "Four tasks, three setups, hidden tests: plain Opus matched my /work process",
+      "centralIdea": "On the same tasks graded by hidden tests, a simple single-flow setup matched a tuned multi-agent setup in quality, for less time and less cost.",
+      "concreteImage": "a level balance scale: on one pan a tall, tangled machine of many gears and levers, on the other one plain box, and beneath the scale a row of sealed envelopes",
+      "why": "plain Opus matched the elaborate multi-agent setup on hidden tests, the tests the agent never sees",
+      "anchor": "Every included run passed every hidden test, so the hidden tests did not separate the arms.",
+      "alt": "A level balance scale: on one pan a tall, tangled machine of gears and levers, on the other a single plain box, and beneath the scale a row of sealed envelopes"
+    },
+    "idf-fallen-and-the-world-to-come": {
+      "mode": "philosopher",
+      "source": "content/items/philosopher/idf-fallen-and-the-world-to-come.md",
+      "title": "קניית עולם הבא של חללי צה״ל",
+      "centralIdea": "Maimonides ties the world to come to intellectual perfection; the essay asks what this means for the fallen soldiers of the IDF.",
+      "concreteImage": "two stairways rising side by side to the same high landing, one built of stacked books and the other of plain rough stones",
+      "why": "the philosopher rises through the intellect and the soldier through morality and self-sacrifice; both reach the world to come",
+      "anchor": "הפילוסוף מתעלה באמצעות השכל, והחייל מתעלה באמצעות המוסר ומסירות הנפש",
+      "alt": "שני גרמי מדרגות עולים זה לצד זה אל אותו משטח גבוה, האחד בנוי מספרים נערמים והשני מאבנים גסות ופשוטות"
+    },
+    "independence-day-condition-not-purpose": {
+      "mode": "philosopher",
+      "source": "content/items/philosopher/independence-day-condition-not-purpose.md",
+      "title": "התנאי ולא התכלית: על משמעות יום העצמאות",
+      "centralIdea": "Independence Day is the condition for a purposeful life and not the purpose itself: the state is not merely a state of survival, and freedom from foreign rule is not its end.",
+      "concreteImage": "a lit ceremonial beacon torch on a tall stand, and beside it an open book on a lectern, read by the beacon's light",
+      "why": "independence is the condition, not the purpose: the beacon gives the light in which the book can finally be read",
+      "anchor": "ומוצתות משואות יום העצמאות",
+      "alt": "משואה טקסית דולקת על כן גבוה, ולידה ספר פתוח על סטנדר, מואר באור המשואה"
+    },
+    "israel-wars-final-essay": {
+      "mode": "philosopher",
+      "source": "content/items/philosopher/israel-wars-final-essay.md",
+      "title": "מלחמות ישראל: מטלת סיום",
+      "centralIdea": "In a polarised public after a year and a half of war, extremes pull so hard that the author stays in the middle, and asks how a believer who sees events guided by providence should respond.",
+      "concreteImage": "a living-room coffee table with two armchairs pushed back hard to opposite walls, a teapot and two untouched cups left in the middle",
+      "why": "the extremes pull so hard; another living-room argument ends in shouting, while the principle is the people of Israel",
+      "anchor": "עוד דיון בסלון שנגמר בצעקות",
+      "alt": "שולחן קפה בסלון ושתי כורסאות שנדחפו בכוח אל קירות מנוגדים, וקומקום תה ושתי כוסות שלא נגעו בהן נשארו באמצע"
+    },
+    "jev-typed-judge-trial": {
+      "mode": "developer",
+      "source": "content/items/developer/jev-typed-judge-trial.md",
+      "title": "A typed judge in shadow: what I measured and why I promoted nothing",
+      "centralIdea": "Jev, a model that answers closed questions with a typed distribution, was shadowed at real decision points; against outcomes it matched the planner and did not beat it, so nothing was promoted.",
+      "concreteImage": "a water pipe that splits around a new brass valve fitted in parallel to the old valve: the old valve still carries the flow, the new one sits beside it with a small tally tag hanging from it",
+      "why": "shadow mode: the new judge answers but its answer is not used, and the old answer stays connected as the fallback",
+      "anchor": "Jev was asked the lane question in shadow, for measurement only.",
+      "alt": "A water pipe that splits around a new brass tap fitted beside the old one: the old tap still carries the flow, and a small counter tag hangs on the new one"
+    },
+    "jewish-philosophy": {
+      "mode": "developer",
+      "source": "content/items/developer/jewish-philosophy.md",
+      "title": "jewish-philosophy",
+      "centralIdea": "A Hebrew-first, right-to-left platform for Jewish philosophy education, with articles, video, questions and answers, and a glossary.",
+      "concreteImage": "a wooden reading lectern holding an open book, with a small video player showing only a play triangle beside it and a little card box of glossary cards",
+      "why": "a Hebrew teaching platform of articles, video, questions and answers and a glossary of terms",
+      "anchor": "It holds articles (blogs), videos and playlists, responsa (a visitor's question and his answer), writings, glossary terms, authors and categories.",
+      "alt": "A wooden lectern holding an open book, with a small video player beside it showing only a play triangle, and a little box of glossary cards"
+    },
+    "learn-toolkit": {
+      "mode": "developer",
+      "source": "content/items/developer/learn-toolkit.md",
+      "title": "learn-toolkit",
+      "centralIdea": "A deep dive into a technology, a philosophical concept or a Jewish text, routing research across web search, a personal library and Sefaria.",
+      "concreteImage": "three paths that meet at one open notebook: one comes from a small globe, one from a short shelf of books, one from an old scroll",
+      "why": "it routes research between web search, a personal library and Sefaria",
+      "anchor": "Before any research, the skill checks which backends it can reach",
+      "alt": "Three paths that meet at one open notebook: one comes from a small globe, one from a shelf of books, and one from an old scroll"
+    },
+    "maagarim-reader": {
+      "mode": "developer",
+      "source": "content/items/developer/maagarim-reader.md",
+      "title": "maagarim-reader",
+      "centralIdea": "Checks verbatim Mishnah, Tosefta and Talmud quotations in a document against the manuscript witnesses.",
+      "concreteImage": "a printed page laid beside an old handwritten manuscript leaf, a magnifying glass over a matching line on both, and a few small correction marks in the printed page's margin",
+      "why": "a quotation from the Mishnah or Talmud must match the manuscripts, not only the printed edition",
+      "anchor": "In this field a quote has to follow the wording of the manuscripts, not the printed edition",
+      "alt": "A printed page lying beside an old manuscript page, a magnifying glass over a line that matches in both, and a few small correction marks in the margin of the printed page"
+    },
+    "maimonides-divine-cunning-and-archaeology": {
+      "mode": "philosopher",
+      "source": "content/items/philosopher/maimonides-divine-cunning-and-archaeology.md",
+      "title": "בין \"עורמה אלוהית\" לממצא הארכיאולוגי",
+      "centralIdea": "Maimonides holds that human nature cannot change at once, so God led the commandments gradually, and the essay tests this against the archaeological record.",
+      "concreteImage": "an ancient Iron Age horned stone altar standing in an open courtyard, its old carved niche for an idol left empty",
+      "why": "divine cunning: God kept the familiar kinds of worship and turned them to His name; the altar stays, its object changes",
+      "anchor": "השאיר יתעלה אותם מיני עבודות",
+      "alt": "מזבח אבן עתיק בעל קרנות מתקופת הברזל עומד בחצר פתוחה, והגומחה החצובה שבו, שנועדה לפסל, נותרה ריקה"
+    },
+    "nietzsche-between-man-and-his-fellow": {
+      "mode": "philosopher",
+      "source": "content/items/philosopher/nietzsche-between-man-and-his-fellow.md",
+      "title": "ניטשה: בין אדם לחברו",
+      "centralIdea": "Nietzsche's The Gay Science is written in fragments and not arguments, and the essay focuses on one strand of it about how a person relates to others.",
+      "concreteImage": "a scatter of loose torn notebook fragments across a table, a few of them gathered together at one corner under a single paper clip",
+      "why": "The Gay Science is written in fragments with no apparent link; this reading gathers those about man and his fellow",
+      "anchor": "כותב ניטשה בפרגמנטים",
+      "alt": "פיסות קרועות של מחברת פזורות על שולחן, וכמה מהן נאספות יחד בפינה אחת תחת אטב משרדי יחיד"
+    },
+    "nli-newspapers-mcp": {
+      "mode": "developer",
+      "source": "content/items/developer/nli-newspapers-mcp.md",
+      "title": "nli-newspapers-mcp",
+      "centralIdea": "An MCP server that lets a research agent search and read the National Library's historical Jewish press archive, joining a catalogue API and a protected full-text system into six tools.",
+      "concreteImage": "a tall stack of folded old newspapers tied with string, two cords running from it into one small wooden junction box with six short plugs",
+      "why": "an archive of over five million newspaper pages on two separate systems, joined into six tools",
+      "anchor": "more than five million pages, in 25 languages, across 240 years",
+      "alt": "A tall stack of old folded newspapers tied with string, with two cords running from it into a small wooden junction box with six short plugs"
+    },
+    "phalanx-trial": {
+      "mode": "developer",
+      "source": "content/items/developer/phalanx-trial.md",
+      "title": "I read phalanx's source before I ran it",
+      "centralIdea": "Of 64 catalogued AI tools none had been tested; the first, phalanx, was read from source against four safety questions before any run and got a verdict of pilot: one idea worth taking.",
+      "concreteImage": "an unopened cardboard box on a workbench with its lid lifted only slightly, a magnifying glass peering into the gap, and a short checklist of four plain marks beside it",
+      "why": "I read the code and answered four safety questions before running anything",
+      "anchor": "Before I ran a single line of someone else's code, I listed one folder",
+      "alt": "A closed cardboard box on a workbench, its lid slightly raised, a magnifying glass peering into the opening, and beside it a checklist of four marks"
+    },
+    "prophecy-reflection-of-the-soul-ezekiel": {
+      "mode": "philosopher",
+      "source": "content/items/philosopher/prophecy-reflection-of-the-soul-ezekiel.md",
+      "title": "הנבואה כבבואת הנפש: בחינת מושג הנבואה בחזון המקדש של יחזקאל",
+      "centralIdea": "By Maimonides' theory of prophecy as an overflow shaped by the prophet's faculties, Ezekiel's temple, unlike any real building, reflects the prophet's soul.",
+      "concreteImage": "a sun-dried clay brick with the ground plan of a temple incised on it, lying among reeds on the bank of a canal",
+      "why": "the prophet's imagination builds the temple vision from the raw material of his own life in exile by the Chebar canal",
+      "anchor": "סמוך לתעלת כבר הקרובה לעיר ניפור",
+      "alt": "לבנת חרס מיובשת בשמש ועליה חרוטה תוכנית קרקע של מקדש, מונחת בין קני סוף על גדת תעלה"
+    },
+    "qumran-halakha-and-philosophy": {
+      "mode": "philosopher",
+      "source": "content/items/philosopher/qumran-halakha-and-philosophy.md",
+      "title": "בחינה מחודשת של ההלכה והפילוסופיה בקומראן",
+      "centralIdea": "The conflict between the Qumran sect and the Pharisees was driven by halakhic approach rather than by abstract thought, and the sect's radical theology grew out of its distinctive interpretive method.",
+      "concreteImage": "a stream of water poured from a clay jug into a vessel below, the unbroken stream joining the two",
+      "why": "a Qumran ruling like the poured stream (nitzok) comes from close reading of scripture, not from philosophy",
+      "anchor": "דין הניצוק",
+      "alt": "קילוח מים יורד בלי הפסקה מכד חרס אל כלי שמתחתיו ומחבר ביניהם"
+    },
+    "religious-progress-kant-hermann-cohen": {
+      "mode": "philosopher",
+      "source": "content/items/philosopher/religious-progress-kant-hermann-cohen.md",
+      "title": "על ההתקדמות הדתית: בין עמנואל קאנט להרמן כהן",
+      "centralIdea": "Hermann Cohen identifies in Judaism the practical and historical realisation of the rational ideals of Kant's moral and religious thought.",
+      "concreteImage": "a road paved with fitted stones running from the foreground toward a far horizon, its last stretch still unpaved, with new paving stones stacked ready beside it",
+      "why": "Cohen turns the hope of the world to come into a real historical task for all humanity",
+      "anchor": "למשימה היסטורית ממשית של האנושות כולה",
+      "alt": "דרך סלולה באבנים מותאמות היוצאת מקדמת התמונה אל אופק רחוק, הקטע האחרון שלה עוד לא נסלל, ואבני ריצוף חדשות ערומות לידו"
+    },
+    "review-idel-kabbalah-window-of-opportunity": {
+      "mode": "philosopher",
+      "source": "content/items/philosopher/review-idel-kabbalah-window-of-opportunity.md",
+      "title": "מאמר ביקורת על \"חלון ההזדמנויות של הקבלה\"",
+      "centralIdea": "Moshe Idel's 'window of opportunity' is two decades in which three influential kabbalists worked at once, breaking the traditional chains of transmission.",
+      "concreteImage": "an old window in a thick stone wall thrown open, its frame cracked so that the opening has widened into a ragged breach in the wall",
+      "why": "against Idel's optimistic window of opportunity, a reading of the period as a breach, with the closed chain of transmission broken",
+      "anchor": "פריצות הקבלה",
+      "alt": "חלון ישן בקיר אבן עבה פתוח לרווחה, מסגרתו נסדקה והפתח התרחב לפרצה משוננת בקיר"
+    },
+    "rosenzweig-the-builders-mitzvah-as-relation": {
+      "mode": "philosopher",
+      "source": "content/items/philosopher/rosenzweig-the-builders-mitzvah-as-relation.md",
+      "title": "הבונים: המצווה כיחס במכתבו של רוזנצווייג אל בובר",
+      "centralIdea": "In 'The Builders' Rosenzweig answers Buber by arguing from law to commandment, and presents the mitzvah as a relation rather than a rule.",
+      "concreteImage": "a broad river flowing in one direction, its leading waves held back at a low stone weir so that the slower waves behind can catch up, a few pieces of driftwood carried along",
+      "why": "the river parable: the life of the spirit flows one way, and the leading waves must stop and wait for the lagging ones",
+      "anchor": "חיי הרוח משולים לנהר הזורם בכיוון אחד",
+      "alt": "נהר רחב הזורם בכיוון אחד, גליו הקדמיים נעצרים בסכר אבן נמוך כדי שהגלים האיטיים מאחור ישיגו אותם, וכמה גזעי עץ נסחפים בזרם"
+    },
+    "shadal-on-genesis-1": {
+      "mode": "philosopher",
+      "source": "content/items/philosopher/shadal-on-genesis-1.md",
+      "title": "שד\"ל על בראשית א'",
+      "centralIdea": "Shadal, a leading figure of the Science of Judaism, reads Genesis 1 by the plain meaning, with tradition, language, common sense and context, bridging scientific truth and Jewish tradition.",
+      "concreteImage": "the two great lights of the fourth day, a sun and a crescent moon, hanging together over a still horizon, with an open book lying on a rock below them",
+      "why": "Shadal saw Torah and reason as two lights God gave humankind, and reads Genesis 1 by both",
+      "anchor": "שני מאורות",
+      "alt": "שני המאורות הגדולים של היום הרביעי, שמש וירח חרמשי, תלויים יחד מעל אופק שקט, ומתחתם ספר פתוח מונח על סלע"
+    },
+    "shemaria-ikriti-method-song-of-songs": {
+      "mode": "philosopher",
+      "source": "content/items/philosopher/shemaria-ikriti-method-song-of-songs.md",
+      "title": "המתודה הפרשנית של ר׳ שמריה האיקריטי בפירושו הקצר לשיר השירים",
+      "centralIdea": "R. Shemaria Ikriti grounds the unity of the Song of Songs not in the parable but in its allegorical meaning, because a literal sensual reading would harm Israel.",
+      "concreteImage": "a small neglected vineyard plot with untrimmed, overgrown vines beside rows of neatly kept vineyards, and a narrow fox path winding between the vines",
+      "why": "the vineyard motif: 'my own vineyard I have not kept'; the many vineyards are the body's needs, the one neglected vineyard is the soul",
+      "anchor": "והכרם שלי לא נטרתי",
+      "alt": "חלקת כרם קטנה ומוזנחת שגפניה לא נגזמו, לצד שורות כרמים מטופחים, ושביל שועלים צר מתפתל בין הגפנים"
+    },
+    "shomer-emunim-analysis": {
+      "mode": "philosopher",
+      "source": "content/items/philosopher/shomer-emunim-analysis.md",
+      "title": "ניתוח הספר ״שומר אמונים״",
+      "centralIdea": "The book Shomer Emunim stages the long dispute in Jewish thought between the mystical approach of Kabbalah and the rational approach that stresses human intellect.",
+      "concreteImage": "two wooden chairs set facing each other across a small table in a study, a few small question slips on one side and a tall stack of old books on the other",
+      "why": "the book is framed as a debate between Shaltiel and Yehoyada that is really questions met by answers from the source of knowledge",
+      "anchor": "בנוי כוויכוח בין שתי דמויות",
+      "alt": "שני כיסאות עץ מוצבים זה מול זה משני צדי שולחן קטן בחדר עיון, בצד אחד כמה פתקי שאלות קטנים ובצד השני ערימה גבוהה של ספרים ישנים"
+    },
+    "token-tools-trial": {
+      "mode": "developer",
+      "source": "content/items/developer/token-tools-trial.md",
+      "title": "Token-saving tools: I measured before I adopted",
+      "centralIdea": "Three community-recommended token-saving tools were measured over 80 runs; every one cost more than the default at the same success rate.",
+      "concreteImage": "a balance scale: on one pan a single plain coin, on the other the same coin with a small clamp and gadget bolted to it, that pan sitting lower",
+      "why": "every token-saving tool cost more than the default, at the same success rate",
+      "anchor": "I compare against A's cheapest run, not its median, because a saving inside the default's own spread is no saving.",
+      "alt": "A balance scale: on one pan a plain coin, on the other the same coin with clamps and a gadget screwed onto it, and that pan sinks lower"
+    },
+    "trove-vs-pageindex": {
+      "mode": "developer",
+      "source": "content/items/developer/trove-vs-pageindex.md",
+      "title": "Trove vs PageIndex: finding the exact page in a book",
+      "centralIdea": "Two ways of finding the exact page a quotation came from, tested in English, in the Bible and in Hebrew sources; Trove stays the default and PageIndex becomes an option.",
+      "concreteImage": "an open thick book with one page marked by a red tab, a plain ribbon bookmark falling exactly one page short of it, and a small branching tree of fine cords from the spine landing on the marked page",
+      "why": "Trove's contents ranges end one page early when two chapters share a page",
+      "anchor": "The chapter runs one page past where Trove's entry says it ends.",
+      "alt": "A thick open book with one page marked by a red tab, a plain bookmark ribbon falling one page before it, and a branching tree of thin threads from the spine landing exactly on the marked page"
+    },
+    "worktree-isolation": {
+      "mode": "developer",
+      "source": "content/items/developer/worktree-isolation.md",
+      "title": "One agent, one worktree: what I decided and what I built",
+      "centralIdea": "Two of my own sessions wrote to the same repository at once; the decision is that the main checkout is for reading and merging, and every writer works in its own worktree.",
+      "concreteImage": "a main workbench holding only a reading lamp and a merge tray, and around it three small separate workbenches, each with its own copy of the same blueprint sheet",
+      "why": "the main copy is a place to read and merge, and every writer works in a worktree of its own",
+      "anchor": "every agent that writes gets its own git worktree, and that a repo's main checkout is only for reading and merging",
+      "alt": "A main desk holding only a reading lamp and a merge tray, surrounded by three small separate desks, each with its own copy of the same blueprint"
+    },
+    "yahadutechnologia-01": {
+      "mode": "together",
+      "source": "content/items/together/yahadutechnologia-01.md",
+      "title": "יהדוטכנולוגיה #1",
+      "centralIdea": "The author introduces himself and the series: a secular boy from Raanana and computer geek who became religious, served in the army, and now sets Judaism and computing side by side.",
+      "concreteImage": "an old leather-bound book and a computer keyboard with blank keys lying side by side on one desk, their edges touching",
+      "why": "Judaism and computers became the centre of my life, so I compared what I learned in each",
+      "anchor": "היהדות ומחשבים הפכו להיות המרכז של החיים שלי",
+      "alt": "ספר ישן בכריכת עור ומקלדת מחשב עם מקשים ריקים מונחים זה לצד זה על שולחן אחד, קצותיהם נוגעים"
+    },
+    "yahadutechnologia-02": {
+      "mode": "together",
+      "source": "content/items/together/yahadutechnologia-02.md",
+      "title": "יהדוטכנולוגיה #2 – תשובה וCR",
+      "centralIdea": "Teshuva has three steps, like a good code review: stop the wrong practice, remove it from your thinking, and resolve not to repeat it.",
+      "concreteImage": "three paper slips pinned in a row to the margin of an old page: the first struck through, the second faded almost to nothing, the third clean and carrying one teal tick",
+      "why": "teshuva has three steps, just like a good code review: leave the error, forget it, resolve not to repeat it",
+      "anchor": "התשובה מכילה 3 שלבים, בדיוק כמו CR טוב",
+      "alt": "שלושה פתקים נעוצים בשורה בשולי דף ישן: הראשון מחוק, השני דהוי כמעט עד היעלמות, והשלישי נקי ועליו וי אחד בטורקיז"
+    },
+    "yahadutechnologia-03": {
+      "mode": "together",
+      "source": "content/items/together/yahadutechnologia-03.md",
+      "title": "יהדוטכנולוגיה #3 – 5 דקות ביום",
+      "centralIdea": "Every field has a comfort stage of static routine; Judaism pushes us out of it with the Elul and ten-days-of-repentance sprints, aiming to leave each sprint slightly improved.",
+      "concreteImage": "a small five-minute sand timer standing on a thick technical manual whose edge holds a long row of thin bookmarks, one for each day of reading",
+      "why": "five minutes a day of reading the documentation, and within a month you have finished it all",
+      "anchor": "5 דקות ביום של לקרוא חלק בדוקומנטציה",
+      "alt": "שעון חול קטן של חמש דקות עומד על מדריך טכני עבה, ובקצהו שורה ארוכה של סימניות דקות, אחת לכל יום של קריאה"
+    },
+    "yahadutechnologia-04": {
+      "mode": "together",
+      "source": "content/items/together/yahadutechnologia-04.md",
+      "title": "יהדוטכנולוגיה #4 – צילא דקופיילוט",
+      "centralIdea": "Sukkot takes us out of the comfort zone to test whether we depend on our shelter, as developers should test whether they can build without their tools.",
+      "concreteImage": "a small sukkah with a roof of loose palm fronds on a light wooden frame, and set apart from it, left behind, a desk with three switched-off monitors",
+      "why": "Sukkot leaves the solid house as a test: can we still develop without copilot and three screens?",
+      "anchor": "גם כשאנחנו לא בתוך מבנה בטון חסין",
+      "alt": "סוכה קטנה עם סכך של כפות תמרים על מסגרת עץ קלה, ובמרחק ממנה, נשאר מאחור, שולחן עם שלושה מסכים כבויים"
+    },
+    "yahadutechnologia-05": {
+      "mode": "together",
+      "source": "content/items/together/yahadutechnologia-05.md",
+      "title": "יהדוטכנולוגיה #5 – lint של העליון",
+      "centralIdea": "The first linter was the tzitzit: a garment worn as a constant check, whose techelet thread points up from the sea to the sky to the throne of glory.",
+      "concreteImage": "a tzitzit fringe of white strings with one sky-blue tekhelet thread wound among them, lying beside a calm band of sea under an open sky",
+      "why": "the first linter in the world was the tzitzit: its tekhelet thread recalls the sea, the sky and the throne",
+      "anchor": "הלינטר הראשון בעולם היה הציצית",
+      "alt": "ציצית של חוטים לבנים ובהם פתיל תכלת אחד כרוך, מונחת ליד רצועת ים שקטה תחת שמיים פתוחים"
+    },
+    "yahadutechnologia-06": {
+      "mode": "together",
+      "source": "content/items/together/yahadutechnologia-06.md",
+      "title": "יהדוטכנולוגיה #6 – התורה היא קוד פתוח?",
+      "centralIdea": "Judaism is open source, with hundreds of books open to everyone, but studying Torah has its own licence: to teach and not to profit from it.",
+      "concreteImage": "a doorless wooden bookcase packed with hundreds of old books standing open, and on the floor before it a small crown and a spade, both set aside",
+      "why": "Judaism is open source, hundreds of books, but not a crown to be glorified with nor a spade to dig with",
+      "anchor": "היהדות היא ממש open-source",
+      "alt": "ארון ספרים מעץ בלי דלתות, עמוס מאות ספרים ישנים ופתוח לכול, ועל הרצפה לפניו כתר קטן ואת חפירה, שניהם מונחים בצד"
+    },
+    "yahadutechnologia-07": {
+      "mode": "together",
+      "source": "content/items/together/yahadutechnologia-07.md",
+      "title": "יהדוטכנולוגיה #7 – יהדות כמוצר",
+      "centralIdea": "Every product begins with a problem; by Maimonides the Torah answers two, perfecting the soul by climbing the ladder of wisdom and building a society without hatred.",
+      "concreteImage": "a pair of plain walking shoes on the floor beside a short wooden ladder leaning against a stack of books",
+      "why": "every product answers a problem, as shoes answer sore feet; the Torah answers the soul climbing the ladder of wisdom",
+      "anchor": "לעלות בסולם החכמה",
+      "alt": "זוג נעלי הליכה פשוטות על הרצפה ליד סולם עץ קצר הנשען על ערימת ספרים"
+    },
+    "yahadutechnologia-08": {
+      "mode": "together",
+      "source": "content/items/together/yahadutechnologia-08.md",
+      "title": "יהדוטכנולוגיה #8 – אַל תַּעַשׂ דייליך קֶבַע",
+      "centralIdea": "The daily meeting is not only a task sync but a reminder of the why, as morning prayer reminds us of our shared past and purpose.",
+      "concreteImage": "an open prayer book on a table in early morning window light, beside a small kitchen timer set to a quarter of an hour",
+      "why": "the daily stand-up should be like the morning prayer: a reminder of the why, not a fixed routine",
+      "anchor": "כשם שתפילת שחרית לא רק",
+      "alt": "סידור פתוח על שולחן באור בוקר מוקדם מהחלון, ולידו שעון מטבח קטן מכוון לרבע שעה"
+    },
+    "yahadutechnologia-09": {
+      "mode": "together",
+      "source": "content/items/together/yahadutechnologia-09.md",
+      "title": "יהדוטכנולוגיה #9 – יעילות האור על החושך",
+      "centralIdea": "In a messy codebase, one well-written function gives hope, like the Hasmoneans who held to the standard against those who dropped it.",
+      "concreteImage": "a small clay oil lamp with one flame burning in the middle of a dark tangle of crossed wires",
+      "why": "a little good code outweighs any amount of bad code, as the few Hasmoneans held to the right way",
+      "anchor": "מעט קוד איכותי יתעלה על כל כמות קוד גרוע",
+      "alt": "נר שמן קטן מחרס ובו להבה אחת דולקת באמצע סבך כהה של חוטים מסוכסכים"
+    },
+    "yahadutechnologia-10": {
+      "mode": "together",
+      "source": "content/items/together/yahadutechnologia-10.md",
+      "title": "יהדוטכנולוגיה #10 – תורה כתשתית פיתוח",
+      "centralIdea": "A good infrastructure must fit reality: by Maimonides the Torah did not abolish idolatry at once but built gradual change, as new methodologies need a gradual base.",
+      "concreteImage": "a gentle flight of many shallow stone steps rising slowly from an old stone altar toward a modern building scaffold",
+      "why": "the Torah did not abolish the old worship at once but built gradual, moderate change, as good infrastructure must",
+      "anchor": "בנתה שינוי הדרגתי ומתון",
+      "alt": "גרם מדרגות אבן נמוכות ורבות העולה לאט ממזבח אבן עתיק אל פיגום בנייה מודרני"
+    },
+    "yahadutechnologia-11": {
+      "mode": "together",
+      "source": "content/items/together/yahadutechnologia-11.md",
+      "title": "יהדוטכנולוגיה #11 – סניור, מה הוא אומר?",
+      "centralIdea": "The wise son asks to really understand, unlike the wicked one who dismisses and detaches; a wise developer asks the questions even the customer does not know to ask.",
+      "concreteImage": "a seder table with a plate of matzah and a cup of wine, and beside it a thick book opened deep in its middle with many page markers, while one thin loose flyer lies untouched",
+      "why": "the wise son asks to truly understand and is not satisfied with the first answer",
+      "anchor": "הוא לא מסתפק בתשובה הראשונה",
+      "alt": "שולחן סדר עם צלחת מצות וכוס יין, ולידו ספר עבה פתוח עמוק באמצעו עם סימניות רבות, ועלון דק אחד מונח בצד בלי שנגעו בו"
+    },
+    "yahadutechnologia-12": {
+      "mode": "together",
+      "source": "content/items/together/yahadutechnologia-12.md",
+      "title": "יהדוטכנולוגיה #12 – כי האדם עץ התשתית",
+      "centralIdea": "A year of tending a garden taught the author about infrastructure: whoever has deep roots survives heat, pruning and neglect, as a person with a strong foundation does.",
+      "concreteImage": "a small garden bed with a young tree whose deep roots reach far down below the soil line, black drip-irrigation tubing running between the plants with a drop at each emitter",
+      "why": "a year-long garden project: whoever has deep roots survives the hot desert wind",
+      "anchor": "מי ששורשיו עמוקים",
+      "alt": "ערוגה קטנה ובה עץ צעיר ששורשיו העמוקים יורדים הרחק מתחת לאדמה, וצינורות טפטוף שחורים עוברים בין הצמחים עם טיפה בכל טפטפת"
+    },
+    "yahadutechnologia-13": {
+      "mode": "together",
+      "source": "content/items/together/yahadutechnologia-13.md",
+      "title": "יהדוטכנולוגיה #13 – רגל שנייה, שרידות וילדים בעולם הענן",
+      "centralIdea": "Cloud resilience means a second leg and disaster recovery; Judaism sees children, not intellectual creation, as the ultimate resilience of a person.",
+      "concreteImage": "an empty wooden baby cradle standing beside a pair of identical server units placed side by side as a redundant pair",
+      "why": "children are our second leg, the true redundancy that carries on when everything else fails",
+      "anchor": "היהדות רואה בילדים את היצירה החשובה ביותר",
+      "alt": "עריסת עץ ריקה לתינוק עומדת ליד זוג יחידות שרת זהות המוצבות זו לצד זו כצמד גיבוי"
+    },
+    "yahadutechnologia-14": {
+      "mode": "together",
+      "source": "content/items/together/yahadutechnologia-14.md",
+      "title": "יהדוטכנולוגיה #14 – תפילה: סינכרוני או אסינכרוני?",
+      "centralIdea": "Prayer can be read through synchronous and asynchronous operations: what blocks and waits, and what lets life continue in the background.",
+      "concreteImage": "an open prayer book beside an old telephone with its handset off the hook, the coiled cord looping back to rest on the book itself",
+      "why": "prayer looks like a synchronous call to God, but for Maimonides it changes the one who prays, not the will above",
+      "anchor": "התפילה אינה משנה את רצונו של האל",
+      "alt": "סידור פתוח ליד טלפון ישן ששפופרתו מורמת, וחוטו המסולסל חוזר ונח על הסידור עצמו"
+    },
+    "yahadutechnologia-15": {
+      "mode": "together",
+      "source": "content/items/together/yahadutechnologia-15.md",
+      "title": "יהדוטכנולוגיה #15 – תפילה להעלאה לפרודקשן",
+      "centralIdea": "Judaism is not fire-and-forget; every action carries meaning, so it is fitting to say a prayer before a deploy to production.",
+      "concreteImage": "a small blank folded prayer card propped at the very start of a row of joined metal pipe segments, the first segment of a pipeline",
+      "why": "add a prayer for deploying to production as the first step of every pipeline, a simple echo",
+      "anchor": "כשלב ראשון בכל pipeline",
+      "alt": "כרטיס תפילה קטן ומקופל, בלי כיתוב, נשען בתחילתה של שורת קטעי צינור מתכת מחוברים, הקטע הראשון בצנרת"
+    },
+    "yahadutechnologia-16": {
+      "mode": "together",
+      "source": "content/items/together/yahadutechnologia-16.md",
+      "title": "יהדוטכנולוגיה #16 – ריפקטורים, תלמוד תורה וחוב טכנולוגי",
+      "centralIdea": "A team needs balance between refactoring and new features, and people who build new infrastructure while also living the practical world, or the technical debt collapses the product.",
+      "concreteImage": "an old balance scale with its beam level: on one pan a stack of study books, on the other a set of practical hand tools",
+      "why": "the balance between refactoring infrastructure, like Torah study, and practical features for users is the key",
+      "anchor": "האיזון הוא המפתח",
+      "alt": "מאזניים ישנים שקורתם מאוזנת: בכף אחת ערימת ספרי לימוד ובשנייה סט כלי עבודה מעשיים"
+    },
+    "yahadutechnologia-17": {
+      "mode": "together",
+      "source": "content/items/together/yahadutechnologia-17.md",
+      "title": "יהדוטכנולוגיה #17 – אובייקט והכרח המציאות",
+      "centralIdea": "The base Object class is a necessary foundation of every system; Avicenna and Maimonides call the one who needs no outside cause the necessary existent, on which all merely possible things depend.",
+      "concreteImage": "a single plain foundation stone at the base of a tall branching tower of smaller stone blocks, all of which rest on it",
+      "why": "every possible being rests on a necessary one, as every class inherits from the base Object",
+      "anchor": "הכרחי המציאות",
+      "alt": "אבן יסוד פשוטה אחת בבסיסו של מגדל מסתעף וגבוה של אבנים קטנות יותר, שכולן נשענות עליה"
+    },
+    "yahadutechnologia-18": {
+      "mode": "together",
+      "source": "content/items/together/yahadutechnologia-18.md",
+      "title": "יהדוטכנולוגיה #18 – הגבולות שמשחררים",
+      "centralIdea": "Clear rules given to an AI model are what let it produce precise code, and in every field real creativity and growth need a frame, not the absence of one.",
+      "concreteImage": "two stone tablets with engraved lines standing beside a short length of railway track that guides a small wooden toy wagon",
+      "why": "freedom is engraved on the tablets: the commandments, like rules for an AI, are not a prison but a track",
+      "anchor": "אינן כלא אלא מסילה",
+      "alt": "שני לוחות אבן עם שורות חקוקות עומדים ליד קטע קצר של מסילת רכבת שמובילה עגלת צעצוע קטנה מעץ"
+    },
+    "yahadutechnologia-19": {
+      "mode": "together",
+      "source": "content/items/together/yahadutechnologia-19.md",
+      "title": "יהדוטכנולוגיה #19 – חוב טכנולוגי בין אדם לחברו",
+      "centralIdea": "Yom Kippur does not atone for wrongs between people until we win the other's forgiveness, just as technical debt does not vanish by itself and mistakes must first be acknowledged.",
+      "concreteImage": "a folded white Yom Kippur robe lying beside a long curling paper ledger strip, some of its entries crossed out as settled",
+      "why": "personal debt, like technical debt, does not just vanish: Yom Kippur does not atone until you appease your fellow",
+      "anchor": "אין יום הכיפורים מכפר, עד שירצה את חברו",
+      "alt": "קיטל לבן של יום כיפור מקופל ליד רצועת נייר ארוכה ומסתלסלת של פנקס חובות, שחלק מרישומיה מחוקים כסגורים"
+    },
+    "yahadutechnologia-20": {
+      "mode": "together",
+      "source": "content/items/together/yahadutechnologia-20.md",
+      "title": "יהדוטכנולוגיה #20 – אתר פילוסופיה יהודית",
+      "centralIdea": "The author built a website for the school of Jewish thought that answers theological questions rationally, and describes the modern web stack used to make that material accessible.",
+      "concreteImage": "a small wooden card-catalogue cabinet with one drawer pulled open, its cards neatly sorted, standing in front of a short row of old philosophy volumes",
+      "why": "the Gemini proxy analyses every piece of content and catalogues it, so that complex search works",
+      "anchor": "מנתח אוטומטית כל פיסת תוכן ומקטלג אותה",
+      "alt": "ארון קטלוג קטן מעץ שאחת ממגירותיו פתוחה וכרטיסיה ממוינים, עומד לפני שורה קצרה של כרכי פילוסופיה ישנים"
+    },
+    "yahadutechnologia-21": {
+      "mode": "together",
+      "source": "content/items/together/yahadutechnologia-21.md",
+      "title": "יהדוטכנולוגיה #21 – לך לך אל הMCP אשר אראה לך",
+      "centralIdea": "As Abraham left his comfort zone for a better place, developers should finally step out and try MCP and automation tools like n8n instead of only hearing about them.",
+      "concreteImage": "a walking staff and a tied travel bundle resting at the start of a dirt road that leads out of an old mud-brick city gate toward an open horizon",
+      "why": "Abraham left Ur of the Chaldees and his comfort zone; it is time to go and try MCP",
+      "anchor": "אברהם יצא מאור כשדים",
+      "alt": "מקל הליכה וצרור מסע קשור מונחים בתחילת דרך עפר שיוצאת משער עיר עתיק מלבני בוץ אל אופק פתוח"
+    },
+    "yahadutechnologia-22": {
+      "mode": "together",
+      "source": "content/items/together/yahadutechnologia-22.md",
+      "title": "יהדוטכנולוגיה #22 – הרב זקס",
+      "centralIdea": "On the anniversary of Rabbi Sacks's death, the author reflects that a Torah mindset shapes how he handles bugs, design and code review, learning from everyone.",
+      "concreteImage": "a sturdy stone slab used as a foundation, carrying one bookshelf on which old Hebrew volumes stand together with a small Greek column bookend and a brass microscope",
+      "why": "he saw Judaism as an infrastructure on which Greek philosophy, Kantian ethics or modern science are connected, not rejected",
+      "anchor": "לא צריך לדחות אלא לחבר",
+      "alt": "לוח אבן יציב משמש יסוד למדף ספרים אחד, ועליו עומדים כרכים עבריים ישנים יחד עם תומכת ספרים בצורת עמוד יווני ומיקרוסקופ פליז"
+    },
+    "yahadutechnologia-23": {
+      "mode": "together",
+      "source": "content/items/together/yahadutechnologia-23.md",
+      "title": "יהדוטכנולוגיה #23 – לא לפרוש מהציבור",
+      "centralIdea": "Do not separate from the community: by joining a community of AI-assisted programming and learning from others, a small team can work better with Claude Code and spread more Torah.",
+      "concreteImage": "a long shared study table with many wooden chairs drawn up to it and many open books on it, and one chair pulled far away into a corner",
+      "why": "Hillel: do not separate yourself from the community; ask others how they work and you will grow",
+      "anchor": "אם תפרוש מהציבור איך תתקדם",
+      "alt": "שולחן לימוד ארוך ומשותף, כיסאות עץ רבים צמודים אליו וספרים פתוחים רבים עליו, וכיסא אחד מורחק אל פינה"
+    },
+    "yahadutechnologia-24": {
+      "mode": "together",
+      "source": "content/items/together/yahadutechnologia-24.md",
+      "title": "יהדוטכנולוגיה #24 – עם (ופלאגין) של לומדים",
+      "centralIdea": "The author built learn-toolkit, a plugin that turns the scattered chaos of learning a new technology into a structured pipeline that searches, categorizes and builds a full study package.",
+      "concreteImage": "a messy fan of many overlapping loose browser-window sheets on one side of a desk, gathered on the other side into one neat bound study notebook with a pair of headphones on it",
+      "why": "from forty open tabs to a structured learning package: make your study a fixed practice",
+      "anchor": "ונגמר ב-40 טאבים פתוחים",
+      "alt": "מניפה מבולגנת של דפי חלונות דפדפן רבים החופפים זה את זה בצד אחד של שולחן, ובצדו השני הם נאספים למחברת לימוד כרוכה ומסודרת ועליה זוג אוזניות"
+    },
+    "yahadutechnologia-25": {
+      "mode": "together",
+      "source": "content/items/together/yahadutechnologia-25.md",
+      "title": "יהדוטכנולוגיה #25 – חירות אמיתית היא לא vibe coding",
+      "centralIdea": "Passover is the time of freedom, not of license: real freedom is action under rules, so vibe coding by copy-paste is not freedom.",
+      "concreteImage": "a Passover table with a cup of red wine and a piece of matzah, and behind them two stone tablets with engraved lines held upright in a sturdy wooden frame",
+      "why": "Passover is the season of freedom, not of licence: freedom is engraved on the tablets, and your harness is the law you set yourself",
+      "anchor": "אל תקרא חרות אלא חירות",
+      "alt": "שולחן פסח עם כוס יין אדום ומצה, ומאחוריהם שני לוחות אבן עם שורות חקוקות, מוחזקים זקופים במסגרת עץ יציבה"
+    },
+    "yahadutechnologia-26": {
+      "mode": "together",
+      "source": "content/items/together/yahadutechnologia-26.md",
+      "title": "יהדוטכנולוגיה #26 – המימוש של מודל קרפטי בספריא",
+      "centralIdea": "The author implemented Karpathy's LLM-wiki idea inside Sefaria, a knowledge anchor that lets an AI inject exactly the context each task needs.",
+      "concreteImage": "a modern ring-bound notebook slid onto a shelf of an old wooden ark-shaped bookcase among leather-bound volumes, the bookcase's open doors spread around it like wings",
+      "why": "an architecture born outside the Jewish world entered under the wings of the Jewish bookshelf",
+      "anchor": "נכנס תחת כנפי ארון הספרים היהודי",
+      "alt": "מחברת טבעות מודרנית מוכנסת למדף בארון ספרים עתיק מעץ, בין כרכים בכריכות עור, ודלתות הארון הפתוחות פרושות סביבה כמו כנפיים"
+    },
+    "yahadutechnologia-27": {
+      "mode": "together",
+      "source": "content/items/together/yahadutechnologia-27.md",
+      "title": "יהדוטכנולוגיה #27 – AI Enablement זה אירוע פסיכולוגי, לא טכנולוגי",
+      "centralIdea": "AI enablement in a team is first a psychological event rather than a technical one, even though the technical implementation of a shared LLM-wiki was the easy part.",
+      "concreteImage": "a small green sprout pushing up through the soil, and beside it a heavy wooden crate dropped from above that has cracked open on the ground and taken no root",
+      "why": "truth springs from the earth: adopting AI has to grow from below, not be dropped from above",
+      "anchor": "התהליך חייב לצמוח מלמטה",
+      "alt": "נבט ירוק קטן פורץ מבעד לאדמה, ולידו ארגז עץ כבד שהופל מלמעלה, נסדק על הקרקע ולא הכה שורש"
+    },
+    "yahadutechnologia-28": {
+      "mode": "together",
+      "source": "content/items/together/yahadutechnologia-28.md",
+      "title": "יהדוטכנולוגיה #28 – תחילת עונת הריפקטורים",
+      "centralIdea": "Rosh Chodesh Elul starts refactor season; one annual refactor sprint does not fix a codebase, and Maimonides says repentance is continuous observability, and no repentance without a diff.",
+      "concreteImage": "a shofar lying beside a physician's stethoscope on a small wall calendar of plain blank squares",
+      "why": "Maimonides: examine yourself day by day as a physician treats the body, not in one refactoring sprint a year",
+      "anchor": "כמו שרופא מטפל בגוף",
+      "alt": "שופר מונח ליד סטתוסקופ של רופא על לוח שנה קטן של משבצות ריקות"
+    },
+    "yahadutechnologia-29": {
+      "mode": "together",
+      "source": "content/items/together/yahadutechnologia-29.md",
+      "title": "יהדוטכנולוגיה #29 – יום (ללא אייג׳נטים) כיפור",
+      "centralIdea": "On Yom Kippur the author runs no agents in the background and spends all attention on a full audit of himself, a feedback loop to set the standard for the rest of the year.",
+      "concreteImage": "a closed laptop with its charging cable unplugged and coiled beside it, next to a folded white Yom Kippur robe and a closed prayer book",
+      "why": "on Yom Kippur I run no agent in the background: all the attention goes to facing myself",
+      "anchor": "לעמוד מול עצמנו ללא מתווכים",
+      "alt": "מחשב נייד סגור שכבל הטעינה שלו מנותק ומגולל לידו, סמוך לקיטל לבן מקופל ולמחזור סגור"
+    },
+    "orchestration": {
+      "mode": "developer",
+      "source": "content/items/developer/orchestration.md",
+      "title": "orchestration",
+      "centralIdea": "A Claude Code plugin that turned one goal into a multi-agent breakdown (classify, work, verify, synthesize) with adversarial verification; an attempt that failed and was retired.",
+      "concreteImage": "one sheet of paper cut into four strips, each strip lying in its own small tray in a row, with a dust cloth drawn halfway over the last two trays",
+      "why": "it turns one goal into a breakdown across classify, work, verify and synthesize, and it was retired",
+      "anchor": "classify, work, verify, synthesize",
+      "alt": "One sheet of paper cut into four strips, each strip lying in its own small tray in a row, with a dust cloth drawn halfway over the last two trays"
+    },
+    "llm-wiki-source-of-truth": {
+      "mode": "developer",
+      "source": "content/items/developer/llm-wiki-source-of-truth.md",
+      "title": "Where my knowledge lives: an LLM wiki as the source of truth for agents",
+      "centralIdea": "Agentic engineering is efficient only with an LLM wiki structured around a source of truth, kept current by daily ingest and checked by lint.",
+      "concreteImage": "a short row of plain bound books standing on a shelf, with several thin project folders leaning against them, each folder's tab pointing toward one of the books",
+      "why": "books hold the global scopes, and many projects reference them instead of copying them",
+      "anchor": "Projects reference those books instead of copying them, so many projects can stand on one source of truth.",
+      "alt": "A short row of plain bound books on a shelf, with thin project folders leaning against them, each folder's tab pointing toward one of the books"
+    },
+    "friendship-before-unity": {
+      "mode": "philosopher",
+      "source": "content/items/philosopher/friendship-before-unity.md",
+      "title": "ידידות לפני אחדות: על הבחירות ועל היכולת לחיות יחד",
+      "centralIdea": "Friendship is one of the foundations of society, and society is the foundation of the state; when political disagreement enters personal life and people are reduced to a camp, the social fabric tears, so unity is a matter of security.",
+      "concreteImage": "a long Friday-night dinner table set for a family, with one chair pulled slightly away from the table and turned to face the other way",
+      "why": "the post's point that the rift enters families: one may say 'Thou' to a father, a spouse or a friend at the same table and still mean 'It'",
+      "anchor": "אפשר לשבת ליד אותו שולחן",
+      "alt": "שולחן ארוך ערוך לארוחת שישי משפחתית, וכיסא אחד מוזז מעט מן השולחן ומופנה לכיוון השני"
+    },
+    "designing-this-site": {
+      "mode": "developer",
+      "source": "content/items/developer/designing-this-site.md",
+      "title": "How I designed this site: plan, wireframes, several mockups, one contract",
+      "centralIdea": "A good site design is planned before it is drawn: structure-only wireframes first, then several mockups to choose from, then one written contract every build is checked against.",
+      "concreteImage": "three paper mockup sheets laid side by side on a table, one of them slightly pulled forward as the pick, with a plain wireframe sheet of empty outlined blocks lying underneath them",
+      "why": "several mockups get compared, and the comparison is where you find out what you want",
+      "anchor": "Three get compared, and the comparison is where you find out what you actually want.",
+      "alt": "Three paper mockup sheets side by side on a table, one pulled slightly forward, over a plain wireframe sheet of empty outlined blocks"
+    },
+    "vercel-and-ga4": {
+      "mode": "developer",
+      "source": "content/items/developer/vercel-and-ga4.md",
+      "title": "Vercel and GA4: publishing as commits, analytics after consent",
+      "centralIdea": "Publishing should be one commit that deploys itself, and measurement should answer my own questions, after consent, with events that fire only on real outcomes.",
+      "concreteImage": "a long unrolled paper scroll lying flat, with three small tick marks along its edge at a quarter, a half and three quarters of its length, and its far end folded over",
+      "why": "page views say what was opened; reading-depth marks say what was read",
+      "anchor": "Page views alone tell me what was opened, not what was read.",
+      "alt": "A long unrolled paper scroll with three small tick marks along its edge at a quarter, a half and three quarters, its far end folded over"
+    },
+    "video-studio": {
+      "mode": "developer",
+      "source": "content/items/developer/video-studio.md",
+      "title": "video-studio",
+      "centralIdea": "A Claude Code plugin that cuts a long Hebrew video into vertical shorts with correct right-to-left captions burned in, mostly for the Jewish philosophy site.",
+      "concreteImage": "a tall vertical phone-shaped frame cut out of a wide film strip, with a few abstract caption lines running along its lower edge",
+      "why": "the plugin crops a wide video to a 1080x1920 vertical clip and burns Hebrew captions into it",
+      "anchor": "renders each one as a 1080x1920 vertical clip with Hebrew captions burned in",
+      "alt": "A tall vertical frame cut out of a wide film strip, with short caption lines along its bottom edge"
+    },
+    "yotamfromm-dev": {
+      "mode": "developer",
+      "source": "content/items/developer/yotamfromm-dev.md",
+      "title": "yotamfromm.dev (this website)",
+      "centralIdea": "The personal site itself, built plan first: a content pipeline and tests that check quotes and numbers in code before anything is published.",
+      "concreteImage": "a small wooden drafting table with a ruled plan sheet pinned to it and a set square lying on a stack of three index cards",
+      "why": "the site is planned and gated by checks before it is built or published",
+      "anchor": "A content pipeline drafts new pages in my voice and checks their numbers or quotations in code",
+      "alt": "A drafting table with a ruled plan sheet pinned to it and a set square resting on a stack of cards"
+    },
+    "vayera-philo-three-visitors": {
+      "mode": "philosopher",
+      "source": "content/items/philosopher/vayera-philo-three-visitors.md",
+      "title": "פילון על שלושת האורחים באוהל אברהם",
+      "centralIdea": "Philo reads the three men at Abraham's tent as one Existent seen as three: the One in the middle and his two powers, creative and kingly, appearing to a mind not yet able to see him as one.",
+      "concreteImage": "the open entrance of a desert tent under an oak at noon, a single standing post in the blazing light casting two faint shadows on the sand to either side of it",
+      "why": "Philo's allegory of noon: in full light the single object presents a triple vision, one the reality and two the shadows cast from it",
+      "anchor": "אחד הוא המציאות, ושניים הם הצללים המוטלים ממנה",
+      "alt": "פתח אוהל במדבר תחת אלון בצהרי היום, ועמוד יחיד באור החזק מטיל שני צללים חיוורים על החול משני צדדיו"
+    },
+    "vibe-coding-real-price": {
+      "mode": "together",
+      "source": "content/items/together/vibe-coding-real-price.md",
+      "title": "המחיר האמיתי של וייב קודינג",
+      "centralIdea": "Vibe coding costs more than money: its real price is attention, and through it friends, family and time; each time we check the agent we become more the person who does.",
+      "concreteImage": "a table set for a meal with friends at dusk, plates and glasses around it, and one phone lying face up among the plates with its screen lit",
+      "why": "the article's point that attention is something given to another person, and what is given to the agent is not left for the person sitting across from us",
+      "anchor": "קשב הוא משהו שנותנים לאדם אחר, ומה שנותנים לסוכן לא נשאר למי שיושב מולנו",
+      "alt": "שולחן ערוך לארוחה עם חברים בשעת בין ערביים, צלחות וכוסות סביבו, וטלפון אחד מונח בין הצלחות ומסכו דולק"
+    },
+    "kant-songs-gadfly-chorus": {
+      "mode": "together",
+      "source": "content/items/together/kant-songs-gadfly-chorus.md",
+      "title": "קאנט בשירים: איך הפכתי את הספרים של קאנט לאלבומים",
+      "centralIdea": "Turning Kant's books into songs began with information management: the books in Trove first, every lyric grounded in a cited page, then preliminary research, a small pilot, the full run, and documentation that makes the next philosopher within reach.",
+      "concreteImage": "an old open book lying flat, with a single handwritten lyric sheet resting on its right-hand page, and one pencil line drawn from a line on the sheet down to a line on the book's page",
+      "why": "a song in which every verse rests on a page that can be opened and checked",
+      "anchor": "שיר שכל בית בו נשען על עמוד שאפשר לפתוח ולבדוק",
+      "alt": "ספר ישן פתוח ועליו דף מילים של שיר, וקו דק אחד מחבר שורה בדף לשורה בעמוד הספר"
+    },
+    "google-ai-pro-hub": {
+      "mode": "developer",
+      "source": "content/items/developer/google-ai-pro-hub.md",
+      "title": "Making my Google AI Pro allowances do real work",
+      "centralIdea": "Track every allowance of a Google AI Pro subscription, learn from Google itself how each is metered, let scheduled agents do the work, and keep every step they take visible so it can be critiqued as it goes and reviewed weekly.",
+      "concreteImage": "a small wooden board holding six different meters side by side (a round dial gauge, a sand timer, a tall glass level tube, a coin jar, a fuel-style gauge and a narrow battery cell), with one of them covered by a plain blank paper card",
+      "why": "I do not have free attention for six meters, each with its own reset rule, and a meter with no reading says unknown, never a guess",
+      "anchor": "free attention for six meters",
+      "alt": "A small wooden shelf holding a dial gauge, a sand timer, a glass level tube, a coin jar, a blank paper card standing in the place of one meter, and a battery cell"
+    },
+    "chayei-sarah-rivka-chesed": {
+      "mode": "philosopher",
+      "source": "content/items/philosopher/chayei-sarah-rivka-chesed.md",
+      "title": "רבקה בבאר: חסד קטן שבנה עם",
+      "centralIdea": "A small act of kindness on the way, done with no duty or obligation (Rebecca watering a stranger and all his camels at the well), is what the people was built from; chesed as seeing the other and reaching out a hand is the basis of a society.",
+      "concreteImage": "a clay water jar tipped over a long stone drinking trough beside a desert well, water pouring from it into the trough, and at the far end of the trough the lowered heads of several camels drinking",
+      "why": "Rebecca emptied her jar into the trough and ran again to the well until all the camels had drunk: a few jars of water for a stranger by the road",
+      "anchor": "כמה כדים של מים לזר בצד הדרך",
+      "alt": "כד חרס מוטה מעל שוקת אבן ארוכה ליד באר במדבר, מים נשפכים ממנו אל השוקת, ובקצה השוקת ראשי גמלים מורכנים לשתות"
+    },
+    "rosh-chodesh-flappy-bird": {
+      "mode": "philosopher",
+      "source": "content/items/philosopher/rosh-chodesh-flappy-bird.md",
+      "title": "בין ראש חודש לפלאפי בירד",
+      "centralIdea": "Daily routine does not by itself keep us connected to what matters; Rosh Chodesh is a monthly chance to renew that connection, but only if we stop and think instead of praying out of habit.",
+      "concreteImage": "a thin new crescent moon low in a dark evening sky, seen through an open window, and on the wide window sill below it a closed prayer book resting beside an empty low stool",
+      "why": "The sages see in the renewing moon an image of renewal, and the Rambam rules that one should sit a little before prayer to direct the heart",
+      "anchor": "בירח המתחדש",
+      "alt": "סהר דק של ירח חדש נמוך בשמי ערב כהים, נראה מבעד לחלון פתוח, ועל אדן החלון הרחב מונח סידור סגור ליד שרפרף נמוך ריק"
+    },
+    "code-review-book-for-agents": {
+      "mode": "developer",
+      "source": "content/items/developer/code-review-book-for-agents.md",
+      "title": "A code-review book for agents: how I built it, and why it needs upkeep",
+      "centralIdea": "Learn from past code reviews, but keep the knowledge active and measured: a rulebook mined from past reviews helps only while someone maintains it.",
+      "concreteImage": "an open bound rulebook on a desk, each ruled line followed by a column of small tally marks in the margin, some lines with many marks, one line faded and struck through",
+      "why": "every rule carries the count of pull requests it rests on, and a rule nobody updates fades",
+      "anchor": "Every rule in the book says what it rests on: how many PRs, how many authors, and what share of its threads were fixed.",
+      "alt": "An open rulebook with tally marks in the margin beside each line; one line is faded and struck through"
+    },
+    "toldot-why-we-hate-esau": {
+      "mode": "philosopher",
+      "source": "content/items/philosopher/toldot-why-we-hate-esau.md",
+      "title": "למה אנחנו שונאים את עשו?",
+      "centralIdea": "Why do we hate Esau? The parasha itself shows a wronged brother, a man of the field who cared for his father; the image of 'Esau the wicked' was built later, in layers, and the stories we grew up on deserve a second look.",
+      "concreteImage": "a clay cooking pot of thick red lentil stew on a low fire of stones at the entrance of a tent, and lying on the ground beside it a hunter's bow and a quiver, set down by someone who has just come in from the field",
+      "why": "Jacob cooked while his brother came in tired from the field and asked him for the birthright: the one scene the tradition built Esau's wickedness on",
+      "anchor": "שבישל בשעה שאחיו בא עייף מן השדה",
+      "alt": "סיר חרס עם נזיד עדשים אדום על אש קטנה של אבנים בפתח אוהל, ולידו על הקרקע קשת ואשפה של צייד"
+    },
+    "planning-in-claude-code": {
+      "mode": "developer",
+      "source": "content/items/developer/planning-in-claude-code.md",
+      "title": "Planning in Claude Code: the approaches, and the trial I am running",
+      "centralIdea": "Planning is an essential step, maybe the most important one, in any agentic work; a good plan is read, questioned and attacked before anyone builds from it.",
+      "concreteImage": "a large architectural plan sheet spread flat on a work table, a magnifying glass resting over one corner of it, and beside the magnifier a red pencil that has circled a gap in one of the drawn wall lines",
+      "why": "every planning approach reads, asks, writes, and sometimes attacks the plan before anyone builds it",
+      "anchor": "And sometimes it attacks that plan before anyone builds it.",
+      "alt": "An architectural plan sheet lies flat on a work table, a magnifying glass rests over one corner, and a red pencil has circled a gap in one drawn wall line"
+    },
+    "vayetze-gate-of-heaven": {
+      "mode": "philosopher",
+      "source": "content/items/philosopher/vayetze-gate-of-heaven.md",
+      "title": "שער השמים: יעקב מול הזיקורת",
+      "centralIdea": "When Jacob calls the place of his dream 'the gate of heaven', he answers Babylon, whose name was read as 'gate of the god' and whose ziggurat was meant to join earth and heaven: the true gate is here, a challenge and a turn like Abraham's, not a wholesale rejection.",
+      "concreteImage": "a stepped stairway of sun-dried bricks, like the ramp of a ziggurat, rising from bare rocky ground at night until its top fades into a dark sky with a few stars, and at its foot a single rough stone lying on the ground",
+      "why": "the sullam of Jacob's dream, compared by scholars to the stairway of a ziggurat, and the stone he slept on at Bethel",
+      "anchor": "מבנה מוצב על הארץ שראשו מגיע השמימה",
+      "alt": "מדרגות לבנים מדורגות, כמו כבש של זיקורת, עולות מקרקע סלעית בלילה ונעלמות בשמים כהים עם כמה כוכבים, ולמרגלותיהן אבן גסה אחת"
+    },
+    "software-factory-foundations": {
+      "mode": "developer",
+      "source": "content/items/developer/software-factory-foundations.md",
+      "title": "Before the software factory: the parts it is made of",
+      "centralIdea": "A software factory is the components every development workflow needs anyway, brought together into a more orderly line; until each part is sound there is no point in talking about a factory.",
+      "concreteImage": "a workbench seen from slightly above with ten separate machine parts laid out in a neat row, each one checked and tagged, beside an empty assembly frame waiting for them",
+      "why": "the post asks ten questions of the parts before anyone connects them into a line",
+      "anchor": "the buzzword dissolves into a list of components",
+      "alt": "A workbench seen from above with ten machine parts laid out in a row, each one tagged, beside an empty assembly frame waiting for them"
+    },
+    "factory-of-the-soul": {
+      "mode": "together",
+      "source": "content/items/together/factory-of-the-soul.md",
+      "title": "מפעל של נפש: אפלטון, אריסטו והחסידות על מערכת שעובדת",
+      "centralIdea": "A software factory is making every component work correctly and in sync, and a person who works on every part of the soul builds an infrastructure that serves everything they do.",
+      "concreteImage": "a lyre with three strings of different thickness lying on a wooden table, a tuning key resting beside it",
+      "why": "Plato's just person tunes the three parts of the soul like three notes in a musical scale",
+      "anchor": "כמו שלושה צלילים בסולם מוזיקלי",
+      "alt": "נבל בעל שלושה מיתרים בעובי שונה מונח על שולחן עץ, ולצידו מפתח כיוון"
+    },
+    "repo-docs-vs-llm-wiki": {
+      "mode": "developer",
+      "source": "content/items/developer/repo-docs-vs-llm-wiki.md",
+      "title": "What goes in the repo, and what goes in the LLM wiki",
+      "centralIdea": "Whatever is specific to a repository belongs in its docs folder; knowledge that spans repos or a whole company belongs to a higher layer, the LLM wiki.",
+      "concreteImage": "a wooden toolbox with a folded manual tucked inside its lid, standing on a low shelf, and above it a tall bookshelf of bound reference volumes",
+      "why": "repo knowledge travels with the code like a manual inside its toolbox; the wiki is the shared shelf above",
+      "anchor": "Knowledge across repos: the options",
+      "alt": "A wooden toolbox with a folded manual tucked into its lid on a low shelf, below a tall bookshelf of bound reference volumes"
+    },
+    "software-factory-core-components": {
+      "mode": "developer",
+      "source": "content/items/developer/software-factory-core-components.md",
+      "title": "The core of a software factory: the decisions every team makes",
+      "centralIdea": "The core of a software factory is the small set of components its line cannot run without; once each is defined properly, the infrastructure is ready.",
+      "concreteImage": "a short assembly line seen from slightly above: a narrow conveyor belt passing under a few simple stations in a row, each station a small machine with one tool, and an inspection lamp at the end",
+      "why": "the post walks the core line station by station, from intake to the learning loop",
+      "anchor": "A software factory is not one product you install",
+      "alt": "A short conveyor belt passing under a row of simple stations, each a small machine with one tool, and an inspection lamp at the end"
+    },
+    "software-factory-beyond-the-core": {
+      "mode": "developer",
+      "source": "content/items/developer/software-factory-beyond-the-core.md",
+      "title": "Beyond the core: what to add to a software factory, and what I would skip",
+      "centralIdea": "Once the core works, some components are worth adding and some that people use can be skipped or postponed.",
+      "concreteImage": "a workbench with a small working machine in the middle, a few optional attachments laid neatly beside it, and a pile of extra gadgets pushed aside into a crate at the edge of the bench",
+      "why": "the post sorts the parts around the core into those to add later and those to skip",
+      "anchor": "What I would skip or postpone",
+      "alt": "A small working machine in the middle of a workbench, optional attachments laid beside it, and extra gadgets pushed into a crate at the edge"
+    },
+    "vayishlach-jacob-wrestling-dream": {
+      "mode": "philosopher",
+      "source": "content/items/philosopher/vayishlach-jacob-wrestling-dream.md",
+      "title": "מי נאבק עם יעקב? על פרשנות, חלום ורווחים בסיפור",
+      "centralIdea": "A sparse story leaves gaps (who was the man, why the fight, what the limp means) and each age filled them with its own tools; the range of readings is what keeps the Torah alive.",
+      "concreteImage": "a shallow ford of a stream at first light, a plain walking staff leaning against a flat stone on the bank, and a thin band of pale light on the horizon above dark water",
+      "why": "the Jabbok crossing where Jacob was left alone until dawn, with the staff he carried and the first light at which the man asks to be let go",
+      "anchor": "ובסוף יעקב צולע ואומר",
+      "alt": "מעבר מים רדוד של נחל עם שחר ראשון, מקל הליכה פשוט נשען על אבן שטוחה על הגדה, ורצועת אור חיוורת באופק מעל מים כהים"
+    },
+    "unattended-ai-jobs": {
+      "mode": "developer",
+      "source": "content/items/developer/unattended-ai-jobs.md",
+      "title": "The job that ran while I slept: capping unattended AI work",
+      "centralIdea": "A nightly model job ran all weekend with nothing in its code that could say enough, and filled the weekly allowance; the fix is a lean call, a cap in code and a chosen account.",
+      "concreteImage": "a small mechanical counter with a lever stop, set on a workbench beside a stack of identical paper slips, the counter's stop arm lowered across the feed",
+      "why": "the cap now sits before the call, in code, and stops the feed of calls",
+      "anchor": "capped in code",
+      "alt": "A small mechanical counter on a workbench, its stop arm lowered across a feed of identical paper slips"
+    },
+    "vayeshev-philo-joseph-statesman": {
+      "mode": "philosopher",
+      "source": "content/items/philosopher/vayeshev-philo-joseph-statesman.md",
+      "title": "יוסף המדינאי: פרשת וישב בעיני פילון",
+      "centralIdea": "Philo reads the whole Joseph story through one prism, the supreme statesman, whose speech refuses to flatter the crowd: like a physician who operates even on his own master, he owes the sick city the truth, not what is pleasant to hear.",
+      "concreteImage": "an ancient bronze surgeon's scalpel and an iron cautery rod lying side by side on a folded linen cloth on a plain stone ledge, while a cook's wooden ladle lies pushed aside at the far edge",
+      "why": "the statesman's speech in Philo's On Joseph: the physician cuts and burns even his own master to heal him, and flattery belongs to the cooks",
+      "anchor": "החנופה שייכת אפוא למטבח",
+      "alt": "אזמל מנתחים עתיק מברונזה ומוט צריבה מברזל מונחים זה לצד זה על בד פשתן אדום מקופל על מדף אבן, ובקצה הרחוק מונחת בצד כף בישול מעץ"
+    },
+    "joseph-ideal-ruler-agent-factory": {
+      "mode": "together",
+      "source": "content/items/together/joseph-ideal-ruler-agent-factory.md",
+      "title": "המושל האידיאלי של פילון ומנהל הסוכנים",
+      "centralIdea": "Philo's ideal ruler is a manager whose care is for the whole; we now manage agents and the same parts hold",
+      "concreteImage": "unthreshed wheat sheaves stacked inside a small clay granary whose wooden door stands open",
+      "why": "Joseph stores a fifth of the crop in local granaries, still in the sheaf, and opens the storehouses first when the famine comes",
+      "anchor": "ולאסוף אותו כשהוא עדיין באלומות",
+      "alt": "אלומות חיטה שלא נדושו מוערמות באסם קטן מחימר עם גג קש, ודלת העץ שלו פתוחה"
+    },
+    "prayer-knowing-what-you-want": {
+      "mode": "together",
+      "source": "content/items/together/prayer-knowing-what-you-want.md",
+      "title": "יהדוטכנולוגיה #32 – תפילה, פרומפט, ולדעת מה אתה רוצה",
+      "centralIdea": "All work with AI rests on knowing what we want; prayer, read through Maimonides, is the moment to sharpen what one wants before acting, and with an agent the price of vague words is higher, because they enter the context and become actions.",
+      "concreteImage": "a simple wooden bench beside a plain stone wall in early light, with a folded prayer shawl resting on one end of the bench and nothing else, the empty seat waiting",
+      "why": "Maimonides rules that one must sit a little before prayer to direct the heart; the post makes that short sitting the moment of knowing what you ask",
+      "anchor": "לשבת מעט, ולדעת מה אני מבקש",
+      "alt": "ספסל עץ פשוט ליד קיר אבן באור בוקר מוקדם, ובקצהו טלית מקופלת"
+    },
+    "miketz-joseph-estrangement-eisenkot": {
+      "mode": "philosopher",
+      "source": "content/items/philosopher/miketz-joseph-estrangement-eisenkot.md",
+      "title": "ההתנכרות של יוסף וההבטחות שהופרו: פרשת מקץ",
+      "centralIdea": "Joseph estranges himself from his brothers as a test whose purpose appears only later; the new government broke its promises, and the author, heartbroken, chooses to hope that this too is a stage toward repair.",
+      "concreteImage": "an ancient silver drinking cup half-hidden at the top of an open burlap grain sack, grain spilling around it, on a rough wooden floor",
+      "why": "Philo: Joseph devised a third test, pretending the cup had been stolen and charging the theft to the youngest, to see what each brother truly felt",
+      "anchor": "הוא מעמיד פנים שהגביע נגנב",
+      "alt": "גביע כסף עתיק מציץ מפתחו של שק תבואה פתוח, וגרעינים נשפכים סביבו על רצפת עץ"
+    },
+    "responsibility-vs-guilt": {
+      "mode": "philosopher",
+      "source": "content/items/philosopher/responsibility-vs-guilt.md",
+      "title": "אחראי אינו אשם: על ההבדל בין אחריות לאשמה",
+      "centralIdea": "Responsibility and guilt are two different relations to a harm: the guilty one planned and did it willingly and knowingly, while the responsible one is the authority above both sides, who owes an inquiry and prevention rather than a conviction.",
+      "concreteImage": "a lone concrete border observation tower at dawn beside a long fence line in an empty field, with a pair of binoculars resting on the tower ledge and a field telephone receiver hanging off its hook on a coiled cord",
+      "why": "responsibility spread among many: the border observers who reported for months what they saw and did their part, while those above them did not listen",
+      "anchor": "התצפיתניות בגבול עזה דיווחו במשך חודשים",
+      "alt": "מגדל תצפית בודד מבטון בשחר ליד גדר ארוכה בשדה ריק, ועל אדן המגדל משקפת ושפופרת טלפון שדה תלויה מחוץ לעריסה על כבל מפותל"
+    },
+    "software-factory-standards": {
+      "mode": "developer",
+      "source": "content/items/developer/software-factory-standards.md",
+      "title": "The standards are the software factory",
+      "centralIdea": "A software factory is not the pipeline you build; it is the standard written for every station: what a good story, plan, bug and code review are.",
+      "concreteImage": "a short assembly line of plain wooden workstations seen from slightly above, with one small card of ruled lines pinned above each station",
+      "why": "the post opens with an artifact that covers every component of the factory and adds a written standard above each one, filled in by the team",
+      "anchor": "it now has a standards layer",
+      "alt": "A short assembly line of plain wooden workstations seen from slightly above, with a small card of ruled lines pinned above each station"
+    },
+    "factory-middle-path": {
+      "mode": "together",
+      "source": "content/items/together/factory-middle-path.md",
+      "title": "דרך האמצע בעבודה עם סוכנים: לא יותר מדי ולא פחות מדי",
+      "centralIdea": "In work with agents one should not specify, plan or hand over control too much or too little, and the main thing is to stay in control; Aristotle's and Maimonides' middle path, extended beyond character, with a kind of humility in walking it.",
+      "concreteImage": "an old brass balance scale with its two pans hanging level, standing on a plain wooden table",
+      "why": "Maimonides asks a person to weigh his actions and examine himself day by day, keeping to the middle way",
+      "anchor": "וישקול פעולותיו ויבחון תכונת נפשו יום יום",
+      "alt": "מאזני נחושת ישנים ששתי כפותיהם תלויות בגובה שווה, עומדים על שולחן עץ פשוט"
+    },
+    "vayechi-days-of-weeping": {
+      "mode": "philosopher",
+      "source": "content/items/philosopher/vayechi-days-of-weeping.md",
+      "title": "ויעברו ימי בכיתו: למה יוסף חיכה?",
+      "centralIdea": "Joseph, second only to Pharaoh, waits until the days of weeping have passed and even then does not enter the king's chamber himself: thought and speech are not detached from grief.",
+      "concreteImage": "a tall closed double door of an ancient Egyptian palace, plain and heavy, and in front of it on the stone step a coarse folded sackcloth garment, left alone in the evening light",
+      "why": "Joseph stands outside the king's chamber in mourning, since one does not come to the king's gate dressed in sackcloth",
+      "anchor": "ועמד מחוץ לחדרו כשליט וחיכה",
+      "alt": "דלת כפולה גבוהה וסגורה של ארמון מצרי עתיק, ועל מדרגת האבן שלפניה מוטל בגד שק גס"
+    },
+    "jacob-what-type-of-developer": {
+      "mode": "together",
+      "source": "content/items/together/jacob-what-type-of-developer.md",
+      "title": "יהדוטכנולוגיה #33 – איזה סוג מפתח היה יעקב?",
+      "centralIdea": "Jacob as a developer: persistent because his goal is clear, responsible for all his work, and careful to separate the parts so that one failure does not bring down everything.",
+      "concreteImage": "two small separate camps of plain goat-hair tents, each with its own few sheep and its own low stone wall, on two sides of a narrow stream at dusk, with a shepherd's staff stuck upright in the ground beside the nearer camp",
+      "why": "before meeting Esau, Jacob divides everything he has into two camps, so that a failure in one place does not bring down the whole",
+      "anchor": "לחלק את כל מה שיש לו לשני מחנות",
+      "alt": "שני מחנות קטנים ונפרדים של אוהלים וכבשים משני צדיו של נחל צר בשעת דמדומים, ומקל רועים נעוץ באדמה ליד המחנה הקרוב"
+    }
+  }
+}

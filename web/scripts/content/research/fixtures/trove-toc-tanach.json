@@ -1,0 +1,51 @@
+{
+ "items": [
+  {
+   "id": "cmv96ploo0cgq0jlvcss88mib",
+   "title": "תנ״ך (Tanach with Nikkud, Sefaria)",
+   "pageCount": 316,
+   "toc": [
+    {
+     "title": "שער · Title page - Title page of the Sefaria Tanakh PDF: edition and source note (Sefaria export, qere readings only), book order Torah, Prophets, Writings",
+     "page": 1,
+     "level": 1
+    },
+    {
+     "title": "במדבר · Numbers - Censuses and camp order, the wilderness journey, rebellions, Balaam, and preparation to enter the land (36 chapters).",
+     "page": 50,
+     "level": 1
+    },
+    {
+     "title": "במדבר פרק א · Numbers 1 - census of the tribes",
+     "page": 50,
+     "level": 2
+    },
+    {
+     "title": "במדבר פרק כב · Numbers 22 - Balak summons Balaam, the talking donkey",
+     "page": 60,
+     "level": 2
+    },
+    {
+     "title": "במדבר פרק כג · Numbers 23 - Balaam's first two oracles",
+     "page": 60,
+     "level": 2
+    },
+    {
+     "title": "במדבר פרק כד · Numbers 24 - Balaam's further oracles, star from Jacob",
+     "page": 61,
+     "level": 2
+    },
+    {
+     "title": "במדבר פרק כה · Numbers 25 - Baal-peor, Phinehas's zeal",
+     "page": 61,
+     "level": 2
+    },
+    {
+     "title": "במדבר פרק כו · Numbers 26 - second census, principles of land allotment",
+     "page": 61,
+     "level": 2
+    }
+   ]
+  }
+ ]
+}

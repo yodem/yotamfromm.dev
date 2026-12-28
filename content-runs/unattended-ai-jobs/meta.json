@@ -1,0 +1,21 @@
+{
+ "mode": "developer",
+ "type": "post",
+ "slug": "unattended-ai-jobs",
+ "title": "The job that ran while I slept: capping unattended AI work",
+ "category": "ai-workflow",
+ "tags": [
+  "claude-code",
+  "cost",
+  "tokens",
+  "automation",
+  "guardrails",
+  "failure"
+ ],
+ "publishedAt": "2026-11-29",
+ "run": "content-runs/unattended-ai-jobs",
+ "channels": [
+  "linkedin"
+ ],
+ "summary": "A nightly batch job made about 22,000 headless Claude calls in three days and filled my weekly limit. Why each call cost so much, the same mistake in five earlier cases from my notes, and the three fixes: lean calls, a cap in code, a chosen account."
+}

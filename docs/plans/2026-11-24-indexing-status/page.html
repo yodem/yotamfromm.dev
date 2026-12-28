@@ -1,0 +1,887 @@
+<title>Indexing Status</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<script type="application/json" id="page-data">{"title": "Indexing Status", "slug": "indexing-status", "stage": "Deciding", "version": 2, "versions": [{"n": 1, "date": "2026-11-24", "label": "First draft"}, {"n": 2, "date": "2026-11-24", "label": "answers: Q1, Q2, Q3, Q4, Q5"}], "headline": "Tell search engines about new posts, and tell you every day which pages Google has not indexed yet.", "plain": "Chrome on Android hides 'Listen to this page' on the blog posts, and Googlebot has not fetched a single post in a week. Google offers no script to press 'Request indexing', so the site does the two things it can: a daily job pings IndexNow (Bing and friends) for posts that changed, and asks Google's URL Inspection API which pages are not indexed, then emails you that list so you click Request indexing only where it is needed.", "need": ["One daily cron route on Vercel that does both jobs", "An IndexNow key served at the site root", "The existing GA4 service account added as a user on the Search Console property", "A short email to you when something is not indexed"], "assumes": ["Publishing is a git commit plus a Vercel deploy, so a ping at save time would run before the post is live (facts.md, flush.ts:8)", "The URL Inspection API is read-only and allows 2,000 checks a day per property; the site has under 200 public URLs (research.md)", "IndexNow reaches Bing, Yandex, Naver, Seznam and others, not Google (research.md, indexnow.org)", "No public API presses Request indexing for normal pages; the Indexing API is only for job postings and livestreams (research.md)", "That Listen to this page depends on indexing is inferred, not documented; the daily report will show whether indexed posts get the option back"], "flow": [{"title": "Every morning", "text": "Vercel calls the new cron route with the cron secret."}, {"title": "Ping changed posts", "text": "Posts whose last change is within the past two days go to IndexNow in one request."}, {"title": "Ask Google", "text": "Each public URL from the sitemap list goes to URL Inspection; the answer says indexed or not, and when Google last crawled it."}, {"title": "Tell you", "text": "If any page is not indexed, you get one email listing them with a link straight to Search Console's inspection for each."}], "questions": [{"id": "Q1", "q": "When should the site ping IndexNow?", "today": "Nothing pings any search engine; only the sitemap exists.", "why": "Publishing is a deploy, so a ping fired at save time reaches the engines before the post is live and gets a 404.", "pick": "Ping from the daily cron: every post whose last change is in the past two days.", "get": "One small job, no stored state, and a ping only after the post is live.", "skip": "Bing keeps finding posts only when it recrawls the sitemap, often days later.", "options": [{"l": "A", "t": "From the daily cron, posts changed in the past two days"}, {"l": "B", "t": "From a Vercel deploy webhook, right after each deploy"}, {"l": "C", "t": "No IndexNow; only the Google report"}], "recommended": "A", "touches": ["outward"], "status": "settled", "answer": {"choice": "A", "note": "", "at": "2026-11-24T12:44:25.058Z", "by": "Yotam"}, "gloss": "IndexNow is a free ping that tells Bing and others a URL changed. Google does not take part."}, {"id": "Q2", "q": "Where should the 'not indexed' report go?", "today": "You would have to open Search Console and look page by page.", "why": "The whole point is that you only act when something is wrong.", "pick": "An email to you only when at least one page is not indexed, silent otherwise.", "get": "No noise on good days; one list with direct links on bad days.", "skip": "The check runs but nobody sees its result.", "options": [{"l": "A", "t": "Email only when something is not indexed"}, {"l": "B", "t": "A daily email every time, even when all is fine"}, {"l": "C", "t": "An admin page only, no email"}, {"l": "D", "t": "Email when something is wrong, plus an admin page"}], "recommended": "A", "touches": ["outward"], "status": "settled", "answer": {"choice": "A", "note": "", "at": "2026-11-24T12:44:28.107Z", "by": "Yotam"}, "gloss": "The report is the list of pages Google says are not in its index."}, {"id": "Q3", "q": "Which Google account should the check use?", "today": "A GA4 reader service account exists (GA4_SA_KEY_B64 on Vercel); its scope is hard-coded to analytics.", "why": "Search Console only answers an account you added as a user on the property, so this is an access grant.", "pick": "Reuse the GA4 service account with a second, read-only scope (webmasters.readonly).", "get": "No new key to create or store; you add one email address in Search Console.", "skip": "A new service account means a new key, a new Vercel secret and a new rotation to remember.", "options": [{"l": "A", "t": "Reuse the GA4 service account, read-only Search Console scope"}, {"l": "B", "t": "Create a separate service account just for Search Console"}], "recommended": "A", "touches": ["access"], "status": "settled", "answer": {"choice": "A", "note": "", "at": "2026-11-24T12:44:31.857Z", "by": "Yotam"}, "gloss": "A service account is a robot Google login; its key lives only in Vercel's secrets."}, {"id": "Q4", "q": "Should the job also resubmit the sitemap to Google when a new post appears?", "today": "The sitemap was submitted once by hand on 2026-10-28.", "why": "Resubmitting needs write access to Search Console, not just read; Google already rereads a submitted sitemap on its own.", "pick": "No: keep the account read-only.", "get": "The robot can never change anything in Search Console.", "skip": "Nothing is lost; Google rereads the sitemap anyway, just on its own schedule.", "options": [{"l": "A", "t": "No, stay read-only"}, {"l": "B", "t": "Yes, resubmit the sitemap when a new post appears (needs Full user and the write scope)"}], "recommended": "A", "touches": ["access"], "status": "settled", "answer": {"choice": "B", "note": "Doesn't need to be that you submit it only once, and then it automatically picks it up. I just forgot to set up the search engine for Google Search Console, so please do it. ", "at": "2026-11-24T12:45:06.091Z", "by": "Yotam"}, "gloss": "Resubmitting the sitemap asks Google to reread the list of pages sooner."}, {"id": "Q5", "q": "May I merge the PR and let Vercel deploy it once review and checks pass?", "today": "Every merge to main deploys to yotamfromm.dev.", "why": "A merge is a production deploy, which is yours to allow.", "pick": "Open a draft PR and wait for your word before merging.", "get": "You see the PR and the review before anything goes live.", "skip": "Nothing ships until you merge it yourself.", "options": [{"l": "A", "t": "Draft PR, I merge after your go-ahead"}, {"l": "B", "t": "Merge and deploy on my own once everything passes"}], "recommended": "A", "touches": ["irreversible", "outward"], "status": "settled", "answer": {"choice": "B", "note": "", "at": "2026-11-24T12:45:09.058Z", "by": "Yotam"}, "gloss": "Merging to main publishes the change to the live site."}], "defaults": [{"id": "D1", "label": "Which URLs to inspect", "options": [{"l": "a", "t": "Every public page in the sitemap"}, {"l": "b", "t": "Blog posts and articles only"}], "default": "a", "touches": [], "answer": null, "gloss": "The site is small, so checking every page costs nothing and also catches section pages."}, {"id": "D2", "label": "When the job runs", "options": [{"l": "a", "t": "Daily at 06:00 UTC (08:00 Israel)"}, {"l": "b", "t": "Daily at 03:00 UTC"}], "default": "a", "touches": [], "answer": null, "gloss": "The email, if any, lands in the morning."}, {"id": "D3", "label": "How the IndexNow key is served", "options": [{"l": "a", "t": "A route that answers /\u003cINDEXNOW_KEY>.txt from the env value"}, {"l": "b", "t": "A committed file in web/public"}], "default": "a", "touches": [], "answer": null, "gloss": "The key is public by design; the proxy would otherwise turn any .txt path into a page twin (proxy.ts:12-23)."}, {"id": "D4", "label": "Fresh-page grace", "options": [{"l": "a", "t": "Report a page only after it has been live 2 days"}, {"l": "b", "t": "Report every unindexed page right away"}], "default": "a", "touches": [], "answer": null, "gloss": "Google usually needs a day or two for a new post; without grace every new post triggers an email."}], "challenge": {"does": "It replaces a manual, forgettable Search Console round with a daily job that pings what it can and lists what only you can click.", "alternatives": "The simplest version is a calendar reminder to open Search Console's Pages report weekly; no code, but it relies on memory and shows no per-post crawl dates.", "consequences": "If Listen to this page turns out not to depend on indexing, the report still keeps the posts findable in search, but the Chrome option stays missing and needs its own investigation."}, "history": [{"id": "H1", "at": "2026-11-24", "by": "owner", "text": "Build both IndexNow and the daily status check; run the sign-in on the Mac.", "quote": "do both and i can sign in, maybe you should run it on my mac", "superseded_by": null}, {"id": "H2", "at": "2026-11-24", "by": "owner", "text": "Requests should be automatic.", "quote": "please do the requests and it should be automatic", "superseded_by": null}, {"id": "H3", "at": "2026-11-24T12:44:25.058Z", "by": "Yotam", "text": "Q1: A From the daily cron, posts changed in the past two days", "quote": "", "superseded_by": null}, {"id": "H4", "at": "2026-11-24T12:44:28.107Z", "by": "Yotam", "text": "Q2: A Email only when something is not indexed", "quote": "", "superseded_by": null}, {"id": "H5", "at": "2026-11-24T12:44:31.857Z", "by": "Yotam", "text": "Q3: A Reuse the GA4 service account, read-only Search Console scope", "quote": "", "superseded_by": null}, {"id": "H6", "at": "2026-11-24T12:45:06.091Z", "by": "Yotam", "text": "Q4: B Yes, resubmit the sitemap when a new post appears (needs Full user and the write scope)", "quote": "Doesn't need to be that you submit it only once, and then it automatically picks it up. I just forgot to set up the search engine for Google Search Console, so please do it. ", "superseded_by": null}, {"id": "H7", "at": "2026-11-24T12:45:09.058Z", "by": "Yotam", "text": "Q5: B Merge and deploy on my own once everything passes", "quote": "", "superseded_by": null}], "steps": [{"n": 1, "title": "Commit the plan", "plain": "Record the approved plan in the branch."}, {"n": 2, "title": "Google token with a chosen scope", "plain": "Let the existing service-account code ask for a Search Console scope as well as the GA4 one."}, {"n": 3, "title": "IndexNow key route and client", "plain": "Serve the key file and send one bulk ping for a list of URLs."}, {"n": 4, "title": "URL Inspection client and report", "plain": "Inspect each URL, keep the not-indexed ones past the grace period, and build the email."}, {"n": 5, "title": "Daily cron route", "plain": "Wire both jobs into one cron route guarded by the cron secret, add the schedule, the env names and the docs."}, {"n": 6, "title": "Live check", "plain": "After deploy, run the route once and read the real answer from Google and IndexNow."}], "test": "Call the cron route with the secret: IndexNow answers 200 or 202, and the email lists exactly the pages Search Console shows as not indexed.", "ships": "One daily job on yotamfromm.dev; you get an email only when a page needs a Request indexing click.", "out": ["Pressing Request indexing automatically (Google offers no API for normal pages)", "Using the Indexing API for blog posts (against Google's terms)", "Changing the post layout for Listen to this page before the report shows whether indexing fixes it"], "opener": {"after": "new posts reach Bing within a day and you learn each morning which pages Google still has not indexed", "day": "add the service account email in Search Console once, set INDEXNOW_KEY on Vercel, then only act on the email", "cost": "about two hours of building and one small daily job, free within both APIs' limits"}, "spend": {"lead": "Opus", "engines": "Claude subagents", "tier": "low", "tier_plain": "a small feature, well inside the weekly limit", "dev_server": false}}</script>
+<style>
+/* Layout: one calm centered column; a top bar, a head with two boxes, a needs banner, five tabs, cards for decisions. */
+/* DESIGN.md tokens begin (artifacts/DESIGN.md; keep identical) */
+:root {
+  color-scheme: light;
+  --bg: #faf8ff;
+  --surface: #ffffff;
+  --surface-2: #f4f3fa;
+  --surface-3: #eeedf4;
+  --text: #1a1b21;
+  --muted: #444651;
+  --line: #c5c5d3;
+  --line-soft: #e2e1ea;
+  --accent: #1e3a8a;
+  --accent-ink: #ffffff;
+  --accent-soft: #e4e9fb;
+  --focus: #3b82f6;
+  --ok: #1b6b45;
+  --ok-soft: #e0f2e9;
+  --warn: #8a5300;
+  --warn-soft: #fbeedb;
+  --err: #ba1a1a;
+  --err-soft: #ffdad6;
+  --font-head: "Space Grotesk", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --radius: 0.25rem;
+  --radius-card: 0.5rem;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #14161c;
+    --surface: #1b1e26;
+    --surface-2: #21242d;
+    --surface-3: #292d38;
+    --text: #dcdee6;
+    --muted: #9a9eab;
+    --line: #363a47;
+    --line-soft: #292d38;
+    --accent: #8fa6f0;
+    --accent-ink: #0e1633;
+    --accent-soft: #1f2744;
+    --focus: #6e9bf5;
+    --ok: #6fcf9b;
+    --ok-soft: #173326;
+    --warn: #e8b061;
+    --warn-soft: #382a14;
+    --err: #f0928a;
+    --err-soft: #3d1c1a;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #14161c;
+  --surface: #1b1e26;
+  --surface-2: #21242d;
+  --surface-3: #292d38;
+  --text: #dcdee6;
+  --muted: #9a9eab;
+  --line: #363a47;
+  --line-soft: #292d38;
+  --accent: #8fa6f0;
+  --accent-ink: #0e1633;
+  --accent-soft: #1f2744;
+  --focus: #6e9bf5;
+  --ok: #6fcf9b;
+  --ok-soft: #173326;
+  --warn: #e8b061;
+  --warn-soft: #382a14;
+  --err: #f0928a;
+  --err-soft: #3d1c1a;
+}
+/* DESIGN.md tokens end */
+:root{
+  --fg:var(--text);
+  --border:var(--line);
+  --accent-fg:var(--accent-ink);
+  --warn-fg:var(--warn);
+  --warn-bg:var(--warn-soft);
+  --warn-border:var(--line);
+}
+*,*::before,*::after{box-sizing:border-box}
+body{
+  background:var(--bg);color:var(--fg);
+  font-family:var(--font-body);font-size:16px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:20px 56px;
+  overflow-wrap:anywhere;
+}
+.wrap{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:24px}
+h1,h2,h3,p,ul,ol,dl,dd,blockquote{margin:0}
+h1{font-size:clamp(1.55rem,4.5vw,2.1rem);line-height:1.2;text-wrap:balance;font-weight:700}
+h2{font-size:1.2rem;line-height:1.3;text-wrap:balance}
+h3{font-size:1rem;line-height:1.35}
+button,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.muted{color:var(--muted)}
+.sm{font-size:.875rem}
+.mono{font-family:var(--font-mono);font-size:.875em}
+
+.topbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;justify-content:space-between}
+.topbar .name{font-weight:600;min-width:0}
+.topbar .right{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.btn{
+  min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--accent);
+  background:var(--accent);color:var(--accent-fg);font-weight:600;cursor:pointer;
+}
+.btn:hover{filter:brightness(1.08)}
+.btn.quiet{background:transparent;color:var(--accent)}
+
+.notice{
+  background:var(--warn-bg);color:var(--warn-fg);border:1px solid var(--warn-border);
+  border-radius:12px;padding:12px 16px;
+}
+.fallback{display:flex;flex-direction:column;gap:8px}
+.fallback textarea{width:100%;min-height:120px;padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--surface);resize:vertical}
+
+.head{display:flex;flex-direction:column;gap:14px}
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.chip{
+  display:inline-block;padding:2px 12px;border-radius:999px;background:var(--accent-soft);color:var(--accent);
+  font-weight:600;font-size:.875rem;border:1px solid var(--border);
+}
+.plain{max-width:68ch;font-size:1.0625rem}
+.boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.box{border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:16px;min-width:0}
+.box h2{font-size:1rem;margin-bottom:8px}
+.box ul,.list{padding-left:1.25rem;display:flex;flex-direction:column;gap:6px}
+
+.tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--border);padding-bottom:0}
+.tab{
+  min-height:44px;padding:8px 16px;border:1px solid transparent;border-bottom:none;border-radius:10px 10px 0 0;
+  background:transparent;cursor:pointer;font-weight:600;color:var(--muted);display:inline-flex;align-items:center;gap:8px;
+}
+.tab[aria-selected="true"]{background:var(--surface);color:var(--fg);border-color:var(--border);box-shadow:0 1px 0 var(--surface)}
+.badge{
+  min-width:1.5rem;padding:0 6px;border-radius:999px;background:var(--accent);color:var(--accent-fg);
+  font-size:.8125rem;text-align:center;font-variant-numeric:tabular-nums;line-height:1.5rem;
+}
+.needs{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;justify-content:space-between;padding:12px 16px;border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:var(--radius-card);background:var(--surface)}
+.needs.open{border-left-color:var(--warn);background:var(--warn-soft)}
+.needs.blocked{border-left-color:var(--err);background:var(--err-soft)}
+.needs .msg{flex:1 1 240px;min-width:0;font-weight:600}
+.prow{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--radius-card);background:var(--surface)}
+.prow .ptitle{flex:1 1 220px;min-width:0}
+.prow .pnote{flex:1 1 100%;color:var(--muted);font-size:.875rem}
+.status{display:inline-block;padding:0 8px;border-radius:999px;font-size:.75rem;font-weight:600;background:var(--surface-2);color:var(--muted);border:1px solid var(--line)}
+.status.running{background:var(--accent-soft);color:var(--accent)}
+.status.passed{background:var(--ok-soft);color:var(--ok)}
+.status.failed,.status.blocked{background:var(--err-soft);color:var(--err)}
+.panel{display:flex;flex-direction:column;gap:24px;min-width:0}
+.section{display:flex;flex-direction:column;gap:12px;min-width:0}
+
+.flow,.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.flow li,.steps li{border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.num{
+  width:28px;height:28px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700;
+  display:inline-flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;font-size:.9rem;
+}
+.jump{
+  text-align:left;min-height:44px;padding:8px 14px;border:1px solid var(--border);border-radius:10px;background:var(--surface);cursor:pointer;
+  display:flex;gap:10px;align-items:baseline;width:100%;
+}
+.jump:hover{border-color:var(--accent)}
+.stack{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px}
+.settled-row{border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:10px 14px;display:flex;flex-direction:column;gap:2px}
+
+.card{border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.card-head{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
+.card-head h3{flex:1 1 240px;min-width:0;font-size:1.0625rem}
+.tag{
+  display:inline-block;padding:0 8px;border-radius:6px;background:var(--surface-2);color:var(--muted);
+  font-size:.75rem;letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--border);
+}
+.tag.pick{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+dl.facts{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px}
+dl.facts dt{color:var(--muted);font-size:.875rem;padding-top:2px}
+dl.facts dd{min-width:0}
+@media (max-width:560px){dl.facts{grid-template-columns:1fr;gap:0}dl.facts dd{margin-bottom:8px}}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{
+  min-height:44px;padding:8px 14px;border:1px solid var(--border);border-radius:10px;background:var(--surface);cursor:pointer;
+  display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;text-align:left;width:100%;
+}
+.opt:hover{border-color:var(--accent)}
+.opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.opt .letter{font-weight:700;color:var(--accent);min-width:1.25rem}
+.opt .txt{flex:1 1 160px;min-width:0}
+.note-label{font-size:.875rem;color:var(--muted)}
+textarea.note{width:100%;min-height:72px;padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--fg);resize:vertical}
+.answer-line{font-size:.9375rem;color:var(--accent);font-weight:600}
+.opener{border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:12px;background:var(--surface);padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.opener ul{padding-left:1.25rem;display:flex;flex-direction:column;gap:4px}
+.gloss{font-size:.9375rem;color:var(--muted);font-style:italic}
+.spend{display:flex;flex-wrap:wrap;gap:4px 16px;padding:10px 16px;border:1px solid var(--line);border-radius:var(--radius-card);background:var(--surface-2);font-size:.9375rem}
+.spend strong{font-weight:600}
+.see{flex:1 1 100%;font-size:.875rem;color:var(--muted)}
+.acceptbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.gated{border:1px solid var(--warn);border-left-width:4px;border-radius:12px;background:var(--warn-soft);padding:12px 16px;display:flex;flex-direction:column;gap:6px}
+.gated h3{font-size:1rem}
+.gated ul{padding-left:1.25rem;display:flex;flex-direction:column;gap:4px}
+.defaults{display:flex;flex-direction:column;gap:10px}
+.drow{border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.drow .dl{flex:1 1 200px;min-width:0}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills .opt{width:auto}
+
+.entry{border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:14px;display:flex;flex-direction:column;gap:6px}
+.entry.old .etext{text-decoration:line-through;color:var(--muted)}
+.entry blockquote{border-left:3px solid var(--border);padding-left:12px;color:var(--muted);font-style:italic}
+.meta{font-size:.875rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.vrow{display:flex;flex-wrap:wrap;gap:4px 12px;padding:10px 14px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+<div class="wrap">
+  <header class="topbar">
+    <div class="name" id="topname"></div>
+    <div class="right">
+      <span class="muted sm" id="save" role="status" aria-live="polite">answers save as you mark</span>
+      <button type="button" class="btn" id="copy">Copy answers</button>
+    </div>
+  </header>
+  <div class="notice" id="nodb" role="note" hidden>This view can't save answers. Use Copy answers and paste them in chat.</div>
+  <div class="fallback" id="fallback" hidden>
+    <label class="note-label" for="fallback-text">Select this text and copy it.</label>
+    <textarea id="fallback-text" readonly></textarea>
+  </div>
+  <section class="head" id="head"></section>
+  <div class="needs" id="needs-banner" role="status" aria-live="polite"></div>
+  <div class="spend" id="spend-strip" hidden></div>
+  <div>
+    <div class="tabs" role="tablist" aria-label="Plan sections" id="tabs"></div>
+  </div>
+  <main id="panels"></main>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var D;
+  try { D = JSON.parse(document.getElementById("page-data").textContent); }
+  catch (e) { document.body.textContent = "The page data could not be read."; return; }
+
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = text;
+    return n;
+  }
+  function add(parent) {
+    for (var i = 1; i < arguments.length; i++) if (arguments[i]) parent.appendChild(arguments[i]);
+    return parent;
+  }
+  function day(s) { return String(s || "").slice(0, 10); }
+  function lettersOf(choice) { return choice ? String(choice).split("+") : []; }
+  function optText(item, letter) {
+    return lettersOf(letter).map(function (l) {
+      var o = (item.options || []).filter(function (x) { return x.l === l; })[0];
+      return o ? l + ". " + o.t : l;
+    }).join(" + ");
+  }
+  function validChoice(it, choice) {
+    var parts = lettersOf(choice);
+    return parts.every(function (l) { return it.options.some(function (o) { return o.l === l; }); });
+  }
+
+  var questions = D.questions || [];
+  var defaults = D.defaults || [];
+  var items = {};
+  questions.concat(defaults).forEach(function (it) { items[it.id] = it; });
+
+  // state[id] = {choice, note, at, by}; seeded from the answers already in the data
+  var state = {};
+  questions.concat(defaults).forEach(function (it) {
+    if (it.answer) state[it.id] = { choice: it.answer.choice, note: it.answer.note, at: it.answer.at, by: it.answer.by };
+  });
+
+  function choiceOf(it) {
+    var s = state[it.id];
+    if (s && typeof s.choice === "string") return s.choice;
+    return it.default !== undefined ? it.default : "";
+  }
+  function noteOf(it) { var s = state[it.id]; return s && s.note ? s.note : ""; }
+  function isOpen(q) { return q.status === "open" && !choiceOf(q); }
+
+  // progress[stepId] = {status, note, at}; written by drive-build into the page database (collection "progress", doc "s<n>")
+  var progress = {};
+  var STATUS_WORDS = { pending: "pending", running: "running", passed: "passed", failed: "failed", blocked: "blocked" };
+
+  var db = null;
+  var pending = 0;
+  var saveTimers = {};
+
+  /* ---------- top bar and head ---------- */
+  var versions = (D.versions || []).slice();
+  var latest = versions[versions.length - 1] || { n: D.version, label: "", date: "" };
+  $("topname").textContent = D.title + " · v" + D.version;
+  document.title = D.title;
+
+  (function buildHead() {
+    var head = $("head");
+    head.appendChild(el("h1", "", D.headline));
+    var chips = el("div", "chips");
+    chips.appendChild(el("span", "chip", D.stage));
+    chips.appendChild(el("span", "muted sm", "v" + latest.n + " " + latest.label + (latest.date ? " · " + latest.date : "")));
+    head.appendChild(chips);
+    head.appendChild(el("p", "plain", D.plain));
+    if (D.opener) {
+      var op = el("div", "opener");
+      op.id = "opener";
+      op.appendChild(el("h2", "", "What changes"));
+      var opl = el("ul");
+      [["after", "After this you can"], ["day", "What changes in your day"], ["cost", "What it costs"]].forEach(function (pair) {
+        var li = el("li");
+        add(li, el("strong", "", pair[1] + ": "), document.createTextNode(D.opener[pair[0]]));
+        opl.appendChild(li);
+      });
+      op.appendChild(opl);
+      head.appendChild(op);
+    }
+    var boxes = el("div", "boxes");
+    var need = el("div", "box");
+    need.appendChild(el("h2", "", "What I need from you"));
+    if ((D.need || []).length) {
+      var ul = el("ul");
+      D.need.forEach(function (t) { ul.appendChild(el("li", "", t)); });
+      need.appendChild(ul);
+    } else {
+      need.appendChild(el("p", "", "Nothing. Reply go in chat."));
+    }
+    var assumes = el("div", "box");
+    assumes.appendChild(el("h2", "", "This plan assumes"));
+    var ul2 = el("ul");
+    (D.assumes || []).forEach(function (t) { ul2.appendChild(el("li", "", t)); });
+    assumes.appendChild(ul2);
+    add(boxes, need, assumes);
+    head.appendChild(boxes);
+  })();
+
+  /* ---------- spend strip ---------- */
+  (function buildSpend() {
+    var sp = D.spend, strip = $("spend-strip");
+    if (!sp) return;
+    [["Lead", sp.lead], ["Engines", sp.engines], ["Tokens", sp.tier + " (" + sp.tier_plain + ")"],
+     ["Dev server", sp.dev_server ? "used" : "not used"]].forEach(function (pair) {
+      var item = el("span");
+      add(item, el("strong", "", pair[0] + ": "), document.createTextNode(pair[1]));
+      strip.appendChild(item);
+    });
+    strip.hidden = false;
+  })();
+
+  /* ---------- tabs ---------- */
+  var TAB_NAMES = ["Plan now", "Decide", "Steps", "History", "Progress"];
+  var tabButtons = [], panels = [];
+  var badge = el("span", "badge", "0");
+  var tabsEl = $("tabs"), panelsEl = $("panels");
+  TAB_NAMES.forEach(function (name, i) {
+    var b = el("button", "tab");
+    b.type = "button";
+    b.id = "tab-" + i;
+    b.setAttribute("role", "tab");
+    b.setAttribute("aria-controls", "panel-" + i);
+    b.appendChild(document.createTextNode(name));
+    if (name === "Decide") b.appendChild(badge);
+    b.addEventListener("click", function () { showTab(i, true); });
+    b.addEventListener("keydown", function (e) {
+      var n = tabButtons.length, j = -1;
+      if (e.key === "ArrowRight") j = (i + 1) % n;
+      else if (e.key === "ArrowLeft") j = (i + n - 1) % n;
+      else if (e.key === "Home") j = 0;
+      else if (e.key === "End") j = n - 1;
+      if (j >= 0) { e.preventDefault(); showTab(j, true); tabButtons[j].focus(); }
+    });
+    tabsEl.appendChild(b);
+    tabButtons.push(b);
+    var p = el("section", "panel");
+    p.id = "panel-" + i;
+    p.setAttribute("role", "tabpanel");
+    p.setAttribute("aria-labelledby", "tab-" + i);
+    p.hidden = true;
+    panelsEl.appendChild(p);
+    panels.push(p);
+  });
+  function showTab(i, remember) {
+    tabButtons.forEach(function (b, k) {
+      b.setAttribute("aria-selected", k === i ? "true" : "false");
+      b.tabIndex = k === i ? 0 : -1;
+      panels[k].hidden = k !== i;
+    });
+    if (remember) { try { localStorage.setItem("drive-plan-page-tab", String(i)); } catch (e) {} }
+  }
+
+  /* ---------- tab 1: Plan now ---------- */
+  var needsList = el("ul", "stack"), settledList = el("ul", "stack");
+  (function buildNow() {
+    var p = panels[0];
+    if ((D.flow || []).length) {
+      var s = el("div", "section");
+      s.appendChild(el("h2", "", "How it works"));
+      var ol = el("ol", "flow");
+      D.flow.forEach(function (b, i) {
+        var li = el("li");
+        add(li, el("span", "num", String(i + 1)), el("strong", "", b.title), el("span", "muted", b.text));
+        ol.appendChild(li);
+      });
+      s.appendChild(ol);
+      p.appendChild(s);
+    }
+    var n = el("div", "section");
+    n.appendChild(el("h2", "", "Needs you"));
+    n.appendChild(needsList);
+    p.appendChild(n);
+    var st = el("div", "section");
+    st.appendChild(el("h2", "", "Settled"));
+    st.appendChild(settledList);
+    p.appendChild(st);
+    var o = el("div", "section");
+    o.appendChild(el("h2", "", "Out this round"));
+    if ((D.out || []).length) {
+      var ul = el("ul", "list");
+      D.out.forEach(function (t) { ul.appendChild(el("li", "", t)); });
+      o.appendChild(ul);
+    } else {
+      o.appendChild(el("p", "muted", "Nothing is held back."));
+    }
+    p.appendChild(o);
+  })();
+
+  function renderNow() {
+    needsList.textContent = "";
+    settledList.textContent = "";
+    var open = questions.filter(isOpen);
+    if (!open.length) {
+      var none = el("li", "muted", "Nothing needs you right now.");
+      needsList.appendChild(none);
+    }
+    open.forEach(function (q) {
+      var li = el("li");
+      var b = el("button", "jump");
+      b.type = "button";
+      add(b, el("span", "mono", q.id), el("span", "", q.q));
+      b.addEventListener("click", function () { jumpTo(q.id); });
+      li.appendChild(b);
+      needsList.appendChild(li);
+    });
+    var any = false;
+    questions.forEach(function (q) {
+      if (isOpen(q)) return;
+      any = true;
+      var s = state[q.id] || {};
+      var who = q.status === "settled" ? (s.by || "owner") : "you, marked on this page";
+      var li = el("li", "settled-row");
+      add(li, el("span", "", q.id + " " + q.q),
+        el("span", "answer-line", optText(q, choiceOf(q))),
+        el("span", "meta", who + (s.at ? " · " + day(s.at) : "")));
+      settledList.appendChild(li);
+    });
+    defaults.forEach(function (d) {
+      var s = state[d.id];
+      if (!s && choiceOf(d) === d.default) return;
+      if (s && !d.answer && s.choice === d.default && !s.note) return;
+      any = true;
+      var li = el("li", "settled-row");
+      add(li, el("span", "", d.id + " " + d.label),
+        el("span", "answer-line", optText(d, choiceOf(d))),
+        el("span", "meta", ((s && s.by) || "you, marked on this page") + (s && s.at ? " · " + day(s.at) : "")));
+      settledList.appendChild(li);
+    });
+    if (!any) settledList.appendChild(el("li", "muted", "Nothing is settled yet."));
+    badge.textContent = String(open.length);
+    badge.setAttribute("aria-label", open.length + " open");
+    renderBanner(open);
+  }
+
+  /* ---------- needs banner ---------- */
+  function renderBanner(open) {
+    var b = $("needs-banner");
+    b.textContent = "";
+    var stuck = (D.steps || []).map(function (st) { return "s" + st.n; }).filter(function (k) { return progress[k]; }).filter(function (k) { return progress[k].status === "blocked" || progress[k].status === "failed"; });
+    var msg, kind = "", target = -1, label = "";
+    if (open.length) {
+      kind = "open";
+      msg = open.length + (open.length === 1 ? " decision is waiting for you." : " decisions are waiting for you.");
+      target = 1; label = "Go to Decide";
+    } else if (stuck.length) {
+      kind = "blocked";
+      msg = "The build needs you: " + stuck.length + (stuck.length === 1 ? " step is" : " steps are") + " blocked or failed.";
+      target = 4; label = "See Progress";
+    } else {
+      msg = "Nothing needs you right now. Reply go in chat when you are ready.";
+    }
+    b.className = "needs" + (kind ? " " + kind : "");
+    b.appendChild(el("span", "msg", msg));
+    if (target >= 0) {
+      var go = el("button", "btn", label);
+      go.type = "button";
+      go.addEventListener("click", function () { showTab(target, true); });
+      b.appendChild(go);
+    }
+  }
+
+  /* ---------- tab 2: Decide ---------- */
+  var cardRefs = {};   // id -> {card, buttons:{letter:btn}, note, line}
+  var defaultRefs = {};
+  var LABELS = [["today", "Today"], ["why", "Why it matters"], ["pick", "My pick"], ["get", "What we get"], ["skip", "If we skip it"]];
+
+  function optButton(it, o, cls, isRec, isDef) {
+    var b = el("button", "opt");
+    b.type = "button";
+    b.setAttribute("aria-pressed", "false");
+    b.appendChild(el("span", "letter", o.l));
+    b.appendChild(el("span", "txt", o.t));
+    if (isRec) b.appendChild(el("span", "tag pick", "my pick"));
+    if (isDef) b.appendChild(el("span", "tag", "default"));
+    return b;
+  }
+
+  (function buildDecide() {
+    var p = panels[1];
+    var acc = el("div", "section");
+    var bar = el("div", "acceptbar");
+    var accBtn = el("button", "btn", "Accept all recommendations");
+    accBtn.type = "button";
+    accBtn.id = "accept-all";
+    accBtn.addEventListener("click", acceptAll);
+    add(bar, accBtn, el("span", "muted sm", "Takes my pick for every open card and default with nothing risky. The rest stay yours."));
+    acc.appendChild(bar);
+    var gatedItems = questions.concat(defaults).filter(function (it) { return (it.touches || []).length && it.status !== "settled"; });
+    var gbox = el("div", "gated");
+    gbox.id = "gated-box";
+    gbox.appendChild(el("h3", "", "Needs your own yes"));
+    if (gatedItems.length) {
+      var gl = el("ul");
+      gatedItems.forEach(function (it) {
+        gl.appendChild(el("li", "", it.id + " " + (it.q || it.label) + " (touches " + it.touches.join(", ") + ")"));
+      });
+      gbox.appendChild(gl);
+    } else {
+      gbox.appendChild(el("p", "muted", "Nothing here touches access, data, spend or an irreversible or outward action."));
+    }
+    acc.appendChild(gbox);
+    p.appendChild(acc);
+    var qs = el("div", "section");
+    qs.appendChild(el("h2", "", "Questions"));
+    if (!questions.length) qs.appendChild(el("p", "muted", "There are no questions for this plan."));
+    questions.forEach(function (q) {
+      var card = el("article", "card");
+      card.id = "card-" + q.id;
+      card.tabIndex = -1;
+      var head = el("div", "card-head");
+      head.appendChild(el("span", "mono muted", q.id));
+      head.appendChild(el("h3", "", q.q));
+      (q.touches || []).forEach(function (t) { head.appendChild(el("span", "tag", "touches " + t)); });
+      card.appendChild(head);
+      if (q.gloss) card.appendChild(el("p", "gloss", q.gloss));
+      var dl = el("dl", "facts");
+      LABELS.forEach(function (pair) {
+        dl.appendChild(el("dt", "", pair[1]));
+        dl.appendChild(el("dd", "", q[pair[0]]));
+      });
+      card.appendChild(dl);
+      var line = el("p", "answer-line");
+      card.appendChild(line);
+      var opts = el("div", "opts");
+      opts.setAttribute("role", "group");
+      opts.setAttribute("aria-label", "Options for " + q.id);
+      var buttons = {};
+      q.options.forEach(function (o) {
+        var b = optButton(q, o, "", o.l === q.recommended, false);
+        b.addEventListener("click", function () {
+          // a card may pick several letters (a hybrid, A+C): a click adds or drops this letter
+          var picked = lettersOf(choiceOf(q));
+          var at = picked.indexOf(o.l);
+          if (at >= 0) picked.splice(at, 1); else picked.push(o.l);
+          var order = q.options.map(function (x) { return x.l; });
+          picked.sort(function (a, b) { return order.indexOf(a) - order.indexOf(b); });
+          setAnswer(q.id, { choice: picked.join("+") });
+        });
+        opts.appendChild(b);
+        buttons[o.l] = b;
+      });
+      card.appendChild(opts);
+      var nid = "note-" + q.id;
+      var lab = el("label", "note-label", "Note (optional). Pick more than one letter for a hybrid; start a condition with if:");
+      lab.setAttribute("for", nid);
+      var ta = el("textarea", "note");
+      ta.id = nid;
+      ta.addEventListener("input", function () { setAnswer(q.id, { note: ta.value }, true); });
+      add(card, lab, ta);
+      qs.appendChild(card);
+      cardRefs[q.id] = { card: card, buttons: buttons, note: ta, line: line };
+    });
+    p.appendChild(qs);
+
+    var ds = el("div", "section");
+    ds.appendChild(el("h2", "", "My defaults"));
+    ds.appendChild(el("p", "muted", "Each default is my pick, not a neutral state. Flip the ones you disagree with."));
+    var wrap = el("div", "defaults");
+    defaults.forEach(function (d) {
+      var row = el("div", "drow");
+      var lab = el("div", "dl");
+      add(lab, el("span", "mono muted", d.id + " "), el("strong", "", d.label));
+      if (d.gloss) lab.appendChild(el("div", "gloss", d.gloss));
+      row.appendChild(lab);
+      var pills = el("div", "pills");
+      pills.setAttribute("role", "group");
+      pills.setAttribute("aria-label", d.label);
+      var buttons = {};
+      d.options.forEach(function (o) {
+        var b = optButton(d, o, "", false, o.l === d.default);
+        b.addEventListener("click", function () { setAnswer(d.id, { choice: o.l }); });
+        pills.appendChild(b);
+        buttons[o.l] = b;
+      });
+      row.appendChild(pills);
+      wrap.appendChild(row);
+      defaultRefs[d.id] = { buttons: buttons };
+    });
+    ds.appendChild(wrap);
+    p.appendChild(ds);
+  })();
+
+  function renderDecide() {
+    questions.forEach(function (q) {
+      var r = cardRefs[q.id], c = choiceOf(q), s = state[q.id] || {};
+      var picked = lettersOf(c);
+      Object.keys(r.buttons).forEach(function (l) { r.buttons[l].setAttribute("aria-pressed", picked.indexOf(l) >= 0 ? "true" : "false"); });
+      if (document.activeElement !== r.note && r.note.value !== noteOf(q)) r.note.value = noteOf(q);
+      if (c) {
+        var who = q.status === "settled" ? (s.by || "owner") : "you";
+        r.line.textContent = (q.status === "settled" ? "Settled: " : "Marked: ") + optText(q, c) + " · " + who + (s.at ? " · " + day(s.at) : "");
+      } else {
+        r.line.textContent = "";
+      }
+    });
+    defaults.forEach(function (d) {
+      var r = defaultRefs[d.id], c = choiceOf(d);
+      Object.keys(r.buttons).forEach(function (l) { r.buttons[l].setAttribute("aria-pressed", l === c ? "true" : "false"); });
+    });
+  }
+
+  var ACCEPT_NOTE = "accepted via Accept all";
+  function acceptAll() {
+    questions.forEach(function (q) {
+      if (!(q.touches || []).length && isOpen(q)) setAnswer(q.id, { choice: q.recommended, note: ACCEPT_NOTE });
+    });
+    defaults.forEach(function (d) {
+      if (!(d.touches || []).length && !state[d.id]) setAnswer(d.id, { choice: d.default, note: ACCEPT_NOTE });
+    });
+  }
+
+  function jumpTo(id) {
+    showTab(1, true);
+    var r = cardRefs[id];
+    if (!r) return;
+    r.card.scrollIntoView({ block: "start" });
+    r.card.focus({ preventScroll: true });
+  }
+
+  /* ---------- tab 3: Steps ---------- */
+  (function buildSteps() {
+    var p = panels[2];
+    var s = el("div", "section");
+    s.appendChild(el("h2", "", "Steps"));
+    var ol = el("ol", "steps");
+    (D.steps || []).forEach(function (st) {
+      var li = el("li");
+      add(li, el("span", "num", String(st.n)), el("strong", "", st.title), el("span", "muted", st.plain));
+      if (st.see) li.appendChild(el("span", "see", "See it at: " + st.see));
+      ol.appendChild(li);
+    });
+    s.appendChild(ol);
+    p.appendChild(s);
+    var t = el("div", "section");
+    add(t, el("h2", "", "How we test it"), el("p", "", D.test));
+    p.appendChild(t);
+    var w = el("div", "section");
+    add(w, el("h2", "", "Where it ships"), el("p", "", D.ships));
+    p.appendChild(w);
+  })();
+
+  /* ---------- tab 4: History ---------- */
+  (function buildHistory() {
+    var p = panels[3];
+    var h = el("div", "section");
+    h.appendChild(el("h2", "", "History"));
+    var list = (D.history || []).map(function (e, i) { return { e: e, i: i }; });
+    list.sort(function (a, b) { return a.e.at < b.e.at ? 1 : a.e.at > b.e.at ? -1 : b.i - a.i; });
+    if (!list.length) h.appendChild(el("p", "muted", "No history yet."));
+    list.forEach(function (x) {
+      var e = x.e;
+      var box = el("article", "entry" + (e.superseded_by ? " old" : ""));
+      var meta = el("div", "meta", e.at + " · " + e.by + " · " + e.id);
+      var txt = el("p", "etext", e.text);
+      add(box, meta, txt);
+      if (e.quote) box.appendChild(el("blockquote", "", e.quote));
+      if (e.superseded_by) box.appendChild(el("p", "meta", "superseded by " + e.superseded_by));
+      h.appendChild(box);
+    });
+    p.appendChild(h);
+    var v = el("div", "section");
+    v.appendChild(el("h2", "", "Versions"));
+    versions.slice().reverse().forEach(function (ver) {
+      var row = el("div", "vrow");
+      add(row, el("strong", "", "v" + ver.n), el("span", "meta", ver.date), el("span", "", ver.label));
+      v.appendChild(row);
+    });
+    p.appendChild(v);
+  })();
+
+  /* ---------- tab 5: Progress ---------- */
+  var progressList = el("div", "stack");
+  (function buildProgress() {
+    var p = panels[4];
+    var s = el("div", "section");
+    s.appendChild(el("h2", "", "Progress"));
+    s.appendChild(el("p", "muted sm", "Each step shows the state drive-build last wrote for it. Nothing here is typed by hand."));
+    s.appendChild(progressList);
+    p.appendChild(s);
+  })();
+
+  function renderProgress() {
+    progressList.textContent = "";
+    var steps = D.steps || [];
+    steps.forEach(function (st) {
+      var pr = progress["s" + st.n] || {};
+      var status = STATUS_WORDS[pr.status] || "pending";
+      var row = el("div", "prow");
+      add(row, el("span", "num", String(st.n)), el("strong", "ptitle", st.title), el("span", "status " + status, status));
+      if (pr.at) row.appendChild(el("span", "meta", day(pr.at)));
+      if (pr.note) row.appendChild(el("span", "pnote", pr.note));
+      progressList.appendChild(row);
+    });
+    if (!steps.length) progressList.appendChild(el("p", "muted", "There are no steps yet."));
+  }
+
+  function applyProgress(snap) {
+    snap.docs.forEach(function (d) {
+      if (d.exists === false) { delete progress[d.id]; return; }
+      var v = d.data();
+      if (!v || typeof v.status !== "string") return;
+      progress[d.id] = { status: v.status, note: typeof v.note === "string" ? v.note.slice(0, 400) : "", at: typeof v.at === "string" ? v.at : "" };
+    });
+    renderProgress();
+    renderNow();
+  }
+
+  /* ---------- answers ---------- */
+  function setSave(t) { $("save").textContent = t; }
+
+  function setAnswer(id, patch, debounce) {
+    var it = items[id];
+    var s = state[id] || { choice: choiceOf(it), note: "", at: "", by: "" };
+    if (patch.choice !== undefined) s.choice = patch.choice;
+    if (patch.note !== undefined) s.note = patch.note;
+    s.by = "you";
+    state[id] = s;
+    renderNow();
+    renderDecide();
+    if (debounce) {
+      clearTimeout(saveTimers[id]);
+      saveTimers[id] = setTimeout(function () { persist(id); }, 600);
+    } else {
+      persist(id);
+    }
+  }
+
+  function persist(id) {
+    var s = state[id];
+    s.at = new Date().toISOString();
+    if (!db) { setSave("not saved here"); return; }
+    pending++;
+    setSave("saving…");
+    var doc = { choice: s.choice || "", note: s.note || "", at: s.at };
+    var done = function (ok) {
+      pending--;
+      if (!ok) setSave("not saved, try again");
+      else if (pending === 0) setSave("saved");
+    };
+    try {
+      db.collection("answers").doc(id).set(doc).then(function () { done(true); }, function () { done(false); });
+    } catch (e) { done(false); }
+  }
+
+  function applySnapshot(snap) {
+    if (pending > 0) return;
+    snap.docs.forEach(function (d) {
+      if (d.exists === false) return;
+      var it = items[d.id], v = d.data();
+      if (!it || !v) return;
+      var s = state[d.id] || { choice: choiceOf(it), note: "", at: "", by: "" };
+      if (typeof v.choice === "string" && (v.choice === "" || (validChoice(it, v.choice) && (it.status !== undefined || lettersOf(v.choice).length < 2)))) {
+        if (!(v.choice === "" && it.default !== undefined)) s.choice = v.choice;
+      }
+      if (typeof v.note === "string") s.note = v.note;
+      if (typeof v.at === "string") s.at = v.at;
+      s.by = s.by || "you";
+      state[d.id] = s;
+    });
+    renderNow();
+    renderDecide();
+  }
+
+  function withTimeout(promise, ms) {
+    return new Promise(function (resolve, reject) {
+      var t = setTimeout(function () { reject(new Error("timeout")); }, ms);
+      promise.then(function (v) { clearTimeout(t); resolve(v); }, function (e) { clearTimeout(t); reject(e); });
+    });
+  }
+
+  async function connect() {
+    try {
+      db = await withTimeout(Promise.resolve(window.claude && window.claude.use ? window.claude.use("db") : null), 10000);
+    } catch (e) { db = null; }
+    if (!db) {
+      $("nodb").hidden = false;
+      setSave("not saved here");
+      return;
+    }
+    try {
+      db.collection("answers").onSnapshot(applySnapshot, function () { setSave("offline"); });
+    } catch (e) { /* the page still works without live answers */ }
+    try {
+      db.collection("progress").onSnapshot(applyProgress, function () { /* Progress stays at pending */ });
+    } catch (e) { /* the page still works without live progress */ }
+  }
+
+  /* ---------- copy answers ---------- */
+  function answersText() {
+    var lines = [D.title + " v" + D.version + ", my answers"];
+    function one(id, choice, note) {
+      note = (note || "").trim().replace(/\s*[\r\n]+\s*/g, " / ");
+      lines.push(id + ": " + (choice || "no choice") + (note ? " | " + note : ""));
+    }
+    questions.forEach(function (q) {
+      var c = choiceOf(q), n = noteOf(q).trim();
+      if (c || n) one(q.id, c, n);
+    });
+    defaults.forEach(function (d) {
+      if (choiceOf(d) !== d.default || noteOf(d).trim()) one(d.id, choiceOf(d), noteOf(d));
+    });
+    return lines.join("\n");
+  }
+  $("copy").addEventListener("click", function () {
+    var text = answersText();
+    var fb = $("fallback"), ft = $("fallback-text");
+    function fallback() {
+      ft.value = text;
+      fb.hidden = false;
+      ft.focus();
+      ft.select();
+      setSave("select the text and copy it");
+    }
+    try {
+      navigator.clipboard.writeText(text).then(function () {
+        fb.hidden = true;
+        setSave("answers copied");
+      }, fallback);
+    } catch (e) { fallback(); }
+  });
+
+  /* ---------- start ---------- */
+  var start = 0;
+  try {
+    var saved = parseInt(localStorage.getItem("drive-plan-page-tab"), 10);
+    if (saved >= 0 && saved < TAB_NAMES.length) start = saved;
+  } catch (e) {}
+  renderProgress();
+  renderNow();
+  renderDecide();
+  showTab(start, false);
+  connect();
+})();
+</script>

@@ -1,0 +1,94 @@
+{
+  "slug": "harness",
+  "order": 2,
+  "kind": "practices",
+  "title": "My harness: Claude Code, herdr and the dev server",
+  "summary": "I lead with Claude Code and hand steps to Claude subagents (since 1 December 2026 no other engine builds), in herdr panes, mostly on an always-on dev server, because my laptop is too small for heavy jobs and stops when the lid closes. Most pieces came from a failure, and one from someone else's review data; the worst failure, a pane reporting done while an agent waited on a permission prompt, still shapes how I accept work.",
+  "practices": [
+    {
+      "id": "task-gate",
+      "title": "A task gate that runs the checks when a task is marked done",
+      "why": "The write guard this page used to describe was retired on 3 November 2026. What enforces a done claim today is a TaskCompleted hook: when a task is marked completed it runs that task's checks, and it refuses the completion when one fails. A refusal counts as a failed check, and a check that times out is reported as invalid, never as a pass.",
+      "examples": [
+        "The checks come from the plan I approved and committed. A check that is not in the committed plan is refused, so the lead cannot swap in an easier one while building.",
+        "It has a known gap: a lead that writes a task with no plan line, or commits a weaker check into the plan, passes the gate. The list of plan commits after approval, the scope check and the review are what catch that.",
+        "The three rules the old guard enforced (no task-tracker IDs in work code, separation of the personal and work collections, protected settings files) are now checked by me, and my instructions file says so."
+      ]
+    },
+    {
+      "id": "inject-context",
+      "title": "Context injected at session start, and a handoff after the second compaction",
+      "why": "At the start of a session a hook injects a pointer to my seven personal Trove books. It reads and writes nothing itself, and it stays silent in work directories. Context that a hook injects does not survive compaction, so a second hook counts the compactions: the first is allowed, and on the second the session is told to write a handoff file and stop.",
+      "examples": [
+        "The pointer names the books and tells the agent to read a book's first page, its chapter index, before anything else.",
+        "The handoff file has six parts: the goal, what is done and seen working, what is written but not seen working, the decisions, the next step, and what needs me. Then I clear the session and start a fresh one from the file."
+      ]
+    },
+    {
+      "id": "close-reminder",
+      "title": "A reminder to run /close, and a notice when a session ends without it",
+      "why": "The old autosave hook committed my personal wiki on every stop; it is gone, and I retired that wiki on 10 October 2026. Saving the end of a session is now the job of /close, and two hooks watch for it being skipped. A Stop hook blocks once, only when the session did real work, has no ledger row and my last message reads as a wrap-up. A SessionEnd hook sends one notice when a session ends with real work and no ledger row.",
+      "examples": [
+        "Both hooks fail open: an error inside a hook never blocks me.",
+        "The reason: in the week of 6 November the four most expensive /drive sessions never ran /close, because /drive's own Close stage stood in for it."
+      ]
+    },
+    {
+      "id": "env-caps",
+      "title": "Caps in the environment settings against a split that gets out of hand",
+      "why": "The number of parallel sub-agents and the depth of splitting are limited in the settings, regardless of how any instruction is worded. The cap is a safety net, and the live values do not appear on the page because facts like that go stale on a hand-written page.",
+      "examples": [
+        "A PreToolUse hook refuses a Workflow script unless it declares a limit of at most 60 agents and launches every agent through one counted wrapper.",
+        "Caps, gates and routing belong in code, not in prose, is one of my working rules."
+      ]
+    },
+    {
+      "id": "stop-nudge",
+      "title": "A reminder that blocks stopping once",
+      "why": "An audit on 25 August 2026 found that 12 of 15 manuscripts were frozen on their creation date, even though the update instructions were loaded all the time. A loaded instruction is not an executed instruction, so a hook blocks the stop once when the research library was read and nothing was written back.",
+      "examples": [
+        "After the block I choose: write an entry, or state explicitly that nothing durable came out of the session."
+      ]
+    },
+    {
+      "id": "weekly-review",
+      "title": "A weekly review that runs by itself, and a check that it really ran",
+      "why": "Every Friday at 9 a scheduled job runs a weekly mirror without me: it gathers the week's facts from both of my accounts, an Opus pass analyzes them, and Codex verifies the findings (the one step still on Codex; the build executors moved to Claude on 1 December 2026) and one revision round answers what Codex dropped, a gate checks the result, and a Sonnet pass publishes it. It proposes changes to how I work and edits no instruction file itself. Applying the changes I accept is a separate step that I run. The very first weekly review I built did not run at all: a command-line option swallowed the prompt, and the last command in the script always returned success, so the scheduler recorded success.",
+      "examples": [
+        "The fix for that first one: the prompt now goes through standard input.",
+        "The mirror's rule against a silent failure: every failure writes a failed status with the step and the reason and sends a notice, and the pointer to the latest report moves only on success.",
+        "What it tracks each week, each against a bar: corrections per session, how many sessions were closed, compactions per session, tokens per commit, long sessions without a commit, denials and hook blocks, the share of tokens spent in subagents, and unused skills."
+      ]
+    }
+  ],
+  "source": {
+    "book": "cmv2pma4n0kqi0jl9opqfqys7",
+    "bookTitle": "Personal · Way of Work & AI Practice",
+    "pages": [
+      {
+        "page": 13,
+        "title": "How I Work: Harness"
+      },
+      {
+        "page": 19,
+        "title": "How I Work: Working Modes"
+      },
+      {
+        "page": 36,
+        "title": "Journal (2026-11-13 to 2026-11-16)"
+      },
+      {
+        "page": 38,
+        "title": "Journal (2026-11, continued)"
+      },
+      {
+        "page": 31,
+        "title": "Journal: dated way of work entries, newest first"
+      },
+      {
+        "page": 33,
+        "title": "Journal (2026-11-24 to 2026-11-30)"
+      }
+    ]
+  }
+}

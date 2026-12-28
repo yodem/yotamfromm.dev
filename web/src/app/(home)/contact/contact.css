@@ -1,0 +1,20 @@
+/* The contact page (r8 A2): the guide beside the head, then the topic and side choices as radio pills. Tokens only. */
+.contact-head { display: grid; gap: var(--sp-5); align-items: center; }
+.contact-guide { inline-size: 40%; max-inline-size: calc(var(--sp-9) * 2); justify-self: start; }
+.contact-choice { border: var(--sp-0); padding: var(--sp-0); margin: var(--sp-0); display: grid; gap: var(--sp-2); min-inline-size: 0; }
+.contact-choice legend { padding: var(--sp-0); font-weight: var(--w-bold); margin-block-end: var(--sp-2); }
+.contact-choice-hint { margin: var(--sp-0); font-size: var(--step--1); }
+.contact-options { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.contact-option { position: relative; display: inline-flex; }
+.contact-option input { position: absolute; inline-size: var(--hair); block-size: var(--hair); opacity: 0; margin: var(--sp-0); }
+.contact-option span {
+  display: inline-block; padding: var(--sp-2) var(--sp-4); border-radius: var(--r-pill);
+  border: var(--hair) solid var(--line); background-color: var(--surface); color: var(--text); cursor: pointer;
+}
+.contact-option input:checked + span { background-color: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.contact-option input:focus-visible + span { outline: var(--rule) solid var(--accent); outline-offset: var(--ring-offset); }
+@media (min-width: 48rem) {
+  .contact-head { grid-template-columns: auto 1fr; }
+  /* r8 review: the together figure sits beside the title, not detached across the page. */
+  .contact-guide { inline-size: calc(var(--sp-9) * 1.5); justify-self: start; order: -1; }
+}

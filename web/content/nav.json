@@ -1,0 +1,54 @@
+{
+  "staticRoutes": [
+    "/",
+    "/developer/",
+    "/developer/blog/",
+    "/developer/projects/",
+    "/developer/cv/",
+    "/developer/how-i-work/",
+    "/together/",
+    "/together/posts/",
+    "/together/series/",
+    "/philosopher/",
+    "/philosopher/blog/",
+    "/philosopher/articles/",
+    "/philosopher/series/",
+    "/about/",
+    "/privacy/",
+    "/contact/"
+  ],
+  "sectionOwners": [
+    { "prefix": "/developer/series/", "owner": "/developer/blog/" },
+    { "prefix": "/developer/how-i-work/", "owner": "/developer/" }
+  ],
+  "menus": {
+    "home": [
+      { "href": "/developer/", "labelKey": "developer" },
+      { "href": "/together/", "labelKey": "together" },
+      { "href": "/philosopher/", "labelKey": "philosopher" }
+    ],
+    "developer": [
+      { "href": "/", "labelKey": "home" },
+      { "href": "/developer/", "labelKey": "overview" },
+      { "href": "/developer/projects/", "labelKey": "projects" },
+      { "href": "/developer/blog/", "labelKey": "blog" },
+      { "href": "/developer/cv/", "labelKey": "cv" }
+    ],
+    "together": [
+      { "href": "/", "labelKey": "home" },
+      { "href": "/together/", "labelKey": "overview" },
+      { "href": "/together/posts/", "labelKey": "posts" },
+      { "href": "/together/series/", "labelKey": "series" }
+    ],
+    "philosopher": [
+      { "href": "/", "labelKey": "home" },
+      { "href": "/philosopher/", "label": "סקירה" },
+      { "href": "/philosopher/blog/", "label": "בלוג" },
+      { "href": "/philosopher/articles/", "label": "מאמרים" }
+    ],
+    "shared": [
+      { "href": "/about/", "labelKey": "about" },
+      { "href": "/contact/", "labelKey": "contact" }
+    ]
+  }
+}

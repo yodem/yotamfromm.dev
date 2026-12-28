@@ -1,0 +1,42 @@
+/* Slots that other phases fill (components/slots/*). Phase 3 and Phase 2 deliver unstyled, accessible markup;
+   these rules give it the scene's look. */
+
+.slot { display: grid; gap: var(--sp-3); max-inline-size: var(--measure); }
+.slot h2 { font-size: var(--step-2); }
+
+/* Comments: end of reading, after the body, a thread rule above it. */
+.slot-comments { padding: var(--sp-5); background-color: var(--surface); border-radius: var(--r-card); box-shadow: var(--shadow-soft); }
+
+/* Subscribe: the one newsletter. An endpaper panel, the softest block on the site (r4 H4-10): large rounded corners
+   and a rose glow instead of the hard rose edge; form one column, at most --measure. */
+.slot-subscribe {
+  padding: var(--sp-6) var(--sp-5); background-color: var(--surface); color: var(--text);
+  border-radius: var(--r-block); box-shadow: var(--glow-mark);
+}
+@media (min-width: 48rem) { .slot-subscribe { padding: var(--sp-7) var(--sp-6); } }
+.slot-subscribe form { display: grid; gap: var(--sp-4); }
+.slot-subscribe .subscribe-field { display: grid; gap: var(--sp-2); }
+.slot-subscribe .subscribe-label { margin-block-end: var(--sp-0); }
+.slot-subscribe .subscribe-hint { margin: var(--sp-0); }
+.slot-subscribe .btn, .slot-subscribe button[type="submit"] { justify-self: start; }
+/* The no-JavaScript post returns with #subscribe-<outcome>; only the matching note shows. */
+.slot-subscribe .subscribe-outcome { display: none; }
+.slot-subscribe .subscribe-outcome:target {
+  display: block; margin: var(--sp-0); padding: var(--sp-3) var(--sp-4); background-color: var(--soft);
+  color: var(--text); border-radius: var(--r-2);
+}
+/* Phase 3's client form (SubscribeForm) adds these at integration. */
+.slot-subscribe .subscribe-error { margin: var(--sp-0); color: var(--text); font-weight: var(--w-bold); }
+.slot-subscribe .subscribe-status:empty { display: none; }
+
+/* Image: the ratio is reserved; without an image, the folio placeholder in the scene's colours. */
+.image-slot {
+  position: relative; margin: var(--sp-0); aspect-ratio: var(--image-ratio); inline-size: 100%; max-inline-size: var(--measure-wide);
+  overflow: hidden; background-color: var(--surface); border-radius: var(--r-image);
+}
+.image-slot img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+.image-slot[data-empty="true"] { border: var(--hair) solid var(--line); }
+.image-slot-art { inline-size: 100%; block-size: 100%; }
+.image-slot-lines { fill: none; stroke: var(--line); stroke-width: 3; stroke-linecap: round; }
+.image-slot-mark { fill: none; stroke: var(--mark); stroke-width: 3; stroke-linecap: round; }
+

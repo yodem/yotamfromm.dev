@@ -1,0 +1,97 @@
+/* R2 cards (components/ui/Card.tsx, ItemGrid.tsx). One card, three looks (data-look): philosopher = rounded paper
+   with a book-cloth spine (r4 H4-10: rounded too); developer = an editor pane with a file tab; together = both. DESIGN.md tokens only.
+   Nothing moves on hover (no image moving on hover); the shadow lifts and the title underlines, with no transition.
+   r4 H4-10: a soft shadow instead of a hard 1px frame (the frame stays transparent for forced-colours mode). */
+
+/* r6 G9: the grid grows its columns with the width (intrinsic, no breakpoints): one column at 375, two on a tablet,
+   four at 1440, five at 1920, seven at 2560; every card at least 18.5rem (half the reading measure less a gap). A grid of three or
+   more fills the row (auto-fit), so a home section's newest three span the page; one or two cards keep a card's size
+   (auto-fill) instead of becoming a page-wide cover. */
+.card-grid {
+  list-style: none; margin: var(--sp-0); padding: var(--sp-0);
+  display: grid; gap: var(--sp-5);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--measure) / 2 - var(--sp-5))), 1fr));
+}
+.card-grid:not(:has(> li:nth-child(3))) { grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--measure) / 2 - var(--sp-5))), 1fr)); }
+.card-grid > li { min-inline-size: 0; display: flex; flex-direction: column; }
+
+.card {
+  position: relative; flex: 1; display: flex; flex-direction: column; min-inline-size: 0;
+  background-color: var(--raised); color: var(--text);
+  border: var(--hair) solid transparent; border-radius: var(--r-card); overflow: hidden;
+  box-shadow: var(--shadow-soft);
+}
+/* the cover sits inset in the card with its own rounded corners, so no edge of the card is square */
+.card-cover { padding: var(--sp-2) var(--sp-2) var(--sp-0); }
+.card-cover .image-slot { max-inline-size: none; border-radius: var(--r-image); }
+.card-cover .image-slot[data-empty="true"] { border: var(--sp-0); }
+.card-body { flex: 1; display: flex; flex-direction: column; gap: var(--sp-2); padding: var(--sp-4); min-inline-size: 0; border-radius: var(--r-card); }
+.card-meta, .card-foot {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-3);
+  margin: var(--sp-0); color: var(--muted); font-family: var(--font-body); font-size: var(--step--1);
+}
+.card-type { font-weight: var(--w-bold); color: var(--accent-2); }
+.card-foot { margin-block-start: auto; padding-block-start: var(--sp-2); }
+.card-foot:empty { display: none; }
+.card-title {
+  margin: var(--sp-0); font-family: var(--head-font); font-weight: var(--head-weight); font-size: var(--step-1);
+  line-height: var(--lh-head); letter-spacing: var(--track-none); overflow-wrap: anywhere;
+}
+.card-title a { color: inherit; text-decoration: none; }
+/* The title is the card's one link, stretched over the whole card. */
+.card-title a::after { content: ""; position: absolute; inset: 0; }
+.card-summary {
+  margin: var(--sp-0); color: var(--text); font-family: var(--body-font); font-size: var(--step-0); line-height: var(--lh-body);
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; overflow-wrap: anywhere;
+}
+.card-mark { margin: var(--sp-0); }
+
+.card:hover { box-shadow: var(--shadow-lift); }
+.card:hover .card-title a { text-decoration: underline; text-decoration-thickness: var(--rule); text-underline-offset: var(--underline-offset); }
+/* Keyboard focus lands on the title link; the whole card shows it. */
+.card:has(.card-title a:focus-visible) { outline: var(--ring) solid var(--accent); outline-offset: var(--ring-offset); }
+
+/* The file tab (developer, together): the slug as a file name, an ltr island that wraps rather than scrolls. */
+.card-tab {
+  /* r4 H4-10: inset in the card like the cover, a rounded tab of its own (no square edge flush with the card) */
+  display: flex; align-items: center; gap: var(--sp-2); margin: var(--sp-2) var(--sp-2) var(--sp-0);
+  padding: var(--sp-2) var(--sp-4); border-radius: var(--r-2);
+  background-color: var(--surface); color: var(--muted); font-family: var(--font-mono); font-size: var(--step--1);
+  overflow-wrap: anywhere; min-inline-size: 0;
+}
+.card-tab::before { content: ""; flex: none; inline-size: var(--dot); block-size: var(--dot); border-radius: var(--r-pill); background-color: var(--mark); }
+.card-tab span { min-inline-size: 0; }
+
+/* philosopher: rounded paper (r4 H4-10), a rose book-cloth spine along the top edge, the serif title. */
+.card[data-look="philosopher"] {
+  border-radius: var(--r-card); background-color: var(--raised);
+  border-block-start: var(--sp-1) solid var(--band);
+}
+.card[data-look="philosopher"] .card-type { color: var(--accent-2); }
+.card[data-look="philosopher"] .card-summary { font-size: var(--step-0); }
+
+/* developer: an editor pane. The tab sits on the editor's bar; the active tab has an accent rule at its top. */
+.card[data-look="developer"] { border-radius: var(--r-card); background-color: var(--surface); }
+.card[data-look="developer"] .card-tab { background-color: var(--bg); box-shadow: inset 0 0 0 var(--hair) var(--accent); }
+.card[data-look="developer"] .card-title { font-family: var(--font-body); font-weight: var(--w-bold); }
+
+/* together (r6 G22): the philosopher's prose card (cover, type and date, title, summary), no file tab and no mono
+   chrome. The developer side shows only in the colour: a rose-to-teal gradient spine along the top edge (rose at the philosopher's start side, the right) (a rule, never
+   a ground under text). The tab Card.tsx still renders for this look is hidden here (it is aria-hidden already). */
+.card[data-look="together"] { position: relative; border-radius: var(--r-card); background-color: var(--raised); }
+.card[data-look="together"] .card-tab { display: none; }
+.card[data-look="together"]::before {
+  content: ""; position: absolute; z-index: 1; inset-block-start: 0; inset-inline: 0; block-size: var(--sp-1);
+  background-image: linear-gradient(to left, var(--mark), var(--accent-2)); pointer-events: none;
+}
+.card[data-look="together"] .card-cover { padding-block-start: var(--sp-3); }
+.card[data-look="together"] .card-type { color: var(--accent-2); }
+.card[data-look="together"] .card-title { font-family: var(--font-display); }
+
+/* A home section: its title and the "לכל ה…" link to the full index on one line. */
+.cards-section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--sp-2) var(--sp-4); margin-block-end: var(--sp-4); }
+.cards-section-head > :first-child { margin: var(--sp-0); }
+.cards-more { font-family: var(--font-body); font-size: var(--step-0); font-weight: var(--w-medium); }
+/* The philosopher and together homes are grids with their own gaps; the developer home stacks sections. */
+.dev > .cards-section { margin-block: var(--sp-7); }
+.cards-section { min-inline-size: 0; }

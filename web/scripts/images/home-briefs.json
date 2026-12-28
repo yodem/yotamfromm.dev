@@ -1,0 +1,21 @@
+{
+  "$comment": "The two r2 home desk images (r2 spec H1). Since r3 they only dress the door rectangle's philosopher and developer parts (Doors.tsx); the r3 hero is two 4:5 photos of Yotam with a humorous treatment (scripts/images/hero-from-photos.mjs, R4), with a placeholder frame until they exist. Not items: site assets, published at web/public/media/hero/<side>.webp. Generated with the Phase 4 pipeline (buildImagePrompt + content/image-style.md, IMAGE_PROVIDER=codex), staged first in proposed/home-<side>/ with cover.prompt.txt (the prompt stays private). centralIdea is drawn from content/pages/about.he.md only. The subject sits in the central third so it reads at small sizes (the r2 hero showed the whole 16:9 frame). Generated 2026-10-23 by calling src/lib/images/generate.ts generateCover() with these briefs (stagingDir scripts/images/proposed, provider codex), then copying proposed/home-<side>/cover.webp to the public path; regenerate.mjs was not used because it rewrites content/images.proposed.json, where these non-items do not belong.",
+  "items": {
+    "home-developer": {
+      "mode": "developer",
+      "public": "public/media/hero/developer.webp",
+      "title": "The developer's desk",
+      "centralIdea": "At the first desk he builds agentic AI tools: plugins for Claude Code, multi-agent workflows, and the guardrails that keep them honest, many of them in the service of research on Jewish texts.",
+      "concreteImage": "a workbench seen from slightly above: one dark terminal panel as a solid slab, a short stack of index cards beside it with plain tick marks, and a single indigo cable running from the panel through a small brass gate valve to a teal checkmark tag; the subject sits in the central third of the frame, with quiet paper all around",
+      "alt": "שולחן עבודה מלמעלה: לוח מסוף כהה, ערימת כרטיסיות עם סימני וי, וכבל כחול-סגול שעובר דרך שסתום קטן אל תווית וי בטורקיז"
+    },
+    "home-philosopher": {
+      "mode": "philosopher",
+      "public": "public/media/hero/philosopher.webp",
+      "title": "The philosopher's desk",
+      "centralIdea": "At the second desk he studies Jewish thought and philosophy, reading modern Jewish philosophy beside medieval Kabbalah and rationalist commentary.",
+      "concreteImage": "an open old book bound in rose-red book cloth lying on a reading stand, its page laid out as a central text block surrounded by commentary blocks drawn as abstract lines, a gold binding thread sewn along the spine and a ribbon marker in binding red falling out of it, warm lamp light from one side; the subject sits in the central third of the frame, with quiet paper all around",
+      "alt": "ספר פתוח בכריכת בד ורודה-אדומה על מעמד קריאה, דף עם גוש טקסט מרכזי ופרשנות סביבו, חוט זהב תפור לאורך השדרה וסרט סימנייה אדום"
+    }
+  }
+}

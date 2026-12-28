@@ -1,0 +1,29 @@
+dist/
+.DS_Store
+.mcp.json
+private/
+out/
+node_modules/
+.astro/
+test-results/
+playwright-report/
+eval/
+
+# R6 G23: soft-deleted CMS entries (content/trash/<mode>/<slug>.md); recoverable on disk, never published or committed
+web/content/trash/
+.vercel
+.env*
+.claude/worktrees/
+
+# Python caches from scripts/ and its tests
+__pycache__/
+
+# Research captures hold other people's text: keep them on disk, never in this public repo
+content-runs/*/evidence.json
+content-runs/*/quote-results.json
+content-runs/*/sources.json
+content-runs/*/repos.json
+content-runs/*/snapshots/
+content-runs/*/research-notes.md
+content-runs/*/factory-data.json
+content-runs/*/doc.url.txt

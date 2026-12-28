@@ -1,0 +1,18 @@
+Desktop home page of a personal website of Yotam Fromm, a software engineer who also studies Jewish philosophy. Concept "Hold both".
+FIRST VIEWPORT (the thesis): a composition like a page of Talmud (daf): in the CENTRE column, large, the verse with full vowel points: "טוֹב אֲשֶׁר תֶּאֱחֹז בָּזֶה וְגַם מִזֶּה אַל תַּנַּח אֶת יָדֶךָ כִּי יְרֵא אֱלֹהִים יֵצֵא אֶת כֻּלָּם." and under it the source "קהלת ז, יח". In the RIGHT margin column (read first in RTL): a small dark terminal panel showing a recorded agent run that checks this verse's citation, monospace lines, left-to-right:
+$ verify-citation "Ecclesiastes 7:18"
+→ fetching sefaria.org/Ecclesiastes.7.18
+→ comparing word by word: 15/15 match
+→ vowel points: match
+✓ verified
+ending in one clear teal verified check mark. In the LEFT margin column: a short commentary note in Rashi script style: "שתי ידיים: אחת על הקוד ואחת על הספר" with a (דוגמה) tag. Thin gold binding-thread rules separate the columns.
+SECOND: "יותם פרום", one line "מהנדס תוכנה בכיר בספריא · לומד מחשבת ישראל באוניברסיטת בר-אילן", tagline "בונה כלים זהירים לקריאת טקסטים עתיקים", the dashed portrait placeholder.
+THIRD: TWO large DOORS on the two sides with a narrower THIRD door standing ON THE SPINE between them, joined to both by gold binding-thread stitches. The middle door "בזה וגם מזה" is warm paper with a small dark terminal island inside it, rose and teal together, newest piece "יהדוטכנולוגיה, חלק 1: למה דווקא עכשיו" (דוגמה), one link "לבזה וגם מזה". The side doors are each dressed in its own world. Right door "פילוסוף": rose-red book-cloth panel with a page-corner fold, a margin line, the newest piece "שניים טובים מן האחד: שאלות שאני עובד עליהן" (דוגמה), one button "לשולחן הפילוסוף". Left door "מפתח": dark terminal panel showing "$ cd ~/developer" and a teal verified node, newest piece "Claude כותב, Codex סוקר" (דוגמה), one button "לשולחן המפתח". Show the left door in its hover state: the panel lifted slightly and a new terminal line typed.
+FOURTH: ONE newsletter for everything: heading "המכתב השבועי של יותם", line "כל מה שחדש באתר, פעם בשבוע", email field, button "הרשמה". No list checkboxes.
+FOOTER: the full verse small, links.
+LANGUAGE AND DIRECTION: The whole page is Hebrew, right-to-left (dir=rtl, lang=he). Layout mirrors for RTL: the first scan point is the TOP RIGHT. Latin text appears only inside code/terminal lines (left-to-right islands).
+HEADER (persistent, one row, full width): at the top RIGHT the name "יותם פרום" as the home link (wordmark, no logo icon). Then section links: "מפתח", "בזה וגם מזה", "פילוסוף", "אודות", "צור קשר". The current section "בית" is marked with BOTH bolder weight AND an underline. A visible search input with placeholder "חיפוש באתר" about 28 characters wide. A three-segment mode switch with all words visible: "מפתח" | "בזה וגם מזה" | "פילוסוף" (current: none). A small sun/moon theme toggle button.
+BANNED: no small uppercase eyebrow/kicker labels above headings; no nested cards; no grid-paper background; no identical card grids; no 01/02/03 numbering; no gradient text; no glows; no photos of people (the portrait is a dashed placeholder box labelled "מקום לתמונה"); no stock photos.
+SAMPLE LABEL: items marked (דוגמה) show a small dashed tag "דוגמה".
+FONTS (Google Fonts): the verse and headings in Frank Ruhl Libre, margin commentary in Noto Rashi Hebrew, terminal lines in JetBrains Mono, UI text in Miriam Libre.
+COLOURS: both worlds meet: warm paper #FAF6EE with rose-red #C0545D and binding red #7A1F2B for the philosopher side, dark terminal #10161D with verified teal #1E8A73 and amber #C98318 for the developer side, sepia ink #2A211B.

@@ -1,0 +1,26 @@
+{
+  "mode": "philosopher",
+  "type": "post",
+  "slug": "vayishlach-jacob-wrestling-dream",
+  "title": "מי נאבק עם יעקב? על פרשנות, חלום ורווחים בסיפור",
+  "category": "bible-and-interpretation",
+  "tags": [
+    "פרשת וישלח",
+    "הרמב״ם",
+    "פילון",
+    "אלגוריה",
+    "נבואה",
+    "תולדות הפרשנות",
+    "מורה נבוכים"
+  ],
+  "publishedAt": "2026-11-27",
+  "run": "content-runs/vayishlach-jacob-wrestling-dream",
+  "channels": [
+    "facebook"
+  ],
+  "series": {
+    "slug": "parashat-hashavua",
+    "order": 5
+  },
+  "summary": "מי נאבק עם יעקב ביבוק? הרמב״ם קורא את המאבק כחלום של נבואה, הרמב״ן חולק, פילון קורא אלגוריה, והמחקר המודרני קורא מחדש. ריבוי הקריאות הוא מה שמקיים את התורה."
+}

@@ -1,0 +1,13 @@
+Design a COMPLETE FULL-PAGE WEBSITE SCREEN (UI layout with header, sections and footer), not an illustration or image. Do not generate standalone artwork.
+Desktop home page of the middle mode "בזה וגם מזה" of Yotam Fromm's site: where technology meets philosophy and Judaism (Jewish technology, studying with AI tools, philosophy for technologists). Structure like a developer blog, small: a blog plus series.
+OPENING: the title "בזה וגם מזה" large in serif, with the line "איפה שהקוד והטקסט נפגשים" and a thin gold seam line running down the page between a rose margin and a teal margin.
+FEATURED SERIES: "יהדוטכנולוגיה" (series) with "חלק n מתוך m" progress shown as stitched marks, the newest part "יהדוטכנולוגיה, חלק 1: למה דווקא עכשיו" (דוגמה) with a reserved image box (16:9, light hatched placeholder labelled "תמונה").
+POSTS: a time-ordered list (developer-blog style with dates and small tags, both serif titles and mono tags): "ללמוד גמרא עם סוכן: מה הוא עושה טוב ומה לא" (דוגמה), "סטודנט עם כלי בינה מלאכותית: כללים שעבדו לי" (דוגמה), "פילוסופיה למתכנתים: מה קאנט יכול ללמד על בדיקות" (דוגמה). Each post can show a short code or terminal island beside a quoted verse.
+SERIES: a short list of series as entry points.
+SUBSCRIBE: "המכתב השבועי של יותם: כל מה שחדש באתר", email, "הרשמה".
+LANGUAGE AND DIRECTION: The whole page is Hebrew, right-to-left (dir=rtl, lang=he). Layout mirrors for RTL: the first scan point is the TOP RIGHT. Latin text appears only inside code/terminal lines (left-to-right islands).
+HEADER (persistent, one row, full width): at the top RIGHT the name "יותם פרום" as the home link (wordmark, no logo icon). Then section links: "בית", "רשימות", "סדרות", "אודות". The current section "בית" is marked with BOTH bolder weight AND an underline. A visible search input with placeholder "חיפוש באתר" about 28 characters wide. A three-segment mode switch with all words visible: "מפתח" | "בזה וגם מזה" | "פילוסוף" (current: בזה וגם מזה). A small sun/moon theme toggle button.
+BANNED: no small uppercase eyebrow/kicker labels above headings; no nested cards; no grid-paper background; no identical card grids; no 01/02/03 numbering; no gradient text; no glows; no photos of people (the portrait is a dashed placeholder box labelled "מקום לתמונה"); no stock photos.
+SAMPLE LABEL: items marked (דוגמה) show a small dashed tag "דוגמה".
+FONTS (Google Fonts): headings in Frank Ruhl Libre, body in Miriam Libre 17px line-height 1.6, code in JetBrains Mono.
+COLOURS: the meeting of two worlds: warm paper #FAF6EE, sepia ink #2A211B, rose-red #C0545D AND verified teal #1E8A73 used together, dark terminal islands #10161D, binding-thread gold #B08A3E as the seam line, rules #D9CDB8.

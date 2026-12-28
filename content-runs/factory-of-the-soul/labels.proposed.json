@@ -1,0 +1,7 @@
+{
+  "mode": {"value": "together", "reason": "philosophy and Hasidut read against the software factory idea"},
+  "type": {"value": "post", "reason": "about 1,360 prose words, posts register"},
+  "category": {"value": "judaism-and-technology", "reason": "the category most together items use"},
+  "series": {"value": {"slug": "software-factory", "order": 2}, "reason": "the companion of the developer opener; a series in labels.json has one mode, so a cross-mode series needs his decision; left out of meta.json"},
+  "tags": {"value": ["אריסטו", "הרגל", "ארכיטקטורה", "פילוסופיה יהודית", "תשתית"], "reason": "all five are in tags.json under together. Needs a new tag: אפלטון (central thinker, not registered); תניא / חסידות (not registered)"}
+}

@@ -1,0 +1,2370 @@
+{
+  "version": 1,
+  "status": "proposed",
+  "note": "הצעות תיוג לכל פריט שיובא (תיוג חכם, שלב 2). אלה הצעות בלבד: שום דבר כאן לא הוחל על content/items/**. יותם מאשר או עורך כל הצעה בממשק הניהול. התגיות הן מילים חופשיות בעברית מתוך הטקסט של כל פריט (שמות, מקורות, הטכנולוגיה שהפוסט משווה אליה).",
+  "method": "הסוכן של שלב 2 הציע את התוויות לפי הכותרת ופתיחת הטקסט של כל פריט. שינויי קטגוריה וסדרה מופיעים תחת changes; פריט בלי שינוי שומר את התוויות של המייבא. קטגוריות המפתח קיימות לפריטים עתידיים: אף פריט מיובא אינו בצד המפתח.",
+  "categories": {
+    "judaism-and-technology": {
+      "he": "יהדות וטכנולוגיה",
+      "modes": [
+        "together"
+      ]
+    },
+    "ai-and-the-craft": {
+      "he": "בינה מלאכותית ומלאכת הפיתוח",
+      "modes": [
+        "together",
+        "developer"
+      ]
+    },
+    "ai-enablement": {
+      "he": "הטמעת בינה מלאכותית",
+      "modes": [
+        "developer"
+      ]
+    },
+    "agentic-engineering": {
+      "he": "הנדסה אייג׳נטית",
+      "modes": [
+        "developer"
+      ]
+    },
+    "knowledge-systems": {
+      "he": "מערכות ידע ואחזור",
+      "modes": [
+        "developer"
+      ]
+    },
+    "tools-for-scholarship": {
+      "he": "כלים למחקר",
+      "modes": [
+        "developer",
+        "together"
+      ]
+    },
+    "medieval-jewish-philosophy": {
+      "he": "פילוסופיה יהודית בימי הביניים",
+      "modes": [
+        "philosopher"
+      ]
+    },
+    "modern-jewish-thought": {
+      "he": "הגות יהודית מודרנית",
+      "modes": [
+        "philosopher"
+      ]
+    },
+    "bible-and-interpretation": {
+      "he": "מקרא ופרשנות",
+      "modes": [
+        "philosopher"
+      ]
+    },
+    "kabbalah": {
+      "he": "קבלה",
+      "modes": [
+        "philosopher"
+      ]
+    },
+    "jewish-thought-and-society": {
+      "he": "הגות וחברה",
+      "modes": [
+        "philosopher"
+      ]
+    },
+    "philosophy": {
+      "he": "פילוסופיה",
+      "modes": [
+        "philosopher"
+      ]
+    },
+    "kabbalah-and-philosophy": {
+      "he": "קבלה ופילוסופיה",
+      "modes": [
+        "philosopher"
+      ]
+    },
+    "second-temple-judaism": {
+      "he": "ימי הבית השני",
+      "modes": [
+        "philosopher"
+      ]
+    },
+    "zionism-and-the-state": {
+      "he": "ציונות ומדינה",
+      "modes": [
+        "philosopher"
+      ]
+    }
+  },
+  "series": {
+    "yahadutechnologia": {
+      "he": "יהדוטכנולוגיה",
+      "mode": "together",
+      "basis": "המספור #N בכל פוסט בסדרת הלינקדאין (מסמך הדרייב 1NI5-VpdFkgcOrhXjDvbBsqg5TSUbeotJjCzRI4-TJ_8)"
+    },
+    "divine-cunning": {
+      "he": "העורמה האלוהית והמקדש",
+      "mode": "philosopher",
+      "basis": "הפוסט על יחזקאל נפתח בהפניה לפוסט על הרמב״ם בתור \"מאמר קודם\" (קישור אל religousphilosophy.com/blog/maimonides_ane_influences)",
+      "confidence": "low",
+      "status": "לא הוחל בסבב 2: לפריט יש סדרה אחת בלבד, ושני הפוסטים (הרמב״ם ויחזקאל) עומדים ברצף בסדרה מחשבת ישראל (2 ו-3), כך שההפניה ביניהם נשמרת"
+    },
+    "measured-trials": {
+      "he": "ניסויים מדודים",
+      "mode": "developer",
+      "basis": "שמונה פוסטים בצד המפתח שכל אחד מהם מתאר ניסוי שנמדד לפני החלטה (קטלוג כלים, שופט מוקלד, כלי טוקנים, PageIndex, מבחנים נסתרים, שלושה ניסויי עיצוב), לפי סדר התאריכים במקורות. השם העברי צריך להיכנס ל-messages/he.json תחת series, אחרת הסלאג מוצג כמו שהוא."
+    },
+    "jewish-philosophy": {
+      "he": "מחשבת ישראל",
+      "mode": "philosopher",
+      "basis": "חמשת הפוסטים מן הבלוג religousphilosophy.com, לפי סדר הפרסום. מחשבת ישראל היא סדרה בבלוג ולא פריט ניווט (P2)."
+    }
+  },
+  "items": [
+    {
+      "slug": "yahadutechnologia-01",
+      "title": "יהדוטכנולוגיה #1",
+      "current": {
+        "mode": "together",
+        "type": "post",
+        "category": "judaism-and-technology",
+        "series": {
+          "slug": "yahadutechnologia",
+          "order": 1
+        }
+      },
+      "proposed": {
+        "mode": "together",
+        "type": "post",
+        "category": "judaism-and-technology",
+        "series": {
+          "slug": "yahadutechnologia",
+          "order": 1
+        },
+        "tags": [
+          "פתיחה",
+          "לינקדין"
+        ]
+      },
+      "changes": [],
+      "confidence": "high",
+      "reasons": [],
+      "basis": [
+        "צד יחד: הסדרה מעמידה מקורות יהודיים מול עבודת הפיתוח, כהגדרת הצד הזה בתוספת למסמך העיצוב"
+      ],
+      "applied": {
+        "date": "2026-10-23",
+        "previous": {
+          "category": "judaism-and-technology",
+          "series": {
+            "slug": "yahadutechnologia",
+            "order": 1
+          }
+        },
+        "phase2": {
+          "category": "judaism-and-technology",
+          "series": {
+            "slug": "yahadutechnologia",
+            "order": 1
+          }
+        },
+        "notes": []
+      }
+    },
+    {
+      "slug": "yahadutechnologia-02",
+      "title": "יהדוטכנולוגיה #2 – תשובה וCR",
+      "current": {
+        "mode": "together",
+        "type": "post",
+        "category": "judaism-and-technology",
+        "series": {
+          "slug": "yahadutechnologia",
+          "order": 2
+        }
+      },
+      "proposed": {
+        "mode": "together",
+        "type": "post",
+        "category": "judaism-and-technology",
+        "series": {
+          "slug": "yahadutechnologia",
+          "order": 2
+        },
+        "tags": [
+          "תשובה",
+          "סקירת קוד"
+        ]
+      },
+      "changes": [],
+      "confidence": "high",
+      "reasons": [],
+      "basis": [
+        "צד יחד: הסדרה מעמידה מקורות יהודיים מול עבודת הפיתוח, כהגדרת הצד הזה בתוספת למסמך העיצוב"
+      ],
+      "applied": {
+        "date": "2026-10-23",
+        "previous": {
+          "category": "judaism-and-technology",
+          "series": {
+            "slug": "yahadutechnologia",
+            "order": 2
+          }
+        },
+        "phase2": {
+          "category": "judaism-and-technology",
+          "series": {
+            "slug": "yahadutechnologia",
+            "order": 2
+          }
+        },
+        "notes": []
+      }
+    },
+    {
+      "slug": "yahadutechnologia-03",
+      "title": "יהדוטכנולוגיה #3 – 5 דקות ביום",
+      "current": {
+        "mode": "together",
+        "type": "post",
+        "category": "judaism-and-technology",
+        "series": {
+          "slug": "yahadutechnologia",
+          "order": 3
+        }
+      },
+      "proposed": {
+        "mode": "together",
+        "type": "post",
+        "category": "judaism-and-technology",
+        "series": {
+          "slug": "yahadutechnologia",
+          "order": 3
+        },
+        "tags": [
+          "שגרה",
+          "התחדשות"
+        ]
+      },
+      "changes": [],
+      "confidence": "high",
+      "reasons": [],
+      "basis": [
+        "צד יחד: הסדרה מעמידה מקורות יהודיים מול עבודת הפיתוח, כהגדרת הצד הזה בתוספת למסמך העיצוב"
+      ],
+      "applied": {
+        "date": "2026-10-23",
+        "previous": {
+          "category": "judaism-and-technology",
+          "series": {
+            "slug": "yahadutechnologia",
+            "order": 3
+          }
+        },
+        "phase2": {
+          "category": "judaism-and-technology",
+          "series": {
+            "slug": "yahadutechnologia",
+            "order": 3
+          }
+        },
+        "notes": []
+      }
+    },
+    {
+      "slug": "yahadutechnologia-04",
+      "title": "יהדוטכנולוגיה #4 – צילא דקופיילוט",
+      "current": {
+        "mode": "together",
+        "type": "post",
+        "category": "ai-and-the-craft",
+        "series": {
+          "slug": "yahadutechnologia",
+          "order": 4
+        }
+      },
+      "proposed": {
+        "mode": "together",
+        "type": "post",
+        "category": "ai-and-the-craft",
+        "series": {
+          "slug": "yahadutechnologia",
+          "order": 4
+        },
+        "tags": [
+          "סוכות",
+          "קופיילוט",
+          "תלות בכלים"
+        ]
+      },
+      "changes": [],
+      "confidence": "medium",
+      "reasons": [
+        "הפוסט עוסק בעבודה עם כלי בינה מלאכותית (הם נזכרים בגוף הטקסט): צד המלאכה של הסדרה."
+      ],
+      "basis": [
+        "צד יחד: הסדרה מעמידה מקורות יהודיים מול עבודת הפיתוח, כהגדרת הצד הזה בתוספת למסמך העיצוב"
+      ],
+      "applied": {
+        "date": "2026-10-23",
+        "previous": {
+          "category": "judaism-and-technology",
+          "series": {
+            "slug": "yahadutechnologia",
+            "order": 4
+          }
+        },
+        "phase2": {
+          "category": "ai-and-the-craft",
+          "series": {
+            "slug": "yahadutechnologia",
+            "order": 4
+          }
+        },
+        "notes": []
+      }
+    },
+    {
+      "slug": "yahadutechnologia-05",
+      "title": "יהדוטכנולוגיה #5 – lint של העליון",
+      "current": {
+        "mode": "together",
+        "type": "post",
+        "category": "judaism-and-technology",
+        "series": {
+          "slug": "yahadutechnologia",
+          "order": 5
+        }
+      },
+      "proposed": {
+        "mode": "together",
+        "type": "post",
+        "category": "judaism-and-technology",
+        "series": {
+          "slug": "yahadutechnologia",
+          "order": 5
+        },
+        "tags": [
+          "ציצית",
+          "לינטר"
+        ]
+      },
+      "changes": [],
+      "confidence": "high",
+      "reasons": [],
+      "basis": [
+        "צד יחד: הסדרה מעמידה מקורות יהודיים מול עבודת הפיתוח, כהגדרת הצד הזה בתוספת למסמך העיצוב"
+      ],
+      "applied": {
+        "date": "2026-10-23",
+        "previous": {
+          "category": "judaism-and-technology",
+          "series": {
+            "slug": "yahadutechnologia",
+            "order": 5
+          }
+        },
+        "phase2": {
+          "category": "judaism-and-technology",
+          "series": {
+            "slug": "yahadutechnologia",
+            "order": 5
+          }
+        },
+        "notes": []
+      }
+    },
+    {
+      "slug": "yahadutechnologia-06",
+      "title": "יהדוטכנולוגיה #6 – התורה היא קוד פתוח?",
+      "current": {
+        "mode": "together",
+        "type": "post",
+        "category": "judaism-and-technology",
+        "series": {
+          "slug": "yahadutechnologia",
+          "order": 6
+        }
+      },
+      "proposed": {
+        "mode": "together",
+        "type": "post",
+        "category": "judaism-and-technology",
+        "series": {
+          "slug": "yahadutechnologia",
+          "order": 6
+        },
+        "tags": [
+          "קוד פתוח",
+          "תורה שבעל פה"
+        ]
+      },
+      "changes": [],
+      "confidence": "high",
+      "reasons": [],
+      "basis": [
+        "צד יחד: הסדרה מעמידה מקורות יהודיים מול עבודת הפיתוח, כהגדרת הצד הזה בתוספת למסמך העיצוב"
+      ],
+      "applied": {
+        "date": "2026-10-23",
+        "previous": {
+          "category": "judaism-and-technology",
+          "series": {
+            "slug": "yahadutechnologia",
+            "order": 6
+          }
+        },
+        "phase2": {
+          "category": "judaism-and-technology",
+          "series": {
+            "slug": "yahadutechnologia",
+            "order": 6
+          }
+        },
+        "notes": []
+      }
+    },
+    {
+      "slug": "yahadutechnologia-07",
+      "title": "יהדוטכנולוגיה #7 – יהדות כמוצר",
+      "current": {
+        "mode": "together",
+        "type": "post",
+        "category": "judaism-and-technology",
+        "series": {
+          "slug": "yahadutechnologia",
+          "order": 7
+        }
+      },
+      "proposed": {
+        "mode": "together",
+        "type": "post",
+        "category": "judaism-and-technology",
+        "series": {
+          "slug": "yahadutechnologia",
+          "order": 7
+        },
+        "tags": [
+          "מוצר",
+          "בעיה ופתרון"
+        ]
+      },
+      "changes": [],
+      "confidence": "high",
+      "reasons": [],
+      "basis": [
+        "צד יחד: הסדרה מעמידה מקורות יהודיים מול עבודת הפיתוח, כהגדרת הצד הזה בתוספת למסמך העיצוב"
+      ],
+      "applied": {
+        "date": "2026-10-23",
+        "previous": {
+          "category": "judaism-and-technology",
+          "series": {
+            "slug": "yahadutechnologia",
+            "order": 7
+          }
+        },
+        "phase2": {
+          "category": "judaism-and-technology",
+          "series": {
+            "slug": "yahadutechnologia",
+            "order": 7
+          }
+        },
+        "notes": []
+      }
+    },
+    {
+      "slug": "yahadutechnologia-08",
+      "title": "יהדוטכנולוגיה #8 – אַל תַּעַשׂ דייליך קֶבַע",
+      "current": {
+        "mode": "together",
+        "type": "post",
+        "category": "judaism-and-technology",
+        "series": {
+          "slug": "yahadutechnologia",
+          "order": 8
+        }
+      },
+      "proposed": {
+        "mode": "together",
+        "type": "post",
+        "category": "judaism-and-technology",
+        "series": {
+          "slug": "yahadutechnologia",
+          "order": 8
+        },
+        "tags": [
+          "דיילי",
+          "קבע"
+        ]
+      },
+      "changes": [],
+      "confidence": "high",
+      "reasons": [],
+      "basis": [
+        "צד יחד: הסדרה מעמידה מקורות יהודיים מול עבודת הפיתוח, כהגדרת הצד הזה בתוספת למסמך העיצוב"
+      ],
+      "applied": {
+        "date": "2026-10-23",
+        "previous": {
+          "category": "judaism-and-technology",
+          "series": {
+            "slug": "yahadutechnologia",
+            "order": 8
+          }
+        },
+        "phase2": {
+          "category": "judaism-and-technology",
+          "series": {
+            "slug": "yahadutechnologia",
+            "order": 8
+          }
+        },
+        "notes": []
+      }
+    },
+    {
+      "slug": "yahadutechnologia-09",
+      "title": "יהדוטכנולוגיה #9 – יעילות האור על החושך",
+      "current": {
+        "mode": "together",
+        "type": "post",
+        "category": "judaism-and-technology",
+        "series": {
+          "slug": "yahadutechnologia",
+          "order": 9
+        }
+      },
+      "proposed": {
+        "mode": "together",
+        "type": "post",
+        "category": "judaism-and-technology",
+        "series": {
+          "slug": "yahadutechnologia",
+          "order": 9
+        },
+        "tags": [
+          "קוד מורשת",
+          "אור וחושך"
+        ]
+      },
+      "changes": [],
+      "confidence": "high",
+      "reasons": [],
+      "basis": [
+        "צד יחד: הסדרה מעמידה מקורות יהודיים מול עבודת הפיתוח, כהגדרת הצד הזה בתוספת למסמך העיצוב"
+      ],
+      "applied": {
+        "date": "2026-10-23",
+        "previous": {
+          "category": "judaism-and-technology",
+          "series": {
+            "slug": "yahadutechnologia",
+            "order": 9
+          }
+        },
+        "phase2": {
+          "category": "judaism-and-technology",
+          "series": {
+            "slug": "yahadutechnologia",
+            "order": 9
+          }
+        },
+        "notes": []
+      }
+    },
+    {
+      "slug": "yahadutechnologia-10",
+      "title": "יהדוטכנולוגיה #10 – תורה כתשתית פיתוח",
+      "current": {
+        "mode": "together",
+        "type": "post",
+        "category": "judaism-and-technology",
+        "series": {
+          "slug": "yahadutechnologia",
+          "order": 10
+        }
+      },
+      "proposed": {
+        "mode": "together",
+        "type": "post",
+        "category": "judaism-and-technology",
+        "series": {
+          "slug": "yahadutechnologia",
+          "order": 10
+        },
+        "tags": [
+          "תשתית",
+          "רמב״ם"
+        ]
+      },
+      "changes": [],
+      "confidence": "high",
+      "reasons": [],
+      "basis": [
+        "צד יחד: הסדרה מעמידה מקורות יהודיים מול עבודת הפיתוח, כהגדרת הצד הזה בתוספת למסמך העיצוב"
+      ],
+      "applied": {
+        "date": "2026-10-23",
+        "previous": {
+          "category": "judaism-and-technology",
+          "series": {
+            "slug": "yahadutechnologia",
+            "order": 10
+          }
+        },
+        "phase2": {
+          "category": "judaism-and-technology",
+          "series": {
+            "slug": "yahadutechnologia",
+            "order": 10
+          }
+        },
+        "notes": []
+      }
+    },
+    {
+      "slug": "yahadutechnologia-11",
+      "title": "יהדוטכנולוגיה #11 – סניור, מה הוא אומר?",
+      "current": {
+        "mode": "together",
+        "type": "post",
+        "category": "judaism-and-technology",
+        "series": {
+          "slug": "yahadutechnologia",
+          "order": 11
+        }
+      },
+      "proposed": {
+        "mode": "together",
+        "type": "post",
+        "category": "judaism-and-technology",
+        "series": {
+          "slug": "yahadutechnologia",
+          "order": 11
+        },
+        "tags": [
+          "ארבעה בנים",
+          "ניסיון"
+        ]
+      },
+      "changes": [],
+      "confidence": "high",
+      "reasons": [],
+      "basis": [
+        "צד יחד: הסדרה מעמידה מקורות יהודיים מול עבודת הפיתוח, כהגדרת הצד הזה בתוספת למסמך העיצוב"
+      ],
+      "applied": {
+        "date": "2026-10-23",
+        "previous": {
+          "category": "judaism-and-technology",
+          "series": {
+            "slug": "yahadutechnologia",
+            "order": 11
+          }
+        },
+        "phase2": {
+          "category": "judaism-and-technology",
+          "series": {
+            "slug": "yahadutechnologia",
+            "order": 11
+          }
+        },
+        "notes": []
+      }
+    },
+    {
+      "slug": "yahadutechnologia-12",
+      "title": "יהדוטכנולוגיה #12 – כי האדם עץ התשתית",
+      "current": {
+        "mode": "together",
+        "type": "post",
+        "category": "judaism-and-technology",
+        "series": {
+          "slug": "yahadutechnologia",
+          "order": 12
+        }
+      },
+      "proposed": {
+        "mode": "together",
+        "type": "post",
+        "category": "judaism-and-technology",
+        "series": {
+          "slug": "yahadutechnologia",
+          "order": 12
+        },
+        "tags": [
+          "גינה",
+          "ארכיטקטורה"
+        ]
+      },
+      "changes": [],
+      "confidence": "high",
+      "reasons": [],
+      "basis": [
+        "צד יחד: הסדרה מעמידה מקורות יהודיים מול עבודת הפיתוח, כהגדרת הצד הזה בתוספת למסמך העיצוב"
+      ],
+      "applied": {
+        "date": "2026-10-23",
+        "previous": {
+          "category": "judaism-and-technology",
+          "series": {
+            "slug": "yahadutechnologia",
+            "order": 12
+          }
+        },
+        "phase2": {
+          "category": "judaism-and-technology",
+          "series": {
+            "slug": "yahadutechnologia",
+            "order": 12
+          }
+        },
+        "notes": []
+      }
+    },
+    {
+      "slug": "yahadutechnologia-13",
+      "title": "יהדוטכנולוגיה #13 – רגל שנייה, שרידות וילדים בעולם הענן",
+      "current": {
+        "mode": "together",
+        "type": "post",
+        "category": "judaism-and-technology",
+        "series": {
+          "slug": "yahadutechnologia",
+          "order": 13
+        }
+      },
+      "proposed": {
+        "mode": "together",
+        "type": "post",
+        "category": "judaism-and-technology",
+        "series": {
+          "slug": "yahadutechnologia",
+          "order": 13
+        },
+        "tags": [
+          "שרידות",
+          "ענן"
+        ]
+      },
+      "changes": [],
+      "confidence": "high",
+      "reasons": [],
+      "basis": [
+        "צד יחד: הסדרה מעמידה מקורות יהודיים מול עבודת הפיתוח, כהגדרת הצד הזה בתוספת למסמך העיצוב"
+      ],
+      "applied": {
+        "date": "2026-10-23",
+        "previous": {
+          "category": "judaism-and-technology",
+          "series": {
+            "slug": "yahadutechnologia",
+            "order": 13
+          }
+        },
+        "phase2": {
+          "category": "judaism-and-technology",
+          "series": {
+            "slug": "yahadutechnologia",
+            "order": 13
+          }
+        },
+        "notes": []
+      }
+    },
+    {
+      "slug": "yahadutechnologia-14",
+      "title": "יהדוטכנולוגיה #14 – תפילה: סינכרוני או אסינכרוני?",
+      "current": {
+        "mode": "together",
+        "type": "post",
+        "category": "judaism-and-technology",
+        "series": {
+          "slug": "yahadutechnologia",
+          "order": 14
+        }
+      },
+      "proposed": {
+        "mode": "together",
+        "type": "post",
+        "category": "judaism-and-technology",
+        "series": {
+          "slug": "yahadutechnologia",
+          "order": 14
+        },
+        "tags": [
+          "תפילה",
+          "אסינכרוני"
+        ]
+      },
+      "changes": [],
+      "confidence": "high",
+      "reasons": [],
+      "basis": [
+        "צד יחד: הסדרה מעמידה מקורות יהודיים מול עבודת הפיתוח, כהגדרת הצד הזה בתוספת למסמך העיצוב"
+      ],
+      "applied": {
+        "date": "2026-10-23",
+        "previous": {
+          "category": "judaism-and-technology",
+          "series": {
+            "slug": "yahadutechnologia",
+            "order": 14
+          }
+        },
+        "phase2": {
+          "category": "judaism-and-technology",
+          "series": {
+            "slug": "yahadutechnologia",
+            "order": 14
+          }
+        },
+        "notes": []
+      }
+    },
+    {
+      "slug": "yahadutechnologia-15",
+      "title": "יהדוטכנולוגיה #15 – תפילה להעלאה לפרודקשן",
+      "current": {
+        "mode": "together",
+        "type": "post",
+        "category": "judaism-and-technology",
+        "series": {
+          "slug": "yahadutechnologia",
+          "order": 15
+        }
+      },
+      "proposed": {
+        "mode": "together",
+        "type": "post",
+        "category": "judaism-and-technology",
+        "series": {
+          "slug": "yahadutechnologia",
+          "order": 15
+        },
+        "tags": [
+          "תפילה",
+          "פרודקשן"
+        ]
+      },
+      "changes": [],
+      "confidence": "high",
+      "reasons": [],
+      "basis": [
+        "צד יחד: הסדרה מעמידה מקורות יהודיים מול עבודת הפיתוח, כהגדרת הצד הזה בתוספת למסמך העיצוב"
+      ],
+      "applied": {
+        "date": "2026-10-23",
+        "previous": {
+          "category": "judaism-and-technology",
+          "series": {
+            "slug": "yahadutechnologia",
+            "order": 15
+          }
+        },
+        "phase2": {
+          "category": "judaism-and-technology",
+          "series": {
+            "slug": "yahadutechnologia",
+            "order": 15
+          }
+        },
+        "notes": []
+      }
+    },
+    {
+      "slug": "yahadutechnologia-16",
+      "title": "יהדוטכנולוגיה #16 – ריפקטורים, תלמוד תורה וחוב טכנולוגי",
+      "current": {
+        "mode": "together",
+        "type": "post",
+        "category": "judaism-and-technology",
+        "series": {
+          "slug": "yahadutechnologia",
+          "order": 16
+        }
+      },
+      "proposed": {
+        "mode": "together",
+        "type": "post",
+        "category": "judaism-and-technology",
+        "series": {
+          "slug": "yahadutechnologia",
+          "order": 16
+        },
+        "tags": [
+          "ריפקטור",
+          "תלמוד תורה",
+          "חוב טכנולוגי"
+        ]
+      },
+      "changes": [],
+      "confidence": "high",
+      "reasons": [],
+      "basis": [
+        "צד יחד: הסדרה מעמידה מקורות יהודיים מול עבודת הפיתוח, כהגדרת הצד הזה בתוספת למסמך העיצוב"
+      ],
+      "applied": {
+        "date": "2026-10-23",
+        "previous": {
+          "category": "judaism-and-technology",
+          "series": {
+            "slug": "yahadutechnologia",
+            "order": 16
+          }
+        },
+        "phase2": {
+          "category": "judaism-and-technology",
+          "series": {
+            "slug": "yahadutechnologia",
+            "order": 16
+          }
+        },
+        "notes": []
+      }
+    },
+    {
+      "slug": "yahadutechnologia-17",
+      "title": "יהדוטכנולוגיה #17 – אובייקט והכרח המציאות",
+      "current": {
+        "mode": "together",
+        "type": "post",
+        "category": "judaism-and-technology",
+        "series": {
+          "slug": "yahadutechnologia",
+          "order": 17
+        }
+      },
+      "proposed": {
+        "mode": "together",
+        "type": "post",
+        "category": "judaism-and-technology",
+        "series": {
+          "slug": "yahadutechnologia",
+          "order": 17
+        },
+        "tags": [
+          "תכנות מונחה עצמים",
+          "הכרח המציאות"
+        ]
+      },
+      "changes": [],
+      "confidence": "high",
+      "reasons": [],
+      "basis": [
+        "צד יחד: הסדרה מעמידה מקורות יהודיים מול עבודת הפיתוח, כהגדרת הצד הזה בתוספת למסמך העיצוב"
+      ],
+      "applied": {
+        "date": "2026-10-23",
+        "previous": {
+          "category": "judaism-and-technology",
+          "series": {
+            "slug": "yahadutechnologia",
+            "order": 17
+          }
+        },
+        "phase2": {
+          "category": "judaism-and-technology",
+          "series": {
+            "slug": "yahadutechnologia",
+            "order": 17
+          }
+        },
+        "notes": []
+      }
+    },
+    {
+      "slug": "yahadutechnologia-18",
+      "title": "יהדוטכנולוגיה #18 – הגבולות שמשחררים",
+      "current": {
+        "mode": "together",
+        "type": "post",
+        "category": "ai-and-the-craft",
+        "series": {
+          "slug": "yahadutechnologia",
+          "order": 18
+        }
+      },
+      "proposed": {
+        "mode": "together",
+        "type": "post",
+        "category": "ai-and-the-craft",
+        "series": {
+          "slug": "yahadutechnologia",
+          "order": 18
+        },
+        "tags": [
+          "גבולות",
+          "Cursor"
+        ]
+      },
+      "changes": [],
+      "confidence": "medium",
+      "reasons": [
+        "הפוסט עוסק בעבודה עם כלי בינה מלאכותית (הם נזכרים בגוף הטקסט): צד המלאכה של הסדרה."
+      ],
+      "basis": [
+        "צד יחד: הסדרה מעמידה מקורות יהודיים מול עבודת הפיתוח, כהגדרת הצד הזה בתוספת למסמך העיצוב"
+      ],
+      "applied": {
+        "date": "2026-10-23",
+        "previous": {
+          "category": "judaism-and-technology",
+          "series": {
+            "slug": "yahadutechnologia",
+            "order": 18
+          }
+        },
+        "phase2": {
+          "category": "ai-and-the-craft",
+          "series": {
+            "slug": "yahadutechnologia",
+            "order": 18
+          }
+        },
+        "notes": []
+      }
+    },
+    {
+      "slug": "yahadutechnologia-19",
+      "title": "יהדוטכנולוגיה #19 – חוב טכנולוגי בין אדם לחברו",
+      "current": {
+        "mode": "together",
+        "type": "post",
+        "category": "judaism-and-technology",
+        "series": {
+          "slug": "yahadutechnologia",
+          "order": 19
+        }
+      },
+      "proposed": {
+        "mode": "together",
+        "type": "post",
+        "category": "judaism-and-technology",
+        "series": {
+          "slug": "yahadutechnologia",
+          "order": 19
+        },
+        "tags": [
+          "יום כיפור",
+          "בין אדם לחברו",
+          "חוב טכנולוגי"
+        ]
+      },
+      "changes": [],
+      "confidence": "high",
+      "reasons": [],
+      "basis": [
+        "צד יחד: הסדרה מעמידה מקורות יהודיים מול עבודת הפיתוח, כהגדרת הצד הזה בתוספת למסמך העיצוב"
+      ],
+      "applied": {
+        "date": "2026-10-23",
+        "previous": {
+          "category": "judaism-and-technology",
+          "series": {
+            "slug": "yahadutechnologia",
+            "order": 19
+          }
+        },
+        "phase2": {
+          "category": "judaism-and-technology",
+          "series": {
+            "slug": "yahadutechnologia",
+            "order": 19
+          }
+        },
+        "notes": []
+      }
+    },
+    {
+      "slug": "yahadutechnologia-20",
+      "title": "יהדוטכנולוגיה #20 – אתר פילוסופיה יהודית",
+      "current": {
+        "mode": "together",
+        "type": "post",
+        "category": "judaism-and-technology",
+        "series": {
+          "slug": "yahadutechnologia",
+          "order": 20
+        }
+      },
+      "proposed": {
+        "mode": "together",
+        "type": "post",
+        "category": "judaism-and-technology",
+        "series": {
+          "slug": "yahadutechnologia",
+          "order": 20
+        },
+        "tags": [
+          "פילוסופיה יהודית",
+          "אתר"
+        ]
+      },
+      "changes": [],
+      "confidence": "high",
+      "reasons": [],
+      "basis": [
+        "צד יחד: הסדרה מעמידה מקורות יהודיים מול עבודת הפיתוח, כהגדרת הצד הזה בתוספת למסמך העיצוב"
+      ],
+      "applied": {
+        "date": "2026-10-23",
+        "previous": {
+          "category": "judaism-and-technology",
+          "series": {
+            "slug": "yahadutechnologia",
+            "order": 20
+          }
+        },
+        "phase2": {
+          "category": "judaism-and-technology",
+          "series": {
+            "slug": "yahadutechnologia",
+            "order": 20
+          }
+        },
+        "notes": []
+      }
+    },
+    {
+      "slug": "yahadutechnologia-21",
+      "title": "יהדוטכנולוגיה #21 – לך לך אל הMCP אשר אראה לך",
+      "current": {
+        "mode": "together",
+        "type": "post",
+        "category": "ai-and-the-craft",
+        "series": {
+          "slug": "yahadutechnologia",
+          "order": 21
+        }
+      },
+      "proposed": {
+        "mode": "together",
+        "type": "post",
+        "category": "ai-and-the-craft",
+        "series": {
+          "slug": "yahadutechnologia",
+          "order": 21
+        },
+        "tags": [
+          "לך לך",
+          "MCP",
+          "n8n"
+        ]
+      },
+      "changes": [],
+      "confidence": "medium",
+      "reasons": [
+        "הפוסט עוסק בעבודה עם כלי בינה מלאכותית (הם נזכרים בגוף הטקסט): צד המלאכה של הסדרה."
+      ],
+      "basis": [
+        "צד יחד: הסדרה מעמידה מקורות יהודיים מול עבודת הפיתוח, כהגדרת הצד הזה בתוספת למסמך העיצוב"
+      ],
+      "applied": {
+        "date": "2026-10-23",
+        "previous": {
+          "category": "judaism-and-technology",
+          "series": {
+            "slug": "yahadutechnologia",
+            "order": 21
+          }
+        },
+        "phase2": {
+          "category": "ai-and-the-craft",
+          "series": {
+            "slug": "yahadutechnologia",
+            "order": 21
+          }
+        },
+        "notes": []
+      }
+    },
+    {
+      "slug": "yahadutechnologia-22",
+      "title": "יהדוטכנולוגיה #22 – הרב זקס",
+      "current": {
+        "mode": "together",
+        "type": "post",
+        "category": "judaism-and-technology",
+        "series": {
+          "slug": "yahadutechnologia",
+          "order": 22
+        }
+      },
+      "proposed": {
+        "mode": "together",
+        "type": "post",
+        "category": "judaism-and-technology",
+        "series": {
+          "slug": "yahadutechnologia",
+          "order": 22
+        },
+        "tags": [
+          "הרב זקס"
+        ]
+      },
+      "changes": [],
+      "confidence": "high",
+      "reasons": [],
+      "basis": [
+        "צד יחד: הסדרה מעמידה מקורות יהודיים מול עבודת הפיתוח, כהגדרת הצד הזה בתוספת למסמך העיצוב"
+      ],
+      "applied": {
+        "date": "2026-10-23",
+        "previous": {
+          "category": "judaism-and-technology",
+          "series": {
+            "slug": "yahadutechnologia",
+            "order": 22
+          }
+        },
+        "phase2": {
+          "category": "judaism-and-technology",
+          "series": {
+            "slug": "yahadutechnologia",
+            "order": 22
+          }
+        },
+        "notes": []
+      }
+    },
+    {
+      "slug": "yahadutechnologia-23",
+      "title": "יהדוטכנולוגיה #23 – לא לפרוש מהציבור",
+      "current": {
+        "mode": "together",
+        "type": "post",
+        "category": "ai-and-the-craft",
+        "series": {
+          "slug": "yahadutechnologia",
+          "order": 23
+        }
+      },
+      "proposed": {
+        "mode": "together",
+        "type": "post",
+        "category": "ai-and-the-craft",
+        "series": {
+          "slug": "yahadutechnologia",
+          "order": 23
+        },
+        "tags": [
+          "צוות",
+          "Claude Code"
+        ]
+      },
+      "changes": [],
+      "confidence": "medium",
+      "reasons": [
+        "הפוסט עוסק בעבודה עם כלי בינה מלאכותית (הם נזכרים בגוף הטקסט): צד המלאכה של הסדרה."
+      ],
+      "basis": [
+        "צד יחד: הסדרה מעמידה מקורות יהודיים מול עבודת הפיתוח, כהגדרת הצד הזה בתוספת למסמך העיצוב"
+      ],
+      "applied": {
+        "date": "2026-10-23",
+        "previous": {
+          "category": "judaism-and-technology",
+          "series": {
+            "slug": "yahadutechnologia",
+            "order": 23
+          }
+        },
+        "phase2": {
+          "category": "ai-and-the-craft",
+          "series": {
+            "slug": "yahadutechnologia",
+            "order": 23
+          }
+        },
+        "notes": []
+      }
+    },
+    {
+      "slug": "yahadutechnologia-24",
+      "title": "יהדוטכנולוגיה #24 – עם (ופלאגין) של לומדים",
+      "current": {
+        "mode": "together",
+        "type": "post",
+        "category": "ai-and-the-craft",
+        "series": {
+          "slug": "yahadutechnologia",
+          "order": 24
+        }
+      },
+      "proposed": {
+        "mode": "together",
+        "type": "post",
+        "category": "ai-and-the-craft",
+        "series": {
+          "slug": "yahadutechnologia",
+          "order": 24
+        },
+        "tags": [
+          "למידה",
+          "פלאגין"
+        ]
+      },
+      "changes": [],
+      "confidence": "medium",
+      "reasons": [
+        "הפוסט עוסק בעבודה עם כלי בינה מלאכותית (הם נזכרים בגוף הטקסט): צד המלאכה של הסדרה."
+      ],
+      "basis": [
+        "צד יחד: הסדרה מעמידה מקורות יהודיים מול עבודת הפיתוח, כהגדרת הצד הזה בתוספת למסמך העיצוב"
+      ],
+      "applied": {
+        "date": "2026-10-23",
+        "previous": {
+          "category": "judaism-and-technology",
+          "series": {
+            "slug": "yahadutechnologia",
+            "order": 24
+          }
+        },
+        "phase2": {
+          "category": "ai-and-the-craft",
+          "series": {
+            "slug": "yahadutechnologia",
+            "order": 24
+          }
+        },
+        "notes": []
+      }
+    },
+    {
+      "slug": "yahadutechnologia-25",
+      "title": "יהדוטכנולוגיה #25 – חירות אמיתית היא לא vibe coding",
+      "current": {
+        "mode": "together",
+        "type": "post",
+        "category": "ai-and-the-craft",
+        "series": {
+          "slug": "yahadutechnologia",
+          "order": 25
+        }
+      },
+      "proposed": {
+        "mode": "together",
+        "type": "post",
+        "category": "ai-and-the-craft",
+        "series": {
+          "slug": "yahadutechnologia",
+          "order": 25
+        },
+        "tags": [
+          "פסח",
+          "חירות",
+          "vibe coding"
+        ]
+      },
+      "changes": [],
+      "confidence": "medium",
+      "reasons": [
+        "הפוסט עוסק בעבודה עם כלי בינה מלאכותית (הם נזכרים בגוף הטקסט): צד המלאכה של הסדרה."
+      ],
+      "basis": [
+        "צד יחד: הסדרה מעמידה מקורות יהודיים מול עבודת הפיתוח, כהגדרת הצד הזה בתוספת למסמך העיצוב"
+      ],
+      "applied": {
+        "date": "2026-10-23",
+        "previous": {
+          "category": "judaism-and-technology",
+          "series": {
+            "slug": "yahadutechnologia",
+            "order": 25
+          }
+        },
+        "phase2": {
+          "category": "ai-and-the-craft",
+          "series": {
+            "slug": "yahadutechnologia",
+            "order": 25
+          }
+        },
+        "notes": []
+      }
+    },
+    {
+      "slug": "yahadutechnologia-26",
+      "title": "יהדוטכנולוגיה #26 – המימוש של מודל קרפטי בספריא",
+      "current": {
+        "mode": "together",
+        "type": "post",
+        "category": "ai-and-the-craft",
+        "series": {
+          "slug": "yahadutechnologia",
+          "order": 26
+        }
+      },
+      "proposed": {
+        "mode": "together",
+        "type": "post",
+        "category": "ai-and-the-craft",
+        "series": {
+          "slug": "yahadutechnologia",
+          "order": 26
+        },
+        "tags": [
+          "LLM Wiki",
+          "קרפטי"
+        ]
+      },
+      "changes": [],
+      "confidence": "medium",
+      "reasons": [
+        "הפוסט עוסק בעבודה עם כלי בינה מלאכותית (הם נזכרים בגוף הטקסט): צד המלאכה של הסדרה."
+      ],
+      "basis": [
+        "צד יחד: הסדרה מעמידה מקורות יהודיים מול עבודת הפיתוח, כהגדרת הצד הזה בתוספת למסמך העיצוב"
+      ],
+      "applied": {
+        "date": "2026-10-23",
+        "previous": {
+          "category": "judaism-and-technology",
+          "series": {
+            "slug": "yahadutechnologia",
+            "order": 26
+          }
+        },
+        "phase2": {
+          "category": "ai-and-the-craft",
+          "series": {
+            "slug": "yahadutechnologia",
+            "order": 26
+          }
+        },
+        "notes": []
+      }
+    },
+    {
+      "slug": "yahadutechnologia-27",
+      "title": "יהדוטכנולוגיה #27 – AI Enablement זה אירוע פסיכולוגי, לא טכנולוגי",
+      "current": {
+        "mode": "together",
+        "type": "post",
+        "category": "ai-and-the-craft",
+        "series": {
+          "slug": "yahadutechnologia",
+          "order": 27
+        }
+      },
+      "proposed": {
+        "mode": "together",
+        "type": "post",
+        "category": "ai-and-the-craft",
+        "series": {
+          "slug": "yahadutechnologia",
+          "order": 27
+        },
+        "tags": [
+          "הטמעת AI",
+          "LLM Wiki"
+        ]
+      },
+      "changes": [],
+      "confidence": "medium",
+      "reasons": [
+        "הפוסט עוסק בעבודה עם כלי בינה מלאכותית (הם נזכרים בגוף הטקסט): צד המלאכה של הסדרה."
+      ],
+      "basis": [
+        "צד יחד: הסדרה מעמידה מקורות יהודיים מול עבודת הפיתוח, כהגדרת הצד הזה בתוספת למסמך העיצוב"
+      ],
+      "applied": {
+        "date": "2026-10-23",
+        "previous": {
+          "category": "judaism-and-technology",
+          "series": {
+            "slug": "yahadutechnologia",
+            "order": 27
+          }
+        },
+        "phase2": {
+          "category": "ai-and-the-craft",
+          "series": {
+            "slug": "yahadutechnologia",
+            "order": 27
+          }
+        },
+        "notes": []
+      }
+    },
+    {
+      "slug": "yahadutechnologia-28",
+      "title": "יהדוטכנולוגיה #28 – תחילת עונת הריפקטורים",
+      "current": {
+        "mode": "together",
+        "type": "post",
+        "category": "judaism-and-technology",
+        "series": {
+          "slug": "yahadutechnologia",
+          "order": 28
+        }
+      },
+      "proposed": {
+        "mode": "together",
+        "type": "post",
+        "category": "judaism-and-technology",
+        "series": {
+          "slug": "yahadutechnologia",
+          "order": 28
+        },
+        "tags": [
+          "אלול",
+          "ריפקטור",
+          "חוב טכנולוגי"
+        ]
+      },
+      "changes": [],
+      "confidence": "high",
+      "reasons": [],
+      "basis": [
+        "צד יחד: הסדרה מעמידה מקורות יהודיים מול עבודת הפיתוח, כהגדרת הצד הזה בתוספת למסמך העיצוב"
+      ],
+      "applied": {
+        "date": "2026-10-23",
+        "previous": {
+          "category": "judaism-and-technology",
+          "series": {
+            "slug": "yahadutechnologia",
+            "order": 28
+          }
+        },
+        "phase2": {
+          "category": "judaism-and-technology",
+          "series": {
+            "slug": "yahadutechnologia",
+            "order": 28
+          }
+        },
+        "notes": []
+      }
+    },
+    {
+      "slug": "yahadutechnologia-29",
+      "title": "יהדוטכנולוגיה #29 – יום (ללא אייג׳נטים) כיפור",
+      "current": {
+        "mode": "together",
+        "type": "post",
+        "category": "ai-and-the-craft",
+        "series": {
+          "slug": "yahadutechnologia",
+          "order": 29
+        }
+      },
+      "proposed": {
+        "mode": "together",
+        "type": "post",
+        "category": "ai-and-the-craft",
+        "series": {
+          "slug": "yahadutechnologia",
+          "order": 29
+        },
+        "tags": [
+          "יום כיפור",
+          "אייג׳נטים",
+          "חשבון נפש"
+        ]
+      },
+      "changes": [],
+      "confidence": "medium",
+      "reasons": [
+        "הפוסט עוסק בעבודה עם כלי בינה מלאכותית (הם נזכרים בגוף הטקסט): צד המלאכה של הסדרה."
+      ],
+      "basis": [
+        "צד יחד: הסדרה מעמידה מקורות יהודיים מול עבודת הפיתוח, כהגדרת הצד הזה בתוספת למסמך העיצוב"
+      ],
+      "applied": {
+        "date": "2026-10-23",
+        "previous": {
+          "category": "judaism-and-technology",
+          "series": {
+            "slug": "yahadutechnologia",
+            "order": 29
+          }
+        },
+        "phase2": {
+          "category": "ai-and-the-craft",
+          "series": {
+            "slug": "yahadutechnologia",
+            "order": 29
+          }
+        },
+        "notes": []
+      }
+    },
+    {
+      "slug": "abraham-hegel-kierkegaard",
+      "title": "אברהם: בין חז\"ל, הגל וקירקגור",
+      "current": {
+        "mode": "philosopher",
+        "type": "study",
+        "category": "philosophy"
+      },
+      "proposed": {
+        "mode": "philosopher",
+        "type": "study",
+        "category": "philosophy",
+        "tags": [
+          "אברהם",
+          "עקדה",
+          "הגל",
+          "קירקגור",
+          "חז״ל"
+        ]
+      },
+      "changes": [],
+      "confidence": "high",
+      "reasons": [],
+      "basis": [
+        "צד הפילוסוף: הגות יהודית או פילוסופיה, בלי נושא טכנולוגי"
+      ],
+      "applied": {
+        "date": "2026-10-23",
+        "previous": {
+          "category": "philosophy"
+        },
+        "phase2": {
+          "category": "philosophy"
+        },
+        "notes": []
+      }
+    },
+    {
+      "slug": "ashkenazi-necessity-creation-limits-of-knowledge",
+      "title": "מעילת העילות לכתר עליון: חיוב, חידוש וגבול הידיעה אצל ר׳ יוסף אשכנזי",
+      "current": {
+        "mode": "philosopher",
+        "type": "article",
+        "category": "kabbalah-and-philosophy"
+      },
+      "proposed": {
+        "mode": "philosopher",
+        "type": "article",
+        "category": "kabbalah-and-philosophy",
+        "tags": [
+          "ר׳ יוסף אשכנזי",
+          "כתר עליון",
+          "עילת העילות",
+          "חידוש העולם"
+        ]
+      },
+      "changes": [],
+      "confidence": "medium",
+      "reasons": [
+        "נכתב לקורס בקבלה בבר-אילן (PJ p30) ועוסק בפירושיו של מקובל למעבר מעילת העילות לכתר עליון; קבלה מתאימה יותר מפילוסופיה של ימי הביניים."
+      ],
+      "basis": [
+        "צד הפילוסוף: הגות יהודית או פילוסופיה, בלי נושא טכנולוגי"
+      ],
+      "applied": {
+        "date": "2026-10-23",
+        "previous": {
+          "category": "medieval-jewish-philosophy"
+        },
+        "phase2": {
+          "category": "kabbalah"
+        },
+        "notes": [
+          "קטגוריה חדשה: המאמר עוסק במעבר מעילת העילות של הפילוסופים לכתר עליון של המקובלים, כלומר במפגש בין קבלה לפילוסופיה (שלב 2 הציע קבלה)"
+        ]
+      }
+    },
+    {
+      "slug": "bilaam-and-moses",
+      "title": "בין בלעם למשה",
+      "current": {
+        "mode": "philosopher",
+        "type": "post",
+        "category": "medieval-jewish-philosophy",
+        "series": {
+          "slug": "jewish-philosophy",
+          "order": 5
+        }
+      },
+      "proposed": {
+        "mode": "philosopher",
+        "type": "post",
+        "category": "medieval-jewish-philosophy",
+        "series": {
+          "slug": "jewish-philosophy",
+          "order": 5
+        },
+        "tags": [
+          "בלעם",
+          "משה",
+          "נבואה"
+        ]
+      },
+      "changes": [],
+      "confidence": "high",
+      "reasons": [],
+      "basis": [
+        "צד הפילוסוף: הגות יהודית או פילוסופיה, בלי נושא טכנולוגי"
+      ],
+      "applied": {
+        "date": "2026-10-23",
+        "previous": {
+          "category": "medieval-jewish-philosophy"
+        },
+        "phase2": {
+          "category": "medieval-jewish-philosophy"
+        },
+        "notes": [
+          "סדרה: מחשבת ישראל, לפי סדר הפרסום בבלוג religousphilosophy.com (P2)"
+        ]
+      }
+    },
+    {
+      "slug": "fact-and-baggage-after-simchat-torah-massacre",
+      "title": "העובדה והמטען: היחס אל העובדה בשיח שלאחר טבח שמחת תורה",
+      "current": {
+        "mode": "philosopher",
+        "type": "article",
+        "category": "jewish-thought-and-society"
+      },
+      "proposed": {
+        "mode": "philosopher",
+        "type": "article",
+        "category": "jewish-thought-and-society",
+        "tags": [
+          "שמחת תורה",
+          "מלחמה",
+          "שיח ציבורי",
+          "שפה"
+        ]
+      },
+      "changes": [],
+      "confidence": "high",
+      "reasons": [],
+      "basis": [
+        "צד הפילוסוף: הגות יהודית או פילוסופיה, בלי נושא טכנולוגי"
+      ],
+      "applied": {
+        "date": "2026-10-23",
+        "previous": {
+          "category": "jewish-thought-and-society"
+        },
+        "phase2": {
+          "category": "jewish-thought-and-society"
+        },
+        "notes": []
+      }
+    },
+    {
+      "slug": "from-another-place-esther-4-14",
+      "title": "ממקום אחר: שכבות פרשניות בפירוש אסתר ד יד",
+      "current": {
+        "mode": "philosopher",
+        "type": "article",
+        "category": "bible-and-interpretation"
+      },
+      "proposed": {
+        "mode": "philosopher",
+        "type": "article",
+        "category": "bible-and-interpretation",
+        "tags": [
+          "מגילת אסתר",
+          "פרשנות",
+          "השגחה"
+        ]
+      },
+      "changes": [],
+      "confidence": "high",
+      "reasons": [],
+      "basis": [
+        "צד הפילוסוף: הגות יהודית או פילוסופיה, בלי נושא טכנולוגי"
+      ],
+      "applied": {
+        "date": "2026-10-23",
+        "previous": {
+          "category": "bible-and-interpretation"
+        },
+        "phase2": {
+          "category": "bible-and-interpretation"
+        },
+        "notes": []
+      }
+    },
+    {
+      "slug": "idf-fallen-and-the-world-to-come",
+      "title": "קניית עולם הבא של חללי צה״ל",
+      "current": {
+        "mode": "philosopher",
+        "type": "post",
+        "category": "zionism-and-the-state",
+        "series": {
+          "slug": "jewish-philosophy",
+          "order": 1
+        }
+      },
+      "proposed": {
+        "mode": "philosopher",
+        "type": "post",
+        "category": "zionism-and-the-state",
+        "series": {
+          "slug": "jewish-philosophy",
+          "order": 1
+        },
+        "tags": [
+          "עולם הבא",
+          "הישארות הנפש",
+          "רמב״ם",
+          "חללי צה״ל"
+        ]
+      },
+      "changes": [],
+      "confidence": "high",
+      "reasons": [],
+      "basis": [
+        "צד הפילוסוף: הגות יהודית או פילוסופיה, בלי נושא טכנולוגי"
+      ],
+      "applied": {
+        "date": "2026-10-23",
+        "previous": {
+          "category": "jewish-thought-and-society"
+        },
+        "phase2": {
+          "category": "jewish-thought-and-society"
+        },
+        "notes": [
+          "קטגוריה חדשה: פוסט על חללי צה״ל ועל קניית עולם הבא בזכות מסירות הנפש למען המדינה",
+          "סדרה: מחשבת ישראל, לפי סדר הפרסום בבלוג religousphilosophy.com (P2)"
+        ]
+      }
+    },
+    {
+      "slug": "independence-day-condition-not-purpose",
+      "title": "התנאי ולא התכלית: על משמעות יום העצמאות",
+      "current": {
+        "mode": "philosopher",
+        "type": "post",
+        "category": "zionism-and-the-state",
+        "series": {
+          "slug": "jewish-philosophy",
+          "order": 4
+        }
+      },
+      "proposed": {
+        "mode": "philosopher",
+        "type": "post",
+        "category": "zionism-and-the-state",
+        "series": {
+          "slug": "jewish-philosophy",
+          "order": 4
+        },
+        "tags": [
+          "יום העצמאות",
+          "ציונות",
+          "תכלית"
+        ]
+      },
+      "changes": [],
+      "confidence": "high",
+      "reasons": [],
+      "basis": [
+        "צד הפילוסוף: הגות יהודית או פילוסופיה, בלי נושא טכנולוגי"
+      ],
+      "applied": {
+        "date": "2026-10-23",
+        "previous": {
+          "category": "jewish-thought-and-society"
+        },
+        "phase2": {
+          "category": "jewish-thought-and-society"
+        },
+        "notes": [
+          "קטגוריה חדשה: טור על משמעות יום העצמאות והציונות",
+          "סדרה: מחשבת ישראל, לפי סדר הפרסום בבלוג religousphilosophy.com (P2)"
+        ]
+      }
+    },
+    {
+      "slug": "israel-wars-final-essay",
+      "title": "מלחמות ישראל: מטלת סיום",
+      "current": {
+        "mode": "philosopher",
+        "type": "study",
+        "category": "jewish-thought-and-society"
+      },
+      "proposed": {
+        "mode": "philosopher",
+        "type": "study",
+        "category": "jewish-thought-and-society",
+        "tags": [
+          "מלחמה",
+          "חברה ישראלית",
+          "קיטוב"
+        ]
+      },
+      "changes": [],
+      "confidence": "high",
+      "reasons": [],
+      "basis": [
+        "צד הפילוסוף: הגות יהודית או פילוסופיה, בלי נושא טכנולוגי"
+      ],
+      "applied": {
+        "date": "2026-10-23",
+        "previous": {
+          "category": "jewish-thought-and-society"
+        },
+        "phase2": {
+          "category": "jewish-thought-and-society"
+        },
+        "notes": []
+      }
+    },
+    {
+      "slug": "maimonides-divine-cunning-and-archaeology",
+      "title": "בין \"עורמה אלוהית\" לממצא הארכיאולוגי",
+      "current": {
+        "mode": "philosopher",
+        "type": "post",
+        "category": "medieval-jewish-philosophy",
+        "series": {
+          "slug": "jewish-philosophy",
+          "order": 2
+        }
+      },
+      "proposed": {
+        "mode": "philosopher",
+        "type": "post",
+        "category": "medieval-jewish-philosophy",
+        "series": {
+          "slug": "jewish-philosophy",
+          "order": 2
+        },
+        "tags": [
+          "רמב״ם",
+          "מורה נבוכים",
+          "עורמה אלוהית",
+          "ארכיאולוגיה"
+        ]
+      },
+      "changes": [],
+      "confidence": "low",
+      "reasons": [
+        "הצעה לסדרה: הפוסט על יחזקאל נפתח בהפניה לפוסט על הרמב״ם בתור \"מאמר קודם\" (קישור אל religousphilosophy.com/blog/maimonides_ane_influences)."
+      ],
+      "basis": [
+        "צד הפילוסוף: הגות יהודית או פילוסופיה, בלי נושא טכנולוגי"
+      ],
+      "applied": {
+        "date": "2026-10-23",
+        "previous": {
+          "category": "medieval-jewish-philosophy"
+        },
+        "phase2": {
+          "category": "medieval-jewish-philosophy",
+          "series": {
+            "slug": "divine-cunning",
+            "order": 1
+          }
+        },
+        "notes": [
+          "סדרה: מחשבת ישראל, לפי סדר הפרסום בבלוג religousphilosophy.com (P2)"
+        ]
+      }
+    },
+    {
+      "slug": "nietzsche-between-man-and-his-fellow",
+      "title": "ניטשה: בין אדם לחברו",
+      "current": {
+        "mode": "philosopher",
+        "type": "study",
+        "category": "philosophy"
+      },
+      "proposed": {
+        "mode": "philosopher",
+        "type": "study",
+        "category": "philosophy",
+        "tags": [
+          "ניטשה",
+          "המדע העליז",
+          "מוסר"
+        ]
+      },
+      "changes": [],
+      "confidence": "high",
+      "reasons": [],
+      "basis": [
+        "צד הפילוסוף: הגות יהודית או פילוסופיה, בלי נושא טכנולוגי"
+      ],
+      "applied": {
+        "date": "2026-10-23",
+        "previous": {
+          "category": "philosophy"
+        },
+        "phase2": {
+          "category": "philosophy"
+        },
+        "notes": []
+      }
+    },
+    {
+      "slug": "prophecy-reflection-of-the-soul-ezekiel",
+      "title": "הנבואה כבבואת הנפש: בחינת מושג הנבואה בחזון המקדש של יחזקאל",
+      "current": {
+        "mode": "philosopher",
+        "type": "post",
+        "category": "bible-and-interpretation",
+        "series": {
+          "slug": "jewish-philosophy",
+          "order": 3
+        }
+      },
+      "proposed": {
+        "mode": "philosopher",
+        "type": "post",
+        "category": "bible-and-interpretation",
+        "series": {
+          "slug": "jewish-philosophy",
+          "order": 3
+        },
+        "tags": [
+          "יחזקאל",
+          "נבואה",
+          "מקדש",
+          "רמב״ם"
+        ]
+      },
+      "changes": [],
+      "confidence": "low",
+      "reasons": [
+        "הצעה לסדרה: הפוסט על יחזקאל נפתח בהפניה לפוסט על הרמב״ם בתור \"מאמר קודם\" (קישור אל religousphilosophy.com/blog/maimonides_ane_influences)."
+      ],
+      "basis": [
+        "צד הפילוסוף: הגות יהודית או פילוסופיה, בלי נושא טכנולוגי"
+      ],
+      "applied": {
+        "date": "2026-10-23",
+        "previous": {
+          "category": "bible-and-interpretation"
+        },
+        "phase2": {
+          "category": "bible-and-interpretation",
+          "series": {
+            "slug": "divine-cunning",
+            "order": 2
+          }
+        },
+        "notes": [
+          "סדרה: מחשבת ישראל, לפי סדר הפרסום בבלוג religousphilosophy.com (P2)"
+        ]
+      }
+    },
+    {
+      "slug": "qumran-halakha-and-philosophy",
+      "title": "בחינה מחודשת של ההלכה והפילוסופיה בקומראן",
+      "current": {
+        "mode": "philosopher",
+        "type": "study",
+        "category": "second-temple-judaism"
+      },
+      "proposed": {
+        "mode": "philosopher",
+        "type": "study",
+        "category": "second-temple-judaism",
+        "tags": [
+          "קומראן",
+          "כת מדבר יהודה",
+          "פרושים",
+          "הלכה",
+          "ימי הבית השני"
+        ]
+      },
+      "changes": [],
+      "confidence": "high",
+      "reasons": [],
+      "basis": [
+        "צד הפילוסוף: הגות יהודית או פילוסופיה, בלי נושא טכנולוגי"
+      ],
+      "applied": {
+        "date": "2026-10-23",
+        "previous": {
+          "category": "jewish-thought-and-society"
+        },
+        "phase2": {
+          "category": "jewish-thought-and-society"
+        },
+        "notes": [
+          "קטגוריה חדשה: עבודה על כת מדבר יהודה וההלכה בימי הבית השני, לא על הגות וחברה בימינו"
+        ]
+      }
+    },
+    {
+      "slug": "religious-progress-kant-hermann-cohen",
+      "title": "על ההתקדמות הדתית: בין עמנואל קאנט להרמן כהן",
+      "current": {
+        "mode": "philosopher",
+        "type": "article",
+        "category": "modern-jewish-thought"
+      },
+      "proposed": {
+        "mode": "philosopher",
+        "type": "article",
+        "category": "modern-jewish-thought",
+        "tags": [
+          "קאנט",
+          "הרמן כהן",
+          "מוסר",
+          "דת התבונה"
+        ]
+      },
+      "changes": [],
+      "confidence": "high",
+      "reasons": [],
+      "basis": [
+        "צד הפילוסוף: הגות יהודית או פילוסופיה, בלי נושא טכנולוגי"
+      ],
+      "applied": {
+        "date": "2026-10-23",
+        "previous": {
+          "category": "modern-jewish-thought"
+        },
+        "phase2": {
+          "category": "modern-jewish-thought"
+        },
+        "notes": []
+      }
+    },
+    {
+      "slug": "review-idel-kabbalah-window-of-opportunity",
+      "title": "מאמר ביקורת על \"חלון ההזדמנויות של הקבלה\"",
+      "current": {
+        "mode": "philosopher",
+        "type": "study",
+        "category": "kabbalah"
+      },
+      "proposed": {
+        "mode": "philosopher",
+        "type": "study",
+        "category": "kabbalah",
+        "tags": [
+          "משה אידל",
+          "משה די ליאון",
+          "יוסף ג׳יקטיליה",
+          "ספר הזוהר"
+        ]
+      },
+      "changes": [],
+      "confidence": "high",
+      "reasons": [],
+      "basis": [
+        "צד הפילוסוף: הגות יהודית או פילוסופיה, בלי נושא טכנולוגי"
+      ],
+      "applied": {
+        "date": "2026-10-23",
+        "previous": {
+          "category": "kabbalah"
+        },
+        "phase2": {
+          "category": "kabbalah"
+        },
+        "notes": []
+      }
+    },
+    {
+      "slug": "rosenzweig-the-builders-mitzvah-as-relation",
+      "title": "הבונים: המצווה כיחס במכתבו של רוזנצווייג אל בובר",
+      "current": {
+        "mode": "philosopher",
+        "type": "article",
+        "category": "modern-jewish-thought"
+      },
+      "proposed": {
+        "mode": "philosopher",
+        "type": "article",
+        "category": "modern-jewish-thought",
+        "tags": [
+          "רוזנצווייג",
+          "בובר",
+          "הבונים",
+          "מצווה"
+        ]
+      },
+      "changes": [],
+      "confidence": "high",
+      "reasons": [],
+      "basis": [
+        "צד הפילוסוף: הגות יהודית או פילוסופיה, בלי נושא טכנולוגי"
+      ],
+      "applied": {
+        "date": "2026-10-23",
+        "previous": {
+          "category": "modern-jewish-thought"
+        },
+        "phase2": {
+          "category": "modern-jewish-thought"
+        },
+        "notes": []
+      }
+    },
+    {
+      "slug": "shadal-on-genesis-1",
+      "title": "שד\"ל על בראשית א'",
+      "current": {
+        "mode": "philosopher",
+        "type": "study",
+        "category": "bible-and-interpretation"
+      },
+      "proposed": {
+        "mode": "philosopher",
+        "type": "study",
+        "category": "bible-and-interpretation",
+        "tags": [
+          "שד״ל",
+          "בראשית",
+          "פשט",
+          "חכמת ישראל"
+        ]
+      },
+      "changes": [],
+      "confidence": "high",
+      "reasons": [],
+      "basis": [
+        "צד הפילוסוף: הגות יהודית או פילוסופיה, בלי נושא טכנולוגי"
+      ],
+      "applied": {
+        "date": "2026-10-23",
+        "previous": {
+          "category": "bible-and-interpretation"
+        },
+        "phase2": {
+          "category": "bible-and-interpretation"
+        },
+        "notes": []
+      }
+    },
+    {
+      "slug": "shemaria-ikriti-method-song-of-songs",
+      "title": "המתודה הפרשנית של ר׳ שמריה האיקריטי בפירושו הקצר לשיר השירים",
+      "current": {
+        "mode": "philosopher",
+        "type": "article",
+        "category": "medieval-jewish-philosophy"
+      },
+      "proposed": {
+        "mode": "philosopher",
+        "type": "article",
+        "category": "medieval-jewish-philosophy",
+        "tags": [
+          "ר׳ שמריה האיקריטי",
+          "שיר השירים",
+          "פרשנות"
+        ]
+      },
+      "changes": [],
+      "confidence": "high",
+      "reasons": [],
+      "basis": [
+        "צד הפילוסוף: הגות יהודית או פילוסופיה, בלי נושא טכנולוגי"
+      ],
+      "applied": {
+        "date": "2026-10-23",
+        "previous": {
+          "category": "medieval-jewish-philosophy"
+        },
+        "phase2": {
+          "category": "medieval-jewish-philosophy"
+        },
+        "notes": []
+      }
+    },
+    {
+      "slug": "shomer-emunim-analysis",
+      "title": "ניתוח הספר ״שומר אמונים״",
+      "current": {
+        "mode": "philosopher",
+        "type": "study",
+        "category": "kabbalah-and-philosophy"
+      },
+      "proposed": {
+        "mode": "philosopher",
+        "type": "study",
+        "category": "kabbalah-and-philosophy",
+        "tags": [
+          "שומר אמונים",
+          "קבלה ופילוסופיה"
+        ]
+      },
+      "changes": [],
+      "confidence": "high",
+      "reasons": [],
+      "basis": [
+        "צד הפילוסוף: הגות יהודית או פילוסופיה, בלי נושא טכנולוגי"
+      ],
+      "applied": {
+        "date": "2026-10-23",
+        "previous": {
+          "category": "kabbalah"
+        },
+        "phase2": {
+          "category": "kabbalah"
+        },
+        "notes": [
+          "קטגוריה חדשה: הספר הוא ויכוח בין מקובל לפילוסוף, והעבודה בוחנת השפעות פילוסופיות על הקבלה"
+        ]
+      }
+    }
+  ],
+  "developer": {
+    "note": "הצעות לצד המפתח (סבב 2, 2026-10-23). פריטי המפתח הם ממקור manual ולא מיובאים, ולכן הם לא ברשימת items. הקטגוריות הקיימות שיש להן שם ב-messages/he.json הן ai-workflow, ai-enablement, tools ו-websites, והפריטים נכתבו בהן. ההצעה: לעבור לקטגוריות המפתח מהרשימה המבוקרת למעלה, אחרי שהשמות העבריים שלהן נכנסים ל-messages/he.json. שום דבר לא הוחל.",
+    "needsMessages": {
+      "series": {
+        "measured-trials": "ניסויים מדודים"
+      },
+      "categories": {
+        "agentic-engineering": "הנדסה אייג׳נטית",
+        "ai-and-the-craft": "בינה מלאכותית ומלאכת הפיתוח",
+        "knowledge-systems": "מערכות ידע ואחזור",
+        "tools-for-scholarship": "כלים למחקר"
+      }
+    },
+    "categoryMoves": [
+      {
+        "category": "agentic-engineering",
+        "he": "הנדסה אייג׳נטית",
+        "items": [
+          "hidden-tests-trial",
+          "token-tools-trial",
+          "jev-typed-judge-trial",
+          "phalanx-trial",
+          "deterministic-gates",
+          "claude-writes-codex-reviews",
+          "worktree-isolation"
+        ]
+      },
+      {
+        "category": "ai-and-the-craft",
+        "he": "בינה מלאכותית ומלאכת הפיתוח",
+        "items": [
+          "design-bakeoff-five-routes",
+          "design-ab-trove",
+          "design-ab-stitch"
+        ]
+      },
+      {
+        "category": "knowledge-systems",
+        "he": "מערכות ידע ואחזור",
+        "items": [
+          "trove-reader-benchmark",
+          "trove-vs-pageindex"
+        ]
+      },
+      {
+        "category": "tools-for-scholarship",
+        "he": "כלים למחקר",
+        "items": [
+          "maagarim-reader",
+          "nli-newspapers-mcp",
+          "hebrew-linguistics-data"
+        ]
+      }
+    ]
+  },
+  "appliedR2": "2026-10-23, סבב 2 (P2 P5): ההצעות לצדי הפילוסוף ויחד הוחלו על הפריטים, והקטגוריות נבחרו מתוך הרשימה המבוקרת content/labels.json. בכל פריט כזה current ו-proposed זהים עכשיו, ו-applied שומר את ההצעה המקורית של שלב 2 ואת הסיבה לכל סטייה ממנה. הצד של המפתח לא נגע."
+}

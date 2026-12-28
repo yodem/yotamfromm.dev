@@ -1,0 +1,24 @@
+/* The analytics consent banner (spec P7): fixed at the bottom, never covering more than a short strip, two equal
+   buttons. Tokens only (scripts/check-tokens.mjs). */
+.banner {
+  position: fixed;
+  z-index: 50; /* above the corner avatar (40) and its reminder: the choice is never covered */
+  inset-block-end: var(--sp-4);
+  inset-inline: var(--gutter);
+  max-inline-size: var(--measure);
+  margin-inline: auto;
+  display: grid;
+  gap: var(--sp-3);
+  padding: var(--sp-4);
+  background-color: var(--raised);
+  color: var(--text);
+  border: var(--hair) solid var(--line);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-lift);
+  font-size: var(--step--1);
+  line-height: var(--lh-body);
+}
+.text { margin: var(--sp-0); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--sp-3); }
+/* Equal weight: same class, same size, neither one primary. */
+.actions > button { flex: 1 1 0; min-block-size: var(--tap); }

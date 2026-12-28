@@ -1,0 +1,49 @@
+Generation timed out as expected; polling the project for the screen (waiting in 45s intervals).
+
+Still generating (poll 2 of up to 24); waiting another 45s.
+
+No screen yet (poll 3 of 24); waiting another 45s.
+
+Waiting on the current 45s timer before the next poll.
+
+Still no full screen after 5 polls; waiting another 45s.
+
+Poll 6: still no screen. Waiting another 45s.
+
+Poll 7: still no screen. Waiting another 45s.
+
+Poll 8: still no screen. Waiting another 45s.
+
+Poll 9: still no screen. Waiting another 45s.
+
+Poll 10: still no screen. Waiting another 45s.
+
+Poll 11: still no screen. Waiting another 45s.
+
+Poll 12 of 24: still no screen. Waiting another 45s.
+
+Fallback PNG saved; waiting for poll 13.
+
+Poll 13: still no screen. Waiting another 45s.
+
+Poll 14: still no screen. Waiting another 45s.
+
+Poll 15: still no screen. Waiting another 45s.
+
+Poll 16: still no screen. Waiting another 45s.
+
+Poll 17: still no screen. Waiting another 45s.
+
+Poll 18: still no screen. Waiting another 45s.
+
+Poll 19: still no screen. Waiting another 45s.
+
+Poll 20: still no screen. Waiting another 45s.
+
+Poll 21: still no screen. Waiting another 45s.
+
+Poll 22: still no screen. Waiting another 45s.
+
+Poll 23: still no screen. One poll left.
+
+phil-a-dark-r2, projectId 11672262224635443309: PNG doesn't exist (png:false). Generation timed out and no screen appeared in 24 polls. The only file is a 200×200 hero-illustration thumbnail saved as `phil-a-dark-r2.asset.png`, so this needs a new generation run.

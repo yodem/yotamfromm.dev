@@ -1,0 +1,64 @@
+{
+  "slug": "learning-loop",
+  "order": 5,
+  "kind": "practices",
+  "title": "How my setup learns from its mistakes",
+  "summary": "A correction I give my agent in chat is gone when the session ends, and a mistake I only write a rule about still comes back within a day. This is how corrections become checks, how /close and a weekly mirror keep what was learned, and what the evidence says, including where it shows nothing.",
+  "practices": [
+    {
+      "id": "human-trigger",
+      "title": "Getting onto the list is always a human decision",
+      "why": "Four active communities produce more links, threads and claims in a week than can be read, let alone applied. Reading alone produces nothing durable, so nothing is subscribed automatically.",
+      "examples": []
+    },
+    {
+      "id": "advice-not-rule",
+      "title": "Someone else's recommendation is not a rule",
+      "why": "Community advice is often outdated, tied to a specific model, untested or simply wrong. Until 1 October 2026 the skill applied \"safe\" items to the instruction files itself, and that stance was rejected because it turned a single unverified opinion into an enforced setting.",
+      "examples": []
+    },
+    {
+      "id": "weigh",
+      "title": "Every recommendation gets weighed",
+      "why": "The value of the radar is the weight, not the volume. Each recommendation gets a source grade, a count of independent sources (people, not mentions), a decision ring, a freshness window and one line of assessment.",
+      "examples": [
+        "The source grades run from my own test, through an official source and a practitioner who measured, down to a rumor, a bot's summary and a marketing infographic.",
+        "The decision rings: adopt, trial, assess, hold, archive.",
+        "The first full reassessment of all 328 entries ran on 1 October 2026."
+      ]
+    },
+    {
+      "id": "match-first",
+      "title": "Match against what is already on the list before adding",
+      "why": "A new independent source strengthens an existing entry, can revive an entry from the archive or record a contradiction. Only a genuinely new recommendation gets a new ID.",
+      "examples": []
+    },
+    {
+      "id": "propose-never-apply",
+      "title": "Propose, never apply",
+      "why": "Each candidate change is checked against the live settings and goes onto a task list with exact steps, a grade and a source count. I decide, and nothing is applied automatically.",
+      "examples": [
+        "The verdict on each item is one of three: already exists, propose, or not for me.",
+        "A script keeps at most 20 proposals open."
+      ]
+    },
+    {
+      "id": "two-intakes",
+      "title": "Two intake pipelines, by the subject of the item",
+      "why": "The recommendation radar is for things people say work, and it also files docs and guides as full pages in the matching book. A subject that deserves depth goes through /learn, my public research plugin, and a subject worth keeping is filed in three places: a book, a chapter page and an archive page. What concerns a tool or a model goes through the research, and the reusable recommendations from it go to the radar.",
+      "examples": [
+        "The first case was the launch threads of the Jev judgment model on 19 September 2026: the model became a book and an adoption page."
+      ]
+    }
+  ],
+  "source": {
+    "book": "cmv2pma4n0kqi0jl9opqfqys7",
+    "bookTitle": "Personal · Way of Work & AI Practice",
+    "pages": [
+      {
+        "page": 16,
+        "title": "How I Work — Learning Loop"
+      }
+    ]
+  }
+}

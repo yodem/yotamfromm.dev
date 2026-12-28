@@ -1,0 +1,1 @@
+I couldn't get the screen: project 14803017032258418826 has no screens yet (list_screens came back empty twice, and the 60-second retry wait was blocked by a harness hook); the project thumbnail, a landscape 1376x768 JPEG and likely an image asset, is saved as `phil-b-light-thumb.jpg` with `phil-b-light.json` set to `png:false, html:false`.

@@ -1,0 +1,47 @@
+Waiting for the next poll window.
+
+Still empty; waiting on the second timer.
+
+Waiting.
+
+Poll 4: still no screen; waiting.
+
+Poll 5: still none; waiting.
+
+Poll 6: still none; waiting.
+
+Poll 7: still none; waiting.
+
+Poll 8: still none; waiting.
+
+Poll 9: still none; waiting.
+
+Poll 10: still none; waiting.
+
+Waiting.
+
+Poll 12: still none; waiting.
+
+Poll 13: still none; waiting.
+
+Poll 14: still none; waiting.
+
+Poll 15: still none; waiting.
+
+Poll 16: still none; waiting.
+
+Poll 17: still none; waiting.
+
+Poll 18: still none; waiting.
+
+Poll 19: still none; waiting.
+
+Poll 20: still none; waiting.
+
+Poll 21: still none; waiting.
+
+Poll 22: still none; waiting.
+
+Poll 23: still none; one poll left.
+
+article-light · projectId 15510891303042288495 · PNG: **no**. Generation timed out and I didn't retry it; after about 18 minutes of polling, Stitch had produced no screen and no HTML. The only image Stitch made is the 21:9 hero illustration, saved as `article-light.hero-illustration.png`. `article-light.json` records all of this.

@@ -1,0 +1,39 @@
+{
+ "_note": "Hand-built in the shape of POST https://api.exa.ai/search (results[].url/title/publishedDate/text/highlights); example.org pages, not real sources. Used to test dedupe, the paywall and privacy filters.",
+ "results": [
+  {
+   "url": "https://example.org/essays/balaam-and-moses?utm_source=exa",
+   "title": "Balaam and Moses: two kinds of prophecy",
+   "publishedDate": "2024-03-01T00:00:00.000Z",
+   "text": "An example essay. Balaam is called one who knows the knowledge of the Most High in the fourth oracle. The essay asks what that knowledge was.",
+   "highlights": ["Balaam is called one who knows the knowledge of the Most High in the fourth oracle."]
+  },
+  {
+   "url": "https://www.example.org/essays/balaam-and-moses/",
+   "title": "Balaam and Moses (duplicate)",
+   "publishedDate": "2024-03-01T00:00:00.000Z",
+   "text": "Balaam is called one who knows the knowledge of the Most High in the fourth oracle."
+  },
+  {
+   "url": "https://www.jstor.org/stable/0000000",
+   "title": "A paywalled article on Balaam",
+   "publishedDate": "2019-01-01",
+   "text": "Balaam appears in the Deir Alla inscription as a seer of the gods, says this paywalled article."
+  },
+  {
+   "url": "https://docs.google.com/document/d/abc/edit",
+   "title": "Someone's private notes on Balaam",
+   "text": "Private notes about Balaam and the oracles of the book of Numbers."
+  },
+  {
+   "url": "https://example.net/balaam?token=abc123",
+   "title": "A link that carries a token",
+   "text": "Balaam and the token-bearing link should never be kept."
+  },
+  {
+   "url": "https://example.com/contact-balaam",
+   "title": "Balaam study group",
+   "text": "Write to the Balaam study group at someone@example.com for the reading list."
+  }
+ ]
+}

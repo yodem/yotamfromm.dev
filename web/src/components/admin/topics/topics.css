@@ -1,0 +1,14 @@
+/* The "נושאים" admin screen (E1). Logical properties and DESIGN.md tokens only; no motion. */
+.admin-topics { list-style: none; padding: var(--sp-0); margin: var(--sp-0); }
+.admin-topics > li { padding-block: var(--sp-3); border-block-end: var(--hair) solid var(--line); }
+.admin-topics > li[data-status="rejected"] { opacity: var(--o-faint); }
+.admin-topic-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-2); margin: var(--sp-0); font-size: var(--step-1); }
+.admin-topic-meta { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--sp-1) var(--sp-3); margin-block: var(--sp-2); }
+.admin-topic-meta dd { margin: var(--sp-0); min-inline-size: 0; }
+.admin-topic-sources { margin: var(--sp-0); padding-inline-start: var(--sp-4); }
+.admin-topic-controls { display: grid; gap: var(--sp-2); }
+.admin-topic-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.admin-topic-actions button { min-block-size: var(--tap); }
+.admin-topic-status { font-size: var(--step--1); padding-inline: var(--sp-2); border: var(--hair) solid var(--line); border-radius: var(--r-2); }
+.admin-topic-edit { margin-block-start: var(--sp-2); }
+.admin-topic-edit > summary { min-block-size: var(--tap); display: flex; align-items: center; cursor: pointer; }

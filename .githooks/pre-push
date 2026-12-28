@@ -1,0 +1,19 @@
+#!/bin/sh
+# >>> factory-kit pre-push guard (managed; do not edit) >>>
+g="${DRIVE_GUARD_DIR:-$HOME/.config/drive/hooks}/pre-push-guard.sh"
+case "$g" in /*) ;; *) echo "pre-push: guard path not absolute: $g; refusing push" >&2; exit 1;; esac
+[ -n "${DRIVE_GUARD_DIR:-$HOME}" ] || { echo "pre-push: HOME is empty and DRIVE_GUARD_DIR is unset; refusing push" >&2; exit 1; }
+[ -x "$g" ] || { echo "pre-push: guard missing at $g; refusing push" >&2; exit 1; }
+_fk_in=$(mktemp) || exit 1
+cat > "$_fk_in"
+"$g" "$@" < "$_fk_in"; _fk_rc=$?
+[ "$_fk_rc" -eq 0 ] || { rm -f "$_fk_in"; exit "$_fk_rc"; }
+exec < "$_fk_in"
+rm -f "$_fk_in"
+# <<< factory-kit pre-push guard <<<
+# Runs the build's prebuild checks and the label/message tests before a push, so a missing en.json name fails here,
+# not in the Vercel build (c8dd6db, 2026-10-29). Skip once with `git push --no-verify`.
+set -e
+cd "$(git rev-parse --show-toplevel)/web"
+npm run --silent prebuild
+npx vitest run tests/unit/labels-controlled.test.ts tests/unit/check-messages.test.ts tests/unit/check-tokens.test.ts

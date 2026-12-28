@@ -1,0 +1,27 @@
+{
+  "preview_cmd": "cd web && npm run dev -- --port 4317",
+  "url": "http://localhost:4317",
+  "screens": [
+    {
+      "name": "home",
+      "path": "/"
+    },
+    {
+      "name": "about",
+      "path": "/about"
+    },
+    {
+      "name": "contact",
+      "path": "/contact"
+    },
+    {
+      "name": "developer",
+      "path": "/developer"
+    }
+  ],
+  "critics": [
+    "ux",
+    "visual-critic",
+    "qa"
+  ]
+}

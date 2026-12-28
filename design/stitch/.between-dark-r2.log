@@ -1,0 +1,3 @@
+Waiting 45s, then re-checking for the screen's HTML file.
+
+between-dark-r2: project 17167799573770130567, PNG saved (between-dark-r2.png, 2560×7704). There is no HTML: the generate call timed out, and the project still listed no screens after two more checks, so no HTML file was found. Stitch also replaced the requested fonts with its own: Noto Serif for headings and Assistant for body text.

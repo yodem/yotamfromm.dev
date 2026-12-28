@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# One command answering "does this repo pass?". Lint, tests, build, in web/. `--fast` = lint plus the quickest tests, no build.
+# scripts/verify.sh is the older entry the existing CI job runs; this one adds the tool/test-count guards.
+set -euo pipefail
+FAST=0
+[ "${1:-}" = "--fast" ] && FAST=1
+cd "$(git rev-parse --show-toplevel)/web"
+STAGE=setup
+trap 'rc=$?; if [ $rc -ne 0 ]; then echo "verify: FAIL $STAGE"; fi' EXIT
+for t in node npm npx; do command -v "$t" >/dev/null 2>&1 || { echo "verify: missing tool $t" >&2; exit 1; }; done
+[ -d node_modules ] || { echo "verify: missing tool node_modules (run: cd web && npm ci)" >&2; exit 1; }
+
+STAGE=lint
+echo "== lint (message keys, design tokens)"
+npm run --silent check:messages
+npm run --silent lint:tokens
+if [ "$FAST" = 0 ]; then echo "== type check"; npx tsc --noEmit; fi
+
+STAGE=tests
+echo "== tests"
+OUT="$(mktemp)"
+if [ "$FAST" = 1 ]; then
+  set +e; npx vitest run tests/unit/labels-controlled.test.ts tests/unit/check-messages.test.ts tests/unit/check-tokens.test.ts 2>&1 | tee "$OUT"; rc=${PIPESTATUS[0]}; set -e
+else
+  set +e; npx vitest run 2>&1 | tee "$OUT"; rc=${PIPESTATUS[0]}; set -e
+fi
+[ "$rc" -eq 0 ] || exit "$rc"
+COUNT="$(sed 's/\x1b\[[0-9;]*m//g' "$OUT" | grep -E '^ *Tests ' | grep -oE '[0-9]+ passed' | grep -oE '[0-9]+' | head -1 || true)"
+rm -f "$OUT"
+if [ -z "${COUNT:-}" ] || [ "$COUNT" -eq 0 ]; then echo "verify: 0 tests collected"; exit 1; fi
+
+if [ "$FAST" = 0 ]; then
+  STAGE=build
+  echo "== build"
+  npm run --silent build
+fi
+STAGE=done
+echo "verify: PASS"

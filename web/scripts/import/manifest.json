@@ -1,0 +1,384 @@
+{
+  "series": [
+    {
+      "slug": "yahadutechnologia",
+      "snapshot": "sources/drive/1NI5-VpdFkgcOrhXjDvbBsqg5TSUbeotJjCzRI4-TJ_8.md",
+      "ref": "1NI5-VpdFkgcOrhXjDvbBsqg5TSUbeotJjCzRI4-TJ_8",
+      "mode": "together",
+      "category": "judaism-and-technology",
+      "note": "exact Google Drive export (text/markdown) via the connector's download_file_content; LinkedIn series",
+      "flags": [],
+      "posts": {
+        "1": {
+          "flags": [
+            "personal-detail"
+          ]
+        },
+        "13": {
+          "flags": [
+            "personal-detail"
+          ]
+        },
+        "22": {
+          "flags": [
+            "sefaria-mention"
+          ]
+        },
+        "26": {
+          "flags": [
+            "sefaria-mention"
+          ]
+        },
+        "27": {
+          "flags": [
+            "sefaria-mention"
+          ]
+        },
+        "23": {
+          "flags": [
+            "sefaria-mention"
+          ]
+        }
+      }
+    }
+  ],
+  "items": [
+    {
+      "slug": "ashkenazi-necessity-creation-limits-of-knowledge",
+      "mode": "philosopher",
+      "type": "article",
+      "category": "medieval-jewish-philosophy",
+      "title": "מעילת העילות לכתר עליון: חיוב, חידוש וגבול הידיעה אצל ר׳ יוסף אשכנזי",
+      "snapshot": "sources/drive/1Ahi-R_CBVzcOKwyGclD3795ozaGVsC6IjVcSEVmjwEE.md",
+      "dropLeadingLines": 1,
+      "source": {
+        "kind": "drive",
+        "ref": "1Ahi-R_CBVzcOKwyGclD3795ozaGVsC6IjVcSEVmjwEE",
+        "note": "exact Google Drive export (text/markdown) via the connector's download_file_content; also exists as .docx 1-_OW2NDZfhRvIJTdxfPnE2B5k5c9l9vY"
+      },
+      "publishedAt": "2026-10-11",
+      "flags": [
+        "date-from-drive-modified",
+        "degree-work"
+      ]
+    },
+    {
+      "slug": "rosenzweig-the-builders-mitzvah-as-relation",
+      "mode": "philosopher",
+      "type": "article",
+      "category": "modern-jewish-thought",
+      "title": "הבונים: המצווה כיחס במכתבו של רוזנצווייג אל בובר",
+      "snapshot": "sources/drive/1Sz3_JgzUiIXvgZD-i4rAXdlmjwNiDwDlxL7wOHkhd3U.md",
+      "dropLeadingLines": 3,
+      "source": {
+        "kind": "drive",
+        "ref": "1Sz3_JgzUiIXvgZD-i4rAXdlmjwNiDwDlxL7wOHkhd3U",
+        "note": "exact Google Drive export (text/html, converted with pandoc to gfm) via the connector's download_file_content"
+      },
+      "publishedAt": "2026-08-09",
+      "flags": [
+        "date-from-drive-modified",
+        "degree-work"
+      ]
+    },
+    {
+      "slug": "religious-progress-kant-hermann-cohen",
+      "mode": "philosopher",
+      "type": "article",
+      "category": "modern-jewish-thought",
+      "title": "על ההתקדמות הדתית: בין עמנואל קאנט להרמן כהן",
+      "snapshot": "sources/drive/1Edt5KymZs1b3UTJ3fg-T6bQSFkup_wZqeE55q-kVzOo.md",
+      "dropLeadingLines": 1,
+      "source": {
+        "kind": "drive",
+        "ref": "1Edt5KymZs1b3UTJ3fg-T6bQSFkup_wZqeE55q-kVzOo",
+        "note": "exact Google Drive export (text/html, converted with pandoc to gfm) via the connector's download_file_content"
+      },
+      "publishedAt": "2026-03-22",
+      "flags": [
+        "date-from-drive-modified",
+        "degree-work"
+      ]
+    },
+    {
+      "slug": "review-idel-kabbalah-window-of-opportunity",
+      "mode": "philosopher",
+      "type": "study",
+      "category": "kabbalah",
+      "title": "מאמר ביקורת על \"חלון ההזדמנויות של הקבלה\"",
+      "snapshot": "sources/drive/1i-vPuERLpCnbXYlLYwKzDqfOaigsvcvr3OvkP9QJc4g.md",
+      "source": {
+        "kind": "drive",
+        "ref": "1i-vPuERLpCnbXYlLYwKzDqfOaigsvcvr3OvkP9QJc4g",
+        "note": "transcribed via the Google Drive connector (read_file_content), footnote 1 added from the PDF export; check against the original"
+      },
+      "publishedAt": "2026-03-19",
+      "flags": [
+        "date-from-drive-modified",
+        "degree-work",
+        "transcribed"
+      ],
+      "names": [
+        "משה אידל"
+      ]
+    },
+    {
+      "slug": "fact-and-baggage-after-simchat-torah-massacre",
+      "mode": "philosopher",
+      "type": "article",
+      "category": "jewish-thought-and-society",
+      "title": "העובדה והמטען: היחס אל העובדה בשיח שלאחר טבח שמחת תורה",
+      "snapshot": "sources/drive/10mNxDxYORflaJb-HUYtmDwjRMwlGIjZlwR3SVACrqpw.md",
+      "dropLeadingLines": 1,
+      "source": {
+        "kind": "drive",
+        "ref": "10mNxDxYORflaJb-HUYtmDwjRMwlGIjZlwR3SVACrqpw",
+        "note": "exact Google Drive export (text/html, converted with pandoc to gfm) via the connector's download_file_content"
+      },
+      "publishedAt": "2026-10-04",
+      "flags": [
+        "date-from-drive-modified",
+        "degree-work"
+      ]
+    },
+    {
+      "slug": "from-another-place-esther-4-14",
+      "mode": "philosopher",
+      "type": "article",
+      "category": "bible-and-interpretation",
+      "title": "ממקום אחר: שכבות פרשניות בפירוש אסתר ד יד",
+      "snapshot": "sources/drive/1IpZQaXc5ccGplX4fYTNTUS8pct-579oOSty7QtxNBAk.md",
+      "source": {
+        "kind": "drive",
+        "ref": "1IpZQaXc5ccGplX4fYTNTUS8pct-579oOSty7QtxNBAk",
+        "note": "exact Google Drive export (text/markdown) via the connector's download_file_content; cover page (student ID, lecturer, course code) and table of contents not kept in the snapshot; the cover also declared AI use for grammar and Hebrew; older versions 12iZIohrU…, 102_RfcF3…"
+      },
+      "publishedAt": "2026-07-15",
+      "flags": [
+        "date-from-drive-modified",
+        "degree-work"
+      ]
+    },
+    {
+      "slug": "shemaria-ikriti-method-song-of-songs",
+      "mode": "philosopher",
+      "type": "article",
+      "category": "medieval-jewish-philosophy",
+      "title": "המתודה הפרשנית של ר׳ שמריה האיקריטי בפירושו הקצר לשיר השירים",
+      "snapshot": "sources/drive/1kmjNjjYEk7aDtffe12oHTozfPWP0D3tj.md",
+      "source": {
+        "kind": "drive",
+        "ref": "1kmjNjjYEk7aDtffe12oHTozfPWP0D3tj",
+        "note": "exact Google Drive export (.docx, converted with pandoc to gfm) via the connector's download_file_content; cover page (student ID, lecturer, course code) and table of contents not kept in the snapshot; seminar paper"
+      },
+      "publishedAt": "2026-09-11",
+      "flags": [
+        "date-from-drive-modified",
+        "degree-work"
+      ]
+    },
+    {
+      "slug": "shomer-emunim-analysis",
+      "mode": "philosopher",
+      "type": "study",
+      "category": "kabbalah",
+      "title": "ניתוח הספר ״שומר אמונים״",
+      "snapshot": "sources/drive/1ESLuLumtbnHVTKKkjHzsTDjnWvWMxdKBL1jNk8K00mM.md",
+      "source": {
+        "kind": "drive",
+        "ref": "1ESLuLumtbnHVTKKkjHzsTDjnWvWMxdKBL1jNk8K00mM",
+        "note": "exact Google Drive export (text/markdown) via the connector's download_file_content; final assignment, course סוגיות במחשבת ישראל; embedded images and table of contents not kept"
+      },
+      "publishedAt": "2025-08-04",
+      "flags": [
+        "date-from-drive-modified",
+        "degree-work"
+      ]
+    },
+    {
+      "slug": "nietzsche-between-man-and-his-fellow",
+      "mode": "philosopher",
+      "type": "study",
+      "category": "philosophy",
+      "title": "ניטשה: בין אדם לחברו",
+      "snapshot": "sources/drive/1PPkBkVwXPPFyjwKbflYoV6-ktyQ9AL0pGBmdzXYXRgA.md",
+      "source": {
+        "kind": "drive",
+        "ref": "1PPkBkVwXPPFyjwKbflYoV6-ktyQ9AL0pGBmdzXYXRgA",
+        "note": "exact Google Drive export (text/html, converted with pandoc to gfm) via the connector's download_file_content; final assignment (Nietzsche course); embedded images and table of contents not kept; title joins the doc's two title lines"
+      },
+      "publishedAt": "2025-08-26",
+      "flags": [
+        "date-from-drive-modified",
+        "degree-work",
+        "title-needs-check"
+      ]
+    },
+    {
+      "slug": "shadal-on-genesis-1",
+      "mode": "philosopher",
+      "type": "study",
+      "category": "bible-and-interpretation",
+      "title": "שד\"ל על בראשית א'",
+      "snapshot": "sources/drive/1BGDLGM1oPbElnKbQar7b898rtYiKHjgRBcSXBFt5ZdE.md",
+      "source": {
+        "kind": "drive",
+        "ref": "1BGDLGM1oPbElnKbQar7b898rtYiKHjgRBcSXBFt5ZdE",
+        "note": "exact Google Drive export (text/markdown) via the connector's download_file_content; course paper; embedded images and table of contents not kept"
+      },
+      "publishedAt": "2025-07-05",
+      "flags": [
+        "date-from-drive-modified",
+        "degree-work"
+      ]
+    },
+    {
+      "slug": "abraham-hegel-kierkegaard",
+      "mode": "philosopher",
+      "type": "study",
+      "category": "philosophy",
+      "title": "אברהם: בין חז\"ל, הגל וקירקגור",
+      "snapshot": "sources/drive/1I9V0DXexChzJsG1xCMvXscmly2TJewobleB5mqn3m-o.md",
+      "source": {
+        "kind": "drive",
+        "ref": "1I9V0DXexChzJsG1xCMvXscmly2TJewobleB5mqn3m-o",
+        "note": "exact Google Drive export (text/markdown) via the connector's download_file_content; final assignment, course הגל עד ניטשה (a different paper from the Nietzsche one); embedded images and table of contents not kept; the doc's own title is only 'אברהם'"
+      },
+      "publishedAt": "2025-08-22",
+      "flags": [
+        "date-from-drive-modified",
+        "degree-work",
+        "title-needs-check"
+      ]
+    },
+    {
+      "slug": "qumran-halakha-and-philosophy",
+      "mode": "philosopher",
+      "type": "study",
+      "category": "jewish-thought-and-society",
+      "title": "בחינה מחודשת של ההלכה והפילוסופיה בקומראן",
+      "snapshot": "sources/drive/1pzTiQ6_5BgUGix-9c-Xh9VTTRMHnGI3sOBHYyH5B5xc.md",
+      "source": {
+        "kind": "drive",
+        "ref": "1pzTiQ6_5BgUGix-9c-Xh9VTTRMHnGI3sOBHYyH5B5xc",
+        "note": "exact Google Drive export (text/markdown) via the connector's download_file_content; final assignment, course הלכה במגילות קומראן; table of contents not kept"
+      },
+      "publishedAt": "2025-08-21",
+      "flags": [
+        "date-from-drive-modified",
+        "degree-work"
+      ]
+    },
+    {
+      "slug": "israel-wars-final-essay",
+      "mode": "philosopher",
+      "type": "study",
+      "category": "jewish-thought-and-society",
+      "title": "מלחמות ישראל: מטלת סיום",
+      "snapshot": "sources/drive/1Gao4maBXZxZ03iuStCHUuYGQ3wDm0WZ2goL-Ne5lZAM.md",
+      "dropLeadingLines": 1,
+      "source": {
+        "kind": "drive",
+        "ref": "1Gao4maBXZxZ03iuStCHUuYGQ3wDm0WZ2goL-Ne5lZAM",
+        "note": "exact Google Drive export (text/html, converted with pandoc to gfm) via the connector's download_file_content; final assignment, course מלחמות ישראל; personal and political essay"
+      },
+      "publishedAt": "2025-03-03",
+      "flags": [
+        "date-from-drive-modified",
+        "degree-work",
+        "title-needs-check",
+        "personal-detail"
+      ]
+    },
+    {
+      "slug": "bilaam-and-moses",
+      "mode": "philosopher",
+      "type": "post",
+      "category": "medieval-jewish-philosophy",
+      "snapshot": "sources/religousphilosophy/bilaam_and_moses.md",
+      "meta": "sources/religousphilosophy/bilaam_and_moses.meta.json",
+      "url": "https://religousphilosophy.com/blog/bilaam_and_moses",
+      "source": {
+        "kind": "religousphilosophy",
+        "ref": "https://religousphilosophy.com/blog/bilaam_and_moses",
+        "note": "public page religousphilosophy.com (author meta: יותם פרום); content only, site labels not imported"
+      },
+      "flags": []
+    },
+    {
+      "slug": "independence-day-condition-not-purpose",
+      "mode": "philosopher",
+      "type": "post",
+      "category": "jewish-thought-and-society",
+      "snapshot": "sources/religousphilosophy/israel-independence-day-purpose-over-survival.md",
+      "meta": "sources/religousphilosophy/israel-independence-day-purpose-over-survival.meta.json",
+      "url": "https://religousphilosophy.com/blog/israel-independence-day-purpose-over-survival",
+      "source": {
+        "kind": "religousphilosophy",
+        "ref": "https://religousphilosophy.com/blog/israel-independence-day-purpose-over-survival",
+        "note": "public page religousphilosophy.com (author meta: יותם פרום); content only, site labels not imported; Drive draft: 1BtzQqybov-DT1hNBISTViMwGRvj8VtlmZYhtHwg7wqc (עצמאות כתנאי לחכמה)"
+      },
+      "flags": []
+    },
+    {
+      "slug": "maimonides-divine-cunning-and-archaeology",
+      "mode": "philosopher",
+      "type": "post",
+      "category": "medieval-jewish-philosophy",
+      "snapshot": "sources/religousphilosophy/maimonides_ane_influences.md",
+      "meta": "sources/religousphilosophy/maimonides_ane_influences.meta.json",
+      "url": "https://religousphilosophy.com/blog/maimonides_ane_influences",
+      "source": {
+        "kind": "religousphilosophy",
+        "ref": "https://religousphilosophy.com/blog/maimonides_ane_influences",
+        "note": "public page religousphilosophy.com (author meta: יותם פרום); content only, site labels not imported"
+      },
+      "flags": []
+    },
+    {
+      "slug": "prophecy-reflection-of-the-soul-ezekiel",
+      "mode": "philosopher",
+      "type": "post",
+      "category": "bible-and-interpretation",
+      "snapshot": "sources/religousphilosophy/prophecy-as-a-reflection-of-the-soul-ezekiel.md",
+      "meta": "sources/religousphilosophy/prophecy-as-a-reflection-of-the-soul-ezekiel.meta.json",
+      "url": "https://religousphilosophy.com/blog/prophecy-as-a-reflection-of-the-soul-ezekiel",
+      "source": {
+        "kind": "religousphilosophy",
+        "ref": "https://religousphilosophy.com/blog/prophecy-as-a-reflection-of-the-soul-ezekiel",
+        "note": "public page religousphilosophy.com (author meta: יותם פרום); content only, site labels not imported"
+      },
+      "flags": []
+    },
+    {
+      "slug": "idf-fallen-and-the-world-to-come",
+      "mode": "philosopher",
+      "type": "post",
+      "category": "jewish-thought-and-society",
+      "snapshot": "sources/religousphilosophy/IDF-Soldier-Soul.md",
+      "meta": "sources/religousphilosophy/IDF-Soldier-Soul.meta.json",
+      "url": "https://religousphilosophy.com/blog/IDF-Soldier-Soul",
+      "source": {
+        "kind": "religousphilosophy",
+        "ref": "https://religousphilosophy.com/blog/IDF-Soldier-Soul",
+        "note": "public page religousphilosophy.com (author meta: יותם פרום); content only, site labels not imported"
+      },
+      "flags": [
+        "authorship-check"
+      ]
+    }
+  ],
+  "excluded": [],
+  "notes": [
+    "The trailing \"רעיונות\" section of the יהדוטכנולוגיה doc (unpublished idea notes) is not imported.",
+    "religousphilosophy: only the 5 blog posts whose author meta is יותם פרום are imported; all 39 \"writings\" and the other blog posts are by פרופ׳ שלום צדיק or ד. בן משה. Cover images are not imported (media is Phase 4).",
+    "Sources in English: none among the items. The CVs are English; each fact keeps the English `original` beside a Hebrew `text` rendering.",
+    "`sefaria-mention` marks posts that discuss Yotam's work at Sefaria; the site treats Sefaria as his role, never as a client, so check the framing.",
+    "Drive access: through the Google Drive connector only. Exact exports (download_file_content as markdown, HTML or .docx; HTML and .docx converted with pandoc 3 to gfm without raw HTML) are the snapshots, so their text is byte-for-byte Drive's export. Only the Idel review is a transcription of the connector's text (flag `transcribed`). A local rclone remote and the session transcript were not used (both denied by the permission system).",
+    "The connector's plain-text reader dropped footnotes and turned the emoji in #25 into `ð·`; the exports keep both, which is why the exports replaced the first transcriptions.",
+    "Drive search: the title query (יותם פרום / מטלה / עבודה / סמינר) was paged four times (≈200 results) back to 2023; older pages hold Open University assignments.",
+    "Not verified: whether `maimonides-divine-cunning-and-archaeology` and `prophecy-reflection-of-the-soul-ezekiel` grew out of a course paper (שערים במקדשים is a different topic).",
+    "Scope rule for degree work: import Yotam's own essays and papers in Jewish thought, philosophy, Kabbalah and Bible/commentary (a thesis argued in prose). Not imported: Jewish history and archaeology (ההגירה ההמונית, שערים במקדשים, the מקדשים assignments), answers to numbered course questions, exams, lesson notes and short weekly assignments. Halakha is in scope only as an essay (קומראן); the נטע רבעי and סנהדרין answers are question-and-answer work.",
+    "Drive search, unpaged: the first fullText query (בר-אילן / עבודה סמינריונית / מחשבת ישראל) returned 50 results and a next-page token that was not followed; the title query was paged instead."
+  ]
+}

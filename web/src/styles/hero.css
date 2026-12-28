@@ -1,0 +1,61 @@
+/* The home hero (r10): full-bleed, one screen tall, the whole screen is the picture: r11, a still picture per breakpoint band
+   (HomeHero.tsx picks it). The headline sits on a card (a tint of the
+   page colour), dark ink on light ground, so it reads on any part of the picture; the header floats over the top as glass
+   too (shell.css). With reduced motion the picture is a still. Nothing in it is interactive. Only DESIGN.md tokens. */
+.home-hero {
+  position: relative; isolation: isolate; box-sizing: border-box; inline-size: 100%; block-size: var(--screen-h); min-block-size: 0;
+  display: grid; align-content: start; justify-items: center; text-align: center; overflow: hidden;
+  background-color: var(--bg); container-type: size;
+}
+/* Like a full-screen cover: the words are centred straight on the picture, lit by a soft pool of light behind them (no plate or
+   band). The ink is the dark island colour and the light is the light on-band colour, in both themes, because the picture does
+   not change with the theme. */
+/* r12, round 2: the text sits one step lower (the spacer, sp-6) where there is room. The block runs from the hero's top
+   (its padding clears the header) and is capped per band so it ends above the antenna tips (hero-motion-boxes.css,
+   generated from the measured tips; the hero is a size container for it); where the cap is tight the spacer gives way
+   first, so the headline is never pushed onto the antennae. */
+.home-hero-text {
+  position: relative; z-index: 2; box-sizing: border-box; display: flex; flex-direction: column; align-items: center;
+  inline-size: 100%; min-inline-size: 0; max-inline-size: 100%; min-block-size: 0;
+  padding-block-start: calc(var(--tap) + var(--sp-8)); padding-inline: max(var(--gutter), 2.5%);
+  text-shadow: 0 0 var(--sp-4) var(--on-band), 0 0 var(--sp-2) var(--on-band);
+}
+.home-hero-text::before { content: ""; flex: 0 1 var(--sp-6); min-block-size: 0; }
+.home-hero-text > * { flex: none; max-inline-size: 100%; }
+.home-hero::after { content: ""; position: absolute; z-index: 1; pointer-events: none; inset-block-start: var(--sp-5); inset-inline: 14%; block-size: 38%; background-image: radial-gradient(closest-side, var(--on-band), transparent); opacity: 0.8; }
+.home-hero-line {
+  margin: var(--sp-0); padding-block: var(--sp-1); font-family: var(--font-display); font-weight: var(--w-bold); font-size: var(--step-6);
+  line-height: var(--lh-head); color: var(--term-bg); text-wrap: balance;
+}
+/* r12: the invitation in its own voice: the body serif (the headline is the display face) in the band colour, rose on the
+   light pool in light, deep wine on the cream pool in dark */
+.home-hero-sub { margin: var(--sp-2) var(--sp-0) var(--sp-0); max-inline-size: var(--measure); font-family: var(--font-serif-body); font-weight: var(--w-medium); font-size: var(--step-1); line-height: var(--lh-body); color: var(--band); text-wrap: balance; }
+/* the verse (Ecclesiastes 7:18, the site's one quote) lies along the table at the foot of the picture, light ink with a soft shadow */
+.hero-epigraph { position: absolute; inset-inline: var(--sp-0); inset-block-end: var(--sp-5); z-index: 2; margin: var(--sp-0); padding-inline: var(--sp-4); display: grid; justify-items: center; gap: var(--sp-1); text-align: center; color: var(--on-band); text-shadow: 0 var(--hair) var(--sp-3) var(--term-bg), 0 var(--hair) var(--sp-1) var(--term-bg); }
+.hero-epigraph-verse { margin: var(--sp-0); max-inline-size: var(--measure-wide); font-family: var(--font-display); font-weight: var(--w-bold); font-size: var(--step-2); line-height: var(--lh-head); text-wrap: balance; }
+.hero-epigraph-ref { font-family: var(--font-body); font-weight: var(--w-bold); font-size: var(--step-0); line-height: var(--lh-body); color: var(--on-band); }
+/* a short window: the verse gives way a little so the table, where the hands work, stays in view */
+@media (max-height: 46rem), (max-width: 47.999rem) { .hero-epigraph-verse { font-size: var(--step-1); } }
+@media (min-width: 64rem) and (min-height: 46.001rem) { .home-hero-line { font-size: calc(var(--step-6) * 1.3); } }
+@media (min-width: 48rem) and (min-height: 46.001rem) { .hero-epigraph-verse { max-inline-size: calc(var(--measure-wide) * 1.4); font-size: var(--step-4); } .hero-epigraph-ref { font-size: var(--step-1); } }
+
+/* the picture fills the screen (cover), anchored at the bottom so the desk and the hands stay in view; each band's picture is
+   composed for its screen's shape, so the crop only trims calm background */
+.home-hero-frame { position: absolute; inset: var(--sp-0); z-index: 0; margin: var(--sp-0); overflow: hidden; }
+.home-hero-img, .home-hero-empty { position: absolute; inset: var(--sp-0); display: block; inline-size: 100%; block-size: 100%; }
+.home-hero-img { object-fit: cover; object-position: 50% 100%; }
+/* the panoramic bands (HomeHero.tsx: 5:3 and wider, the same queries): on a window wider than the picture the cover crop
+   is all off the top, so the picture is anchored above its foot; a strip of the desk front gives way instead of the
+   calm wall the headline sits on */
+@media (min-aspect-ratio: 5/3) { .home-hero-img { object-position: 50% 75%; } }
+/* r12: hero-pano-short (the same query as HomeHero.tsx): short or ultra-wide, its smaller scene anchored lower still */
+@media (min-aspect-ratio: 5/3) and (max-height: 35rem), (min-aspect-ratio: 12/5) { .home-hero-img { object-position: 50% 85%; } }
+@media (max-width: 47.999rem) { .home-hero-line { font-size: var(--step-4); } }
+@media (max-height: 46rem) and (min-width: 48rem) {
+  .home-hero-line { font-size: var(--step-4); }
+}
+/* r12: the text sits lower under the header (sp-8); a short window gives a little of it back so the antennae stay clear */
+@media (max-height: 40rem) { .home-hero-text { padding-block-start: calc(var(--tap) + var(--sp-7)); } }
+/* r11: a phone held sideways is too short for the verse to lie on the desk front; it would cross the characters, so it
+   gives way there (it stays in the page, once) */
+@media (max-height: 30rem) and (orientation: landscape) { .hero-epigraph { display: none; } }

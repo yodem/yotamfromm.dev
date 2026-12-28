@@ -1,0 +1,22 @@
+{
+  "mode": "together",
+  "type": "post",
+  "slug": "factory-of-the-soul",
+  "title": "מפעל של נפש: לעקור, לשלוט או להעלות",
+  "category": "judaism-and-technology",
+  "tags": [
+    "אריסטו",
+    "הרגל",
+    "ארכיטקטורה",
+    "פילוסופיה יהודית",
+    "תשתית"
+  ],
+  "publishedAt": "2026-11-26",
+  "run": "content-runs/factory-of-the-soul",
+  "channels": [
+    "facebook",
+    "linkedin"
+  ],
+  "summary": "מה עושים עם החלקים הרעים, בנפש ובמערכת? הסטואים מבקשים לעקור, אפלטון, אריסטו ופרקי אבות לשלוט ולחנך, קאנט וחז״ל מזכירים שאת השורש אי אפשר לעקור, והחסידות מבקשת להעלות.",
+  "lang": "he"
+}

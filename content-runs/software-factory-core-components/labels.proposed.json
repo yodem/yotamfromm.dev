@@ -1,0 +1,22 @@
+{
+  "slug": "software-factory-core-components",
+  "date": "2026-12-03",
+  "status": "proposed; meta.json keeps its current labels until Yotam accepts",
+  "mode": {"value": "developer", "reason": "an English practice post about agent workflows; no philosophy or Torah content"},
+  "type": {"value": "article", "reason": "a long reference post (about 2,800 prose words, ten sections) that sets out options and recommendations, not a short post"},
+  "category": {"value": "ai-workflow", "reason": "the category of the series opener software-factory-foundations and of most developer workflow posts"},
+  "series": {"value": null, "reason": "the opener has no series field; if Yotam wants one, a 'software-factory' series with this as order 2 would fit, but that needs the opener changed too"},
+  "tags": {
+    "value": ["software-factory", "workflow", "planning", "code-review", "testing", "measurement"],
+    "reasons": {
+      "software-factory": "the subject, and the opener's tag, so the two posts link by tag",
+      "workflow": "the whole post is the flow of a task through the line",
+      "planning": "the plan-structure and plan-critique section",
+      "code-review": "the review section and who reviews",
+      "testing": "tests, pruning, CI and end-to-end on a preview",
+      "measurement": "the baseline section and factorymeter"
+    },
+    "changesFromCurrentMeta": "adds software-factory and measurement; drops orchestration and claude-code (the post is tool-neutral apart from the builder hand-off)",
+    "allInRegistry": true
+  }
+}

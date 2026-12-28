@@ -1,0 +1,36 @@
+{
+  "mode": {
+    "value": "together",
+    "reason": "the meeting of the factory and Aristotle/Maimonides; companion to the developer standards post"
+  },
+  "type": {
+    "value": "article",
+    "reason": "his word; about 1,450 Hebrew words with sections, footnotes and sources"
+  },
+  "category": {
+    "value": "judaism-and-technology",
+    "reason": "the category of the together factory posts (factory-of-the-soul, joseph-ideal-ruler-agent-factory)"
+  },
+  "series": {
+    "value": null,
+    "reason": "not set: yahadutechnologia items are posts, this is an article, and no new series is created; Yotam may add it to a series"
+  },
+  "tags": {
+    "value": [
+      "רמב״ם",
+      "אריסטו",
+      "אייג׳נטים",
+      "ענווה",
+      "צוות"
+    ],
+    "reason": "all in tags.json under together: the two thinkers, the agents, his humility point, and the team as the judge of the middle"
+  },
+  "title": {
+    "value": "דרך האמצע בעבודה עם סוכנים: לא יותר מדי ולא פחות מדי",
+    "reason": "the ideate title covered only planning vs execution; the thesis has three axes (detail, planning, control), so the title names the whole claim. Yotam to confirm"
+  },
+  "channels": {
+    "value": [],
+    "reason": "ideate rule for an article; a together post would schedule facebook and linkedin. Yotam to confirm"
+  }
+}

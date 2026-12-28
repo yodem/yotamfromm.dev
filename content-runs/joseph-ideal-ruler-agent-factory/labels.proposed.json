@@ -1,0 +1,45 @@
+{
+  "mode": {
+    "value": "together",
+    "reason": "Philo's De Iosepho read against managing agents in a software factory: a cross-over piece."
+  },
+  "type": {
+    "value": "post",
+    "reason": "A blog post in his post register (ארצה לטעון, no academic apparatus beyond footnotes), as in idea.md."
+  },
+  "category": {
+    "value": "judaism-and-technology",
+    "reason": "The together category used by factory-of-the-soul and the יהדוטכנולוגיה series."
+  },
+  "series": {
+    "value": null,
+    "reason": "Not part of a numbered series; it is one of the Joseph trio, linked to its two companions in the body."
+  },
+  "tags": {
+    "value": [
+      "סוכני AI",
+      "סקירת קוד",
+      "פילוסופיה יהודית"
+    ],
+    "reasons": {
+      "סוכני AI": "the factory side is about managing agents",
+      "סקירת קוד": "the frankness part is about reviewers that do not flatter",
+      "פילוסופיה יהודית": "Philo of Alexandria is the philosophical source"
+    }
+  },
+  "needsNewTag": [
+    {
+      "tag": "פילון",
+      "reason": "the whole piece reads one Philo treatise; no registered together tag names him"
+    },
+    {
+      "tag": "יוסף",
+      "reason": "the figure at the centre of the piece and of its two companions"
+    }
+  ],
+  "summary": {
+    "value": "המושל האידיאלי של פילון, בחיבורו על יוסף, עובר הכשרה, מתאפק מול תאוות ההמון, משנה כיוון לפי המקרה, אוגר לפני הרעב ואומר את האמת. אותם חמישה חלקים, אחד אחד, במפעל תוכנה שמנהל סוכנים.",
+    "reason": "One sentence on the five parts and the factory twin; Yotam edits."
+  },
+  "status": "proposed; written into meta.json so write-draft could run (category is required by the schema); Yotam accepts or edits in the admin panel"
+}

@@ -1,0 +1,54 @@
+/* The breadcrumb trail and the tag pages' side lines (one <nav class="crumbs"> in the shell, between the header and main).
+   Its inline edges are the header pill's and main's (max(--gutter, 2.5%)), so all three line up. Phone first: only the
+   back link to the parent; from 48rem the whole trail. */
+.crumbs {
+  padding-inline: max(var(--gutter), 2.5%); padding-block: var(--sp-3) var(--sp-0);
+  font-family: var(--font-body); font-size: var(--step--1); line-height: var(--lh-body); color: var(--muted);
+}
+/* The trail takes a row, so main gives back part of its top padding: the page below moves by a line, not by a block. */
+.crumbs + main.container { padding-block-start: var(--sp-4); }
+
+/* The shared pages' header floats (absolute, as on the home hero), so the trail starts below its pill. */
+.site-header[data-mode="home"] + .crumbs { padding-block-start: calc(var(--tap) + var(--sp-5)); }
+
+.crumbs a { color: var(--muted); text-decoration: none; }
+.crumbs a:hover { color: var(--text); text-decoration: underline; text-decoration-thickness: var(--hair); text-underline-offset: var(--sp-1); }
+
+/* The chevron is a mask, so it takes the text colour in every theme and mode. It is drawn pointing left. In RTL (home,
+   together, philosopher) the reading direction runs to the left, so the separator points left (along the trail, from a
+   section to what is inside it) and the back arrow is flipped to point right, at the parent. In LTR (the English
+   developer section) both flip back: the separator points right, along the reading direction, and the back arrow points
+   left, at the parent. */
+.crumb-arrow, .crumbs li + li::before {
+  content: ""; display: inline-block; flex: none; inline-size: var(--sp-3); block-size: var(--sp-3); background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M10 3L5 8l5 5' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M10 3L5 8l5 5' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.crumbs li + li::before { opacity: 0.7; }
+.crumb-arrow { transform: scaleX(-1); }
+.crumbs:dir(ltr) .crumb-arrow { transform: none; }
+.crumbs:dir(ltr) li + li::before { transform: scaleX(-1); }
+
+/* Phone: the back link, a full tap target. */
+.crumb-back { display: inline-flex; align-items: center; gap: var(--sp-2); min-block-size: var(--tap); }
+.crumbs ol { display: none; }
+
+@media (min-width: 48rem) {
+  .crumb-back { display: none; }
+  .crumbs ol { display: flex; flex-wrap: nowrap; align-items: center; gap: var(--sp-2); list-style: none; margin: var(--sp-0); padding: var(--sp-0); }
+  .crumbs li { display: flex; align-items: center; gap: var(--sp-2); flex: none; min-inline-size: 0; }
+  .crumbs li a { display: inline-flex; align-items: center; padding-block: var(--sp-1); }
+  /* The page itself: ink, not muted, and it gives way first when the title is long. */
+  .crumbs li:last-child { flex: 0 1 auto; }
+  .crumbs [aria-current="page"] { color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+/* Touch devices at any width: every link is a full tap target. */
+@media (pointer: coarse) {
+  .crumbs li a { min-block-size: var(--tap); }
+}
+
+/* Tag pages: the line that leads out to the cross-mode page, and the per-mode list on that page. */
+.tag-elsewhere { margin-block-start: var(--sp-6); color: var(--muted); }
+.tag-modes { margin-block: var(--sp-5); }
+.tag-modes h2 { font-size: var(--step-1); margin-block-end: var(--sp-3); }
+.tag-modes li > span { color: var(--muted); font-size: var(--step--1); }

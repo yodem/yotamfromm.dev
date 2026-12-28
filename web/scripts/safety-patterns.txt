@@ -1,0 +1,42 @@
+# One grep -E pattern per line, matched case-insensitively. Lines starting with # and blank lines are ignored.
+# IPv4 addresses
+\b([0-9]{1,3}\.){3}[0-9]{1,3}\b
+# Shortcut story IDs and the word "shortcut"
+\bsc-[0-9]+\b
+\bshortcut\b
+# Secrets and credentials (bare or quoted keys, as in JSON). Strict: any such key followed by : or = is a hit;
+# a reader placeholder line passes only by an exact entry in safety-allow.txt (r12, review round 3).
+# A .local followed by another extension (settings.local.json) is a filename, not a host.
+["']?(api[_-]?key|secret|token|password|passwd|bearer|private[_-]?key)["']?[[:space:]]*[:=]
+# the second half of a key split across lines: a line that starts with : or = and a value (review round 4)
+^[[:space:]]*[:=][[:space:]]*["']?[^[:space:]]
+BEGIN [A-Z ]*PRIVATE KEY
+sk-[A-Za-z0-9_-]{16,}
+gh[pousr]_[A-Za-z0-9]{20,}
+github_pat_[A-Za-z0-9_]{20,}
+AKIA[0-9A-Z]{16}
+xox[bpas]-
+AIza[0-9A-Za-z_-]{20,}
+# Hostnames and private infrastructure. Public tool names (herdr, Tailscale, "dev server", ~/dev/<repo>) are allowed since
+# r12 (Yotam, 2026-10-27: How I work explains the real setup); the host names, addresses and paths below stay blocked.
+\.local([^.[:alnum:]_-]|$)
+# a fully qualified host with its trailing dot (box.local., box.local.:22)
+\.local\.([^[:alnum:]_-]|$)
+\.internal\b
+\.lan\b
+\.ts\.net
+yotam-server
+localhost
+127\.0\.0\.1
+/home/
+/Users/
+# Internal URLs and services
+sefaria\.org/(admin|internal)
+\.(corp|intranet)\b
+docs\.google\.com
+drive\.google\.com
+notion\.so
+slack\.com
+shortcut\.com
+wiki\b.*sefaria
+lemida

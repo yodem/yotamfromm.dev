@@ -1,0 +1,579 @@
+{
+ "outputComponents": [
+  {
+   "designSystem": {
+    "designSystem": {
+     "displayName": "Tractate & Terminal",
+     "styleGuidelines": "## Brand & Style\n\nThis design system embodies an introspective, dual-nature portfolio architecture tailored for Hebrew-first scholarly reading alongside contemporary English developer instrumentation. The aesthetic bridges historical bookbinding and modern developer terminals: intellectual warmth, deliberate pacing, textual reverence, and technical precision.\n\nThe system articulates three distinct tonal states:\n- **Philosopher Mode:** Grounded in classical Jewish scholarship, manuscript textures, warm paper whites against deep walnut leather tones, and contemplative silence.\n- **Developer Mode:** Cool, nocturnal cybernetics, dense terminal monospace readouts, structured systems, and sharp precision.\n- **Together Mode:** The synthesis layer, harmonizing intellectual history and computational agency with balanced contrast.\n\nVisual treatments rely on atmospheric dark surfaces, hairline borders reminiscent of archival book rules or terminal dividers, and dedicated illustrative anchors (a small robotic companion donning a vermillion scarf, rendered via marked placeholders across scenes).\n\n## Layout & Spacing\n\nThe layout is structured around an editorial grid scaled between 4px and 96px (`0.25rem` to `6rem`), maintaining generous reading margins:\n\n- **Grid Alignment:** 12-column layout on desktop with maximum reading column widths constrained to 680px for single-column essay texts, expanding to full container widths for developer consoles and comparative splits.\n- **RTL Geometry:** Margins, inline start alignments, gutters, and visual hierarchies naturally flow from right to left in default and philosopher modes, inverting smoothly to LTR for developer-specific consoles.\n- **Responsive Adaptations:** Desktop margins of `3rem` (`48px`) contract to `1.25rem` (`20px`) on mobile viewports. Vertical spacing uses rhythmic steps of 16px, 24px, 40px, 64px, and 96px for scene demarcations.\n\n## Elevation & Depth\n\nDepth is tactile and quiet, avoiding loud commercial drops:\n\n- **Atmospheric Layering:** Depth is conveyed predominantly through surface tonal shifts (ground to raised surface) combined with hairline rules (`1px solid rgba(242, 233, 223, 0.08)` or scene-colored borders).\n- **Soft Ambient Shadows:** Raised cards utilize diffused, low-opacity shadows with warm undertones: `0 8px 30px rgba(10, 7, 6, 0.45)` in scholar modes, and cool undertones `0 8px 30px rgba(5, 8, 12, 0.55)` in developer scenes.\n- **No Nested Cards:** Surfaces never stack card-inside-card. Complex internal hierarchies rely strictly on hairline dividers, indented typography, or subtle background tinting.\n\n## Components\n\n### Buttons & Interactive Triggers\n- **Primary Action:** Solid raised background (`surface-raised`), accented with a subtle gold thread (`#D3AE62`) or rose (`#C0545D`) border; text rendered in `text-main`, padded at `12px 24px`, radius `8px`.\n- **Developer Action:** Cool terminal base (`#1B2025`) outlined with teal accent (`#3FB79B`), featuring monospaced or sans labels.\n- **Hover States:** Subtle ambient glow matching the active scene's accent color without abrupt scale transforms.\n\n### Mode Switcher (Philosopher / Together / Developer)\n- Segmented pill container (`surface-raised`) with hairline outline.\n- Active state indicated by a tinted background capsule (rose for Philosopher, split rose/teal dot for Together, teal for Developer) accompanied by clear typographical weight shifts.\n\n### Reading & Terminal Cards\n- Non-nested raised surfaces (`#251E1C` or `#1B2025`) with corner radius set to `16px–24px` and 1px muted hairline borders.\n- Header bars separate cleanly via hairline borders rather than elevation breaks.\n\n### Robot Guide Placards\n- Distinct labeled illustration blocks dedicated to the scarf-bearing robot companion:\n  - *Philosopher Pose:* Reading amidst parchment and books.\n  - *Developer Pose:* Stationed at an active workstation terminal.\n- Rendered within hairline-framed containers with contextual labels.\n\n### Input Fields & Terminal Consoles\n- Flat background utilizing the deepest context ground (`#0A0F14` in dev mode), `1px` border in muted accent color, sans-serif or monospaced text, and subtle inner focus stroke without default browser halos.",
+     "theme": {
+      "bodyFont": "NOTO_SERIF",
+      "bodyFontFamily": "Noto Serif",
+      "colorMode": "DARK",
+      "colorVariant": "FIDELITY",
+      "customColor": "#d3ae62",
+      "designMd": "---\nname: Tractate & Terminal\ncolors:\n  surface: '#191210'\n  surface-dim: '#191210'\n  surface-bright: '#403735'\n  surface-container-lowest: '#130d0b'\n  surface-container-low: '#211a18'\n  surface-container: '#261e1c'\n  surface-container-high: '#302826'\n  surface-container-highest: '#3c3330'\n  on-surface: '#eedfdb'\n  on-surface-variant: '#d1c5b3'\n  inverse-surface: '#eedfdb'\n  inverse-on-surface: '#372e2c'\n  outline: '#9a8f7f'\n  outline-variant: '#4d4638'\n  surface-tint: '#e8c173'\n  primary: '#f1c97a'\n  on-primary: '#402d00'\n  primary-container: '#d3ae62'\n  on-primary-container: '#5a4100'\n  inverse-primary: '#775a16'\n  secondary: '#ffb3b5'\n  on-secondary: '#630c1c'\n  secondary-container: '#822530'\n  on-secondary-container: '#ff989d'\n  tertiary: '#6fe2c4'\n  on-tertiary: '#00382d'\n  tertiary-container: '#51c6a9'\n  on-tertiary-container: '#004f40'\n  error: '#ffb4ab'\n  on-error: '#690005'\n  error-container: '#93000a'\n  on-error-container: '#ffdad6'\n  primary-fixed: '#ffdea1'\n  primary-fixed-dim: '#e8c173'\n  on-primary-fixed: '#261900'\n  on-primary-fixed-variant: '#5c4300'\n  secondary-fixed: '#ffdada'\n  secondary-fixed-dim: '#ffb3b5'\n  on-secondary-fixed: '#40000c'\n  on-secondary-fixed-variant: '#822530'\n  tertiary-fixed: '#84f7d8'\n  tertiary-fixed-dim: '#67dabc'\n  on-tertiary-fixed: '#002019'\n  on-tertiary-fixed-variant: '#005142'\n  background: '#191210'\n  on-background: '#eedfdb'\n  surface-variant: '#3c3330'\n  ground-base: '#191210'\n  surface-raised: '#251E1C'\n  text-main: '#F2E9DF'\n  text-muted: '#B9AA9C'\n  gold-thread: '#D3AE62'\n  rose-mark: '#C0545D'\n  binding-red: '#7A1F2B'\n  philosopher-ground: '#1C1513'\n  philosopher-surface: '#271D1A'\n  philosopher-accent: '#E07A82'\n  philosopher-binding: '#7A1F2B'\n  developer-ground: '#0F1419'\n  developer-surface: '#1B2025'\n  developer-terminal: '#0A0F14'\n  developer-teal: '#3FB79B'\ntypography:\n  display-lg:\n    fontFamily: Noto Serif\n    fontSize: 56px\n    fontWeight: '700'\n    lineHeight: 68px\n  display-lg-mobile:\n    fontFamily: Noto Serif\n    fontSize: 36px\n    fontWeight: '700'\n    lineHeight: 44px\n  headline-lg:\n    fontFamily: Noto Serif\n    fontSize: 32px\n    fontWeight: '700'\n    lineHeight: 42px\n  headline-md:\n    fontFamily: Noto Serif\n    fontSize: 24px\n    fontWeight: '600'\n    lineHeight: 34px\n  headline-sm:\n    fontFamily: Noto Serif\n    fontSize: 20px\n    fontWeight: '600'\n    lineHeight: 28px\n  body-reading:\n    fontFamily: Noto Serif\n    fontSize: 18px\n    fontWeight: '400'\n    lineHeight: 28.8px\n  body-ui:\n    fontFamily: Public Sans\n    fontSize: 15px\n    fontWeight: '400'\n    lineHeight: 22px\n  body-ui-strong:\n    fontFamily: Public Sans\n    fontSize: 15px\n    fontWeight: '600'\n    lineHeight: 22px\n  code-sm:\n    fontFamily: JetBrains Mono\n    fontSize: 13px\n    fontWeight: '400'\n    lineHeight: 20px\n  code-md:\n    fontFamily: JetBrains Mono\n    fontSize: 15px\n    fontWeight: '400'\n    lineHeight: 24px\n  label-sm:\n    fontFamily: Public Sans\n    fontSize: 12px\n    fontWeight: '500'\n    lineHeight: 16px\n    letterSpacing: 0.04em\n  label-md:\n    fontFamily: Public Sans\n    fontSize: 14px\n    fontWeight: '500'\n    lineHeight: 18px\nrounded:\n  sm: 0.25rem\n  DEFAULT: 0.5rem\n  md: 0.75rem\n  lg: 1rem\n  xl: 1.5rem\n  full: 9999px\nspacing:\n  gutter: 1.5rem\n  gutter-mobile: 1rem\n  margin: 3rem\n  margin-mobile: 1.25rem\n  space-xs: 0.25rem\n  space-sm: 0.5rem\n  space-md: 1rem\n  space-lg: 1.5rem\n  space-xl: 2.5rem\n  space-xxl: 4rem\n  space-epic: 6rem\n---\n\n# Yotam Fromm site — design language (r13)\n\nHebrew-first personal site, RTL, dark theme shown. Three modes: Philosopher (Jewish thought), Together (where the two meet), Developer (AI agent tools, in English).\n\n## Colour\n- Home ground #191210, raised surface #251E1C, text #F2E9DF, muted #B9AA9C, gold thread #D3AE62, rose mark #C0545D, binding red #7A1F2B.\n- Philosopher scene: ground #1C1513, surface #271D1A, accent rose #E07A82, binding #7A1F2B.\n- Together scene: rose and teal (#3FB79B) together.\n- Developer scene: ground #0F1419, surface #1B2025, teal accent #3FB79B, terminal #0A0F14.\n\n## Type\n- Display: Frank Ruhl Libre (Hebrew serif headings, the name).\n- Long reading body: Noto Serif Hebrew 18px, line height 1.6.\n- UI: Miriam Libre. Developer English: Public Sans. Code: JetBrains Mono.\n\n## Shape\n- Rounded cards (16-24px radius), soft shadows, no nested cards, hairline rules. Spacing 4-96px scale.\n- Characters: a small illustrated robot guide in a red scarf, one pose per mode (philosopher robot reading among books; developer robot at a terminal). Show as labelled image placeholders.\n\n## Bans\n- No invented numbers, journals, dates or quotes; no English kickers on Hebrew pages; no photos of people.\n",
+      "font": "NOTO_SERIF",
+      "headlineFont": "NOTO_SERIF",
+      "headlineFontFamily": "Noto Serif",
+      "labelFont": "PUBLIC_SANS",
+      "labelFontFamily": "Public Sans",
+      "namedColors": {
+       "background": "#191210",
+       "binding-red": "#7A1F2B",
+       "developer-ground": "#0F1419",
+       "developer-surface": "#1B2025",
+       "developer-teal": "#3FB79B",
+       "developer-terminal": "#0A0F14",
+       "error": "#ffb4ab",
+       "error_container": "#93000a",
+       "gold-thread": "#D3AE62",
+       "ground-base": "#191210",
+       "inverse_on_surface": "#372e2c",
+       "inverse_primary": "#775a16",
+       "inverse_surface": "#eedfdb",
+       "on_background": "#eedfdb",
+       "on_error": "#690005",
+       "on_error_container": "#ffdad6",
+       "on_primary": "#402d00",
+       "on_primary_container": "#5a4100",
+       "on_primary_fixed": "#261900",
+       "on_primary_fixed_variant": "#5c4300",
+       "on_secondary": "#630c1c",
+       "on_secondary_container": "#ff989d",
+       "on_secondary_fixed": "#40000c",
+       "on_secondary_fixed_variant": "#822530",
+       "on_surface": "#eedfdb",
+       "on_surface_variant": "#d1c5b3",
+       "on_tertiary": "#00382d",
+       "on_tertiary_container": "#004f40",
+       "on_tertiary_fixed": "#002019",
+       "on_tertiary_fixed_variant": "#005142",
+       "outline": "#9a8f7f",
+       "outline_variant": "#4d4638",
+       "philosopher-accent": "#E07A82",
+       "philosopher-binding": "#7A1F2B",
+       "philosopher-ground": "#1C1513",
+       "philosopher-surface": "#271D1A",
+       "primary": "#f1c97a",
+       "primary_container": "#d3ae62",
+       "primary_fixed": "#ffdea1",
+       "primary_fixed_dim": "#e8c173",
+       "rose-mark": "#C0545D",
+       "secondary": "#ffb3b5",
+       "secondary_container": "#822530",
+       "secondary_fixed": "#ffdada",
+       "secondary_fixed_dim": "#ffb3b5",
+       "surface": "#191210",
+       "surface-raised": "#251E1C",
+       "surface_bright": "#403735",
+       "surface_container": "#261e1c",
+       "surface_container_high": "#302826",
+       "surface_container_highest": "#3c3330",
+       "surface_container_low": "#211a18",
+       "surface_container_lowest": "#130d0b",
+       "surface_dim": "#191210",
+       "surface_tint": "#e8c173",
+       "surface_variant": "#3c3330",
+       "tertiary": "#6fe2c4",
+       "tertiary_container": "#51c6a9",
+       "tertiary_fixed": "#84f7d8",
+       "tertiary_fixed_dim": "#67dabc",
+       "text-main": "#F2E9DF",
+       "text-muted": "#B9AA9C"
+      },
+      "overrideNeutralColor": "#191210",
+      "overridePrimaryColor": "#d3ae62",
+      "overrideSecondaryColor": "#c0545d",
+      "overrideTertiaryColor": "#3fb79b",
+      "roundness": "ROUND_EIGHT",
+      "spacing": {
+       "gutter": "1.5rem",
+       "gutter-mobile": "1rem",
+       "margin": "3rem",
+       "margin-mobile": "1.25rem",
+       "space-epic": "6rem",
+       "space-lg": "1.5rem",
+       "space-md": "1rem",
+       "space-sm": "0.5rem",
+       "space-xl": "2.5rem",
+       "space-xs": "0.25rem",
+       "space-xxl": "4rem"
+      },
+      "spacingScale": 2,
+      "typography": {
+       "body-reading": {
+        "fontFamily": "Noto Serif",
+        "fontSize": "18px",
+        "fontWeight": "400",
+        "lineHeight": "28.8px"
+       },
+       "body-ui": {
+        "fontFamily": "Public Sans",
+        "fontSize": "15px",
+        "fontWeight": "400",
+        "lineHeight": "22px"
+       },
+       "body-ui-strong": {
+        "fontFamily": "Public Sans",
+        "fontSize": "15px",
+        "fontWeight": "600",
+        "lineHeight": "22px"
+       },
+       "code-md": {
+        "fontFamily": "JetBrains Mono",
+        "fontSize": "15px",
+        "fontWeight": "400",
+        "lineHeight": "24px"
+       },
+       "code-sm": {
+        "fontFamily": "JetBrains Mono",
+        "fontSize": "13px",
+        "fontWeight": "400",
+        "lineHeight": "20px"
+       },
+       "display-lg": {
+        "fontFamily": "Noto Serif",
+        "fontSize": "56px",
+        "fontWeight": "700",
+        "lineHeight": "68px"
+       },
+       "display-lg-mobile": {
+        "fontFamily": "Noto Serif",
+        "fontSize": "36px",
+        "fontWeight": "700",
+        "lineHeight": "44px"
+       },
+       "headline-lg": {
+        "fontFamily": "Noto Serif",
+        "fontSize": "32px",
+        "fontWeight": "700",
+        "lineHeight": "42px"
+       },
+       "headline-md": {
+        "fontFamily": "Noto Serif",
+        "fontSize": "24px",
+        "fontWeight": "600",
+        "lineHeight": "34px"
+       },
+       "headline-sm": {
+        "fontFamily": "Noto Serif",
+        "fontSize": "20px",
+        "fontWeight": "600",
+        "lineHeight": "28px"
+       },
+       "label-md": {
+        "fontFamily": "Public Sans",
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "lineHeight": "18px"
+       },
+       "label-sm": {
+        "fontFamily": "Public Sans",
+        "fontSize": "12px",
+        "fontWeight": "500",
+        "letterSpacing": "0.04em",
+        "lineHeight": "16px"
+       }
+      }
+     }
+    },
+    "name": "assets/74d296f1a0b54bdca8d046db4a0d2b16",
+    "version": "1"
+   }
+  },
+  {
+   "design": {
+    "screens": [
+     {
+      "designSystem": {
+       "designSystem": {
+        "displayName": "Tractate & Terminal",
+        "styleGuidelines": "## Brand & Style\n\nThis design system embodies an introspective, dual-nature portfolio architecture tailored for Hebrew-first scholarly reading alongside contemporary English developer instrumentation. The aesthetic bridges historical bookbinding and modern developer terminals: intellectual warmth, deliberate pacing, textual reverence, and technical precision.\n\nThe system articulates three distinct tonal states:\n- **Philosopher Mode:** Grounded in classical Jewish scholarship, manuscript textures, warm paper whites against deep walnut leather tones, and contemplative silence.\n- **Developer Mode:** Cool, nocturnal cybernetics, dense terminal monospace readouts, structured systems, and sharp precision.\n- **Together Mode:** The synthesis layer, harmonizing intellectual history and computational agency with balanced contrast.\n\nVisual treatments rely on atmospheric dark surfaces, hairline borders reminiscent of archival book rules or terminal dividers, and dedicated illustrative anchors (a small robotic companion donning a vermillion scarf, rendered via marked placeholders across scenes).\n\n## Layout & Spacing\n\nThe layout is structured around an editorial grid scaled between 4px and 96px (`0.25rem` to `6rem`), maintaining generous reading margins:\n\n- **Grid Alignment:** 12-column layout on desktop with maximum reading column widths constrained to 680px for single-column essay texts, expanding to full container widths for developer consoles and comparative splits.\n- **RTL Geometry:** Margins, inline start alignments, gutters, and visual hierarchies naturally flow from right to left in default and philosopher modes, inverting smoothly to LTR for developer-specific consoles.\n- **Responsive Adaptations:** Desktop margins of `3rem` (`48px`) contract to `1.25rem` (`20px`) on mobile viewports. Vertical spacing uses rhythmic steps of 16px, 24px, 40px, 64px, and 96px for scene demarcations.\n\n## Elevation & Depth\n\nDepth is tactile and quiet, avoiding loud commercial drops:\n\n- **Atmospheric Layering:** Depth is conveyed predominantly through surface tonal shifts (ground to raised surface) combined with hairline rules (`1px solid rgba(242, 233, 223, 0.08)` or scene-colored borders).\n- **Soft Ambient Shadows:** Raised cards utilize diffused, low-opacity shadows with warm undertones: `0 8px 30px rgba(10, 7, 6, 0.45)` in scholar modes, and cool undertones `0 8px 30px rgba(5, 8, 12, 0.55)` in developer scenes.\n- **No Nested Cards:** Surfaces never stack card-inside-card. Complex internal hierarchies rely strictly on hairline dividers, indented typography, or subtle background tinting.\n\n## Components\n\n### Buttons & Interactive Triggers\n- **Primary Action:** Solid raised background (`surface-raised`), accented with a subtle gold thread (`#D3AE62`) or rose (`#C0545D`) border; text rendered in `text-main`, padded at `12px 24px`, radius `8px`.\n- **Developer Action:** Cool terminal base (`#1B2025`) outlined with teal accent (`#3FB79B`), featuring monospaced or sans labels.\n- **Hover States:** Subtle ambient glow matching the active scene's accent color without abrupt scale transforms.\n\n### Mode Switcher (Philosopher / Together / Developer)\n- Segmented pill container (`surface-raised`) with hairline outline.\n- Active state indicated by a tinted background capsule (rose for Philosopher, split rose/teal dot for Together, teal for Developer) accompanied by clear typographical weight shifts.\n\n### Reading & Terminal Cards\n- Non-nested raised surfaces (`#251E1C` or `#1B2025`) with corner radius set to `16px–24px` and 1px muted hairline borders.\n- Header bars separate cleanly via hairline borders rather than elevation breaks.\n\n### Robot Guide Placards\n- Distinct labeled illustration blocks dedicated to the scarf-bearing robot companion:\n  - *Philosopher Pose:* Reading amidst parchment and books.\n  - *Developer Pose:* Stationed at an active workstation terminal.\n- Rendered within hairline-framed containers with contextual labels.\n\n### Input Fields & Terminal Consoles\n- Flat background utilizing the deepest context ground (`#0A0F14` in dev mode), `1px` border in muted accent color, sans-serif or monospaced text, and subtle inner focus stroke without default browser halos.",
+        "theme": {
+         "bodyFont": "NOTO_SERIF",
+         "bodyFontFamily": "Noto Serif",
+         "colorMode": "DARK",
+         "colorVariant": "FIDELITY",
+         "customColor": "#d3ae62",
+         "designMd": "---\nname: Tractate & Terminal\ncolors:\n  surface: '#191210'\n  surface-dim: '#191210'\n  surface-bright: '#403735'\n  surface-container-lowest: '#130d0b'\n  surface-container-low: '#211a18'\n  surface-container: '#261e1c'\n  surface-container-high: '#302826'\n  surface-container-highest: '#3c3330'\n  on-surface: '#eedfdb'\n  on-surface-variant: '#d1c5b3'\n  inverse-surface: '#eedfdb'\n  inverse-on-surface: '#372e2c'\n  outline: '#9a8f7f'\n  outline-variant: '#4d4638'\n  surface-tint: '#e8c173'\n  primary: '#f1c97a'\n  on-primary: '#402d00'\n  primary-container: '#d3ae62'\n  on-primary-container: '#5a4100'\n  inverse-primary: '#775a16'\n  secondary: '#ffb3b5'\n  on-secondary: '#630c1c'\n  secondary-container: '#822530'\n  on-secondary-container: '#ff989d'\n  tertiary: '#6fe2c4'\n  on-tertiary: '#00382d'\n  tertiary-container: '#51c6a9'\n  on-tertiary-container: '#004f40'\n  error: '#ffb4ab'\n  on-error: '#690005'\n  error-container: '#93000a'\n  on-error-container: '#ffdad6'\n  primary-fixed: '#ffdea1'\n  primary-fixed-dim: '#e8c173'\n  on-primary-fixed: '#261900'\n  on-primary-fixed-variant: '#5c4300'\n  secondary-fixed: '#ffdada'\n  secondary-fixed-dim: '#ffb3b5'\n  on-secondary-fixed: '#40000c'\n  on-secondary-fixed-variant: '#822530'\n  tertiary-fixed: '#84f7d8'\n  tertiary-fixed-dim: '#67dabc'\n  on-tertiary-fixed: '#002019'\n  on-tertiary-fixed-variant: '#005142'\n  background: '#191210'\n  on-background: '#eedfdb'\n  surface-variant: '#3c3330'\n  ground-base: '#191210'\n  surface-raised: '#251E1C'\n  text-main: '#F2E9DF'\n  text-muted: '#B9AA9C'\n  gold-thread: '#D3AE62'\n  rose-mark: '#C0545D'\n  binding-red: '#7A1F2B'\n  philosopher-ground: '#1C1513'\n  philosopher-surface: '#271D1A'\n  philosopher-accent: '#E07A82'\n  philosopher-binding: '#7A1F2B'\n  developer-ground: '#0F1419'\n  developer-surface: '#1B2025'\n  developer-terminal: '#0A0F14'\n  developer-teal: '#3FB79B'\ntypography:\n  display-lg:\n    fontFamily: Noto Serif\n    fontSize: 56px\n    fontWeight: '700'\n    lineHeight: 68px\n  display-lg-mobile:\n    fontFamily: Noto Serif\n    fontSize: 36px\n    fontWeight: '700'\n    lineHeight: 44px\n  headline-lg:\n    fontFamily: Noto Serif\n    fontSize: 32px\n    fontWeight: '700'\n    lineHeight: 42px\n  headline-md:\n    fontFamily: Noto Serif\n    fontSize: 24px\n    fontWeight: '600'\n    lineHeight: 34px\n  headline-sm:\n    fontFamily: Noto Serif\n    fontSize: 20px\n    fontWeight: '600'\n    lineHeight: 28px\n  body-reading:\n    fontFamily: Noto Serif\n    fontSize: 18px\n    fontWeight: '400'\n    lineHeight: 28.8px\n  body-ui:\n    fontFamily: Public Sans\n    fontSize: 15px\n    fontWeight: '400'\n    lineHeight: 22px\n  body-ui-strong:\n    fontFamily: Public Sans\n    fontSize: 15px\n    fontWeight: '600'\n    lineHeight: 22px\n  code-sm:\n    fontFamily: JetBrains Mono\n    fontSize: 13px\n    fontWeight: '400'\n    lineHeight: 20px\n  code-md:\n    fontFamily: JetBrains Mono\n    fontSize: 15px\n    fontWeight: '400'\n    lineHeight: 24px\n  label-sm:\n    fontFamily: Public Sans\n    fontSize: 12px\n    fontWeight: '500'\n    lineHeight: 16px\n    letterSpacing: 0.04em\n  label-md:\n    fontFamily: Public Sans\n    fontSize: 14px\n    fontWeight: '500'\n    lineHeight: 18px\nrounded:\n  sm: 0.25rem\n  DEFAULT: 0.5rem\n  md: 0.75rem\n  lg: 1rem\n  xl: 1.5rem\n  full: 9999px\nspacing:\n  gutter: 1.5rem\n  gutter-mobile: 1rem\n  margin: 3rem\n  margin-mobile: 1.25rem\n  space-xs: 0.25rem\n  space-sm: 0.5rem\n  space-md: 1rem\n  space-lg: 1.5rem\n  space-xl: 2.5rem\n  space-xxl: 4rem\n  space-epic: 6rem\n---\n\n# Yotam Fromm site — design language (r13)\n\nHebrew-first personal site, RTL, dark theme shown. Three modes: Philosopher (Jewish thought), Together (where the two meet), Developer (AI agent tools, in English).\n\n## Colour\n- Home ground #191210, raised surface #251E1C, text #F2E9DF, muted #B9AA9C, gold thread #D3AE62, rose mark #C0545D, binding red #7A1F2B.\n- Philosopher scene: ground #1C1513, surface #271D1A, accent rose #E07A82, binding #7A1F2B.\n- Together scene: rose and teal (#3FB79B) together.\n- Developer scene: ground #0F1419, surface #1B2025, teal accent #3FB79B, terminal #0A0F14.\n\n## Type\n- Display: Frank Ruhl Libre (Hebrew serif headings, the name).\n- Long reading body: Noto Serif Hebrew 18px, line height 1.6.\n- UI: Miriam Libre. Developer English: Public Sans. Code: JetBrains Mono.\n\n## Shape\n- Rounded cards (16-24px radius), soft shadows, no nested cards, hairline rules. Spacing 4-96px scale.\n- Characters: a small illustrated robot guide in a red scarf, one pose per mode (philosopher robot reading among books; developer robot at a terminal). Show as labelled image placeholders.\n\n## Bans\n- No invented numbers, journals, dates or quotes; no English kickers on Hebrew pages; no photos of people.\n",
+         "font": "NOTO_SERIF",
+         "headlineFont": "NOTO_SERIF",
+         "headlineFontFamily": "Noto Serif",
+         "labelFont": "PUBLIC_SANS",
+         "labelFontFamily": "Public Sans",
+         "namedColors": {
+          "background": "#191210",
+          "binding-red": "#7A1F2B",
+          "developer-ground": "#0F1419",
+          "developer-surface": "#1B2025",
+          "developer-teal": "#3FB79B",
+          "developer-terminal": "#0A0F14",
+          "error": "#ffb4ab",
+          "error_container": "#93000a",
+          "gold-thread": "#D3AE62",
+          "ground-base": "#191210",
+          "inverse_on_surface": "#372e2c",
+          "inverse_primary": "#775a16",
+          "inverse_surface": "#eedfdb",
+          "on_background": "#eedfdb",
+          "on_error": "#690005",
+          "on_error_container": "#ffdad6",
+          "on_primary": "#402d00",
+          "on_primary_container": "#5a4100",
+          "on_primary_fixed": "#261900",
+          "on_primary_fixed_variant": "#5c4300",
+          "on_secondary": "#630c1c",
+          "on_secondary_container": "#ff989d",
+          "on_secondary_fixed": "#40000c",
+          "on_secondary_fixed_variant": "#822530",
+          "on_surface": "#eedfdb",
+          "on_surface_variant": "#d1c5b3",
+          "on_tertiary": "#00382d",
+          "on_tertiary_container": "#004f40",
+          "on_tertiary_fixed": "#002019",
+          "on_tertiary_fixed_variant": "#005142",
+          "outline": "#9a8f7f",
+          "outline_variant": "#4d4638",
+          "philosopher-accent": "#E07A82",
+          "philosopher-binding": "#7A1F2B",
+          "philosopher-ground": "#1C1513",
+          "philosopher-surface": "#271D1A",
+          "primary": "#f1c97a",
+          "primary_container": "#d3ae62",
+          "primary_fixed": "#ffdea1",
+          "primary_fixed_dim": "#e8c173",
+          "rose-mark": "#C0545D",
+          "secondary": "#ffb3b5",
+          "secondary_container": "#822530",
+          "secondary_fixed": "#ffdada",
+          "secondary_fixed_dim": "#ffb3b5",
+          "surface": "#191210",
+          "surface-raised": "#251E1C",
+          "surface_bright": "#403735",
+          "surface_container": "#261e1c",
+          "surface_container_high": "#302826",
+          "surface_container_highest": "#3c3330",
+          "surface_container_low": "#211a18",
+          "surface_container_lowest": "#130d0b",
+          "surface_dim": "#191210",
+          "surface_tint": "#e8c173",
+          "surface_variant": "#3c3330",
+          "tertiary": "#6fe2c4",
+          "tertiary_container": "#51c6a9",
+          "tertiary_fixed": "#84f7d8",
+          "tertiary_fixed_dim": "#67dabc",
+          "text-main": "#F2E9DF",
+          "text-muted": "#B9AA9C"
+         },
+         "overrideNeutralColor": "#191210",
+         "overridePrimaryColor": "#d3ae62",
+         "overrideSecondaryColor": "#c0545d",
+         "overrideTertiaryColor": "#3fb79b",
+         "roundness": "ROUND_EIGHT",
+         "spacing": {
+          "gutter": "1.5rem",
+          "gutter-mobile": "1rem",
+          "margin": "3rem",
+          "margin-mobile": "1.25rem",
+          "space-epic": "6rem",
+          "space-lg": "1.5rem",
+          "space-md": "1rem",
+          "space-sm": "0.5rem",
+          "space-xl": "2.5rem",
+          "space-xs": "0.25rem",
+          "space-xxl": "4rem"
+         },
+         "spacingScale": 2,
+         "typography": {
+          "body-reading": {
+           "fontFamily": "Noto Serif",
+           "fontSize": "18px",
+           "fontWeight": "400",
+           "lineHeight": "28.8px"
+          },
+          "body-ui": {
+           "fontFamily": "Public Sans",
+           "fontSize": "15px",
+           "fontWeight": "400",
+           "lineHeight": "22px"
+          },
+          "body-ui-strong": {
+           "fontFamily": "Public Sans",
+           "fontSize": "15px",
+           "fontWeight": "600",
+           "lineHeight": "22px"
+          },
+          "code-md": {
+           "fontFamily": "JetBrains Mono",
+           "fontSize": "15px",
+           "fontWeight": "400",
+           "lineHeight": "24px"
+          },
+          "code-sm": {
+           "fontFamily": "JetBrains Mono",
+           "fontSize": "13px",
+           "fontWeight": "400",
+           "lineHeight": "20px"
+          },
+          "display-lg": {
+           "fontFamily": "Noto Serif",
+           "fontSize": "56px",
+           "fontWeight": "700",
+           "lineHeight": "68px"
+          },
+          "display-lg-mobile": {
+           "fontFamily": "Noto Serif",
+           "fontSize": "36px",
+           "fontWeight": "700",
+           "lineHeight": "44px"
+          },
+          "headline-lg": {
+           "fontFamily": "Noto Serif",
+           "fontSize": "32px",
+           "fontWeight": "700",
+           "lineHeight": "42px"
+          },
+          "headline-md": {
+           "fontFamily": "Noto Serif",
+           "fontSize": "24px",
+           "fontWeight": "600",
+           "lineHeight": "34px"
+          },
+          "headline-sm": {
+           "fontFamily": "Noto Serif",
+           "fontSize": "20px",
+           "fontWeight": "600",
+           "lineHeight": "28px"
+          },
+          "label-md": {
+           "fontFamily": "Public Sans",
+           "fontSize": "14px",
+           "fontWeight": "500",
+           "lineHeight": "18px"
+          },
+          "label-sm": {
+           "fontFamily": "Public Sans",
+           "fontSize": "12px",
+           "fontWeight": "500",
+           "letterSpacing": "0.04em",
+           "lineHeight": "16px"
+          }
+         }
+        }
+       },
+       "name": "assets/74d296f1a0b54bdca8d046db4a0d2b16",
+       "version": "1"
+      },
+      "deviceType": "DESKTOP",
+      "generatedBy": "figaro_agent",
+      "height": "2068",
+      "htmlCode": {
+       "downloadUrl": "https://stitch.googleapis.com/v1/projects/618568518483246991/files/38231187108d4baaa8a5bd9b629513dd:download",
+       "mimeType": "text/html",
+       "name": "projects/618568518483246991/files/38231187108d4baaa8a5bd9b629513dd"
+      },
+      "id": "754a5813c2a4423e983dd59a95cbf3da",
+      "name": "projects/618568518483246991/screens/754a5813c2a4423e983dd59a95cbf3da",
+      "prompt": "Design a Hebrew RTL personal site homepage section for יותם פרום.\nLayout & Aesthetic:\n- RTL layout direction (dir=\"rtl\"), Hebrew-first, dark theme matching DESIGN.md: Home ground #191210, raised surface #251E1C, text #F2E9DF, muted #B9AA9C, gold thread #D3AE62, rose mark #C0545D, binding red #7A1F2B.\n- Display typeface: Frank Ruhl Libre (Hebrew serif headings), body: Noto Serif Hebrew.\n- Header at top: Site name \"יותם פרום\" in elegant Frank Ruhl Libre Hebrew serif, accompanied by an icon/button for \"תפריט\" (menu) with minimalist styling.\n\nMain Feature — \"שלוש דלתות\" כספר פתוח (Three doors as an open book pinned on screen):\n- Center stage: A large, beautifully crafted open book spread pinned on screen.\n- The book has an authentic tactile spine/binding with binding red #7A1F2B and subtle gold thread stitching details #D3AE62, soft shadows, page depth.\n- In Hebrew RTL, the right page (עמוד ימין) is the first page read, and the left page (עמוד שמאל) is the facing page.\n- Right page (עמוד ימין) of the active mode \"פילוסוף\":\n  - Large title: \"פילוסוף\"\n  - One-line subtitle: \"מחשבת ישראל ופילוסופיה\"\n  - Short paragraph: \"ליד השולחן הראשון אני לומד מחשבת ישראל ופילוסופיה בבר-אילן.\"\n  - Subtle decorative bookish ornamentation or drop cap / folio number.\n- Left page (עמוד שמאל):\n  - Holds the mode's illustrated robot guide character: a dedicated framed illustration card / labelled image placeholder clearly stating \"דמות: פילוסוף\" with description: רובוט קטן עם צעיף אדום יושב ולומד בין ספרים ומגילות.\n- Mid page-turn effect (רגע דפדוף עמוד מ\"פילוסוף\" ל\"יחד\"):\n  - Render the moment mid page-turn! A realistic dynamic 3D-styled page curl / curling leaf lifting off, showing a curved edge with realistic gradient lighting and shadow beneath.\n  - The curling page reveals the next mode \"יחד\" lying directly underneath!\n  - Under the curl on the peek-through page, we clearly see the incoming content for \"יחד\": the title \"יחד\", the subtitle \"טכנולוגיה ומחשבה יהודית נפגשות\", the excerpt \"הרבה מהכלים שאני בונה התחילו בשאלה מהשולחן הראשון.\", with subtle teal (#3FB79B) and rose (#C0545D) glow/accents, and a peek of \"דמות: יחד\" (רובוט עם צעיף אדום מגשר בין טקסט לקוד).\n\nBelow the book:\n- Three small clean navigation tabs with the mode names:\n  1. \"פילוסוף\" (active)\n  2. \"יחד\" (incoming)\n  3. \"Developer\" (written in English letters exactly as \"Developer\", with subtitle tooltip/badge \"כלים לסוכני AI · באנגלית\")\n- A thin elegant progress line (gold thread #D3AE62 or rose mark) directly under the active tab, indicating scroll-progress through the chapter.\n- A delicate scroll indicator / hint: \"גלול לדפדוף בין העולמות\" with a subtle arrow or scroll wheel cue.\n\nStrict constraints:\n- Verbatim copy only:\n  - פילוסוף (\"מחשבת ישראל ופילוסופיה\"; \"ליד השולחן הראשון אני לומד מחשבת ישראל ופילוסופיה בבר-אילן.\")\n  - יחד (\"טכנולוגיה ומחשבה יהודית נפגשות\"; \"הרבה מהכלים שאני בונה התחילו בשאלה מהשולחן הראשון.\")\n  - Developer written in English letters (\"כלים לסוכני AI · באנגלית\"; \"ליד השולחן השני אני בונה כלים לסוכני AI.\")\n- Labelled image placeholders for the robot characters: \"דמות: פילוסוף\", \"דמות: יחד\", \"דמות: Developer\".\n- No invented numbers, dates, journals or quotes; no English kickers on Hebrew pages; no photos of people. RTL throughout.",
+      "screenMetadata": {
+       "agentType": "PRO_AGENT",
+       "status": "COMPLETE"
+      },
+      "screenType": "DESIGN",
+      "screenshot": {
+       "downloadUrl": "https://stitch.googleapis.com/v1/projects/618568518483246991/files/e0aea15fb5d742a2857ad0e47f0322aa:download",
+       "name": "projects/618568518483246991/files/e0aea15fb5d742a2857ad0e47f0322aa"
+      },
+      "theme": {
+       "bodyFont": "NOTO_SERIF",
+       "bodyFontFamily": "Noto Serif",
+       "colorMode": "DARK",
+       "colorVariant": "FIDELITY",
+       "customColor": "#d3ae62",
+       "font": "NOTO_SERIF",
+       "headlineFont": "NOTO_SERIF",
+       "headlineFontFamily": "Noto Serif",
+       "labelFont": "PUBLIC_SANS",
+       "labelFontFamily": "Public Sans",
+       "namedColors": {
+        "background": "#191210",
+        "binding-red": "#7A1F2B",
+        "developer-ground": "#0F1419",
+        "developer-surface": "#1B2025",
+        "developer-teal": "#3FB79B",
+        "developer-terminal": "#0A0F14",
+        "error": "#ffb4ab",
+        "error_container": "#93000a",
+        "gold-thread": "#D3AE62",
+        "ground-base": "#191210",
+        "inverse_on_surface": "#372e2c",
+        "inverse_primary": "#775a16",
+        "inverse_surface": "#eedfdb",
+        "on_background": "#eedfdb",
+        "on_error": "#690005",
+        "on_error_container": "#ffdad6",
+        "on_primary": "#402d00",
+        "on_primary_container": "#5a4100",
+        "on_primary_fixed": "#261900",
+        "on_primary_fixed_variant": "#5c4300",
+        "on_secondary": "#630c1c",
+        "on_secondary_container": "#ff989d",
+        "on_secondary_fixed": "#40000c",
+        "on_secondary_fixed_variant": "#822530",
+        "on_surface": "#eedfdb",
+        "on_surface_variant": "#d1c5b3",
+        "on_tertiary": "#00382d",
+        "on_tertiary_container": "#004f40",
+        "on_tertiary_fixed": "#002019",
+        "on_tertiary_fixed_variant": "#005142",
+        "outline": "#9a8f7f",
+        "outline_variant": "#4d4638",
+        "philosopher-accent": "#E07A82",
+        "philosopher-binding": "#7A1F2B",
+        "philosopher-ground": "#1C1513",
+        "philosopher-surface": "#271D1A",
+        "primary": "#f1c97a",
+        "primary_container": "#d3ae62",
+        "primary_fixed": "#ffdea1",
+        "primary_fixed_dim": "#e8c173",
+        "rose-mark": "#C0545D",
+        "secondary": "#ffb3b5",
+        "secondary_container": "#822530",
+        "secondary_fixed": "#ffdada",
+        "secondary_fixed_dim": "#ffb3b5",
+        "surface": "#191210",
+        "surface-raised": "#251E1C",
+        "surface_bright": "#403735",
+        "surface_container": "#261e1c",
+        "surface_container_high": "#302826",
+        "surface_container_highest": "#3c3330",
+        "surface_container_low": "#211a18",
+        "surface_container_lowest": "#130d0b",
+        "surface_dim": "#191210",
+        "surface_tint": "#e8c173",
+        "surface_variant": "#3c3330",
+        "tertiary": "#6fe2c4",
+        "tertiary_container": "#51c6a9",
+        "tertiary_fixed": "#84f7d8",
+        "tertiary_fixed_dim": "#67dabc",
+        "text-main": "#F2E9DF",
+        "text-muted": "#B9AA9C"
+       },
+       "overrideNeutralColor": "#191210",
+       "overridePrimaryColor": "#d3ae62",
+       "overrideSecondaryColor": "#c0545d",
+       "overrideTertiaryColor": "#3fb79b",
+       "roundness": "ROUND_EIGHT",
+       "spacing": {
+        "gutter": "1.5rem",
+        "gutter-mobile": "1rem",
+        "margin": "3rem",
+        "margin-mobile": "1.25rem",
+        "space-epic": "6rem",
+        "space-lg": "1.5rem",
+        "space-md": "1rem",
+        "space-sm": "0.5rem",
+        "space-xl": "2.5rem",
+        "space-xs": "0.25rem",
+        "space-xxl": "4rem"
+       },
+       "spacingScale": 2,
+       "typography": {
+        "body-reading": {
+         "fontFamily": "Noto Serif",
+         "fontSize": "18px",
+         "fontWeight": "400",
+         "lineHeight": "28.8px"
+        },
+        "body-ui": {
+         "fontFamily": "Public Sans",
+         "fontSize": "15px",
+         "fontWeight": "400",
+         "lineHeight": "22px"
+        },
+        "body-ui-strong": {
+         "fontFamily": "Public Sans",
+         "fontSize": "15px",
+         "fontWeight": "600",
+         "lineHeight": "22px"
+        },
+        "code-md": {
+         "fontFamily": "JetBrains Mono",
+         "fontSize": "15px",
+         "fontWeight": "400",
+         "lineHeight": "24px"
+        },
+        "code-sm": {
+         "fontFamily": "JetBrains Mono",
+         "fontSize": "13px",
+         "fontWeight": "400",
+         "lineHeight": "20px"
+        },
+        "display-lg": {
+         "fontFamily": "Noto Serif",
+         "fontSize": "56px",
+         "fontWeight": "700",
+         "lineHeight": "68px"
+        },
+        "display-lg-mobile": {
+         "fontFamily": "Noto Serif",
+         "fontSize": "36px",
+         "fontWeight": "700",
+         "lineHeight": "44px"
+        },
+        "headline-lg": {
+         "fontFamily": "Noto Serif",
+         "fontSize": "32px",
+         "fontWeight": "700",
+         "lineHeight": "42px"
+        },
+        "headline-md": {
+         "fontFamily": "Noto Serif",
+         "fontSize": "24px",
+         "fontWeight": "600",
+         "lineHeight": "34px"
+        },
+        "headline-sm": {
+         "fontFamily": "Noto Serif",
+         "fontSize": "20px",
+         "fontWeight": "600",
+         "lineHeight": "28px"
+        },
+        "label-md": {
+         "fontFamily": "Public Sans",
+         "fontSize": "14px",
+         "fontWeight": "500",
+         "lineHeight": "18px"
+        },
+        "label-sm": {
+         "fontFamily": "Public Sans",
+         "fontSize": "12px",
+         "fontWeight": "500",
+         "letterSpacing": "0.04em",
+         "lineHeight": "16px"
+        }
+       }
+      },
+      "title": "דף הבית — שלוש דלתות: ספר פתוח בדפדוף",
+      "width": "2560"
+     }
+    ],
+    "theme": {}
+   }
+  },
+  {
+   "text": "עיצבתי את החלק הראשי (Hero / Section) עבור דף הבית של יותם פרום, בעיצוב כהה (Dark Theme), עברית מימין לשמאל (RTL), ובהתאמה מלאה לשפת העיצוב (Tractate & Terminal):\n\n### מאפייני העיצוב:\n1. **כותרת עליונה (Header):**\n   - שם האתר: **\"יותם פרום\"** בגופן סריפי קלאסי ומכובד (Frank Ruhl Libre).\n   - כפתור תפריט מינימליסטי וקישורי ניווט עדינים.\n\n2. **הספר הפתוח (\"שלוש דלתות\" מוצמד למסך בגלילה):**\n   - פריסה רחבה של דפי ספר פתוח עם שדרה מעוצבת בתפירת זהב (#D3AE62) ואדום כריכה (#7A1F2B).\n   - **עמוד ימין (המצב הפעיל — \"פילוסוף\"):** כותרת גדולה, כותרת משנה מדויקת: *\"מחשבת ישראל ופילוסופיה\"*, והטקסט המבוקש כלשונו: *\"ליד השולחן הראשון אני לומד מחשבת ישראל ופילוסופיה בבר-אילן.\"*\n   - **עמוד שמאל:** מסגרת ייעודית עבור הדמות המאוירת עם התגית **\"דמות: פילוסוף\"** (איור רובוט קטן עם צעיף אדום בין ספרים).\n\n3. **רגע דפדוף דינמי (Mid Page-Turn):**\n   - הדף מתעקל ומתרומם בהצללה תלת-ממדית עדינה תוך כדי גלילה, וחושף תחתיו את הדלת/המצב הבא — **\"יחד\"** (בשילוב גוני טורקיז ורוד).\n\n4. **בקרת ניווט וטאבים:**\n   - מתחת לספר: שלושת הטאבים עם שמות המצבים — **פילוסוף**, **יחד**, ו-**Developer** (באנגלית).\n   - קו התקדמות דק (Progress Line) בצבע זהב מתחת לטאב הפעיל.\n   - חיווי גלילה אינטואיטיבי המזמין להמשיך לגלול כדי להשלים את הדפדוף בין העולמות."
+  },
+  {
+   "suggestion": "להציג את רגע הדפדוף השני (ממצב 'יחד' אל 'Developer')"
+  },
+  {
+   "suggestion": "להוסיף אנימציית גלילה אינטראקטיבית מלאה (Scroll-driven motion)"
+  },
+  {
+   "suggestion": "להתאים את תצוגת הספר למסכי מובייל (Mobile view)"
+  }
+ ],
+ "projectId": "618568518483246991",
+ "sessionId": "9312827525972078057"
+}

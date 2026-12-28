@@ -1,0 +1,394 @@
+{
+  "sources": {
+    "fullstack": "1RNkG9bMgpvTf99b09bE-O_Ibo1nR1v1H",
+    "ai-enablement": "1dorPYrCQ36_UA-5NmvOzS25amljPxmKmFCyE7u6-26E"
+  },
+  "facts": [
+    {
+      "id": "fs-01-headline",
+      "cv": "fullstack",
+      "section": "Summary",
+      "title": true,
+      "original": "Full Stack Developer with 5+ years of experience building scalable web applications using React, TypeScript, Python, NodeJS, and GraphQL.",
+      "text": "מפתח Full Stack עם יותר מ-5 שנות ניסיון בבניית אפליקציות ווב סקיילביליות ב-React, TypeScript, Python, NodeJS ו-GraphQL."
+    },
+    {
+      "id": "fs-02-summary",
+      "cv": "fullstack",
+      "section": "Summary",
+      "original": "Proven ability to optimize systems, automate processes, and deliver innovative solutions. Passionate about integrating AI to enhance workflows and applying critical thinking to solve complex challenges.",
+      "text": "יכולת מוכחת לייעל מערכות, לבצע אוטומציה של תהליכים ולספק פתרונות חדשניים. אוהב לשלב AI כדי לשפר תהליכי עבודה, ולהפעיל חשיבה ביקורתית על בעיות מורכבות."
+    },
+    {
+      "id": "fs-03-idf-role",
+      "cv": "fullstack",
+      "section": "Experience: IDF, Intelligence",
+      "original": "IDF, Intelligence | 2022 - Present",
+      "text": "צה״ל, מודיעין, 2022 עד היום (נכון לגרסת קורות החיים, אפריל 2025)."
+    },
+    {
+      "id": "fs-04-idf-panel",
+      "cv": "fullstack",
+      "section": "Experience: IDF, Intelligence",
+      "original": "Developed a cloud infrastructure control panel using React, MUI, GraphQL, and FastAPI written in TypeScript and Python.",
+      "text": "פיתח לוח בקרה לתשתיות ענן ב-React, MUI, GraphQL ו-FastAPI, ב-TypeScript וב-Python."
+    },
+    {
+      "id": "fs-05-idf-impact",
+      "cv": "fullstack",
+      "section": "Experience: IDF, Intelligence",
+      "flags": [
+        "impact-claim-needs-check"
+      ],
+      "original": "The system automates manual tasks and saves work time.",
+      "text": "המערכת מבצעת משימות ידניות באופן אוטומטי וחוסכת זמן עבודה."
+    },
+    {
+      "id": "fs-06-idf-redesign",
+      "cv": "fullstack",
+      "section": "Experience: IDF, Intelligence",
+      "original": "Led a project an architectural redesign to improve reusability and efficiency by integrating new libraries.",
+      "text": "הוביל פרויקט של תכנון ארכיטקטוני מחדש לשיפור שימוש חוזר ויעילות, באמצעות שילוב ספריות חדשות."
+    },
+    {
+      "id": "fs-07-idf-techlead",
+      "cv": "fullstack",
+      "section": "Experience: IDF, Intelligence",
+      "title": true,
+      "flags": [
+        "impact-claim-needs-check"
+      ],
+      "original": "As the tech lead, Led multiple refactor projects, including restructuring a major system and merging two critical systems, resulting in significant organizational impact and improved scalability.",
+      "text": "כראש צוות טכנולוגי (tech lead), הוביל כמה פרויקטים של ריפקטור, ובהם בנייה מחדש של מערכת מרכזית ומיזוג שתי מערכות קריטיות, עם השפעה ארגונית משמעותית ושיפור בסקיילביליות."
+    },
+    {
+      "id": "fs-08-sheba",
+      "cv": "fullstack",
+      "section": "Experience: Sheba Medical Center, ARC",
+      "original": "Sheba Medical Center, ARC | 2022 - 2024. Led development of a new ER system using React, FastAPI, GraphQL and MongoDB.",
+      "text": "המרכז הרפואי שיבא, ARC, 2022 עד 2024: הוביל את פיתוחה של מערכת חדשה לחדר המיון ב-React, FastAPI, GraphQL ו-MongoDB."
+    },
+    {
+      "id": "fs-09-sheba-impact",
+      "cv": "fullstack",
+      "section": "Experience: Sheba Medical Center, ARC",
+      "flags": [
+        "impact-claim-needs-check"
+      ],
+      "original": "The system slashed patient wait times and improved workflow & knowledge access.",
+      "text": "המערכת קיצרה מאוד את זמני ההמתנה של מטופלים ושיפרה את זרימת העבודה ואת הגישה לידע."
+    },
+    {
+      "id": "fs-10-redhat-vr",
+      "cv": "fullstack",
+      "section": "Experience: Red Hat",
+      "original": "Red Hat | 2015 - 2019. Built a collaborative open-source VR project. Utilizing HTML, CSS, JavaScript with Express.js | 2015 - 2018",
+      "text": "Red Hat (2015 עד 2019): בנה פרויקט VR שיתופי בקוד פתוח ב-HTML, CSS ו-JavaScript עם Express.js, בשנים 2015 עד 2018."
+    },
+    {
+      "id": "fs-11-redhat-intern",
+      "cv": "fullstack",
+      "section": "Experience: Red Hat",
+      "title": true,
+      "original": "Fronted Intern - Gained valuable experience working in a professional development environment. | 2019",
+      "text": "מתמחה Frontend ב-Red Hat (2019): ניסיון עבודה בסביבת פיתוח מקצועית."
+    },
+    {
+      "id": "fs-12-edu-biu",
+      "cv": "fullstack",
+      "section": "Education",
+      "original": "Philosophy & Jewish Science(Honors program) | Bar Ilan | 2024 - Present",
+      "text": "לימודי פילוסופיה ומדעי היהדות (תוכנית מצטיינים), אוניברסיטת בר-אילן, 2024 עד היום."
+    },
+    {
+      "id": "fs-13-edu-courses",
+      "cv": "fullstack",
+      "section": "Education",
+      "original": "Prompt Engineering | Udemy | 2024. Advanced Web Developer Bootcamp | Udemy | 2022",
+      "text": "קורס Prompt Engineering ב-Udemy (2024); Advanced Web Developer Bootcamp ב-Udemy (2022)."
+    },
+    {
+      "id": "fs-14-edu-8200",
+      "cv": "fullstack",
+      "section": "Education",
+      "original": "“Combat To 8200” | 8200 | 2022",
+      "text": "תוכנית ״מקרבי ל-8200״, יחידה 8200, 2022."
+    },
+    {
+      "id": "fs-15-edu-highschool",
+      "cv": "fullstack",
+      "section": "Education",
+      "original": "Ostrovsky High - Computer Science Major | Ra’anana | 2015 - 2018",
+      "text": "תיכון אוסטרובסקי ברעננה, מגמת מדעי המחשב, 2015 עד 2018."
+    },
+    {
+      "id": "fs-16-edu-rose",
+      "cv": "fullstack",
+      "section": "Education",
+      "original": "ROSE - Red Hat Python Course | Redhat | 2015",
+      "text": "ROSE, קורס Python של Red Hat, 2015."
+    },
+    {
+      "id": "fs-17-skills",
+      "cv": "fullstack",
+      "section": "Technical Skills",
+      "original": "Front-End: HTML, CSS, JavaScript, TypeScript, React, Material UI, Tailwind, Angular. Testing: Jest, BunJS, Cypress, Unittest, Pytest. Back-End: Python, Flask, FastAPI, NodeJS, NestJS, Express, BunJS. Databases: PostgreSQL, MongoDB, Firebase, Redis. DevOps: Git, Openshift, CI/CD, Linux, Docker.",
+      "text": "כישורים טכניים. צד לקוח: HTML, CSS, JavaScript, TypeScript, React, Material UI, Tailwind, Angular. בדיקות: Jest, BunJS, Cypress, Unittest, Pytest. צד שרת: Python, Flask, FastAPI, NodeJS, NestJS, Express, BunJS. מסדי נתונים: PostgreSQL, MongoDB, Firebase, Redis. DevOps: Git, Openshift, CI/CD, Linux, Docker."
+    },
+    {
+      "id": "fs-18-award-sergeant",
+      "cv": "fullstack",
+      "section": "Awards",
+      "original": "Training, Sergeant Course - Excelled Soldier | Combat Engineering | 2021",
+      "text": "חייל מצטיין בקורס מ״כים, הנדסה קרבית, 2021."
+    },
+    {
+      "id": "fs-19-award-taekwondo",
+      "cv": "fullstack",
+      "section": "Awards",
+      "original": "Taekwondo Black Belt | 2018",
+      "text": "חגורה שחורה בטאקוונדו, 2018."
+    },
+    {
+      "id": "fs-20-award-rose",
+      "cv": "fullstack",
+      "section": "Awards",
+      "original": "ROSE Excelled Student | Redhat | 2015",
+      "text": "תלמיד מצטיין בתוכנית ROSE של Red Hat, 2015."
+    },
+    {
+      "id": "fs-21-community-service-year",
+      "cv": "fullstack",
+      "section": "Community Involvement",
+      "original": "Year of Service(“Shnat Sherut”) - A Yead with “At-risk” youth. Mentoring at Neta Technology Youth Movement, and “Shelah” Leader | 2018 - 2019",
+      "text": "שנת שירות עם נוער בסיכון; חונכות בתנועת הנוער הטכנולוגית נטע, ומדריך של״ח, 2018 עד 2019."
+    },
+    {
+      "id": "fs-22-community-makerspace",
+      "cv": "fullstack",
+      "section": "Community Involvement",
+      "original": "Ra’anana Maker's Space: Led the development of a business plan for a youth Maker's Space program | 2018",
+      "text": "המייקרספייס של רעננה: הוביל את כתיבת התוכנית העסקית לתוכנית מייקרספייס לנוער, 2018."
+    },
+    {
+      "id": "fs-23-community-golan",
+      "cv": "fullstack",
+      "section": "Community Involvement",
+      "original": "Golan Club - Involving Autistic with Non-Autistic Teenagers | 2016 - 2018",
+      "text": "מועדון גולן: שילוב בני נוער על הרצף האוטיסטי עם בני נוער שאינם על הרצף, 2016 עד 2018."
+    },
+    {
+      "id": "fs-24-links",
+      "cv": "fullstack",
+      "section": "Links",
+      "original": "https://github.com/ByfrostVR ; https://multi-judaic.biu.ac.il/node/23 ; https://youtu.be/0qFm3WjNQJw?t=842",
+      "text": "קישורים בקורות החיים: github.com/ByfrostVR, multi-judaic.biu.ac.il/node/23, וסרטון ביוטיוב (youtu.be/0qFm3WjNQJw, מדקה 14)."
+    },
+    {
+      "id": "ai-01-title",
+      "cv": "ai-enablement",
+      "section": "Header",
+      "title": true,
+      "original": "AI-Enablement Engineer",
+      "text": "מהנדס AI-Enablement."
+    },
+    {
+      "id": "ai-02-summary",
+      "cv": "ai-enablement",
+      "section": "Summary",
+      "original": "AI-enablement engineer with 5+ years of full-stack experience, focused on putting LLM agents, retrieval pipelines, and Claude Code plugins and skills into the hands of engineers and researchers.",
+      "text": "מהנדס AI-Enablement עם יותר מ-5 שנות ניסיון Full Stack, שמתמקד בהעמדת סוכני LLM, צינורות אחזור (retrieval) ותוספים וסקילים ל-Claude Code לרשות מהנדסים וחוקרים."
+    },
+    {
+      "id": "ai-03-summary-scale",
+      "cv": "ai-enablement",
+      "section": "Summary",
+      "flags": [
+        "impact-claim-needs-check"
+      ],
+      "original": "I ship production AI features for a platform serving millions and build the agent tooling, RAG systems, and reusable plugins that turn frontier AI into dependable workflows — across both software engineering and academic digital-humanities research.",
+      "text": "מעלה לפרודקשן פיצ׳רים של AI בפלטפורמה שמשרתת מיליונים, ובונה כלי סוכנים, מערכות RAG ותוספים לשימוש חוזר שהופכים AI מתקדם לתהליכי עבודה אמינים, הן בהנדסת תוכנה והן במחקר אקדמי במדעי הרוח הדיגיטליים."
+    },
+    {
+      "id": "ai-04-summary-teaching",
+      "cv": "ai-enablement",
+      "section": "Summary",
+      "original": "I also teach prompt and harness engineering.",
+      "text": "מלמד גם prompt engineering ו-harness engineering."
+    },
+    {
+      "id": "ai-05-sefaria-role",
+      "cv": "ai-enablement",
+      "section": "Experience: Sefaria",
+      "title": true,
+      "original": "Sefaria — AI-Enablement & Full-Stack Engineer | 2025 – Present",
+      "text": "ספריא: מהנדס AI-Enablement ו-Full Stack, 2025 עד היום."
+    },
+    {
+      "id": "ai-06-sefaria-llm",
+      "cv": "ai-enablement",
+      "section": "Experience: Sefaria",
+      "flags": [
+        "impact-claim-needs-check"
+      ],
+      "original": "Engineered LLM features, retrieval pipelines, and production agents for a global Jewish-texts platform serving millions of users.",
+      "text": "פיתח פיצ׳רים מבוססי LLM, צינורות אחזור וסוכנים בפרודקשן עבור פלטפורמה עולמית לטקסטים יהודיים שמשרתת מיליוני משתמשים."
+    },
+    {
+      "id": "ai-07-sefaria-assistant",
+      "cv": "ai-enablement",
+      "section": "Experience: Sefaria",
+      "original": "AI Library Assistant — shipped the conversational interface to the text library: an agent service with corpus tool-calling, an agent router, stream-reliability hardening, and full Hebrew (RTL) support.",
+      "text": "עוזר הספרייה (AI Library Assistant): העלה לאוויר את הממשק השיחתי לספריית הטקסטים: שירות סוכן עם קריאות כלים לקורפוס, נתב סוכנים, הקשחת אמינות הזרמה ותמיכה מלאה בעברית (RTL)."
+    },
+    {
+      "id": "ai-08-sefaria-eval",
+      "cv": "ai-enablement",
+      "section": "Experience: Sefaria",
+      "original": "Evaluation-driven AI: built an eval/alignment loop and a Library Assessment Service.",
+      "text": "AI מונחה הערכה: לקחתי חלק בבניית לולאת הערכה ויישור ושירות הערכת ספרייה."
+    },
+    {
+      "id": "ai-09-sefaria-retrieval",
+      "cv": "ai-enablement",
+      "section": "Experience: Sefaria",
+      "original": "Retrieval, MCP & plugins — drove the semantic embedding pipeline and a custom domain embedding model; built the Sefaria MCP server exposing the corpus to AI assistants; authored internal Claude Code engineering plugins on GitOps/Kubernetes.",
+      "text": "אחזור, MCP ותוספים: הוביל את צינור ה-embedding הסמנטי ומודל embedding ייעודי לתחום; בנה את שרת ה-MCP של ספריא שחושף את הקורפוס לעוזרי AI; כתב תוספי Claude Code הנדסיים פנימיים על GitOps ו-Kubernetes."
+    },
+    {
+      "id": "ai-10-biu-role",
+      "cv": "ai-enablement",
+      "section": "Experience: Bar-Ilan University",
+      "title": true,
+      "original": "Bar-Ilan University — AI-Enablement Engineer (Digital Humanities) | 2024 – Present",
+      "text": "אוניברסיטת בר-אילן: מהנדס AI-Enablement (מדעי הרוח הדיגיטליים), 2024 עד היום."
+    },
+    {
+      "id": "ai-11-biu-lead",
+      "cv": "ai-enablement",
+      "section": "Experience: Bar-Ilan University",
+      "title": true,
+      "original": "Lead AI-enablement engineer for digital-humanities research across the Talmud, Bible, and Jewish-thought faculties — turning scholarly methods into evaluated, reusable LLM agent systems, skills, and plugins.",
+      "text": "מהנדס AI-Enablement מוביל למחקר במדעי הרוח הדיגיטליים בתלמוד, במקרא ובמחשבת ישראל: הופך שיטות מחקר למערכות סוכני LLM, סקילים ותוספים שנבדקו ושאפשר לעשות בהם שימוש חוזר."
+    },
+    {
+      "id": "ai-12-biu-talmud",
+      "cv": "ai-enablement",
+      "section": "Experience: Bar-Ilan University",
+      "title": true,
+      "flags": [],
+      "original": "Research assistant at Bar-Ilan University: an AI pipeline for Talmud research.",
+      "text": "עוזר מחקר באוניברסיטת בר-אילן: צינור AI למחקר תלמודי."
+    },
+    {
+      "id": "ai-13-biu-second-temple",
+      "cv": "ai-enablement",
+      "section": "Experience: Bar-Ilan University",
+      "original": "Second Temple search platform — multilingual hybrid-RAG over Dead Sea Scrolls, Josephus, and rabbinic texts: BGE-M3/LaBSE/BEREL embeddings in Qdrant, BM25/fuzzy via PostgreSQL+ParadeDB, RRF fusion, and a BGE cross-encoder reranker over 45,679 chunks, exposed to agents via a Claude Code skill.",
+      "text": "פלטפורמת חיפוש לתקופת הבית השני: RAG היברידי רב-לשוני על מגילות קומראן, יוסף בן מתתיהו וספרות חז״ל: embeddings של BGE-M3, LaBSE ו-BEREL ב-Qdrant, BM25 וחיפוש מקורב ב-PostgreSQL עם ParadeDB, מיזוג RRF ו-reranker מסוג BGE cross-encoder, על 45,679 קטעים, חשוף לסוכנים באמצעות סקיל של Claude Code."
+    },
+    {
+      "id": "ai-14-biu-academic-writer",
+      "cv": "ai-enablement",
+      "section": "Experience: Bar-Ilan University",
+      "flags": [
+        "impact-claim-needs-check"
+      ],
+      "original": "Academic Writer plugin — Claude Code plugin for citation-aware, style-matched academic writing (per-project voice profiling), powering 5 research projects and multiple published Hebrew articles.",
+      "text": "התוסף Academic Writer: תוסף ל-Claude Code לכתיבה אקדמית שמודעת לציטוטים ומותאמת לסגנון (פרופיל קול לכל פרויקט), שמשמש 5 פרויקטי מחקר וכמה מאמרים שפורסמו בעברית."
+    },
+    {
+      "id": "ai-15-biu-skills",
+      "cv": "ai-enablement",
+      "section": "Experience: Bar-Ilan University",
+      "original": "Skills & plugins for Jewish scholarship — a suite for digital Jewish-text study: a source-verified Dvar Torah plugin on the Sefaria MCP, a Hebrew book-production pipeline, a Gemini OCR/ingestion pipeline, and a curated Hebrew-linguistics corpus; all backed by a persistent Claude-maintained LLM wiki across 18+ projects.",
+      "text": "סקילים ותוספים למחקר יהודי: חבילה ללימוד דיגיטלי של טקסטים יהודיים: תוסף לדבר תורה עם אימות מקורות על בסיס ה-MCP של ספריא, צינור להפקת ספרים בעברית, צינור OCR וקליטה ב-Gemini, וקורפוס בלשנות עברית ערוך; כל אלה נשענים על LLM wiki קבוע שמתוחזק בידי Claude ביותר מ-18 פרויקטים."
+    },
+    {
+      "id": "ai-16-speaking-prompt",
+      "cv": "ai-enablement",
+      "section": "Speaking & Teaching",
+      "original": "Prompt engineering (2024) — lectures on practical techniques for working effectively with LLMs.",
+      "text": "Prompt engineering (2024): הרצאות על טכניקות מעשיות לעבודה יעילה עם LLM."
+    },
+    {
+      "id": "ai-17-speaking-harness",
+      "cv": "ai-enablement",
+      "section": "Speaking & Teaching",
+      "original": "Harness engineering — agent harnesses, orchestration, and Claude Code workflows for engineering teams.",
+      "text": "Harness engineering: רתמות לסוכנים, תזמור ותהליכי עבודה ב-Claude Code לצוותי הנדסה."
+    },
+    {
+      "id": "ai-18-skills",
+      "cv": "ai-enablement",
+      "section": "Technical Skills",
+      "original": "AI & Agents: LLMs, Claude / Claude Code, MCP servers, agents & subagents, agent routers, prompt & harness engineering, plugins & skills. Retrieval & NLP: RAG, hybrid search (dense + sparse + BM25), BGE-M3 / LaBSE / BEREL embeddings, Qdrant, PostgreSQL + ParadeDB, RRF fusion, cross-encoder reranking, Hebrew/Aramaic NLP, Gemini OCR. Eval & Full-Stack: Braintrust, blind ablation harnesses; TypeScript/React/Next.js, Python/FastAPI, PostgreSQL, Kubernetes, GitOps (Flux), CI/CD.",
+      "text": "כישורים טכניים. AI וסוכנים: LLM, Claude ו-Claude Code, שרתי MCP, סוכנים וסוכני-משנה, נתבי סוכנים, prompt ו-harness engineering, תוספים וסקילים. אחזור ו-NLP: RAG, חיפוש היברידי (dense, sparse ו-BM25), embeddings של BGE-M3, LaBSE ו-BEREL, Qdrant, PostgreSQL עם ParadeDB, מיזוג RRF, reranking מסוג cross-encoder, NLP לעברית ולארמית, Gemini OCR. הערכה ו-Full Stack: Braintrust, רתמות ablation עיוורות; TypeScript, React, Next.js, Python, FastAPI, PostgreSQL, Kubernetes, GitOps (Flux), CI/CD."
+    },
+    {
+      "id": "ai-19-edu-ba",
+      "cv": "ai-enablement",
+      "section": "Education & Training",
+      "original": "B.A. Philosophy & Jewish Thought (Honors Program) — Bar-Ilan University 2024 – Present",
+      "text": "תואר ראשון בפילוסופיה ובמחשבת ישראל (תוכנית מצטיינים), אוניברסיטת בר-אילן, 2024 עד היום."
+    },
+    {
+      "id": "ai-20-edu-courses",
+      "cv": "ai-enablement",
+      "section": "Education & Training",
+      "original": "Claude Code Course (2026) · Prompt Engineering Course (2024)",
+      "text": "קורס Claude Code (2026); קורס Prompt Engineering (2024)."
+    },
+    {
+      "id": "ai-21-edu-8200",
+      "cv": "ai-enablement",
+      "section": "Education & Training",
+      "original": "“Combat to 8200” — Unit 8200 (2022)",
+      "text": "תוכנית ״מקרבי ל-8200״, יחידה 8200 (2022)."
+    },
+    {
+      "id": "ai-22-edu-highschool",
+      "cv": "ai-enablement",
+      "section": "Education & Training",
+      "original": "Computer Science Major — Ostrovsky High, Ra’anana (2015–2018)",
+      "text": "מגמת מדעי המחשב, תיכון אוסטרובסקי, רעננה (2015 עד 2018)."
+    }
+  ],
+  "contradictions": [
+    {
+      "facts": [
+        "fs-03-idf-role",
+        "ai-05-sefaria-role"
+      ],
+      "note": "The April 2025 CV has the IDF role as 2022–Present; the October 2026 CV has Sefaria from 2025 and no IDF entry. The IDF end date is not stated anywhere."
+    },
+    {
+      "facts": [
+        "fs-12-edu-biu",
+        "ai-10-biu-role"
+      ],
+      "note": "The Fullstack CV lists Bar-Ilan only as studies; the AI-enablement CV adds a Bar-Ilan job title 'AI-Enablement Engineer (Digital Humanities), 2024–Present' (the disputed title Yotam's notes mention)."
+    },
+    {
+      "facts": [
+        "fs-12-edu-biu",
+        "ai-19-edu-ba"
+      ],
+      "note": "The programme is named 'Philosophy & Jewish Science' in one CV and 'B.A. Philosophy & Jewish Thought' in the other."
+    },
+    {
+      "facts": [
+        "fs-10-redhat-vr",
+        "fs-11-redhat-intern"
+      ],
+      "note": "Red Hat is dated 2015–2019 in the heading, the VR project 2015–2018 and the internship 2019."
+    },
+    {
+      "facts": [
+        "fs-01-headline",
+        "ai-02-summary"
+      ],
+      "note": "Both CVs say '5+ years', eighteen months apart."
+    }
+  ]
+}

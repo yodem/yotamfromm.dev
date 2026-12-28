@@ -1,0 +1,56 @@
+/* "לשימוש עם הסוכן שלך" (r10 F306): a bordered, rounded box of rows (icon, label, muted hint). The site's own tokens
+   and radius only; the same box in the side column and, without the box, inside the floating avatar panel. */
+.agent-block {
+  display: grid; gap: var(--sp-2); min-inline-size: 0;
+  padding: var(--sp-3); margin-block-start: var(--sp-5);
+  border: var(--hair) solid var(--line); border-radius: var(--r-card);
+  background-color: var(--surface); color: var(--text);
+  font-family: var(--font-body); font-size: var(--step--1); line-height: var(--lh-body);
+}
+.agent-block-title { margin: var(--sp-0); font-size: var(--step--1); font-weight: var(--w-bold); color: var(--text); }
+
+.agent-rows { display: grid; gap: var(--sp-0); margin: var(--sp-0); padding: var(--sp-0); list-style: none; min-inline-size: 0; }
+.agent-rows > li { border-block-start: var(--hair) solid var(--line); min-inline-size: 0; }
+.agent-rows > li:first-child { border-block-start: var(--sp-0); }
+
+/* beats ".read-contents a" (the contents list's link style) where the block sits inside that column */
+.agent-rows .agent-row, .agent-block .agent-row {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; column-gap: var(--sp-2); row-gap: var(--sp-0);
+  inline-size: 100%; min-block-size: var(--tap); box-sizing: border-box;
+  padding-block: var(--sp-1); padding-inline: var(--sp-1);
+  border: var(--sp-0); border-inline-start: var(--sp-0); border-radius: var(--r-1);
+  background: none; color: var(--text); font: inherit; text-align: start; text-decoration: none; cursor: pointer;
+}
+.agent-rows .agent-row:hover { background-color: var(--raised); color: var(--text); text-decoration: none; }
+.agent-rows .agent-row:hover .agent-label { color: var(--accent); }
+.agent-icon { inline-size: var(--sp-4); block-size: var(--sp-4); margin-block-start: var(--sp-1); flex: none; color: var(--muted); grid-row: 1 / span 2; }
+.agent-label { grid-column: 2; unicode-bidi: isolate; min-inline-size: 0; overflow-wrap: anywhere; }
+.agent-hint { grid-column: 2; unicode-bidi: isolate; color: var(--muted); font-size: var(--step--1); overflow-wrap: anywhere; min-inline-size: 0; }
+.agent-mono { font-family: var(--font-mono); unicode-bidi: isolate; }
+
+/* the llms.txt row: the link, and a small button that copies its address */
+.agent-row-pair { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--sp-1); }
+.agent-copy-link {
+  display: inline-grid; place-items: center; inline-size: var(--tap); block-size: var(--tap); padding: var(--sp-0);
+  border: var(--hair) solid var(--line); border-radius: var(--r-button); background: none; color: var(--muted); cursor: pointer;
+}
+.agent-copy-link:hover { border-color: var(--accent); color: var(--accent); }
+.agent-status { margin: var(--sp-0); }
+
+/* In the avatar panel the panel is the box already. */
+.guide-avatar-panel .agent-block-title { margin-block-end: var(--sp-1); }
+
+/* A developer post's side column: the contents list (wide screens only) over the block. */
+.item-side { display: block; min-inline-size: 0; }
+.item-side .read-contents { position: static; grid-area: auto; }
+.item-side .agent-block:first-child { margin-block-start: var(--sp-0); }
+@media (max-width: 79.99rem) { .item-side .read-contents { display: none; } }
+/* r10: not sticky: the hint, the next reads and the newsletter follow it in the same column and scrolled underneath it */
+.agent-status:empty { display: none; }
+/* the contents list in a developer post (philosopher.css does not load there): name and reading time on one line */
+.item-side .read-contents { margin-block-end: var(--sp-2); }
+.item-side .read-margin-title { margin: var(--sp-0) var(--sp-0) var(--sp-2); font-size: var(--step--1); font-weight: var(--w-bold); }
+.item-side .ph-chapter-list, .item-side .ph-subchapters { display: grid; gap: var(--sp-0); margin: var(--sp-0); padding: var(--sp-0); list-style: none; }
+.item-side .read-contents a { display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp-2); }
+.item-side .ph-chapter-time { flex: none; color: var(--muted); font-size: var(--step--1); }
+.item-side .ph-subchapters a { padding-inline-start: var(--sp-5); }

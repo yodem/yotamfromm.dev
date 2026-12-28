@@ -1,0 +1,236 @@
+/* Admin (Operate mode, Restrained): same base, no scene chrome. The admin scene's tokens switch on where a page
+   renders .admin-bar (tokens.css). */
+/* The admin shell (r6 G23, G9): full width, fluid gutters, no centred column. Every admin page's <main> starts with
+   the sidebar (AdminNav, .admin-side); from 64rem the main becomes a two-column grid: the sidebar on the start
+   side (the right, in RTL), sticky, and the work area taking the rest of the screen. Below 64rem the sidebar sits
+   on top as a compact block of wrapping links. */
+.admin-main { box-sizing: border-box; min-inline-size: 0; inline-size: 100%; overflow-wrap: anywhere; padding: var(--sp-4) var(--gutter) var(--sp-8); background-color: var(--bg); }
+@media (min-width: 64rem) {
+  .admin-main:has(> .admin-side) { display: grid; grid-template-columns: var(--spine-w) minmax(0, 1fr); column-gap: var(--sp-6); align-content: start; padding-block-start: var(--sp-0); padding-inline-start: var(--sp-0); }
+  .admin-main:has(> .admin-side) > * { grid-column: 2; min-inline-size: 0; }
+  .admin-main > .admin-side { grid-column: 1; grid-row: 1 / span 60; align-self: stretch; }
+}
+.admin-main > h1 { margin-block: var(--sp-5) var(--sp-3); }
+.admin-main section { margin-block-start: var(--sp-6); }
+.admin-field { display: grid; gap: var(--sp-1); margin-block-end: var(--sp-4); }
+.admin-field input, .admin-field select, .admin-field textarea { max-inline-size: 100%; }
+.admin-check { display: flex; align-items: center; gap: var(--sp-2); }
+.admin-hint { margin: var(--sp-0); color: var(--muted); font-size: var(--step--1); }
+.admin-notice { padding: var(--sp-3) var(--sp-4); background-color: var(--soft); border-inline-start: var(--ring) solid var(--accent); border-radius: var(--r-2); }
+.admin-table { display: block; overflow-x: auto; }
+/* Phones: short columns stay on one line and the table scrolls inside its box; the title column wraps. */
+.admin-table th:not(:first-child), .admin-table td:not(:first-child) { white-space: nowrap; overflow-wrap: normal; }
+.admin-table td:first-child { min-inline-size: var(--margin-w); }
+/* The sidebar (AdminNav, r10b AD1): grouped and indented by area. Overview; Content, then one indented group per
+   mode (its icon in the mode's own ink), then the labels; Audience; AI; Media; Analytics. The current page carries a
+   bar on its start edge, bold text and a tinted ground, so it does not rely on colour alone.
+   Narrow: one bar with the title and a menu button; the groups open under it in the page flow (AdminDrawer).
+   Wide: a full-height column on the start side, always open. */
+.admin-side { display: grid; gap: var(--sp-2); align-content: start; padding-block: var(--sp-3); border-block-end: var(--hair) solid var(--line); margin-block-end: var(--sp-4); }
+.adm-side-title { margin: var(--sp-0); padding-inline: var(--sp-2); font-weight: var(--w-bold); font-size: var(--step-0); }
+.admin-side ul { list-style: none; display: grid; gap: var(--sp-0); padding: var(--sp-0); margin: var(--sp-0); }
+.admin-side nav { display: grid; gap: var(--sp-3); }
+.admin-side a { display: flex; align-items: center; gap: var(--sp-2); min-block-size: var(--tap); padding-inline: var(--sp-2) var(--sp-3); color: var(--text); text-decoration: none; border-radius: var(--r-1); border-inline-start: var(--ring) solid transparent; }
+.admin-side a:hover { background-color: var(--soft); }
+.admin-side a:focus-visible { outline: var(--ring) solid var(--accent); outline-offset: var(--ring-offset); }
+.admin-side a[aria-current="page"] { font-weight: var(--w-bold); color: var(--text); background-color: var(--sel); border-inline-start-color: var(--accent); }
+.admin-side a .adm-icon { color: var(--muted); flex: none; }
+.admin-side a[aria-current="page"] .adm-icon { color: var(--accent); }
+.admin-side-head { display: flex; align-items: center; gap: var(--sp-2); margin: var(--sp-0) var(--sp-0) var(--sp-1); padding-inline: var(--sp-2); font-size: var(--step--1); font-weight: var(--w-bold); color: var(--muted); }
+.adm-nav-sub { margin-block-start: var(--sp-2); }
+.adm-nav-subhead { display: flex; align-items: center; gap: var(--sp-2); margin: var(--sp-0); padding-inline: var(--sp-3) var(--sp-2); min-block-size: var(--tap); font-size: var(--step--1); font-weight: var(--w-bold); color: var(--text); }
+/* The indentation: a mode's collections sit one step in, under a hairline that joins them to the mode's name. */
+.adm-nav-sub > ul { margin-inline-start: var(--sp-5); padding-inline-start: var(--sp-2); border-inline-start: var(--hair) solid var(--line); }
+.admin-side .admin-user { margin: var(--sp-0); padding: var(--sp-3) var(--sp-2) var(--sp-0); font-size: var(--step--1); color: var(--muted); }
+/* Folding groups (the labels, AI): the summary is the group's heading plus a turning chevron. */
+.adm-fold > summary { display: flex; align-items: center; cursor: pointer; list-style: none; min-block-size: var(--tap); border-radius: var(--r-1); }
+.adm-fold > summary::-webkit-details-marker { display: none; }
+.adm-fold > summary::after { content: "‹"; margin-inline-start: auto; padding-inline: var(--sp-2); color: var(--muted); transition: transform var(--dur-hover) var(--ease); }
+.adm-fold[open] > summary::after { transform: rotate(-90deg); }
+.adm-fold > summary:hover { background-color: var(--soft); }
+.adm-fold > summary:focus-visible { outline: var(--ring) solid var(--accent); outline-offset: var(--ring-offset); }
+.adm-fold > summary > .admin-side-head, .adm-fold > summary > .adm-nav-subhead { margin: var(--sp-0); }
+/* Phones: the title and the menu button share one row; the open panel takes the full width under them. */
+.admin-side { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+.adm-drawer { display: contents; }
+.adm-drawer-panel { grid-column: 1 / -1; }
+.adm-drawer-button { display: inline-flex; align-items: center; justify-self: start; gap: var(--sp-2); min-block-size: var(--tap); padding-inline: var(--sp-4); border: var(--hair) solid var(--muted); border-radius: var(--r-button); background-color: var(--surface); color: var(--text); font: inherit; font-weight: var(--w-medium); cursor: pointer; }
+.adm-drawer-button:focus-visible { outline: var(--ring) solid var(--accent); outline-offset: var(--ring-offset); }
+.adm-drawer:not([data-js]) .adm-drawer-button { display: none; }
+.adm-drawer[data-js]:not([data-open]) .adm-drawer-panel { display: none; }
+.adm-drawer-panel { padding-block: var(--sp-2); }
+@media (min-width: 64rem) {
+  .admin-side { display: block; margin-block-end: var(--sp-0); padding: var(--sp-5) var(--sp-3); border-block-end: var(--sp-0); border-inline-end: var(--hair) solid var(--line); background-color: var(--surface); }
+  .adm-side-title { margin-block-end: var(--sp-3); }
+  .adm-drawer { display: block; position: sticky; inset-block-start: var(--sp-0); }
+  /* A pointer screen: denser rows, so every group fits the first screen (still well over the 24px target size). */
+  .admin-side a, .adm-fold > summary, .adm-nav-subhead { min-block-size: var(--sp-6); }
+  .adm-drawer-button { display: none; }
+  .adm-drawer[data-js]:not([data-open]) .adm-drawer-panel { display: block; }
+}
+
+/* Mode markers (r10b AD1): the developer in its teal, together in its thread gold, the philosopher in its rose, each
+   read from the mode's own scene tokens (data-mode re-themes the marker). Always beside the mode's name. */
+.adm-mode { display: inline-flex; align-items: center; justify-content: center; flex: none; color: var(--accent); }
+.adm-mode[data-mode="together"] { color: var(--thread); }
+.adm-icon { display: block; flex: none; inline-size: var(--step-1); block-size: var(--step-1); max-inline-size: none; }
+
+.admin-form { max-inline-size: var(--measure-wide); }
+.admin-form > label { margin: var(--sp-0); }
+.admin-form textarea { max-inline-size: 100%; }
+.admin-table { border-collapse: collapse; inline-size: 100%; }
+@media (min-width: 48rem) { .admin-table { display: table; } }
+.admin-table th, .admin-table td { text-align: start; padding: var(--sp-2); border-block-end: var(--hair) solid var(--line); }
+.admin-comments { list-style: none; padding: var(--sp-0); }
+.admin-comments li { padding-block: var(--sp-3); border-block-end: var(--hair) solid var(--line); }
+.admin-comments li[data-status="removed"], .admin-comments li[data-status="deleted"] { opacity: var(--o-faint); }
+.admin-preview { padding: var(--sp-4); border: var(--hair) dashed var(--muted); border-radius: var(--radius); }
+.remove-row { display: inline-flex; gap: var(--sp-2); align-items: center; flex-wrap: wrap; }
+.remove-row input { inline-size: var(--measure); }
+
+/* Local stub outbox (admin newsletter page, E2E_STUB only) and the cover thumbnail in the item editor. */
+.admin-outbox { display: grid; gap: var(--sp-4); padding-inline-start: var(--sp-5); }
+.admin-outbox-text { white-space: pre-wrap; overflow-wrap: anywhere; max-inline-size: var(--measure-wide); padding: var(--sp-3); background-color: var(--surface); border: var(--hair) solid var(--line); border-radius: var(--radius); font-family: var(--font-mono); font-size: var(--step--1); }
+.admin-cover { display: block; margin-block-start: var(--sp-2); inline-size: 100%; max-inline-size: var(--margin-w); block-size: auto; aspect-ratio: var(--image-ratio); object-fit: cover; border-radius: var(--radius); }
+
+/* ---- Content Manager list views (r6 G23): dense, readable, keyboard friendly ---- */
+.cms-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--sp-3) var(--sp-5); margin-block: var(--sp-5) var(--sp-4); }
+.cms-head h1 { margin: var(--sp-0); }
+.cms-head p { margin: var(--sp-1) var(--sp-0) var(--sp-0); }
+.cms-subhead { margin: var(--sp-0) var(--sp-0) var(--sp-2); font-size: var(--step-0); font-weight: var(--w-bold); }
+.cms-create { list-style: none; display: flex; flex-wrap: wrap; gap: var(--sp-2); padding: var(--sp-0); margin: var(--sp-0); }
+.cms-button { display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2); min-block-size: var(--tap); padding-inline: var(--sp-4); border: var(--hair) solid var(--muted); border-radius: var(--r-button); background-color: var(--surface); color: var(--text); font: inherit; font-weight: var(--w-medium); text-decoration: none; cursor: pointer; transition: background-color var(--dur-hover) var(--ease); }
+.cms-button:hover { background-color: var(--soft); }
+.cms-button:focus-visible, .cms-icon-button:focus-visible, .cms-sort:focus-visible, .cms-title:focus-visible { outline: var(--ring) solid var(--accent); outline-offset: var(--ring-offset); }
+.cms-button-primary { background-color: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.cms-button-primary:hover { background-color: var(--accent); color: var(--on-accent); text-decoration: underline; }
+.cms-button-quiet { border-color: transparent; background-color: transparent; color: var(--accent); }
+.cms-icon-button { display: inline-flex; align-items: center; justify-content: center; inline-size: var(--tap); block-size: var(--tap); border: var(--sp-0); border-radius: var(--r-button); background-color: transparent; color: var(--muted); font: inherit; cursor: pointer; }
+.cms-icon-button:hover { background-color: var(--soft); color: var(--text); }
+
+/* Filters and saved filters: one row of fields that wraps; the saved list beside it on wide screens. */
+.cms-tools { display: grid; gap: var(--sp-4); margin-block-end: var(--sp-4); padding: var(--sp-4); background-color: var(--surface); border: var(--hair) solid var(--line); border-radius: var(--r-admin); }
+@media (min-width: 80rem) { .cms-tools { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); } }
+.cms-filters { display: flex; flex-wrap: wrap; align-items: end; gap: var(--sp-3); }
+.cms-field { display: grid; gap: var(--sp-1); min-inline-size: 0; }
+.cms-field label { font-size: var(--step--1); font-weight: var(--w-medium); }
+.cms-field input, .cms-field select { min-block-size: var(--tap); max-inline-size: 100%; padding-inline: var(--sp-3); border: var(--hair) solid var(--muted); border-radius: var(--r-input); background-color: var(--raised); color: var(--text); font: inherit; }
+.cms-field input:focus-visible, .cms-field select:focus-visible, .cms-saved-form input:focus-visible, .cms-check:focus-visible { outline: var(--ring) solid var(--accent); outline-offset: var(--ring-offset); }
+.cms-field-search { flex: 1 1 var(--search-min); }
+.cms-field-search input { inline-size: 100%; }
+.cms-filter-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.cms-saved { min-inline-size: 0; }
+.cms-saved-list { list-style: none; display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-2); padding: var(--sp-0); margin: var(--sp-0) var(--sp-0) var(--sp-2); }
+.cms-saved-list li { display: inline-flex; align-items: center; gap: var(--sp-1); padding-inline-start: var(--sp-3); border: var(--hair) solid var(--line); border-radius: var(--r-button); background-color: var(--soft); }
+.cms-saved-form { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+.cms-saved-form label { font-size: var(--step--1); }
+.cms-saved-form input { min-block-size: var(--tap); flex: 1 1 var(--margin-w); max-inline-size: 100%; padding-inline: var(--sp-3); border: var(--hair) solid var(--muted); border-radius: var(--r-input); background-color: var(--raised); color: var(--text); font: inherit; }
+
+/* The bulk bar: a fieldset above the table. */
+.cms-bulkbar { display: flex; flex-wrap: wrap; align-items: end; gap: var(--sp-3); margin: var(--sp-0) var(--sp-0) var(--sp-3); padding: var(--sp-3) var(--sp-4); border: var(--hair) solid var(--line); border-radius: var(--r-admin); background-color: var(--surface); }
+.cms-bulkbar legend { padding-inline: var(--sp-2); font-weight: var(--w-bold); }
+.cms-live { margin: var(--sp-0); min-block-size: var(--tap); display: inline-flex; align-items: center; color: var(--text); font-weight: var(--w-medium); }
+.cms-bulk-note { flex-basis: 100%; }
+.cms-result-list { margin: var(--sp-0); padding-inline-start: var(--sp-5); }
+.admin-notice p { margin: var(--sp-0) var(--sp-0) var(--sp-1); }
+
+/* The table: full width, dense rows, the title column wraps, the rest stay on one line; scrolls in its box on phones. */
+.cms-table-wrap { inline-size: 100%; overflow-x: auto; border: var(--hair) solid var(--line); border-radius: var(--r-admin); background-color: var(--surface); }
+.cms-table { display: table; inline-size: 100%; border-collapse: collapse; font-size: var(--step--1); }
+.cms-caption { caption-side: top; text-align: start; padding: var(--sp-3) var(--sp-3) var(--sp-2); color: var(--muted); }
+.cms-table th, .cms-table td { padding: var(--sp-2) var(--sp-3); vertical-align: middle; border-block-end: var(--hair) solid var(--line); }
+.cms-table thead th { position: sticky; inset-block-start: var(--sp-0); background-color: var(--surface); font-weight: var(--w-bold); white-space: nowrap; }
+.cms-table tbody tr:hover { background-color: var(--bg); }
+.cms-table tbody tr:focus-within { background-color: var(--soft); }
+.cms-table td.cms-col-wide, .cms-table th.cms-col-wide { white-space: normal; min-inline-size: var(--margin-w); inline-size: 50%; }
+.cms-table .cms-col-check { inline-size: var(--tap); text-align: center; }
+.cms-check { inline-size: var(--sp-5); block-size: var(--sp-5); accent-color: var(--accent); margin: var(--sp-0); cursor: pointer; }
+.cms-title { font-weight: var(--w-medium); color: var(--text); font-size: var(--step-0); }
+a.cms-title { color: var(--accent); }
+.cms-slug { display: block; color: var(--muted); font-family: var(--font-mono); font-size: var(--step--1); unicode-bidi: isolate; text-align: start; }
+.cms-sort { display: inline-flex; align-items: center; gap: var(--sp-1); min-block-size: var(--tap); color: var(--text); text-decoration: none; }
+.cms-sort:hover { color: var(--accent); text-decoration: underline; }
+.cms-sort[data-dir]::after { content: "▲"; font-size: var(--step--1); color: var(--accent); }
+.cms-sort[data-dir="desc"]::after { content: "▼"; }
+.cms-thumb { display: block; inline-size: var(--sp-8); block-size: auto; aspect-ratio: var(--image-ratio); object-fit: cover; border-radius: var(--r-1); background-color: var(--soft); }
+.cms-thumb-empty { border: var(--hair) dashed var(--line); }
+.cms-chip { display: inline-flex; align-items: center; margin-inline-start: var(--sp-2); padding: var(--sp-0) var(--sp-2); border: var(--hair) solid var(--muted); border-radius: var(--r-button); background-color: var(--bg); color: var(--muted); font-size: var(--step--1); font-weight: var(--w-medium); white-space: nowrap; }
+td > .cms-chip:first-child { margin-inline-start: var(--sp-0); }
+.cms-chip[data-status="published"], .cms-chip[data-status="accepted"] { border-color: var(--ok); color: var(--ok); }
+.cms-chip[data-status="draft"], .cms-chip[data-status="proposed"], .cms-chip[data-status="drafted"] { border-color: var(--accent); color: var(--accent); background-color: var(--soft); }
+.cms-chip[data-status="rejected"] { border-style: dashed; }
+.cms-flags { list-style: none; display: flex; flex-wrap: wrap; gap: var(--sp-1); padding: var(--sp-0); margin: var(--sp-0); font-family: var(--font-mono); font-size: var(--step--1); color: var(--muted); }
+.cms-pager { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin-block-start: var(--sp-4); }
+@media (prefers-reduced-motion: reduce) { .cms-button, .adm-fold > summary::after { transition: none; } }
+
+/* ---- The dashboard (r10b AD1, R-UX-39): waiting, content, reading, recent changes ---- */
+.adm-head { margin-block-end: var(--sp-3); }
+.adm-dash { display: grid; gap: var(--sp-4); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 64rem) {
+  .adm-dash { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .adm-dash > .adm-waiting, .adm-dash > .adm-content { grid-column: 1 / -1; }
+}
+.admin-main .adm-block { margin: var(--sp-0); padding: var(--sp-4) var(--sp-5); background-color: var(--surface); border: var(--hair) solid var(--line); border-radius: var(--r-card); min-inline-size: 0; }
+.adm-block > h2 { margin: var(--sp-0) var(--sp-0) var(--sp-3); font-size: var(--step-1); }
+.adm-subhead { margin: var(--sp-4) var(--sp-0) var(--sp-2); font-size: var(--step-0); font-weight: var(--w-bold); }
+.adm-more { margin: var(--sp-3) var(--sp-0) var(--sp-0); font-size: var(--step--1); }
+.adm-block a { color: var(--accent); }
+.adm-block a:focus-visible { outline: var(--ring) solid var(--accent); outline-offset: var(--ring-offset); border-radius: var(--r-1); }
+
+/* Waiting: the strongest block. Each open item is a tile: its count large, then what it is. */
+.adm-waiting { border-color: var(--accent); border-inline-start-width: var(--ring); }
+.adm-waiting-list { list-style: none; display: grid; gap: var(--sp-3); grid-template-columns: minmax(0, 1fr); padding: var(--sp-0); margin: var(--sp-0); }
+@media (min-width: 48rem) { .adm-waiting-list { grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--margin-w)), 1fr)); } }
+.adm-waiting-list a { display: flex; align-items: center; gap: var(--sp-3); min-block-size: var(--tap); padding: var(--sp-3); border: var(--hair) solid var(--line); border-radius: var(--r-2); background-color: var(--raised); color: var(--text); text-decoration: none; }
+.adm-waiting-list a:hover { background-color: var(--soft); }
+.adm-waiting-label { display: grid; font-weight: var(--w-medium); }
+.adm-count { display: inline-flex; align-items: center; justify-content: center; flex: none; min-inline-size: var(--tap); min-block-size: var(--tap); padding-inline: var(--sp-2); border-radius: var(--r-pill); background-color: var(--accent); color: var(--on-accent); font-size: var(--step-1); font-weight: var(--w-bold); font-variant-numeric: tabular-nums; }
+.adm-waiting-list li[data-alert] .adm-count { background-color: var(--text); color: var(--bg); }
+.adm-calm { margin: var(--sp-0); color: var(--text); }
+.adm-off { list-style: none; display: grid; gap: var(--sp-1); padding: var(--sp-0); margin: var(--sp-3) var(--sp-0) var(--sp-0); }
+
+/* Content: one card per mode, each with its stripe and icon in the mode's ink, then a small table per type. */
+.adm-mode-grid { display: grid; gap: var(--sp-4); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 48rem) { .adm-mode-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.adm-mode-card { position: relative; display: grid; align-content: start; gap: var(--sp-2); padding-block: var(--sp-3); padding-inline: var(--sp-5) var(--sp-4); background-color: var(--raised); border: var(--hair) solid var(--line); border-radius: var(--r-2); overflow: hidden; min-inline-size: 0; }
+.adm-mode-stripe { position: absolute; inset-block: var(--sp-0); inset-inline-start: var(--sp-0); inline-size: var(--sp-2); background-color: var(--accent); }
+.adm-mode-stripe[data-mode="together"] { background-color: var(--thread); }
+.adm-mode-head { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: var(--sp-2); }
+.adm-mode-head h3 { margin: var(--sp-0); font-size: var(--step-1); }
+.adm-mode-head p { grid-column: 1 / -1; margin: var(--sp-0); }
+.adm-count-table { inline-size: 100%; border-collapse: collapse; font-size: var(--step--1); }
+.adm-count-table th, .adm-count-table td { padding: var(--sp-1) var(--sp-2); text-align: start; border-block-end: var(--hair) solid var(--line); font-variant-numeric: tabular-nums; }
+.adm-count-table thead th { color: var(--muted); font-weight: var(--w-medium); white-space: nowrap; }
+.adm-count-table tbody th { font-weight: var(--w-medium); }
+.adm-count-table td { inline-size: 22%; }
+.adm-count-table a, .adm-mode-series a, .adm-type { display: inline-flex; align-items: center; gap: var(--sp-1); }
+.adm-count-table a { min-block-size: var(--tap); }
+.adm-mode-series { margin: var(--sp-0); font-size: var(--step--1); }
+.adm-mode-series a { min-block-size: var(--tap); }
+
+/* Reading: two figures, then the top five. */
+.adm-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); margin: var(--sp-0); }
+.adm-stat { padding: var(--sp-3); border: var(--hair) solid var(--line); border-radius: var(--r-2); background-color: var(--raised); }
+.adm-stat dt { color: var(--muted); font-size: var(--step--1); }
+.adm-stat dd { margin: var(--sp-0); }
+.adm-stat-n { font-size: var(--step-3); font-weight: var(--w-bold); font-variant-numeric: tabular-nums; }
+.adm-top { display: grid; gap: var(--sp-1); margin: var(--sp-0); padding-inline-start: var(--sp-5); }
+.adm-top li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; gap: var(--sp-2); padding-block: var(--sp-1); }
+.adm-top li .adm-mode { align-self: center; }
+.adm-top li .admin-hint { white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* Recent changes: one row per item with its mode, type and status. */
+.adm-recent-list { list-style: none; display: grid; padding: var(--sp-0); margin: var(--sp-0); }
+.adm-recent-list li { display: flex; align-items: flex-start; gap: var(--sp-3); padding-block: var(--sp-2); border-block-end: var(--hair) solid var(--line); }
+.adm-recent-list li:last-child { border-block-end: var(--sp-0); }
+.adm-recent-main { display: grid; gap: var(--sp-1); min-inline-size: 0; }
+.adm-recent-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-2); font-size: var(--step--1); }
+.adm-recent-meta .cms-chip { margin-inline-start: var(--sp-0); }
+.adm-mode-chip { display: inline-flex; align-items: center; padding: var(--sp-0) var(--sp-2); border-radius: var(--r-button); background-color: var(--soft); color: var(--text); font-weight: var(--w-medium); }
+.adm-type { color: var(--muted); white-space: nowrap; }
+.cms-table .adm-type, .cms-table .adm-row-mode, .cms-table time { white-space: nowrap; }
+
+/* The lists (r10b AD1): a mode collection's heading carries its mode icon; each item row its mode chip and type icon. */
+.adm-title { display: flex; align-items: center; gap: var(--sp-2); }
+.adm-title .adm-icon { inline-size: var(--step-3); block-size: var(--step-3); }
+.adm-row-mode { display: inline-flex; align-items: center; gap: var(--sp-1); margin-inline-start: var(--sp-2); font-size: var(--step--1); vertical-align: middle; }

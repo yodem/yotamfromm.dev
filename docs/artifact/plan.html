@@ -1,0 +1,424 @@
+<title>Yotam Site Plan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: a single reading column with a sticky section bar; wireframes sit in device frames that wrap to one column on a phone. */
+:root {
+  --bg: #f6f8f9; --surface: #ffffff; --raised: #edf2f3; --fg: #14212a; --muted: #4f5e66; --line: #c9d3d7;
+  --accent: #006477; --accent-2: #504994; --warn: #8a5a00; --ok: #1f6f43;
+  --f-display: "Rubik", system-ui, sans-serif; --f-body: "Rubik", system-ui, sans-serif; --f-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --r: 14px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0e1416; --surface: #151c1f; --raised: #1d2629; --fg: #e3ebee; --muted: #a3b0b5; --line: #34434a;
+  --accent: #61c9da; --accent-2: #b0aefa; --warn: #edbb64; --ok: #7fd3a3; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0e1416; --surface: #151c1f; --raised: #1d2629; --fg: #e3ebee; --muted: #a3b0b5; --line: #34434a;
+  --accent: #61c9da; --accent-2: #b0aefa; --warn: #edbb64; --ok: #7fd3a3; color-scheme: dark }
+
+/* Wireframe palettes, straight from DESIGN.md (design/tokens.json). Set on .wf-root, independent of the page theme. */
+.wf-root[data-s="dev"][data-m="light"] { --w-bg:#f6fbfc; --w-surface:#ffffff; --w-raised:#ebf6f8; --w-text:#112226; --w-muted:#495c5f; --w-border:#768a8e; --w-accent:#006477; --w-on:#fcfcfc; --w-hl:#006477; }
+.wf-root[data-s="dev"][data-m="dark"]  { --w-bg:#0b1314; --w-surface:#131b1c; --w-raised:#1c2426; --w-text:#dfeaec; --w-muted:#a3adaf; --w-border:#6a7475; --w-accent:#61c9da; --w-on:#0b1314; --w-hl:#61c9da; }
+.wf-root[data-s="phil"][data-m="light"]{ --w-bg:#f9fafe; --w-surface:#ffffff; --w-raised:#f2f2fb; --w-text:#1e1e2a; --w-muted:#565665; --w-border:#848494; --w-accent:#504994; --w-on:#fcfcfc; --w-hl:#966800; }
+.wf-root[data-s="phil"][data-m="dark"] { --w-bg:#111117; --w-surface:#19191f; --w-raised:#222229; --w-text:#e7e7f0; --w-muted:#aaaab2; --w-border:#717178; --w-accent:#b0aefa; --w-on:#111117; --w-hl:#edbb64; }
+
+body { background: var(--bg); color: var(--fg); font: 16px/1.55 var(--f-body); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap { max-width: 1080px; margin: 0 auto; padding-block: 24px 64px; display: grid; gap: 48px; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(1.9rem, 5vw, 2.6rem); font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: 1.5rem; font-weight: 600; }
+h3 { font-size: 1.05rem; font-weight: 600; }
+p { margin: 0; max-width: 68ch; }
+a { color: var(--accent); }
+.muted { color: var(--muted); }
+.eyebrow { font: 500 .78rem/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+section { display: grid; gap: 18px; scroll-margin-top: 72px; }
+.stack { display: grid; gap: 12px; }
+
+/* Sticky section bar */
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: 10px; border-bottom: 1px solid var(--line); }
+.bar nav { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+.bar a { flex: none; text-decoration: none; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: .9rem; }
+.bar a:hover { border-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Summary */
+.hero { display: grid; gap: 14px; padding-block: 12px 0; }
+.asks { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.ask { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px; display: grid; gap: 6px; min-width: 0; }
+.ask b { font-weight: 600; }
+.ask .pill { justify-self: start; }
+.pill { display: inline-block; font: 500 .75rem/1.6 var(--f-mono); padding: 0 8px; border-radius: 999px; border: 1px solid currentColor; }
+.pill.ok { color: var(--ok); } .pill.warn { color: var(--warn); } .pill.info { color: var(--accent); }
+
+/* Wireframe controls */
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 10px 12px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.seg button { font: inherit; font-size: .9rem; background: transparent; color: var(--fg); border: 0; padding: 6px 12px; cursor: pointer; min-height: 36px; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
+.controls .lab { font-size: .85rem; color: var(--muted); }
+
+/* Wireframe cards */
+.wf-list { display: grid; gap: 28px; }
+.wf-item { display: grid; gap: 10px; }
+.wf-item header { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; justify-content: space-between; }
+.wf-item .ids { font: .8rem var(--f-mono); color: var(--muted); }
+.devices { display: grid; grid-template-columns: minmax(0, 240px) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 720px) { .devices { grid-template-columns: minmax(0, 1fr); } .devices .desk { display: none; } .wf-root.show-desk .devices .desk { display: block; } .wf-root.show-desk .devices .phone { display: none; } }
+.frame { border: 1px solid var(--line); border-radius: 18px; padding: 8px; background: var(--raised); min-width: 0; }
+.frame .cap { font: .72rem var(--f-mono); color: var(--muted); padding: 0 4px 6px; }
+.phone .screen { max-width: 224px; margin: 0 auto; }
+.screen { background: var(--w-bg); color: var(--w-text); border-radius: 12px; overflow: hidden; border: 1px solid var(--w-border); font-size: 10px; line-height: 1.35; display: grid; gap: 6px; padding-bottom: 8px; transition: background-color .25s, color .25s; }
+.screen * { box-sizing: border-box; min-width: 0; }
+.w-pad > *, .w-box > * { min-width: 0; }
+.w-box > span:has(.w-tag), .w-tag { justify-self: start; }
+.w-head { display: flex; align-items: center; justify-content: space-between; gap: 4px; padding: 6px 8px; background: var(--w-surface); border-bottom: 1px solid var(--w-border); }
+.w-name { font-weight: 700; font-size: 10px; white-space: nowrap; }
+.w-tgl { display: inline-flex; border: 1px solid var(--w-border); border-radius: 999px; font-size: 8px; overflow: hidden; }
+.w-tgl span { padding: 2px 5px; white-space: nowrap; }
+.phone .w-tgl { font-size: 7px; } .phone .w-name { font-size: 9px; }
+.w-tgl .on { background: var(--w-accent); color: var(--w-on); border-radius: 999px; }
+.w-tools { display: flex; gap: 3px; }
+.w-dot { width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--w-border); }
+.w-pad { padding: 0 8px; display: grid; gap: 6px; }
+.w-row { display: grid; gap: 6px; grid-template-columns: repeat(var(--n, 1), minmax(0, 1fr)); }
+.desk .w-row.r2 { --n: 2; } .desk .w-row.r3 { --n: 3; }
+.w-box { background: var(--w-surface); border: 1px solid var(--w-border); border-radius: 8px; padding: 6px; display: grid; gap: 3px; min-width: 0; }
+.w-photo { background: var(--w-raised); border: 1px dashed var(--w-border); border-radius: 8px; display: grid; place-items: center; min-height: 54px; font: 8px var(--f-mono); color: var(--w-muted); }
+.w-h { font-weight: 700; font-size: 13px; line-height: 1.15; }
+.desk .w-h { font-size: 16px; }
+.w-t { color: var(--w-muted); }
+.w-ln { height: 5px; border-radius: 3px; background: var(--w-border); opacity: .45; }
+.w-ln.s { width: 60%; } .w-ln.m { width: 80%; }
+.w-btn { justify-self: start; background: var(--w-accent); color: var(--w-on); border-radius: 6px; padding: 3px 8px; font-size: 9px; font-weight: 600; }
+.w-btn.o { background: transparent; color: var(--w-accent); border: 1px solid var(--w-accent); }
+.w-in { border: 1px solid var(--w-border); border-radius: 5px; height: 14px; background: var(--w-surface); }
+.w-in.tall { height: 32px; }
+.w-lbl { font-size: 8px; color: var(--w-muted); }
+.w-tag { display: inline-block; font-size: 8px; border: 1px solid var(--w-border); border-radius: 999px; padding: 0 5px; margin-inline-end: 2px; }
+.w-tl { border-inline-start: 2px solid var(--w-border); padding-inline-start: 8px; display: grid; gap: 6px; }
+.w-tl .w-box { position: relative; }
+.w-tl .w-box::before { content: ""; position: absolute; inset-inline-start: -13px; top: 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--w-accent); }
+.w-note { font-size: 8px; color: var(--w-muted); border-inline-start: 2px solid var(--w-hl); padding-inline-start: 6px; }
+.w-foot { padding: 6px 8px 0; border-top: 1px solid var(--w-border); font-size: 8px; color: var(--w-muted); display: flex; justify-content: space-between; }
+.w-flow { display: flex; gap: 3px; align-items: center; flex-wrap: wrap; }
+.w-flow span { border: 1px solid var(--w-accent); color: var(--w-accent); border-radius: 4px; padding: 1px 4px; font-size: 8px; }
+.w-side { display: grid; grid-template-columns: 1fr; gap: 6px; }
+.desk .w-side { grid-template-columns: 70px minmax(0, 1fr); }
+.desk .w-paper { grid-template-columns: minmax(0, 1fr) 80px; }
+.w-paper { display: grid; gap: 6px; }
+.w-chip { font-size: 7px; background: var(--w-raised); border-radius: 4px; padding: 0 4px; justify-self: start; }
+.w-doors { display: grid; gap: 0; grid-template-columns: 1fr; position: relative; }
+.desk .w-doors { grid-template-columns: 1fr 1fr; }
+.w-door { padding: 10px 8px; display: grid; gap: 4px; }
+.w-door.dev { background: #f6fbfc; color: #112226; } .w-door.phil { background: #f9fafe; color: #1e1e2a; }
+.wf-root[data-m="dark"] .w-door.dev { background: #0b1314; color: #dfeaec; } .wf-root[data-m="dark"] .w-door.phil { background: #111117; color: #e7e7f0; }
+.w-door .w-btn.dev { background: #006477; color: #fcfcfc; } .w-door .w-btn.phil { background: #504994; color: #fcfcfc; }
+.wf-root[data-m="dark"] .w-door .w-btn.dev { background: #61c9da; color: #0b1314; } .wf-root[data-m="dark"] .w-door .w-btn.phil { background: #b0aefa; color: #111117; }
+.desk .w-seam { position: absolute; inset-inline-start: 50%; top: 6px; transform: translateX(-50%); margin: 0; }
+[dir="rtl"] .desk .w-seam { transform: translateX(50%); }
+.desk .w-door { padding-top: 30px; }
+.w-seam { justify-self: center; background: var(--w-surface); border: 1px solid var(--w-border); border-radius: 999px; padding: 2px 8px; font-weight: 700; font-size: 9px; margin-block: -8px; position: relative; z-index: 1; }
+.notes { font-size: .9rem; color: var(--muted); display: grid; gap: 4px; padding-inline-start: 18px; margin: 0; }
+
+/* Feature list */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.filters select, .filters input { font: inherit; font-size: .9rem; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; min-height: 38px; max-width: 100%; }
+.feat { display: grid; gap: 10px; }
+.f { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 12px 14px; display: grid; gap: 6px; min-width: 0; }
+.f .top { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+.f code { font: 600 .85rem var(--f-mono); color: var(--accent); }
+.f ul { margin: 0; padding-inline-start: 18px; color: var(--muted); font-size: .92rem; }
+.layers { display: flex; flex-wrap: wrap; gap: 4px; }
+.layers span { font: .72rem var(--f-mono); background: var(--raised); border-radius: 6px; padding: 1px 6px; }
+.count { font: .85rem var(--f-mono); color: var(--muted); }
+details { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 10px 14px; }
+details summary { cursor: pointer; font-weight: 600; }
+pre.json { overflow-x: auto; font: .78rem/1.45 var(--f-mono); background: var(--raised); border-radius: 10px; padding: 12px; max-height: 420px; }
+.copy { font: inherit; font-size: .85rem; background: var(--accent); color: var(--bg); border: 0; border-radius: 8px; padding: 6px 12px; cursor: pointer; min-height: 36px; }
+
+/* Tables */
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+th, td { text-align: start; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; background: var(--raised); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mermaid { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 12px; overflow-x: auto; }
+.qs { display: grid; gap: 10px; }
+.q { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 12px 14px; display: grid; gap: 4px; }
+.q .d { font-size: .9rem; color: var(--muted); }
+footer.page { font-size: .85rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px; }
+
+/* Stitch directions */
+.dirs { display: grid; gap: 28px; }
+.dir { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; display: grid; gap: 12px; min-width: 0; }
+.dir header { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: baseline; justify-content: space-between; }
+.dir .from { font-size: .88rem; color: var(--muted); }
+.shots { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: 12px; align-items: start; }
+@media (max-width: 640px) { .shots { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.shot { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--raised); max-height: 560px; overflow-y: auto; }
+.shot img { display: block; width: 100%; height: auto; }
+.shot-cap { font: .72rem var(--f-mono); color: var(--muted); padding: 4px 8px; border-top: 1px solid var(--line); background: var(--surface); position: sticky; bottom: 0; }
+.dir .why { display: grid; gap: 6px; font-size: .95rem; }
+.dir.rec { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.callout { background: var(--surface); border: 1px solid var(--line); border-inline-start: 4px solid var(--warn); border-radius: var(--r); padding: 12px 14px; display: grid; gap: 6px; }
+@media (prefers-reduced-motion: reduce) { .screen { transition: none; } }
+</style>
+
+<div class="bar"><nav aria-label="Sections">
+  <a href="#overview">Overview</a><a href="#directions">Design directions</a><a href="#wireframes">Page structure</a><a href="#features">Features</a><a href="#testing">Testing</a><a href="#stack">Stack &amp; hosting</a><a href="#timeline">Timeline</a><a href="#questions">Your decisions</a>
+</nav></div>
+
+<main class="wrap">
+
+<section id="overview" class="hero">
+  <span class="eyebrow">yotam-site v2 · plan for review · 21 Oct 2026 · version 2</span>
+  <h1>Your website: the plan, the screens and the tests</h1>
+  <p>One site, two sides of you: the developer who does AI enablement and builds websites, and the philosopher who writes and teaches. Visitors can flip between the two at any moment with an animated toggle. Interface text is in Hebrew and English; each post is in whichever language you wrote it. You edit everything from a private admin, and readers can comment on the philosophy blog.</p>
+  <p class="muted">Nothing is built or deployed yet. The two small prototypes (the toggle and a site skeleton) were throwaway tests. Once you approve this page, the build starts.</p>
+  <div class="asks">
+    <div class="ask"><span class="pill warn">needs you</span><b>Pick a design direction</b><span class="muted">Four Stitch directions below, each on desktop and mobile. Pick one (or mix two), then I design every page in it.</span></div>
+    <div class="ask"><span class="pill info">hosting</span><b>Vercel Hobby now, Pro when you buy it</b><span class="muted">Build and private previews on the free plan. The client offer goes live with Pro (see Stack).</span></div>
+    <div class="ask"><span class="pill ok">done</span><b>Stitch is connected</b><span class="muted">Designs below are real Stitch screens from your key. Your CVs are read from your personal Drive (kept private, not on this page).</span></div>
+    <div class="ask"><span class="pill ok">decided</span><b>Your answers so far</b><span class="muted">GitHub-only admin, comments shown at once with you able to remove them, articles hosted with no comments, maagarim-reader shown.</span></div>
+  </div>
+</section>
+
+
+<section id="directions">
+  <span class="eyebrow">Design directions · made in Stitch</span>
+  <h2>Four directions for the front door</h2>
+  <div class="callout"><b>What changed since the first version</b><span>The first version showed grey boxes drawn from generic design rules. Your own Trove notes (AI Radar, DSN-01 and DSN-02) say that gives mediocre results: derive the design language from a site you already like, then compare three options plus one unusual one before building. So these directions come from your own Stitch projects, each with its own design system, and Stitch drew every screen.</span><span class="muted">The words in these screens are Stitch's placeholder copy (some quotes and numbers are invented). The real text comes from your Trove and your edits. Every photo slot is a placeholder: no picture of you was generated.</span></div>
+  <div class="dirs">
+    <article class="dir rec" id="dir-d"><header><h3>D · Daf (the unusual one) <span class="pill ok">my pick, combined with A</span></h3><span class="from">New: a Talmud-page layout</span></header>
+      <div class="shots"><div class="shot"><img src="img/home-D-daf-desktop.jpg" alt="Direction D, desktop home: central text with commentary columns on both sides" loading="lazy"><div class="shot-cap">Desktop</div></div><div class="shot"><img src="img/home-D-daf-mobile.jpg" alt="Direction D, mobile home" loading="lazy"><div class="shot-cap">Mobile</div></div></div>
+      <div class="why"><span>Your philosophy is the central text and your developer work is the commentary around it. The toggle swaps them with one choreographed animation, which is the "turning between philosopher and developer" moment you asked for, built into the layout itself.</span><span class="muted">Risk: denser than the others. I would use it for the home page only and run the inner pages in A, which shares its paper and serif look.</span></div></article>
+    <article class="dir" id="dir-a"><header><h3>A · Two-ink press</h3><span class="from">From your Stitch project "Academic Writer · Dashboard"</span></header>
+      <div class="shots"><div class="shot"><img src="img/home-A-two-ink-desktop.jpg" alt="Direction A, desktop home" loading="lazy"><div class="shot-cap">Desktop</div></div><div class="shot"><img src="img/home-A-two-ink-mobile.jpg" alt="Direction A, mobile home" loading="lazy"><div class="shot-cap">Mobile</div></div></div>
+      <div class="why"><span>Warm paper, indigo ink plus one second ink, a margin column for notes, Noto Serif with IBM Plex Sans. The developer side swaps the second ink from vermilion to teal: "slightly different colours".</span></div></article>
+    <article class="dir" id="dir-b"><header><h3>B · Clean Hebrew-first</h3><span class="from">From your Stitch project "Jewish Philosophy Platform" (religousphilosophy.com)</span></header>
+      <div class="shots"><div class="shot"><img src="img/home-B-clean-desktop.jpg" alt="Direction B, desktop home" loading="lazy"><div class="shot-cap">Desktop</div></div><div class="shot"><img src="img/home-B-clean-mobile.jpg" alt="Direction B, mobile home" loading="lazy"><div class="shot-cap">Mobile</div></div></div>
+      <div class="why"><span>Friendly and familiar: Rubik (strong Hebrew), one deep blue, soft rounded cards. The safest option, closest to the site you already run.</span><span class="muted">Risk: it reads like many product sites.</span></div></article>
+    <article class="dir" id="dir-c"><header><h3>C · Warm modern</h3><span class="from">From Stitch's taste-design guidance</span></header>
+      <div class="shots"><div class="shot"><img src="img/home-C-warm-desktop.jpg" alt="Direction C, desktop home" loading="lazy"><div class="shot-cap">Desktop</div></div><div class="shot"><img src="img/home-C-warm-mobile.jpg" alt="Direction C, mobile home" loading="lazy"><div class="shot-cap">Mobile</div></div></div>
+      <div class="why"><span>Neutral zinc with one accent per side (teal for the developer, saffron for the philosopher), Plus Jakarta Sans. Clean and modern.</span><span class="muted">Risk: least personal of the four.</span></div></article>
+  </div>
+  <p class="muted">Next, once you pick: every page in the chosen direction (developer home, work with me, CV, projects, posts, philosopher home, article, blog with comments, admin), in light and dark, desktop and mobile. Animation comes after the layout is settled.</p>
+</section>
+
+<section id="wireframes">
+  <span class="eyebrow">Page structure</span>
+  <h2>Every page and state, as structure only</h2>
+  <p class="muted">Not the design: these show which blocks each page has, for checking functionality. The look comes from the direction you pick above. Use the switches to see each page in the developer or philosopher colours, in light or dark, and in Hebrew (right to left). The real text comes from your Trove and your edits; these show structure only.</p>
+  <div class="controls" role="group" aria-label="Wireframe view">
+    <span class="lab">Scene</span><span class="seg" data-ctl="s"><button type="button" id="s-dev" data-v="dev" aria-pressed="true">Developer</button><button type="button" id="s-phil" data-v="phil" aria-pressed="false">Philosopher</button><button type="button" id="s-auto" data-v="auto" aria-pressed="false">Per page</button></span>
+    <span class="lab">Mode</span><span class="seg" data-ctl="m"><button type="button" id="m-light" data-v="light" aria-pressed="true">Light</button><button type="button" id="m-dark" data-v="dark" aria-pressed="false">Dark</button></span>
+    <span class="lab">Language</span><span class="seg" data-ctl="l"><button type="button" id="l-en" data-v="en" aria-pressed="true">English</button><button type="button" id="l-he" data-v="he" aria-pressed="false">עברית</button></span>
+    <span class="lab">On a phone, show</span><span class="seg" data-ctl="d"><button type="button" id="d-phone" data-v="phone" aria-pressed="true">Phone</button><button type="button" id="d-desk" data-v="desk" aria-pressed="false">Desktop</button></span>
+  </div>
+  <div class="wf-root" id="wf" data-s="dev" data-m="light"><div class="wf-list" id="wfList"></div></div>
+</section>
+
+<section id="features">
+  <span class="eyebrow">Features</span>
+  <h2>Everything the site does</h2>
+  <p class="muted">The same list is in the repo as <code>tests/features.json</code>. Each feature has an id, a user story, acceptance checks a test can assert, and the test layers that cover it. End-to-end tests will be named by these ids.</p>
+  <div class="filters">
+    <label class="lab" for="fArea">Area</label><select id="fArea"><option value="">All areas</option></select>
+    <label class="lab" for="fLayer">Test layer</label><select id="fLayer"><option value="">All layers</option></select>
+    <label class="lab" for="fText">Search</label><input id="fText" type="search" placeholder="e.g. comment, Hebrew">
+    <span class="count" id="fCount" aria-live="polite"></span>
+  </div>
+  <div class="feat" id="featList"></div>
+  <details><summary>features.json (raw)</summary>
+    <div class="stack" style="margin-top:10px"><button type="button" class="copy" id="copyJson">Copy JSON</button><pre class="json" id="rawJson"></pre></div>
+  </details>
+</section>
+
+<section id="testing">
+  <span class="eyebrow">Testing</span>
+  <h2>Tests at every level, and on every preview</h2>
+  <p>Every pull request gets its own Vercel preview deployment. The full suite runs locally and in GitHub Actions, then the browser tests run again against that preview's real URL. A change can merge only when all of it is green. I read "drain testing" in your message as regression testing (visual and functional); tell me if you meant something else.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Layer</th><th>Tool</th><th>What it proves</th><th>Runs</th></tr></thead>
+    <tbody>
+      <tr><td>Unit</td><td>Vitest</td><td>Pure logic: twin-route mapping, tokens, message keys, comment validation, rate-limit math, email obfuscation.</td><td>Every commit, in seconds</td></tr>
+      <tr><td>Component</td><td>Vitest + Testing Library</td><td>Each UI piece alone: toggle, cards, CV timeline, forms, comments, in both languages and both scenes.</td><td>Every commit</td></tr>
+      <tr><td>Integration</td><td>Vitest + a real Postgres test database</td><td>Server pieces together: admin guard, sign-in callbacks, comment API, RSS, content loader.</td><td>Every pull request</td></tr>
+      <tr><td>Functional</td><td>Playwright on the local build</td><td>One user goal per test: contact Yotam, flip scenes, post a comment, edit a post.</td><td>Every pull request</td></tr>
+      <tr><td>End-to-end</td><td>Playwright on the Vercel preview URL</td><td>The same flows on the deployed preview, named by feature id (e.g. <code>CMT-02</code>).</td><td>Every preview deployment</td></tr>
+      <tr><td>Regression (visual)</td><td>Playwright screenshots</td><td>Pages still look as approved: under 0.1% pixel change for small edits, under 1% for layout.</td><td>Every preview deployment</td></tr>
+      <tr><td>Accessibility</td><td>axe-core + keyboard scripts</td><td>0 serious issues on every page × scene × light/dark × language; keyboard-only flows.</td><td>Every preview deployment</td></tr>
+      <tr><td>Performance</td><td>Lighthouse CI</td><td>Phone load: LCP at most 2.5s, CLS under 0.1 on home and scene homes.</td><td>Every preview deployment</td></tr>
+      <tr><td>Public safety</td><td>The safety gate (already built, 13 tests)</td><td>No secrets, private hosts, private names or third-party trackers in what ships.</td><td>Every build</td></tr>
+    </tbody>
+  </table></div>
+  <pre class="mermaid">flowchart LR
+  A[Push a branch] --> B[Unit + component]
+  B --> C[Integration on a test database]
+  C --> D[Functional on local build]
+  D --> E[Vercel preview deploy]
+  E --> F[E2E + visual + a11y + Lighthouse on the preview URL]
+  F --> G{All green?}
+  G -- yes --> H[You approve, merge, production]
+  G -- no --> I[Fix on the branch]</pre>
+  <ul class="notes">
+    <li>Previews are protected with Vercel's own login, so only you see them before launch.</li>
+    <li>Comment tests use a separate test database branch, never the real one.</li>
+    <li>Coverage target: every feature in the list has at least one test at its listed layers, and the run fails if a feature id has no test.</li>
+  </ul>
+</section>
+
+<section id="stack">
+  <span class="eyebrow">Stack &amp; hosting</span>
+  <h2>What it's built with, and where it runs</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Piece</th><th>Choice</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>Framework</td><td>Next.js 16 + next-intl</td><td>You already ship Next 16 on the Jewish philosophy site; public pages are static, admin and comments live in the same app. Tested in the skeleton: 30 pages, Hebrew RTL correct.</td></tr>
+      <tr><td>Styling</td><td>Tailwind 4 with the DESIGN.md tokens</td><td>Stitch exports Tailwind; every colour passes contrast checks in all four palettes.</td></tr>
+      <tr><td>Admin and content</td><td>Keystatic, behind a GitHub allowlist of one user (you)</td><td>Content stays in your repo as files with full history. Everyone else gets a 404.</td></tr>
+      <tr><td>Comments</td><td>Own small service on Neon Postgres (free)</td><td>Readers sign in with Google or an email link; comments show at once; you remove; link and rate limits stop spam.</td></tr>
+      <tr><td>Animation</td><td>Motion, View Transitions, GSAP (hero), Remotion (videos), maybe Rive</td><td>Each tool has one job, so pages stay fast. Reduced motion turns it all off.</td></tr>
+      <tr><td>Images</td><td>Your photos; Gemini for abstract art only</td><td>Every generated image is logged with its prompt. No generated pictures of people.</td></tr>
+      <tr><td>Fonts</td><td>Rubik + Frank Ruhl Libre, self-hosted</td><td>Both have Hebrew and Latin; no request to Google at runtime.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="stack">
+    <h3>Hosting: Vercel, free now, Pro later</h3>
+    <p>We build on Vercel's free Hobby plan now, with private preview deployments. Vercel's rules say Hobby is for non-commercial personal use only, and advertising a service counts as commercial. So the "Work with me" offer and contact form stay switched off in production until you buy Pro ($20/month). Then I flip one setting and they go live.</p>
+    <p class="muted">Backup option, already tested locally: the same app runs on Cloudflare's free plan, which allows commercial use. Two caveats: its middleware support is marked experimental, and its per-request CPU limit is untested.</p>
+    <p class="muted">The Vercel plugin for Claude Code gets installed when the build starts, with your go-ahead. No account linking or deploy happens before you approve this page.</p>
+  </div>
+</section>
+
+<section id="timeline">
+  <span class="eyebrow">Timeline</span>
+  <h2>Phases, in order</h2>
+  <p class="muted">Estimates in working sessions, not calendar promises. Tests are written inside each phase, not at the end.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Phase</th><th>What you get</th><th>Done when</th><th>Estimate</th></tr></thead>
+    <tbody>
+      <tr><td>P0 Design</td><td>Stitch screens for every wireframe, both scenes, light and dark</td><td>You approve the screens; every colour matches DESIGN.md</td><td class="num">1 session</td></tr>
+      <tr><td>P1 Public site</td><td>All public pages in both languages, the toggle, RSS, CV, projects</td><td>All tests green on the preview; safety gate clean</td><td class="num">3–4 sessions</td></tr>
+      <tr><td>P2 Admin</td><td>Edit everything yourself, in Hebrew or English</td><td>Only your GitHub account gets in; Hebrew round-trips</td><td class="num">1–2 sessions</td></tr>
+      <tr><td>P3 Comments</td><td>Reader sign-in, comments, your remove button, email alerts</td><td>Spam limits proven by tests</td><td class="num">1–2 sessions</td></tr>
+      <tr><td>P4 Media</td><td>Your photos, short loop videos, optional illustration</td><td>Pages still load in 2.5s on a phone</td><td class="num">1–2 sessions</td></tr>
+      <tr><td>Launch</td><td>Production on Vercel (offer live once Pro is active)</td><td>You say go</td><td class="num">½ session</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="questions">
+  <span class="eyebrow">Your decisions</span>
+  <h2>What I need from you</h2>
+  <div class="qs">
+    <div class="q"><b>0. Pick a design direction: A, B, C, D, or D with A (my pick).</b><span class="d">Say what you like or dislike in each; I will carry it into the full page set.</span></div>
+    <div class="q"><b>1. Approve or change the page structure and the feature list.</b><span class="d">Anything missing or unwanted, say so by feature id or page name.</span></div>
+    <div class="q"><b>2. Articles: is this what you meant?</b><span class="d">Articles are their own section on the philosopher side, hosted on the site, laid out like papers (abstract, footnotes, bibliography), with no comments. The blog is the place for comments.</span></div>
+    <div class="q"><b>3. students-ai: show it or not?</b><span class="d">Trove describes it as "בינה יתרה", a Hebrew YouTube channel teaching humanities students to use AI in their studies. It's paused: 6 of 29 episode scripts drafted, nothing recorded. It stays hidden until you say.</span></div>
+    <div class="q"><b>4. "Drain testing": did you mean regression testing?</b><span class="d">That's how I read it, and the plan includes it.</span></div>
+    <div class="q"><b>5. Photos and offer wording</b><span class="d">Two hero photos (one per side) and an about photo, whenever you're ready. I'll draft the AI-enablement offer from your CVs for you to edit.</span></div>
+    <div class="q"><b>6. When Pro is active</b><span class="d">Tell me, and the client offer goes live.</span></div>
+  </div>
+</section>
+
+<footer class="page">Sources: your personal Trove (the project pages and your Way of Work book), the research notes in the repo (docs/research), and Vercel's published fair-use guidelines. Prepared by Claude on Yotam's behalf.</footer>
+</main>
+
+<script type="application/json" id="featuresData">__FEATURES__</script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const T = {
+    en: { name: 'Yotam Fromm', dev: 'developer', phil: 'philosopher', enter: 'Enter', work: 'Work with me', how: 'How I work', send: 'Send', read: 'Read', signIn: 'Sign in to comment', post: 'Post', remove: 'Remove', save: 'Save', publish: 'Publish', more: 'All posts', cv: 'Download PDF' },
+    he: { name: 'יותם פרום', dev: 'מפתח', phil: 'פילוסוף', enter: 'כניסה', work: 'לעבוד איתי', how: 'איך אני עובד', send: 'שליחה', read: 'לקריאה', signIn: 'התחברות כדי להגיב', post: 'פרסום', remove: 'הסרה', save: 'שמירה', publish: 'פרסום', more: 'כל הרשומות', cv: 'הורדת PDF' }
+  };
+  const state = { s: 'dev', m: 'light', l: 'en', d: 'phone' };
+  try { Object.assign(state, JSON.parse(localStorage.getItem('wfState') || '{}')); } catch (e) {}
+
+  // Block helpers return HTML for one screen; t = labels for the current language.
+  const L = (c = '') => `<div class="w-ln ${c}"></div>`;
+  const lines = n => Array.from({length: n}, (_, i) => L(i === n - 1 ? 's' : (i % 2 ? 'm' : ''))).join('');
+  const head = (t, scene, admin) => `<div class="w-head"><span class="w-name">${admin ? t.name + ' · admin' : t.name}</span>${admin ? '' : `<span class="w-tgl" aria-hidden="true"><span class="${scene === 'dev' ? 'on' : ''}">${t.dev}</span><span class="${scene === 'phil' ? 'on' : ''}">${t.phil}</span></span>`}<span class="w-tools"><span class="w-dot"></span><span class="w-dot"></span></span></div>`;
+  const foot = () => `<div class="w-foot"><span>RSS · privacy · reduce motion</span><span>EN · עב</span></div>`;
+  const box = (h, body = lines(2), extra = '') => `<div class="w-box">${h ? `<b>${h}</b>` : ''}${body}${extra}</div>`;
+  const cards = (items, cls = 'r3') => `<div class="w-row ${cls}">${items.map(i => box(i[0], `<span class="w-t">${i[1]}</span>`, i[2] || '')).join('')}</div>`;
+  const hero = (t, h, sub, btns) => `<div class="w-side"><div class="w-photo">PHOTO</div><div class="w-pad" style="padding:0"><div class="w-h">${h}</div><span class="w-t">${sub}</span><div style="display:flex;gap:4px;flex-wrap:wrap">${btns}</div></div></div>`;
+
+  const pages = [
+    { id: 'home', title: 'Home: two doors', scene: 'dev', feats: 'HOME-01 NAV-01 TGL-01', notes: ['Both doors fit in the first screen on a phone (stacked) and side by side on desktop.', 'Your name sits on the seam between them.', 'Below: a mixed "latest" strip from both sides.'],
+      render: t => `${head(t, 'dev')}<div class="w-doors"><div class="w-door dev"><span class="w-lbl">${t.dev}</span><div class="w-h">AI enablement and websites</div><span class="w-t">Claude Code plugins, careful AI workflows, sites you can edit.</span><span class="w-btn dev">${t.enter} →</span></div><div class="w-seam">${t.name}</div><div class="w-door phil"><span class="w-lbl">${t.phil}</span><div class="w-h">Jewish thought and philosophy</div><span class="w-t">Articles, a blog with comments, what I study this year.</span><span class="w-btn phil">${t.enter} →</span></div></div><div class="w-pad"><span class="w-lbl">Latest from both sides</span>${cards([['Post', 'dev · 3 min'], ['Article', 'phil · paper'], ['Post', 'phil · 5 comments']])}</div>${foot()}` },
+    { id: 'dev-home', title: 'Developer home', scene: 'dev', feats: 'DEV-01 DEV-04 DEV-06', notes: ['Hero photo, one positioning line, two calls to action.', 'Offer summary, selected projects, latest posts, contact block.'],
+      render: t => `${head(t, 'dev')}<div class="w-pad">${hero(t, 'I help teams use AI with care', 'Senior Software Engineer at Sefaria · AI enablement · websites', `<span class="w-btn">${t.work}</span><span class="w-btn o">${t.how}</span>`)}<span class="w-lbl">What I offer</span>${cards([['Workshops', 'for researchers and lecturers'], ['Build with you', 'plugins and AI workflows'], ['Websites', 'design, build, hand over']])}<span class="w-lbl">Selected projects</span>${cards([['academic-writer', 'topic → footnoted article', '<span class="w-tag">plugin</span>'], ['learn-toolkit', '/learn any subject', '<span class="w-tag">plugin</span>'], ['religousphilosophy.com', 'Hebrew-first site', '<span class="w-tag">website</span>']])}</div>${foot()}` },
+    { id: 'work', title: 'Work with me + contact', scene: 'dev', feats: 'DEV-01 DEV-02', notes: ['Two or three named engagements: who it is for, what you get, how it starts.', 'Form with labels above fields; your email shown in a way scrapers cannot read.', 'Hidden in production until Vercel Pro is active.'],
+      render: t => `${head(t, 'dev')}<div class="w-pad"><div class="w-h">${t.work}</div>${cards([['AI workshop', 'who · outcome · how it starts'], ['Advisory', 'who · outcome · how it starts'], ['Build', 'who · outcome · how it starts']])}<div class="w-box"><b>Contact</b><span class="w-lbl">Name</span><div class="w-in"></div><span class="w-lbl">Email</span><div class="w-in"></div><span class="w-lbl">What you need</span><div class="w-in tall"></div><span class="w-btn">${t.send}</span><span class="w-t">or email: shown as text, assembled in the browser</span></div></div>${foot()}` },
+    { id: 'cv', title: 'CV', scene: 'dev', feats: 'DEV-03', notes: ['Two views: software engineering and AI enablement (from your two CVs).', 'Timeline with role, place, dates, two lines and tags; PDF download and print layout.'],
+      render: t => `${head(t, 'dev')}<div class="w-pad"><div class="w-h">CV</div><div style="display:flex;gap:4px"><span class="w-btn">Software engineering</span><span class="w-btn o">AI enablement</span><span class="w-btn o">${t.cv}</span></div><div class="w-tl">${box('Senior Software Engineer · Sefaria', '<span class="w-t">dates · two lines</span>', '<span><span class="w-tag">Python</span><span class="w-tag">React</span></span>')}${box('Role · place', '<span class="w-t">dates · two lines</span>')}${box('Education', '<span class="w-t">Bar-Ilan University · Jewish studies</span>')}</div></div>${foot()}` },
+    { id: 'projects', title: 'Projects', scene: 'dev', feats: 'DEV-04 DEV-05', notes: ['Groups: AI enablement, Websites, Tools.', 'Each card: one line, tags and links (code, guide, live site); only public links.'],
+      render: t => `${head(t, 'dev')}<div class="w-pad"><div class="w-h">Projects</div><span class="w-lbl">AI enablement</span>${cards([['academic-writer', 'plugin for researchers'], ['learn-toolkit', '/learn'], ['ALE', 'typed task labels']])}<span class="w-lbl">Websites</span>${cards([['religousphilosophy.com', 'Jewish philosophy education'], ['this site', 'two scenes, two languages']], 'r2')}<span class="w-lbl">Tools</span>${cards([['maagarim-reader', 'checks Talmud quotations'], ['anki', 'books → flashcards']], 'r2')}</div>${foot()}` },
+    { id: 'dev-post', title: 'Developer post ("how I work")', scene: 'dev', feats: 'DEV-06 DEV-07', notes: ['Static: no comments on the developer side.', 'Flow diagrams that step through how you work; share row for friends.'],
+      render: t => `${head(t, 'dev')}<div class="w-pad"><span class="w-chip">EN · 6 min · Oct 2026</span><div class="w-h">Claude writes, Codex reviews</div>${lines(3)}<div class="w-box"><b>Flow</b><div class="w-flow"><span>plan</span>→<span>build</span>→<span>checks</span>→<span>review</span>→<span>you approve</span></div></div>${lines(3)}<div style="display:flex;gap:4px"><span class="w-btn o">Copy link</span><span class="w-btn o">Share</span></div><span class="w-t">No comments here.</span></div>${foot()}` },
+    { id: 'phil-home', title: 'Philosopher home', scene: 'phil', feats: 'PHIL-01', notes: ['Different hero photo, same layout.', 'Current questions as topic cards; latest posts and articles.'],
+      render: t => `${head(t, 'phil')}<div class="w-pad">${hero(t, 'Questions I am working on', 'Jewish thought and philosophy, Bar-Ilan University', `<span class="w-btn">Articles</span><span class="w-btn o">Blog</span>`)}<span class="w-lbl">Current questions</span>${cards([['Creation', 'Ashkenazi, Aristotle, Maimonides'], ['Exile', 'Wigoder in Dublin'], ['The anonymous Talmud', 'dating the stam']])}<span class="w-lbl">Latest</span>${cards([['Article', 'paper layout'], ['Post', '5 comments']], 'r2')}</div>${foot()}` },
+    { id: 'phil-post', title: 'Philosophy blog post with comments', scene: 'phil', feats: 'PHIL-03 CMT-01 CMT-02 CMT-03 CMT-04', notes: ['Comments show at once; readers sign in with Google or an email link.', 'Max 2 links and 3 comments per 10 minutes; you can remove any comment; readers can delete their own.'],
+      render: t => `${head(t, 'phil')}<div class="w-pad"><span class="w-chip">HE · 4 min</span><div class="w-h">On attention</div>${lines(4)}<span class="w-lbl">Comments (3)</span>${box('Reader A · 2h', '<span class="w-t">plain text comment</span>')}${box('You (signed in) · now', '<span class="w-t">your comment · delete</span>')}<div class="w-box"><div class="w-in tall"></div><span class="w-btn">${t.post}</span><span class="w-t">Signed out? "${t.signIn}": Google or email link</span></div></div>${foot()}` },
+    { id: 'article', title: 'Article (paper layout, no comments)', scene: 'phil', feats: 'PHIL-02', notes: ['Title block, abstract, numbered sections, footnotes in the margin on desktop.', 'Bibliography and a "cite this" box. Never comments.'],
+      render: t => `${head(t, 'phil')}<div class="w-pad"><div class="w-h">Article title</div><span class="w-t">Yotam Fromm · 2026 · last revised Oct 2026</span><div class="w-box"><b>Abstract</b>${lines(2)}</div><div class="w-paper"><div class="stack" style="gap:4px"><b>1. Section</b>${lines(3)}<b>2. Section</b>${lines(2)}</div><div class="w-note">¹ footnote in the margin</div></div><div class="w-box"><b>Bibliography</b>${lines(2)}</div><div class="w-box"><b>Cite this</b><span class="w-t">Fromm, Y. (2026)…</span></div></div>${foot()}` },
+    { id: 'study', title: 'What I am studying', scene: 'phil', feats: 'PHIL-04 I18N-02', notes: ['Course topics by year, English with the Hebrew title on the end side.'],
+      render: t => `${head(t, 'phil')}<div class="w-pad"><div class="w-h">Reading this year</div>${['Hermann Cohen · הרמן כהן', 'Levinas · לוינס', 'Hope in modern Jewish thought · רעיון התקווה'].map(x => `<div class="w-box"><span>${x}</span></div>`).join('')}</div>${foot()}` },
+    { id: 'toggle', title: 'Scene toggle, three moments', scene: 'auto', feats: 'TGL-01 TGL-02 TGL-03 TGL-04', notes: ['1: developer active · 2: highlight sliding, words wiping in reading direction · 3: philosopher active.', 'Instant switch under reduced motion; works with keyboard and screen reader.'],
+      render: t => `<div class="w-pad" style="padding-top:8px">${[['dev', '1'], ['mid', '2'], ['phil', '3']].map(([s, n]) => `<div class="w-box"><span class="w-lbl">${n}</span><span class="w-tgl" style="font-size:10px"><span class="${s === 'dev' ? 'on' : ''}" ${s === 'mid' ? 'style="background:linear-gradient(90deg,transparent 40%,var(--w-accent) 40%);color:var(--w-text)"' : ''}>${t.dev}</span><span class="${s === 'phil' ? 'on' : ''}" ${s === 'mid' ? 'style="background:linear-gradient(90deg,var(--w-accent) 60%,transparent 60%);color:var(--w-on)"' : ''}>${t.phil}</span></span></div>`).join('')}</div>` },
+    { id: 'about', title: 'About', scene: 'dev', feats: 'MED-01', notes: ['One page telling both sides, with your photo.'],
+      render: t => `${head(t, 'dev')}<div class="w-pad"><div class="w-photo" style="min-height:70px">PHOTO</div><div class="w-h">About</div>${lines(4)}<div class="w-row r2">${box(t.dev, lines(1))}${box(t.phil, lines(1))}</div></div>${foot()}` },
+    { id: 'admin-dash', title: 'Admin: sign-in and dashboard', scene: 'dev', feats: 'ADM-01 ADM-02', notes: ['GitHub sign-in; only your account gets in, everyone else sees a 404.', 'Dashboard: content by type, drafts, recent comments.'],
+      render: t => `${head(t, 'dev', true)}<div class="w-pad"><div class="w-box"><b>Sign in with GitHub</b><span class="w-t">only Yotam's account</span></div><div class="w-side"><div class="w-box"><span>Posts</span><span>Articles</span><span>Projects</span><span>CV</span><span>Comments</span></div><div class="stack" style="gap:6px">${cards([['Drafts', '3'], ['Published', '24']], 'r2')}${box('Newest comments', lines(2))}</div></div></div>` },
+    { id: 'admin-edit', title: 'Admin: editor', scene: 'dev', feats: 'ADM-02 ADM-03 ADM-04', notes: ['Language field per item; Hebrew typing is right to left.', 'Save commits to your repo; publish triggers a deploy.'],
+      render: t => `${head(t, 'dev', true)}<div class="w-pad"><span class="w-lbl">Title</span><div class="w-in"></div><div class="w-row r2"><div><span class="w-lbl">Language</span><div class="w-in"></div></div><div><span class="w-lbl">Scene</span><div class="w-in"></div></div></div><span class="w-lbl">Body</span><div class="w-in" style="height:56px"></div><span class="w-lbl">Image (alt text required)</span><div class="w-in"></div><div style="display:flex;gap:4px"><span class="w-btn o">${t.save}</span><span class="w-btn">${t.publish}</span></div></div>` },
+    { id: 'admin-comments', title: 'Admin: comments', scene: 'phil', feats: 'ADM-05 CMT-05', notes: ['Newest first with post and author.', 'Remove asks for a reason and hides the comment; the record stays.'],
+      render: t => `${head(t, 'phil', true)}<div class="w-pad"><div class="w-h">Comments</div>${['Reader A · On attention', 'Reader B · On attention', 'Reader C · Exile'].map(x => `<div class="w-box"><b>${x}</b><span class="w-t">comment text…</span><span class="w-btn o">${t.remove}</span></div>`).join('')}</div>` }
+  ];
+
+  function render() {
+    const root = $('#wf'), t = T[state.l];
+    root.dataset.m = state.m;
+    root.classList.toggle('show-desk', state.d === 'desk');
+    $('#wfList').innerHTML = pages.map(p => {
+      const scene = state.s === 'auto' ? (p.scene === 'auto' ? 'dev' : p.scene) : state.s;
+      const html = p.render(t);
+      const scr = cls => `<div class="frame ${cls}" data-s="${scene}"><div class="cap">${cls === 'phone' ? 'Phone · 390px' : 'Desktop · 1280px'}</div><div class="wf-root" data-s="${scene}" data-m="${state.m}"><div class="screen" dir="${state.l === 'he' ? 'rtl' : 'ltr'}" lang="${state.l}">${html}</div></div></div>`;
+      return `<article class="wf-item" id="wf-${p.id}"><header><h3>${p.title}</h3><span class="ids">${p.feats}</span></header><div class="devices">${scr('phone')}${scr('desk')}</div><ul class="notes">${p.notes.map(n => `<li>${n}</li>`).join('')}</ul></article>`;
+    }).join('');
+    document.querySelectorAll('.controls .seg').forEach(seg => seg.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(state[seg.dataset.ctl] === b.dataset.v))));
+    try { localStorage.setItem('wfState', JSON.stringify(state)); } catch (e) {}
+  }
+  document.querySelectorAll('.controls .seg').forEach(seg => seg.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return; state[seg.dataset.ctl] = b.dataset.v; render();
+  }));
+  render();
+
+  // Features
+  let data = { features: [], layers: {} };
+  try { data = JSON.parse($('#featuresData').textContent); } catch (e) {}
+  $('#rawJson').textContent = JSON.stringify(data, null, 2);
+  const areas = [...new Set(data.features.map(f => f.area))];
+  areas.forEach(a => $('#fArea').insertAdjacentHTML('beforeend', `<option>${a}</option>`));
+  Object.keys(data.layers).forEach(l => $('#fLayer').insertAdjacentHTML('beforeend', `<option value="${l}">${l}</option>`));
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  function renderFeatures() {
+    const a = $('#fArea').value, l = $('#fLayer').value, q = $('#fText').value.trim().toLowerCase();
+    const list = data.features.filter(f => (!a || f.area === a) && (!l || f.layers.includes(l)) && (!q || JSON.stringify(f).toLowerCase().includes(q)));
+    $('#fCount').textContent = `${list.length} of ${data.features.length}`;
+    $('#featList').innerHTML = list.map(f => `<div class="f"><div class="top"><code>${esc(f.id)}</code><b>${esc(f.area)}</b></div><span>${esc(f.story)}</span><ul>${f.acceptance.map(x => `<li>${esc(x)}</li>`).join('')}</ul><div class="layers">${f.layers.map(x => `<span>${esc(x)}</span>`).join('')}</div></div>`).join('');
+  }
+  ['#fArea', '#fLayer', '#fText'].forEach(s => $(s).addEventListener('input', renderFeatures));
+  renderFeatures();
+  $('#copyJson').addEventListener('click', () => {
+    const txt = $('#rawJson').textContent;
+    navigator.clipboard.writeText(txt).then(() => { $('#copyJson').textContent = 'Copied'; }).catch(() => {
+      const r = document.createRange(); r.selectNodeContents($('#rawJson')); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); $('#copyJson').textContent = 'Selected: copy it';
+    });
+  });
+})();
+</script>

@@ -1,0 +1,20 @@
+{
+  "mode": "developer",
+  "type": "article",
+  "slug": "software-factory-beyond-the-core",
+  "title": "Beyond the core: what to add to a software factory, and what I would skip",
+  "category": "ai-workflow",
+  "tags": [
+    "workflow",
+    "multi-agent",
+    "orchestration",
+    "automation"
+  ],
+  "publishedAt": "2026-11-26",
+  "run": "content-runs/software-factory-beyond-the-core",
+  "channels": [
+    "linkedin"
+  ],
+  "lang": "en",
+  "summary": "Once the core of a software factory works, add a part only when something hurts: six signals and the part that answers each one, then the popular parts I would skip or postpone and what would change my mind."
+}

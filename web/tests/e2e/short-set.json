@@ -1,0 +1,4 @@
+{
+  "minimum": { "bare": 39, "phone": 9, "desktop": 9, "stub": 6 },
+  "allowedSkips": []
+}

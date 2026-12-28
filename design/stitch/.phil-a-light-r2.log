@@ -1,0 +1,1 @@
+phil-a-light-r2, project 3056837865220385895: the PNG exists (1400×1000, `file` confirms PNG image data), but there's no HTML. The generate call timed out and the project's screen list was still empty after about 5 minutes, so no html_code ever appeared. The PNG is the project's thumbnail image, and the metadata is in `phil-a-light-r2.json`.

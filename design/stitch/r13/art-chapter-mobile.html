@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+
+<html class="dark" dir="rtl" lang="he"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>יותם פרום | העובדה והמטען</title>
+<!-- Google Fonts: Frank Ruhl Libre, Noto Serif Hebrew, Noto Sans Hebrew -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;600;700;800;900&amp;family=Noto+Sans+Hebrew:wght@300;400;500;600;700&amp;family=Noto+Serif+Hebrew:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&amp;family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS v3 -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-tertiary-fixed": "#261900",
+            "primary": "#ffb2b6",
+            "secondary-fixed-dim": "#ffb3b5",
+            "on-error": "#690005",
+            "on-error-container": "#ffdad6",
+            "tertiary-container": "#b6934a",
+            "on-secondary": "#630c1c",
+            "surface": "#16130d",
+            "background": "#16130d",
+            "secondary-container": "#822530",
+            "surface-container-low": "#1f1b15",
+            "surface-tint": "#ffb2b6",
+            "secondary-fixed": "#ffdada",
+            "on-primary-fixed-variant": "#7b2b35",
+            "tertiary-fixed-dim": "#e8c173",
+            "primary-fixed": "#ffdadb",
+            "on-secondary-fixed-variant": "#822530",
+            "primary-container": "#e07a82",
+            "on-primary-fixed": "#40000d",
+            "inverse-primary": "#99424b",
+            "on-background": "#eae1d7",
+            "on-primary": "#5e1520",
+            "on-surface": "#eae1d7",
+            "surface-container-high": "#2e2923",
+            "on-primary-container": "#5e1520",
+            "inverse-surface": "#eae1d7",
+            "on-tertiary-container": "#402d00",
+            "tertiary": "#e8c173",
+            "surface-variant": "#39342d",
+            "surface-dim": "#16130d",
+            "primary-fixed-dim": "#ffb2b6",
+            "tertiary-fixed": "#ffdea1",
+            "on-tertiary-fixed-variant": "#5c4300",
+            "surface-bright": "#3d3832",
+            "secondary": "#ffb3b5",
+            "surface-container-lowest": "#110e08",
+            "error-container": "#93000a",
+            "on-surface-variant": "#dac0c1",
+            "on-secondary-container": "#ff989d",
+            "surface-container": "#231f19",
+            "outline": "#a28b8c",
+            "on-tertiary": "#402d00",
+            "inverse-on-surface": "#343029",
+            "surface-container-highest": "#39342d",
+            "outline-variant": "#544243",
+            "error": "#ffb4ab",
+            "on-secondary-fixed": "#40000c"
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "2xl": "1rem",
+            "3xl": "1.5rem",
+            "full": "9999px"
+          },
+          fontFamily: {
+            "headline-md": ["Frank Ruhl Libre", "Noto Serif Hebrew", "serif"],
+            "headline-lg-mobile": ["Frank Ruhl Libre", "Noto Serif Hebrew", "serif"],
+            "label-md": ["Noto Sans Hebrew", "Noto Sans", "sans-serif"],
+            "body-lg": ["Noto Serif Hebrew", "Noto Serif", "serif"],
+            "body-md": ["Noto Serif Hebrew", "Noto Serif", "serif"],
+            "headline-xl": ["Frank Ruhl Libre", "Noto Serif Hebrew", "serif"],
+            "drop-cap": ["Frank Ruhl Libre", "serif"],
+            "label-sm": ["Noto Sans Hebrew", "Noto Sans", "sans-serif"],
+            "headline-lg": ["Frank Ruhl Libre", "Noto Serif Hebrew", "serif"],
+            "headline-xl-mobile": ["Frank Ruhl Libre", "Noto Serif Hebrew", "serif"],
+            "marginalia": ["Noto Serif Hebrew", "Noto Serif", "serif"],
+            "headline-sm": ["Frank Ruhl Libre", "Noto Serif Hebrew", "serif"]
+          },
+          fontSize: {
+            "headline-md": ["24px", { lineHeight: "34px", fontWeight: "600" }],
+            "headline-lg-mobile": ["24px", { lineHeight: "34px", fontWeight: "600" }],
+            "label-md": ["14px", { lineHeight: "20px", letterSpacing: "0.02em", fontWeight: "500" }],
+            "body-lg": ["19px", { lineHeight: "34px", fontWeight: "400" }],
+            "body-md": ["17px", { lineHeight: "30px", fontWeight: "400" }],
+            "headline-xl": ["44px", { lineHeight: "58px", letterSpacing: "-0.01em", fontWeight: "700" }],
+            "drop-cap": ["68px", { lineHeight: "62px", fontWeight: "700" }],
+            "label-sm": ["12px", { lineHeight: "16px", letterSpacing: "0.04em", fontWeight: "500" }],
+            "headline-lg": ["32px", { lineHeight: "44px", fontWeight: "600" }],
+            "headline-xl-mobile": ["30px", { lineHeight: "40px", fontWeight: "700" }],
+            "marginalia": ["13px", { lineHeight: "20px", fontWeight: "400" }],
+            "headline-sm": ["20px", { lineHeight: "30px", fontWeight: "600" }]
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .material-symbols-outlined[data-weight="fill"] {
+      font-variation-settings: 'FILL' 1, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+
+    /* Subtle codex binding spine shadow on page canvas */
+    .book-spine-gradient {
+      box-shadow: inset 18px 0 28px -14px rgba(122, 31, 43, 0.28),
+                  inset -10px 0 24px -14px rgba(17, 14, 8, 0.7);
+    }
+
+    /* Justified text engine with clean Hebrew hyphenation */
+    .text-justify-hebrew {
+      text-align: justify;
+      text-justify: inter-word;
+    }
+
+    /* Gold hairline styling */
+    .gold-border-subtle {
+      border-color: rgba(211, 174, 98, 0.22);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface antialiased selection:bg-secondary-container selection:text-secondary-fixed min-h-screen flex flex-col font-body-md text-body-md">
+<!-- ================= TOP APP BAR (from Shared Components JSON) ================= -->
+<header class="sticky top-0 z-50 bg-surface border-b border-outline-variant/30 backdrop-blur-md bg-opacity-95">
+<div class="w-full px-6 py-3 flex items-center justify-between mx-auto max-w-7xl">
+<!-- Brand & Mobile Menu Action -->
+<div class="flex items-center gap-4">
+<button aria-label="תפריט" class="p-2 rounded hover:bg-surface-container-low text-on-surface-variant transition-colors" type="button">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<div class="font-headline-md text-headline-md font-semibold text-on-surface tracking-wide">
+          יותם פרום
+        </div>
+</div>
+<!-- Navigation Links (Context: Reading Intro / Chapter 1) -->
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-tertiary font-semibold border-b border-tertiary pb-1 font-label-md text-label-md" href="#mavo">
+          מבוא
+        </a>
+<a class="text-on-surface-variant transition-colors hover:text-primary hover:bg-surface-container-low font-label-md text-label-md px-2 py-1 rounded" href="#about">
+          אודות המחבר
+        </a>
+<a class="text-on-surface-variant transition-colors hover:text-primary hover:bg-surface-container-low font-label-md text-label-md px-2 py-1 rounded" href="#archive">
+          ארכיון
+        </a>
+</nav>
+<!-- Trailing Action Cluster -->
+<div class="flex items-center gap-3">
+<button class="hidden sm:flex items-center gap-1.5 p-2 rounded text-on-surface-variant hover:text-tertiary transition-colors" title="סימניה" type="button">
+<span class="material-symbols-outlined" data-icon="bookmark">bookmark</span>
+</button>
+<button class="hidden sm:flex items-center gap-1.5 p-2 rounded text-on-surface-variant hover:text-tertiary transition-colors" title="קריאה רציפה" type="button">
+<span class="material-symbols-outlined" data-icon="auto_stories">auto_stories</span>
+</button>
+<!-- Primary Export Action with Binding Red & Gold thread hairline -->
+<button class="flex items-center gap-2 px-3.5 py-1.5 bg-secondary-container hover:bg-[#8e2b38] border border-tertiary/40 rounded text-on-surface font-label-md text-label-md transition-all active:scale-[0.98] shadow-sm" type="button">
+<span class="material-symbols-outlined text-tertiary text-[18px]" data-icon="ios_share">ios_share</span>
+<span>ייצוא / לסוכן</span>
+</button>
+</div>
+</div>
+</header>
+<!-- ================= ARTICLE SUBHEADER & 6-SEGMENT INDICATOR ================= -->
+<section class="bg-surface-container-lowest border-b border-outline-variant/20 px-6 py-4">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-tertiary tracking-wider">מאמר פילוסופי • עיון עומק</span>
+<h1 class="font-headline-sm text-headline-sm text-on-surface font-bold mt-0.5">
+          העובדה והמטען: היחס אל העובדה בשיח שלאחר טבח שמחת תורה
+        </h1>
+</div>
+<!-- Chapter Segments Indicator (1st active rose/gold, 5 subtle) -->
+<div class="flex flex-col md:items-end gap-1.5 min-w-[260px]">
+<div class="flex items-center gap-2 justify-between w-full font-label-sm text-label-sm text-on-surface-variant">
+<span>פרק נבחר: <strong class="text-tertiary font-medium">מבוא (פרק 1)</strong></span>
+<span class="text-primary font-mono text-xs">1 / 6</span>
+</div>
+<div class="grid grid-cols-6 gap-1.5 w-full h-2">
+<!-- Segment 1 (Active) -->
+<div class="h-full rounded-full bg-gradient-to-l from-primary-container to-tertiary border border-tertiary/50" title="פרק 1: מבוא (פעיל)"></div>
+<!-- Segment 2 -->
+<div class="h-full rounded-full bg-surface-container-high border border-outline-variant/30" title="פרק 2: אני-אתה, אני-לז"></div>
+<!-- Segment 3 -->
+<div class="h-full rounded-full bg-surface-container-high border border-outline-variant/30" title="פרק 3: שני צירים"></div>
+<!-- Segment 4 -->
+<div class="h-full rounded-full bg-surface-container-high border border-outline-variant/30" title="פרק 4: מעגלי קרבה"></div>
+<!-- Segment 5 -->
+<div class="h-full rounded-full bg-surface-container-high border border-outline-variant/30" title="פרק 5: סיכום"></div>
+<!-- Segment 6 -->
+<div class="h-full rounded-full bg-surface-container-high border border-outline-variant/30" title="פרק 6: ביבליוגרפיה"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- ================= MAIN LAYOUT (DESKTOP ASYMMETRIC CODEX) ================= -->
+<main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- ================= SIDEBAR: RIGHT SIDE IN RTL (Narrow Sticky Column) ================= -->
+<aside class="order-2 lg:order-1 lg:col-span-4 flex flex-col gap-6">
+<!-- Chapter Navigation Card -->
+<nav aria-label="תוכן עניינים" class="bg-surface-container-low border border-outline-variant/30 rounded-2xl p-5 shadow-sm">
+<div class="flex items-center justify-between pb-3 border-b border-outline-variant/20 mb-3">
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary" data-icon="menu_book">menu_book</span>
+              פרקי המאמר
+            </h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant">ספר ראשון</span>
+</div>
+<!-- List of 6 Chapters -->
+<ol class="space-y-1.5 font-label-md text-label-md">
+<!-- 1. מבוא (ACTIVE) -->
+<li>
+<a class="flex items-center justify-between px-3 py-2.5 rounded-lg bg-secondary-container/40 text-secondary-fixed border-r-4 border-tertiary font-semibold transition-all" href="#ch1">
+<div class="flex items-center gap-2.5">
+<span class="w-6 h-6 rounded-full bg-secondary-container text-tertiary text-xs flex items-center justify-center font-bold">א׳</span>
+<span>מבוא</span>
+</div>
+<span class="material-symbols-outlined text-tertiary text-sm" data-icon="auto_stories">auto_stories</span>
+</a>
+</li>
+<!-- 2. אני-אתה, אני-לז והמטען הקודם לעובדה -->
+<li>
+<a class="flex items-center justify-between px-3 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" href="#ch2">
+<div class="flex items-center gap-2.5">
+<span class="w-6 h-6 rounded-full bg-surface-container-high text-on-surface-variant text-xs flex items-center justify-center">ב׳</span>
+<span class="line-clamp-1">אני-אתה, אני-לז והמטען הקודם לעובדה</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-sm" data-icon="chevron_left">chevron_left</span>
+</a>
+</li>
+<!-- 3. שני צירים: הבנה מול הסכמה -->
+<li>
+<a class="flex items-center justify-between px-3 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" href="#ch3">
+<div class="flex items-center gap-2.5">
+<span class="w-6 h-6 rounded-full bg-surface-container-high text-on-surface-variant text-xs flex items-center justify-center">ג׳</span>
+<span>שני צירים: הבנה מול הסכמה</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-sm" data-icon="chevron_left">chevron_left</span>
+</a>
+</li>
+<!-- 4. מעגלי קרבה -->
+<li>
+<a class="flex items-center justify-between px-3 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" href="#ch4">
+<div class="flex items-center gap-2.5">
+<span class="w-6 h-6 rounded-full bg-surface-container-high text-on-surface-variant text-xs flex items-center justify-center">ד׳</span>
+<span>מעגלי קרבה</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-sm" data-icon="chevron_left">chevron_left</span>
+</a>
+</li>
+<!-- 5. סיכום -->
+<li>
+<a class="flex items-center justify-between px-3 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" href="#ch5">
+<div class="flex items-center gap-2.5">
+<span class="w-6 h-6 rounded-full bg-surface-container-high text-on-surface-variant text-xs flex items-center justify-center">ה׳</span>
+<span>סיכום</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-sm" data-icon="chevron_left">chevron_left</span>
+</a>
+</li>
+<!-- 6. ביבליוגרפיה -->
+<li>
+<a class="flex items-center justify-between px-3 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" href="#ch6">
+<div class="flex items-center gap-2.5">
+<span class="w-6 h-6 rounded-full bg-surface-container-high text-on-surface-variant text-xs flex items-center justify-center">ו׳</span>
+<span>ביבליוגרפיה</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-sm" data-icon="chevron_left">chevron_left</span>
+</a>
+</li>
+</ol>
+<!-- Marginalia reading metrics footer -->
+<div class="mt-5 pt-4 border-t border-outline-variant/20 flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-tertiary text-base" data-icon="schedule">schedule</span>
+              זמן קריאה משוער: 7 דק׳
+            </span>
+<span class="text-tertiary">פרק 1 מתוך 6</span>
+</div>
+</nav>
+<!-- Guide Indicator Bento Card: Philosophical Companion / Agent -->
+<aside aria-label="מדריך קריאה" class="bg-surface-container-low border border-outline-variant/30 rounded-2xl p-4 flex items-center gap-4 relative overflow-hidden">
+<div class="absolute -left-6 -top-6 w-20 h-20 bg-secondary-container/20 rounded-full blur-xl pointer-events-none"></div>
+<div class="w-12 h-12 rounded-xl bg-surface-container-high border border-tertiary/30 flex items-center justify-center shrink-0 text-primary-container relative">
+<span class="material-symbols-outlined text-2xl" data-icon="smart_toy">smart_toy</span>
+<span class="absolute -top-1 -right-1 w-3 h-3 bg-secondary-container rounded-full border border-tertiary" title="סרט אדום"></span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5 font-label-sm text-label-sm text-tertiary font-semibold">
+<span class="material-symbols-outlined text-xs text-primary" data-icon="bookmark">bookmark</span>
+<span>רובוט פילוסוף קורא בין ספרים - סרט אדום</span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-0.5 leading-snug">
+              זמין לביאור מושגים, הצלבת מקורות תלמודיים ותרגום חלופי בכל שלב בקריאה.
+            </p>
+</div>
+</aside>
+<!-- Scholarly Marginalia Quick Cards (Desktop reference pane) -->
+<div class="hidden lg:flex flex-col gap-3 font-marginalia text-marginalia text-on-surface-variant">
+<div class="p-3.5 bg-surface-container-low/60 rounded-xl border-r-2 border-tertiary/40 border-y border-l border-outline-variant/15">
+<span class="text-primary font-semibold block mb-1">הערת שוליים [1]:</span>
+<p class="leading-relaxed">על תפיסת העובדה כמפגש בין מציאות גולמית לבין קונסטרוקציה לשונית בקרב קהילת השפה הפצועה.</p>
+</div>
+<div class="p-3.5 bg-surface-container-low/60 rounded-xl border-r-2 border-tertiary/40 border-y border-l border-outline-variant/15">
+<span class="text-primary font-semibold block mb-1">הערת שוליים [2]:</span>
+<p class="leading-relaxed">משנת ברכות ג׳ א׳ משמשת פריזמה פנומנולוגית למצב שבו ההתרחשות שומטת את חלות הדיבור הנורמטיבי.</p>
+</div>
+</div>
+</aside>
+<!-- ================= CENTER READING CANVAS: BOOK-PAGE LEAF ================= -->
+<article class="order-1 lg:order-2 lg:col-span-8 bg-surface-container-low border border-outline-variant/40 rounded-3xl p-6 sm:p-10 md:p-14 book-spine-gradient relative">
+<!-- Book Plate Header & Ornamental Heading -->
+<header class="mb-10 text-center relative">
+<!-- Printer's fleuron ornament -->
+<div class="flex items-center justify-center gap-4 mb-4">
+<span class="h-[1px] w-16 bg-gradient-to-l from-transparent via-tertiary/50 to-secondary-container"></span>
+<span class="text-tertiary font-headline-md text-lg">❦</span>
+<span class="h-[1px] w-16 bg-gradient-to-r from-transparent via-tertiary/50 to-secondary-container"></span>
+</div>
+<span class="font-label-md text-label-md text-tertiary tracking-widest uppercase block mb-2 font-medium">
+            קונטרס ראשון • עיון ומסה
+          </span>
+<h2 class="font-headline-xl text-headline-xl text-on-surface font-black tracking-tight" id="ch1">
+            פרק א׳: מבוא
+          </h2>
+<p class="font-headline-sm text-headline-sm text-on-surface-variant max-w-xl mx-auto mt-2 italic font-normal">
+            השבר הלשוני ופנומנולוגיית המטען בעקבות השבר
+          </p>
+<!-- Book Plate Architectural Frame Placeholder -->
+<div class="mt-8 mx-auto max-w-md p-1.5 rounded-2xl border border-tertiary/30 bg-surface-container-lowest/80 shadow-inner">
+<div class="relative overflow-hidden rounded-xl border border-outline-variant/40 aspect-[16/9] flex flex-col items-center justify-center text-center p-6 bg-surface-container">
+<!-- Background Placeholder Image per constraints -->
+<img class="absolute inset-0 w-full h-full object-cover opacity-35" data-alt="An atmospheric, scholarly fine-art still life set in a dark philosophical library with deep umber leather-bound ancient tomes, aged Hebrew parchment with delicate calligraphy, warm golden lamplight raking across textured deckle edges, subtle burgundy red ribbons, and no human figures in the frame." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZSi1QOemEYemcP0-g56xe_kFqfBuOa31Tl8Y74muF4PooLjrKyo95GEVzC9CSS_vkQE8WPSAw_SKxysdNz_SMFj5ot65NkiyWtR3J2ObfZa9rO1wgPXj4SCMJ6E9qj9w12OwfShxTCMmSPqnAMXPcUsdDEciSP5m1e8Ep1v4Q4-sf9nyEEhBl3ce4b3ek6pBLcHRVPnZdo70kmbRTRpSHlwhihm9f2_ynzwASMdSEyuRgZ7KUItRyP5h9GF7uxAJ9H8hUP9pzgg"/>
+<div class="relative z-10 flex flex-col items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-3xl" data-icon="auto_stories">auto_stories</span>
+<span class="font-headline-md text-headline-md text-on-surface font-bold">תמונת שער (placeholder)</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant tracking-wider">לוח תחריט אקדמי • דפוס מסורתי</span>
+</div>
+</div>
+</div>
+</header>
+<!-- MAIN READING BODY (Justified, Noto Serif Hebrew, Drop Cap) -->
+<section class="space-y-7 text-on-surface text-body-lg font-body-lg text-justify-hebrew leading-[1.85]">
+<!-- Paragraph 1 with Authentic Decorated Hebrew Drop-Cap -->
+<p class="relative">
+<span class="float-right font-drop-cap text-drop-cap text-tertiary leading-[0.85] pl-3.5 pr-1 pt-1 font-bold select-none border-b-2 border-secondary-container ml-2">
+              ב
+            </span>
+            מאמר זה אבחן את היחס שבין העובדה הממשית לבין המטען הנפשי והתרבותי שהאדם מביא עמו אליה, ואת האופן שבו מטען זה שבר את השפה שבינינו, בתוך העם היהודי, מאז טבח שמחת תורה.<sup class="text-primary hover:text-tertiary font-bold px-0.5 cursor-pointer text-sm" title="הערה 1">[1]</sup>
+</p>
+<!-- Paragraph 2 (Verbatim text expanded) -->
+<p>
+            במאמר זה אבחן את היחס שבין העובדה הממשית לבין המטען הנפשי והתרבותי שהאדם מביא עמו אליה, ואת האופן שבו מטען זה שבר את השפה שבינינו, בתוך העם היהודי, מאז טבח שמחת תורה.<sup class="text-primary hover:text-tertiary font-bold px-0.5 cursor-pointer text-sm" title="הערה 2">[2]</sup> המטען איננו רק רקע פרשני חיצוני או תוספת מאוחרת לנתון הראייתי; הוא המדיום שמכוחו העובדה נתפסת כבעלת משמעות, או לחלופין, נדחית כעודפת ומאיימת על שלמות המבנה התודעתי.
+          </p>
+<!-- Jewish Philosophical Inlaid Blockquote -->
+<blockquote class="my-8 py-5 px-6 sm:px-8 bg-surface-container-lowest/90 border-r-4 border-tertiary border-l border-y border-outline-variant/30 rounded-xl relative overflow-hidden shadow-sm">
+<div class="absolute top-0 right-0 w-2 h-full bg-secondary-container"></div>
+<p class="font-headline-md text-headline-md text-tertiary font-semibold leading-relaxed mb-2 text-right">
+              ״מי שמתו מוטל לפניו, פטור מקריאת שמע, מן התפלה ומן התפלין״
+            </p>
+<cite class="block font-label-md text-label-md text-on-surface-variant font-normal not-italic text-left">
+              — משנה ברכות ג, א
+            </cite>
+</blockquote>
+<!-- Paragraph 3 Reflecting upon the Mishnah -->
+<p>
+            במאמר זה אבחן את היחס שבין העובדה הממשית לבין המטען הנפשי והתרבותי שהאדם מביא עמו אליה, ואת האופן שבו מטען זה שבר את השפה שבינינו, בתוך העם היהודי, מאז טבח שמחת תורה. שכן, בעת שהאובדן הופך מוחשי ונוכח, פוקעת האפשרות להמשיך בסדר הדיבור ההלכתי והרציונלי הרגיל, והמפגש עם הממשות תובע דממה שקדמה לכל ניסוח תיאולוגי או מדיני.
+          </p>
+</section>
+<!-- ================= FOOTNOTE SECTION ================= -->
+<footer class="mt-14 pt-8 border-t border-outline-variant/30">
+<div class="flex items-center gap-2 mb-4 text-tertiary font-headline-sm text-headline-sm font-semibold">
+<span class="material-symbols-outlined text-base" data-icon="notes">notes</span>
+<h3>הערות ומראי מקומות</h3>
+</div>
+<div class="space-y-3 font-marginalia text-marginalia text-on-surface-variant">
+<div class="flex items-start gap-2.5 p-3 rounded-lg bg-surface-container-lowest/60 border border-outline-variant/20">
+<span class="text-primary font-bold shrink-0">[1]</span>
+<p class="leading-relaxed">
+<strong>הערה 1:</strong> על מושג העובדה והתודעה הקהילתית; השבר בין שפת העדות החושית לבין מרחב ההסכמה הפוליטי.
+              </p>
+</div>
+<div class="flex items-start gap-2.5 p-3 rounded-lg bg-surface-container-lowest/60 border border-outline-variant/20">
+<span class="text-primary font-bold shrink-0">[2]</span>
+<p class="leading-relaxed">
+<strong>הערה 2:</strong> השוו למשנת אבלות ותפיסת הזמן (ברכות ג, א; מועד קטן כג, ב) ומעמד המתו מוטל לפניו כהשעיית הריטואל.
+              </p>
+</div>
+</div>
+<!-- Thin Bottom Reading Progress Rule -->
+<div class="mt-10 pt-4">
+<div class="flex justify-between items-center font-label-sm text-label-sm text-on-surface-variant mb-2">
+<span>התקדמות בקריאת הפרק</span>
+<span class="text-tertiary font-medium">סוף פרק א׳</span>
+</div>
+<div class="w-full h-1 bg-surface-container-high rounded-full overflow-hidden">
+<div class="w-full h-full bg-gradient-to-l from-primary-container to-tertiary"></div>
+</div>
+</div>
+<!-- Book-Turning Tactile Buttons -->
+<div class="mt-8 pt-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+<!-- Forward / Next Chapter Button (In RTL, this is on the RIGHT side: start side) -->
+<a class="order-1 sm:order-1 flex items-center justify-center gap-3 px-6 py-4 bg-secondary-container hover:bg-[#8e2b38] border border-tertiary/50 text-on-surface rounded-xl font-headline-md text-headline-md font-bold transition-all shadow-md active:scale-[0.99] group" href="#ch2">
+<span>הפרק הבא: אני-אתה, אני-לז</span>
+<span class="material-symbols-outlined text-tertiary transition-transform group-hover:-translate-x-1" data-icon="arrow_forward">arrow_forward</span>
+</a>
+<!-- Previous / Back Button (In RTL, on the LEFT side: end side; disabled state for chapter 1) -->
+<button aria-disabled="true" class="order-2 sm:order-2 flex items-center justify-center gap-2 px-5 py-3.5 bg-surface-container border border-outline-variant/20 text-on-surface-variant/40 rounded-xl font-label-md text-label-md cursor-not-allowed select-none" disabled="" type="button">
+<span class="material-symbols-outlined text-sm" data-icon="arrow_back">arrow_back</span>
+<span>הקודם</span>
+</button>
+</div>
+</footer>
+</article>
+</div>
+</main>
+<!-- ================= FOOTER RUNNING RULE ================= -->
+<footer class="mt-16 bg-surface-container-lowest border-t border-outline-variant/30 py-6 px-6">
+<div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-right font-label-sm text-label-sm text-on-surface-variant">
+<div>
+<span>כל הזכויות שמורות © יותם פרום • כתבים ומשנות</span>
+</div>
+<div class="flex items-center gap-6">
+<a class="hover:text-tertiary transition-colors" href="#toc">מפתח מונחים</a>
+<a class="hover:text-tertiary transition-colors" href="#notes">הערות שוליים</a>
+<a class="hover:text-tertiary transition-colors" href="#pdf">הורדת המאמר המלא (PDF)</a>
+</div>
+</div>
+</footer>
+</body></html>

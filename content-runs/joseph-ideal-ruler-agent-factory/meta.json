@@ -1,0 +1,26 @@
+{
+  "mode": "together",
+  "type": "post",
+  "slug": "joseph-ideal-ruler-agent-factory",
+  "title": "המושל האידיאלי של פילון ומנהל הסוכנים",
+  "category": "judaism-and-technology",
+  "tags": [
+    "סוכני AI",
+    "סקירת קוד",
+    "פילוסופיה יהודית"
+  ],
+  "publishedAt": "2026-12-03",
+  "run": "content-runs/joseph-ideal-ruler-agent-factory",
+  "channels": [
+    "facebook",
+    "linkedin"
+  ],
+  "lang": "he",
+  "image": {
+    "src": "/media/joseph-ideal-ruler-agent-factory/cover.webp",
+    "alt": "אלומות חיטה שלא נדושו מוערמות באסם קטן מחימר עם גג קש, ודלת העץ שלו פתוחה",
+    "prompt": "Make one illustration for an article on a personal website.\n\nTHE PIECE\nTitle (for your understanding only; do not write it in the image): המושל האידיאלי של פילון ומנהל הסוכנים\nCentral idea: Philo's ideal ruler is a manager whose care is for the whole. We now manage agents, and the same parts hold: training, self-control, adapting to each case, foresight, frankness. When every agent and the whole system do well, the ideal state and the ideal factory are the same thing.\nShow this one concrete image from the text: unthreshed wheat sheaves stacked inside a small clay granary whose wooden door stands open\nWhy this image (the sentence or idea it illustrates): Joseph stores a fifth of the crop in local granaries, still in the sheaf, and opens the storehouses first when the famine comes (Philo, On Joseph 111-113, 162)\n\nSTYLE GUIDE (shared by every image on the site)\n## Family\nOne visual family for the whole site: quiet, material, made by hand. Every image shows one concrete thing taken from\nthe piece's own text (an object, a place, a gesture of materials), never a generic \"technology\" or \"spirituality\"\npicture. The image carries a fact about its post; it is not decoration.\n\n## Medium\nFlat-lit still life in a printmaking register: risograph or linocut texture, visible paper grain, two or three ink\nlayers with slight misregistration. Matte, no gloss, no 3D render look, no photo-realism, no lens effects.\n\n## Composition\n- Landscape 16:9 (the site crops to 1600 x 900).\n- One subject, placed off centre, with generous empty paper around it; a calm, legible silhouette at small sizes.\n- The right-hand third stays quieter than the left (the page is right-to-left and the title sits near it).\n- Seen straight on or from slightly above. Simple shapes, few objects, no clutter.\n\n## Palette family\nWarm paper grounds and deep, committed inks. Each mode below takes its own variant of this family; the variants share\nthe paper, the grain and the binding thread gold `#B08A3E`, so the three modes read as one site.\n\n## Never appears\n- No faces, no people, no figures or silhouettes of people, no hands, no body parts.\n- No likeness of Yotam or of any real person.\n- No text of any kind: no letters, words, numbers, Hebrew or Latin script, logos, signatures, watermarks, captions,\n  readable code or readable screens. Pages, scrolls and screens show only abstract lines standing in for text.\n- No brand marks, no product names, no app icons.\n- No gradients used as glow, no neon, no lens flare, no glossy 3D.\n\nMODE COLOURS (together)\nThe meeting of the two.\nColours (flat ink layers on the paper; they set colour only, never extra objects): #FAF6EE, #10161D, #C0545D, #1E8A73, #B08A3E.\n\nSUBJECT RULE: draw only the concrete image above, recognisably. Do not add a terminal or screen panel, a gold or\nbinding thread, a stitch or seam, circles, discs or abstract shapes unless the concrete image itself names them.\n\nHARD RULES, AGAIN: no text, letters, numbers or script of any kind; no people, no faces, no hands, no likeness of\nanyone; landscape 16:9; one concrete subject on quiet paper.",
+    "provider": "codex"
+  },
+  "summary": "המושל האידיאלי של פילון, בחיבורו על יוסף, עובר הכשרה, מתאפק מול תאוות ההמון, משנה כיוון לפי המקרה, אוגר לפני הרעב ואומר את האמת. אותם חמישה חלקים, אחד אחד, במפעל תוכנה שמנהל סוכנים."
+}

@@ -1,0 +1,7 @@
+# Sources: software-factory-beyond-the-core
+1. His words (Yotam, 2026-11-26), see idea.md.
+2. Factory-data (content-runs/software-factory-foundations/factory-data.json): components n=2, 5, 6, 7, 8, 15, 17, 18, 19, 20 (plain, approaches, recommended, why); `conflicts` (generic skill packs, parallel fan-out, TDD vs spec-driven, human gates vs no review, where iteration limits live); `sequence` steps 1-6; practices p17, p38, p56, p57, p66, p69, p83.
+3. research-notes.md (Trove book cmwtqlsfo3luy0jqbrki78g8z): pitfalls p. 3; no L5 without holdout scenarios p. 6; one giant AGENTS.md failed p. 11; peer swarms p. 14; build order p. 29; start local, no own infrastructure p. 42, p. 60; rollback path and scaffolding p. 45, p. 60; podcast "very bloated" skill packs pp. 40-49.
+4. URLs (all in research-notes.md): https://openai.com/index/harness-engineering/ ; https://janmejai2002.github.io/blog/stanford-cs329z-when-multi-agent-systems-hurt/ ; https://www.danshapiro.com/blog/2026/01/the-five-levels-from-spicy-autocomplete-to-the-software-factory/ ; https://factory.strongdm.ai/principles ; https://engineering.atspotify.com/2025/12/feedback-loops-background-coding-agents-part-3 ; https://www.faros.ai/research/ai-acceleration-whiplash
+5. Podcast (Sochnei Habinah ep. 34, Hebrew auto-transcript, paraphrased only).
+6. Opener: content-runs/software-factory-foundations/draft.md (linked as the first post).

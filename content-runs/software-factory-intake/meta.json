@@ -1,0 +1,13 @@
+{
+  "mode": "developer",
+  "type": "article",
+  "slug": "software-factory-intake",
+  "title": "Where the work comes from: tasks, channels and triage in a software factory",
+  "category": "ai-workflow",
+  "tags": ["workflow", "planning", "automation", "claude-code"],
+  "publishedAt": "2026-11-26",
+  "run": "content-runs/software-factory-intake",
+  "channels": ["linkedin"],
+  "lang": "en",
+  "summary": "The first station of a software factory is the work that enters it. What a ready task says, how my /ticket skill shapes one, where my intake and triage fall short, and what the research says to build next."
+}

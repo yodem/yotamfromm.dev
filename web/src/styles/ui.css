@@ -1,0 +1,102 @@
+/* Shared presentational components (components/ui/*). */
+
+/* ---------- SampleTag: "דוגמה" ---------- */
+.sample-tag {
+  display: inline-flex; align-items: center; padding: var(--sp-0) var(--sp-2);
+  border: var(--hair) dashed var(--muted); border-radius: var(--r-pill); background-color: transparent;
+  color: var(--text); font-family: var(--font-body); font-size: var(--step--1); line-height: var(--lh-body);
+  font-weight: var(--w-regular); letter-spacing: var(--track-none); white-space: nowrap;
+}
+.sample-tag[data-long="true"] { white-space: normal; }
+
+/* ---------- DraftTag / DraftBanner: local draft preview only (PREVIEW_DRAFTS=1) ---------- */
+.draft-tag {
+  display: inline-flex; align-items: center; padding: var(--sp-0) var(--sp-2);
+  border: var(--hair) solid var(--text); border-radius: var(--r-pill); background-color: var(--soft);
+  color: var(--text); font-family: var(--font-body); font-size: var(--step--1); line-height: var(--lh-body);
+  font-weight: var(--w-bold); letter-spacing: var(--track-none); white-space: nowrap;
+}
+.draft-banner {
+  margin: var(--sp-0) var(--sp-0) var(--sp-4); padding: var(--sp-3) var(--sp-4);
+  background-color: var(--soft); color: var(--text); border: var(--hair) solid var(--text);
+  border-inline-start: var(--ring) solid var(--mark); border-radius: var(--r-2);
+  font-family: var(--font-body); font-size: var(--step-0); line-height: var(--lh-body); font-weight: var(--w-bold);
+}
+.ph-band .draft-tag { color: var(--text); }
+
+/* ---------- VerifiedMark ---------- */
+.verified { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-2); color: var(--ok); font-family: var(--font-body); font-weight: var(--w-bold); font-size: var(--step--1); line-height: var(--lh-body); }
+.verified-icon { inline-size: var(--sp-4); block-size: var(--sp-4); flex: none; }
+.verified-tick { stroke: var(--bg); }
+.verified-detail { color: var(--muted); font-weight: var(--w-regular); }
+
+/* ---------- Terminal: a dark island in both themes ---------- */
+.terminal {
+  margin: var(--sp-0); max-inline-size: 100%; overflow: hidden;
+  background-color: var(--term-bg); color: var(--term-ink); border-radius: var(--r-term);
+  border: var(--hair) solid var(--term-line);
+}
+.terminal-bar {
+  display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-2) var(--sp-4);
+  background-color: var(--term-bar); border-block-end: var(--hair) solid var(--term-line);
+  font-family: var(--font-mono); font-size: var(--step--1); color: var(--term-muted);
+}
+.terminal-dots { display: inline-flex; gap: var(--sp-1); flex: none; }
+.terminal-dots span { inline-size: var(--dot); block-size: var(--dot); border-radius: var(--r-pill); background-color: var(--term-line); }
+.terminal-title { flex: 1; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.terminal .sample-tag { color: var(--term-ink); border-color: var(--term-muted); }
+.terminal-body pre, .terminal-body .type-once pre {
+  margin: var(--sp-0); padding: var(--sp-4); background-color: transparent; color: var(--term-ink);
+  border-radius: var(--r-0); font-size: var(--step--1); line-height: var(--lh-long); white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.terminal ::selection { background-color: var(--term-line); color: var(--term-ink); }
+.tl { display: inline; }
+.tl-cmd { color: var(--term-ink); }
+.tl-prompt { color: var(--term-prompt); }
+.tl-out, .tl-note { color: var(--term-muted); }
+.tl-agent { color: var(--term-agent); }
+.tl-ok { color: var(--term-ok); }
+.tl-warn { color: var(--term-prompt); }
+.tl-add { color: var(--term-add); }
+.tl-del { color: var(--term-del); }
+.terminal-caption { padding: var(--sp-2) var(--sp-4) var(--sp-3); color: var(--term-muted); font-family: var(--font-body); font-size: var(--step--1); line-height: var(--lh-body); border-block-start: var(--hair) solid var(--term-line); }
+.terminal-source { font-family: var(--font-mono); }
+
+/* ---------- DiffView ---------- */
+.diff { margin: var(--sp-0); background-color: var(--surface); border: var(--hair) solid var(--line); border-radius: var(--r-card); overflow: hidden; }
+.diff-head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-2) var(--sp-4); border-block-end: var(--hair) solid var(--line); color: var(--muted); font-family: var(--font-mono); font-size: var(--step--1); }
+.diff-file { overflow-wrap: anywhere; }
+.diff-rows { list-style: none; margin: var(--sp-0); padding: var(--sp-0); font-family: var(--font-mono); font-size: var(--step--1); line-height: var(--lh-long); }
+.diff-row { display: grid; grid-template-columns: auto auto 1fr; gap: var(--sp-0) var(--sp-3); padding: var(--sp-1) var(--sp-4); color: var(--text); }
+.diff-num { color: var(--muted); min-inline-size: var(--sp-5); text-align: end; }
+.diff-text { overflow-wrap: anywhere; font-family: var(--font-body); }
+.diff-add { background-color: var(--diff-add-bg); color: var(--diff-add-ink); }
+.diff-del { background-color: var(--diff-del-bg); color: var(--diff-del-ink); }
+.diff-add .diff-num, .diff-del .diff-num { color: inherit; }
+.diff-caption { padding: var(--sp-2) var(--sp-4); color: var(--muted); font-size: var(--step--1); line-height: var(--lh-body); border-block-start: var(--hair) solid var(--line); }
+
+/* ---------- PortraitPlaceholder ---------- */
+.portrait {
+  display: grid; place-items: center; align-content: center; gap: var(--sp-2); margin: var(--sp-0);
+  aspect-ratio: var(--photo-ratio); inline-size: 100%; max-inline-size: var(--photo-max);
+  background-color: var(--surface); color: var(--muted); border: var(--rule) dashed var(--mark); border-radius: var(--r-image);
+}
+.portrait-art { inline-size: 40%; block-size: auto; color: var(--mark); }
+.portrait-label { display: grid; gap: var(--sp-1); justify-items: center; text-align: center; color: var(--text); font-family: var(--font-body); font-size: var(--step--1); line-height: var(--lh-body); }
+.portrait-note { color: var(--muted); }
+
+/* ---------- ItemRow: rows, not cards ---------- */
+.item-rows { list-style: none; margin: var(--sp-0); padding: var(--sp-0); }
+.item-rows > li { border-block-end: var(--hair) solid var(--line); }
+.item-row { display: grid; gap: var(--sp-1); padding-block: var(--sp-4); }
+.item-row-type { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-2); color: var(--muted); font-family: var(--font-body); font-size: var(--step--1); line-height: var(--lh-body); }
+.item-row-glyph { inline-size: var(--sp-4); block-size: var(--sp-4); color: var(--mark); }
+.item-row-mode { padding-inline-start: var(--sp-2); border-inline-start: var(--hair) solid var(--line); }
+.item-row-title { font-size: var(--step-1); line-height: var(--lh-head); }
+.item-row-title a { color: var(--text); text-decoration: none; }
+.item-row-title a:hover { color: var(--accent); text-decoration: underline; }
+.item-row-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-3); color: var(--muted); font-family: var(--font-body); font-size: var(--step--1); line-height: var(--lh-body); }
+.item-row-summary { color: var(--text); max-inline-size: var(--measure); }
+
+/* P6 view count ("N צפיות"): beside the date in every meta line and listing; ViewCount itself is unstyled. */
+.view-count { color: var(--muted); font-size: var(--step--1); font-variant-numeric: tabular-nums; white-space: nowrap; }

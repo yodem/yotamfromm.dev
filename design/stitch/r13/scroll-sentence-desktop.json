@@ -1,0 +1,427 @@
+{
+ "outputComponents": [
+  {
+   "design": {
+    "screens": [
+     {
+      "generatedBy": "interactive_ui_controller",
+      "height": "1024",
+      "id": "db237fa79a40425cbf8322011a239146",
+      "name": "projects/618568518483246991/screens/db237fa79a40425cbf8322011a239146",
+      "prompt": "Minimal warm editorial illustration of a small thoughtful robot wearing a deep red scarf, sitting quietly among antique leather-bound Hebrew philosophy books and parchment scrolls, dark warm background with terracotta and gold tones, linework and textured paper aesthetic, warm contemplative atmosphere",
+      "screenMetadata": {
+       "agentType": "PRO_AGENT",
+       "status": "COMPLETE"
+      },
+      "screenType": "IMAGE",
+      "screenshot": {
+       "downloadUrl": "https://stitch.googleapis.com/v1/projects/618568518483246991/files/ecb1d47ce4004b2098c712f29bfcc666:download",
+       "name": "projects/618568518483246991/files/ecb1d47ce4004b2098c712f29bfcc666"
+      },
+      "theme": {},
+      "title": "Minimal warm editorial illustration of a small thoughtful robot wearing a deep red scarf, sitting quietly among antique leather-bound Hebrew philosophy books and parchment scrolls, dark warm background with terracotta and gold tones, linework and textured paper aesthetic, warm contemplative atmosphere",
+      "width": "1024"
+     },
+     {
+      "generatedBy": "interactive_ui_controller",
+      "height": "1024",
+      "id": "e6988cc93a9a4b11b5ccd8a93a1cacb0",
+      "name": "projects/618568518483246991/screens/e6988cc93a9a4b11b5ccd8a93a1cacb0",
+      "prompt": "Minimal poetic editorial illustration of a small friendly robot wearing a red scarf standing at an intersection of an ancient book stand and glowing emerald circuit lines, blending philosophy with code, rich dark warm palette with rose and teal light accents",
+      "screenMetadata": {
+       "agentType": "PRO_AGENT",
+       "status": "COMPLETE"
+      },
+      "screenType": "IMAGE",
+      "screenshot": {
+       "downloadUrl": "https://stitch.googleapis.com/v1/projects/618568518483246991/files/35c7028c2286472492d8ec8d00105c8c:download",
+       "name": "projects/618568518483246991/files/35c7028c2286472492d8ec8d00105c8c"
+      },
+      "theme": {},
+      "title": "Minimal poetic editorial illustration of a small friendly robot wearing a red scarf standing at an intersection of an ancient book stand and glowing emerald circuit lines, blending philosophy with code, rich dark warm palette with rose and teal light accents",
+      "width": "1024"
+     },
+     {
+      "generatedBy": "interactive_ui_controller",
+      "height": "1024",
+      "id": "ede74e3c09384c0cb2b7c9c3ff90c776",
+      "name": "projects/618568518483246991/screens/ede74e3c09384c0cb2b7c9c3ff90c776",
+      "prompt": "Minimal sleek editorial illustration of a small robot wearing a red scarf typing focused at a minimalist glowing green terminal screen, dark slate navy background, soft teal neon glow, modern developer aesthetic",
+      "screenMetadata": {
+       "agentType": "PRO_AGENT",
+       "status": "COMPLETE"
+      },
+      "screenType": "IMAGE",
+      "screenshot": {
+       "downloadUrl": "https://stitch.googleapis.com/v1/projects/618568518483246991/files/cb5c47ec0f0444bf85fc39be44001a32:download",
+       "name": "projects/618568518483246991/files/cb5c47ec0f0444bf85fc39be44001a32"
+      },
+      "theme": {},
+      "title": "Minimal sleek editorial illustration of a small robot wearing a red scarf typing focused at a minimalist glowing green terminal screen, dark slate navy background, soft teal neon glow, modern developer aesthetic",
+      "width": "1024"
+     },
+     {
+      "designSystem": {
+       "designSystem": {
+        "displayName": "Tricameral Scholar",
+        "styleGuidelines": "## Brand & Style\nThe design system embodies a thoughtful, scholarly, and dual-natured digital sanctuary. Designed primarily as a Hebrew-first (RTL) personal space, it navigates three deliberate contextual modes:\n1. **Philosopher Mode:** Steeped in contemplative classical Jewish thought, warm bookish textures, quiet dignity, and academic rigor.\n2. **Together Mode:** The synthesis point where ancient inquiry converges with modern computation; an intellectual bridge marked by the harmonious contrast of warm rose and lucid teal.\n3. **Developer Mode:** Practical, precision-engineered, and technical (in English, LTR), reflecting work on AI agent architecture and command-line execution without losing its warm, humanistic soul.\n\nThe aesthetic fuses literary, editorial classicism with restrained modern technical interfaces. It avoids sterile corporate patterns, neon artificiality, and generic tech branding, opting instead for bookish warmth, subtle tactile hairlines, and quiet companion illustrations (such as the red-scarfed guide robot across scholarly and terminal settings). Strictly avoid faux-academic ornamentation, unauthorized English kickers on Hebrew pages, or stock personal photography.\n\n## Layout & Spacing\nThe layout follows an asymmetrical yet disciplined editorial grid that honors long-form focus and RTL priority:\n\n- **Grid Architecture:** 12-column flexible grid with comfortable gutters (`1.5rem` desktop, `1rem` mobile). Prose columns for reading never exceed 68ch to protect immersion and eye tracking.\n- **Spacing Scale:** Built on a rigorous 4px unit ramping up to architectural spacing milestones (4px, 8px, 16px, 24px, 40px, 64px, 96px / `space-xs` through `space-3xl`).\n- **Margins & Safe Canvas:** Desktop views preserve generous page breathing room with outer margins of `2.5rem` to `4rem`, allowing quiet margins for footnotes, marginalia, or companion character emblems. Mobile reflows cleanly to a single column with a protective `1.25rem` margin.\n- **Structural Anti-Patterns:** Avoid nesting cards within other cards. Elements relate through sequential vertical cadence and hairline partition rules rather than layered container boxes.\n\n## Elevation & Depth\nElevation eschews dramatic volumetric drop shadows or glossy skeuomorphic bevels, choosing instead quiet atmospheric containment:\n\n- **Tonal Layers:** Elevation is defined primarily by surface luminance shifts: grounding bases (`#191210` / `#0F1419`) lift into subtle card planes (`#251E1C` / `#1B2025`).\n- **Hairline Boundaries:** Surface limits are defined by 1px ultra-fine hairline strokes (`rgba(242, 233, 223, 0.08)` or mode accents at 15% opacity) rather than heavy borders.\n- **Soft Ambient Halos:** When dynamic lift is necessary (e.g., hover states on reading modules or active mode switchers), utilize deep, diffused, low-opacity ambient shadows: `box-shadow: 0 12px 32px -4px rgba(0, 0, 0, 0.45)`.\n- **Terminal Elevation:** In Developer Mode, terminal blocks sit recessed or flush using the deepest black (`#0A0F14`) framed with a crisp hairline teal tint.\n\n## Components\n\n### Mode Switcher\n- A segmented horizontal toggle resting at the top navigation.\n- States for Philosopher, Together, and Developer modes. Active state gently illuminates the background with the mode's respective tone (Rose/Gold, Rose+Teal duality, or Teal) bounded by a 1px hairline border.\n\n### Cards & Reading Panes\n- Single-tier containers with a 16–24px radius, `#251E1C` (or `#1B2025` in Dev Mode) fill, and soft ambient shadow.\n- Absolutely no nested cards; related sub-content is organized using whitespace and 1px muted hairline dividers.\n- Accommodates Hebrew titles in display serif with balanced body prose.\n\n### Buttons & Interactive Links\n- **Primary:** Bookbinding red (`#7A1F2B`) or Developer teal (`#3FB79B`) fill with high-contrast text (`#F2E9DF` or `#0F1419`), 8px border radius, and subtle hover glow.\n- **Ghost/Tertiary:** Transparent fill with a hairline gold thread (`#D3AE62`) border and warm ivory label. RTL arrow transitions shift to the left on hover (`translateX(-4px)`).\n\n### Chips & Metadata Tags\n- Low-profile status tags rendered in Public Sans or Hebrew UI font at 12–14px.\n- Enclosed in a subtle background tint (`rgba(211, 174, 98, 0.1)`) with gold or rose hairline edges.\n\n### Terminal & Code Blocks (Developer Mode)\n- Dark ground (`#0A0F14`) with a top bar displaying directory or agent status in JetBrains Mono.\n- Accentuated with minimal teal indicators (`#3FB79B`) and muted syntax colors. Left-to-right forced orientation regardless of parent page direction.\n\n### Illustrated Guide Badge\n- Labeled, rounded container dedicated to the illustrated robot companion.\n- Features distinct contextual states: reading peacefully amidst bound volumes for Hebrew philosophical essays, or focused before command terminals for AI agent projects. Framed with a 16px border radius and an understated red scarf color motif.",
+        "theme": {
+         "bodyFont": "NOTO_SERIF",
+         "bodyFontFamily": "Noto Serif",
+         "colorMode": "DARK",
+         "colorVariant": "FIDELITY",
+         "customColor": "#d3ae62",
+         "designMd": "---\nname: Tricameral Scholar\ncolors:\n  surface: '#191210'\n  surface-dim: '#191210'\n  surface-bright: '#403735'\n  surface-container-lowest: '#130d0b'\n  surface-container-low: '#211a18'\n  surface-container: '#261e1c'\n  surface-container-high: '#302826'\n  surface-container-highest: '#3c3330'\n  on-surface: '#eedfdb'\n  on-surface-variant: '#d1c5b3'\n  inverse-surface: '#eedfdb'\n  inverse-on-surface: '#372e2c'\n  outline: '#9a8f7f'\n  outline-variant: '#4d4638'\n  surface-tint: '#e8c173'\n  primary: '#f1c97a'\n  on-primary: '#402d00'\n  primary-container: '#d3ae62'\n  on-primary-container: '#5a4100'\n  inverse-primary: '#775a16'\n  secondary: '#ffb3b5'\n  on-secondary: '#630c1c'\n  secondary-container: '#822530'\n  on-secondary-container: '#ff989d'\n  tertiary: '#6fe2c4'\n  on-tertiary: '#00382d'\n  tertiary-container: '#51c6a9'\n  on-tertiary-container: '#004f40'\n  error: '#ffb4ab'\n  on-error: '#690005'\n  error-container: '#93000a'\n  on-error-container: '#ffdad6'\n  primary-fixed: '#ffdea1'\n  primary-fixed-dim: '#e8c173'\n  on-primary-fixed: '#261900'\n  on-primary-fixed-variant: '#5c4300'\n  secondary-fixed: '#ffdada'\n  secondary-fixed-dim: '#ffb3b5'\n  on-secondary-fixed: '#40000c'\n  on-secondary-fixed-variant: '#822530'\n  tertiary-fixed: '#84f7d8'\n  tertiary-fixed-dim: '#67dabc'\n  on-tertiary-fixed: '#002019'\n  on-tertiary-fixed-variant: '#005142'\n  background: '#191210'\n  on-background: '#eedfdb'\n  surface-variant: '#3c3330'\n  ground-base: '#191210'\n  surface-base: '#251E1C'\n  text-main: '#F2E9DF'\n  text-muted: '#B9AA9C'\n  gold-thread: '#D3AE62'\n  rose-mark: '#C0545D'\n  binding-red: '#7A1F2B'\n  philosopher-ground: '#1C1513'\n  philosopher-surface: '#271D1A'\n  philosopher-accent: '#E07A82'\n  developer-ground: '#0F1419'\n  developer-surface: '#1B2025'\n  developer-terminal: '#0A0F14'\n  developer-teal: '#3FB79B'\ntypography:\n  display-lg:\n    fontFamily: Noto Serif\n    fontSize: 48px\n    fontWeight: '700'\n    lineHeight: 60px\n  display-lg-mobile:\n    fontFamily: Noto Serif\n    fontSize: 34px\n    fontWeight: '700'\n    lineHeight: 44px\n  headline-lg:\n    fontFamily: Noto Serif\n    fontSize: 32px\n    fontWeight: '600'\n    lineHeight: 44px\n  headline-md:\n    fontFamily: Noto Serif\n    fontSize: 26px\n    fontWeight: '600'\n    lineHeight: 36px\n  headline-sm:\n    fontFamily: Noto Serif\n    fontSize: 22px\n    fontWeight: '600'\n    lineHeight: 30px\n  body-reading:\n    fontFamily: Noto Serif\n    fontSize: 18px\n    fontWeight: '400'\n    lineHeight: 29px\n  body-sm:\n    fontFamily: Public Sans\n    fontSize: 15px\n    fontWeight: '400'\n    lineHeight: 24px\n  label-md:\n    fontFamily: Public Sans\n    fontSize: 14px\n    fontWeight: '500'\n    lineHeight: 20px\n  label-sm:\n    fontFamily: Public Sans\n    fontSize: 12px\n    fontWeight: '500'\n    lineHeight: 16px\n  code-md:\n    fontFamily: JetBrains Mono\n    fontSize: 14px\n    fontWeight: '400'\n    lineHeight: 22px\nrounded:\n  sm: 0.25rem\n  DEFAULT: 0.5rem\n  md: 0.75rem\n  lg: 1rem\n  xl: 1.5rem\n  full: 9999px\nspacing:\n  gutter: 1.5rem\n  gutter-mobile: 1rem\n  margin: 2.5rem\n  margin-mobile: 1.25rem\n  space-xs: 0.25rem\n  space-sm: 0.5rem\n  space-md: 1rem\n  space-lg: 1.5rem\n  space-xl: 2.5rem\n  space-2xl: 4rem\n  space-3xl: 6rem\n---\n\n# Yotam Fromm site — design language (r13)\n\nHebrew-first personal site, RTL, dark theme shown. Three modes: Philosopher (Jewish thought), Together (where the two meet), Developer (AI agent tools, in English).\n\n## Colour\n- Home ground #191210, raised surface #251E1C, text #F2E9DF, muted #B9AA9C, gold thread #D3AE62, rose mark #C0545D, binding red #7A1F2B.\n- Philosopher scene: ground #1C1513, surface #271D1A, accent rose #E07A82, binding #7A1F2B.\n- Together scene: rose and teal (#3FB79B) together.\n- Developer scene: ground #0F1419, surface #1B2025, teal accent #3FB79B, terminal #0A0F14.\n\n## Type\n- Display: Frank Ruhl Libre (Hebrew serif headings, the name).\n- Long reading body: Noto Serif Hebrew 18px, line height 1.6.\n- UI: Miriam Libre. Developer English: Public Sans. Code: JetBrains Mono.\n\n## Shape\n- Rounded cards (16-24px radius), soft shadows, no nested cards, hairline rules. Spacing 4-96px scale.\n- Characters: a small illustrated robot guide in a red scarf, one pose per mode (philosopher robot reading among books; developer robot at a terminal). Show as labelled image placeholders.\n\n## Bans\n- No invented numbers, journals, dates or quotes; no English kickers on Hebrew pages; no photos of people.\n",
+         "font": "NOTO_SERIF",
+         "headlineFont": "NOTO_SERIF",
+         "headlineFontFamily": "Noto Serif",
+         "labelFont": "PUBLIC_SANS",
+         "labelFontFamily": "Public Sans",
+         "namedColors": {
+          "background": "#191210",
+          "binding-red": "#7A1F2B",
+          "developer-ground": "#0F1419",
+          "developer-surface": "#1B2025",
+          "developer-teal": "#3FB79B",
+          "developer-terminal": "#0A0F14",
+          "error": "#ffb4ab",
+          "error_container": "#93000a",
+          "gold-thread": "#D3AE62",
+          "ground-base": "#191210",
+          "inverse_on_surface": "#372e2c",
+          "inverse_primary": "#775a16",
+          "inverse_surface": "#eedfdb",
+          "on_background": "#eedfdb",
+          "on_error": "#690005",
+          "on_error_container": "#ffdad6",
+          "on_primary": "#402d00",
+          "on_primary_container": "#5a4100",
+          "on_primary_fixed": "#261900",
+          "on_primary_fixed_variant": "#5c4300",
+          "on_secondary": "#630c1c",
+          "on_secondary_container": "#ff989d",
+          "on_secondary_fixed": "#40000c",
+          "on_secondary_fixed_variant": "#822530",
+          "on_surface": "#eedfdb",
+          "on_surface_variant": "#d1c5b3",
+          "on_tertiary": "#00382d",
+          "on_tertiary_container": "#004f40",
+          "on_tertiary_fixed": "#002019",
+          "on_tertiary_fixed_variant": "#005142",
+          "outline": "#9a8f7f",
+          "outline_variant": "#4d4638",
+          "philosopher-accent": "#E07A82",
+          "philosopher-ground": "#1C1513",
+          "philosopher-surface": "#271D1A",
+          "primary": "#f1c97a",
+          "primary_container": "#d3ae62",
+          "primary_fixed": "#ffdea1",
+          "primary_fixed_dim": "#e8c173",
+          "rose-mark": "#C0545D",
+          "secondary": "#ffb3b5",
+          "secondary_container": "#822530",
+          "secondary_fixed": "#ffdada",
+          "secondary_fixed_dim": "#ffb3b5",
+          "surface": "#191210",
+          "surface-base": "#251E1C",
+          "surface_bright": "#403735",
+          "surface_container": "#261e1c",
+          "surface_container_high": "#302826",
+          "surface_container_highest": "#3c3330",
+          "surface_container_low": "#211a18",
+          "surface_container_lowest": "#130d0b",
+          "surface_dim": "#191210",
+          "surface_tint": "#e8c173",
+          "surface_variant": "#3c3330",
+          "tertiary": "#6fe2c4",
+          "tertiary_container": "#51c6a9",
+          "tertiary_fixed": "#84f7d8",
+          "tertiary_fixed_dim": "#67dabc",
+          "text-main": "#F2E9DF",
+          "text-muted": "#B9AA9C"
+         },
+         "overrideNeutralColor": "#191210",
+         "overridePrimaryColor": "#d3ae62",
+         "overrideSecondaryColor": "#c0545d",
+         "overrideTertiaryColor": "#3fb79b",
+         "roundness": "ROUND_EIGHT",
+         "spacing": {
+          "gutter": "1.5rem",
+          "gutter-mobile": "1rem",
+          "margin": "2.5rem",
+          "margin-mobile": "1.25rem",
+          "space-2xl": "4rem",
+          "space-3xl": "6rem",
+          "space-lg": "1.5rem",
+          "space-md": "1rem",
+          "space-sm": "0.5rem",
+          "space-xl": "2.5rem",
+          "space-xs": "0.25rem"
+         },
+         "spacingScale": 2,
+         "typography": {
+          "body-reading": {
+           "fontFamily": "Noto Serif",
+           "fontSize": "18px",
+           "fontWeight": "400",
+           "lineHeight": "29px"
+          },
+          "body-sm": {
+           "fontFamily": "Public Sans",
+           "fontSize": "15px",
+           "fontWeight": "400",
+           "lineHeight": "24px"
+          },
+          "code-md": {
+           "fontFamily": "JetBrains Mono",
+           "fontSize": "14px",
+           "fontWeight": "400",
+           "lineHeight": "22px"
+          },
+          "display-lg": {
+           "fontFamily": "Noto Serif",
+           "fontSize": "48px",
+           "fontWeight": "700",
+           "lineHeight": "60px"
+          },
+          "display-lg-mobile": {
+           "fontFamily": "Noto Serif",
+           "fontSize": "34px",
+           "fontWeight": "700",
+           "lineHeight": "44px"
+          },
+          "headline-lg": {
+           "fontFamily": "Noto Serif",
+           "fontSize": "32px",
+           "fontWeight": "600",
+           "lineHeight": "44px"
+          },
+          "headline-md": {
+           "fontFamily": "Noto Serif",
+           "fontSize": "26px",
+           "fontWeight": "600",
+           "lineHeight": "36px"
+          },
+          "headline-sm": {
+           "fontFamily": "Noto Serif",
+           "fontSize": "22px",
+           "fontWeight": "600",
+           "lineHeight": "30px"
+          },
+          "label-md": {
+           "fontFamily": "Public Sans",
+           "fontSize": "14px",
+           "fontWeight": "500",
+           "lineHeight": "20px"
+          },
+          "label-sm": {
+           "fontFamily": "Public Sans",
+           "fontSize": "12px",
+           "fontWeight": "500",
+           "lineHeight": "16px"
+          }
+         }
+        }
+       },
+       "name": "assets/18c1a289378347a5a7be1165ed9de188",
+       "version": "1"
+      },
+      "deviceType": "DESKTOP",
+      "generatedBy": "figaro_agent",
+      "height": "3292",
+      "htmlCode": {
+       "downloadUrl": "https://stitch.googleapis.com/v1/projects/618568518483246991/files/ebf6bdb90a4b49d8a0f0d46754a62cda:download",
+       "mimeType": "text/html",
+       "name": "projects/618568518483246991/files/ebf6bdb90a4b49d8a0f0d46754a62cda"
+      },
+      "id": "f0a2078c30dd42d6abe9f65a049cb5d1",
+      "name": "projects/618568518483246991/screens/f0a2078c30dd42d6abe9f65a049cb5d1",
+      "prompt": "עיצוב סטוריבורד (Storyboard) אינטראקטיבי ומרהיב לחלק הראשי (Pinned Hero Section) באתר האישי של 'יותם פרום'.\nשפה: עברית, כיווניות RTL מוחלטת, Dark Theme מעודן ואנין לפי DESIGN.md (צבע בסיס #191210, משטחים מוגבהים #251E1C, טקסט ראשי #F2E9DF, גווני שלד זהוב #D3AE62, נגיעות אדום כריכה #7A1F2B, וטורקיז #3FB79B).\n\n1. כותרת עליונה (Header):\n- שם האתר: \"יותם פרום\" באותיות עבריות אלגנטיות (גופן Frank Ruhl Libre / סריף עברי).\n- כפתור תפריט מינימליסטי ויוקרתי \"תפריט\" / אייקון תפריט קווי עדין.\n- אינדיקטור עדין למצב Storyboard / Pinned Scroll Explorer.\n\n2. חלק עליון והקדמה:\n- תיאור קצר: \"מבנה גלילה רציף (Pinned Screen Scroll Experience) — המילים והמרחב משתנים תוך כדי תנועה\".\n- סרגל אינדיקטור גלילה ויזואלי 0% -> 50% -> 100%.\n\n3. הסטוריבורד — 3 מסגרות (Frames) זו לצד זו במבט Desktop פנורמי מרווח:\n\nמסגרת 1: עמדת גלילה 0% (גלילה התחלתית)\n- תגית מצב: \"גלילה: 0% · מצב פילוסוף\" עם נקודת אינדיקציה חמה.\n- אטמוספירה וצבע: רקע בגוון שוקולד-יין עמוק וספר (#1C1513 עם הילת ורד מעושן עדין #C0545D ואדום כריכה #7A1F2B).\n- המשפט המרכזי הענק:\n  \"אני יותם, ואני פילוסוף\"\n  (המילה \"פילוסוף\" מודגשת בגופן Frank Ruhl Libre עשיר בגוון Rose #E07A82).\n- שורת תיאור מתחת למשפט: \"מחשבת ישראל ופילוסופיה\"\n- משפט המשך מפורט: \"ליד השולחן הראשון אני לומד מחשבת ישראל ופילוסופיה בבר-אילן.\"\n- ליווי דמות הרובוט: תמונה עגולה או כרטיס עם מסגרת עדינה של דמות הרובוט הלומד בין ספרים וקשת עתיקה עם צעיף אדום {{DATA:IMAGE:IMAGE_7}}, עם תווית ברורה: \"דמות: פילוסוף\".\n\nמסגרת 2: עמדת גלילה 50% (אמצע הדרך)\n- תגית מצב: \"גלילה: 50% · מצב יחד\" עם שילוב צבעי ורד וטורקיז.\n- אטמוספירה וצבע: רקע הרמוני הממזג חום ורדרד עם הילת טורקיז קרירה (#191210 עם נגיעות #3FB79B ו-#C0545D).\n- המשפט המרכזי הענק:\n  \"אני יותם, ואני יחד\"\n  (המילה \"יחד\" זוהרת במיזוג גווני חוט זהב וטורקיז).\n- שורת תיאור מתחת למשפט: \"טכנולוגיה ומחשבה יהודית נפגשות\"\n- משפט המשך מפורט: \"הרבה מהכלים שאני בונה התחילו בשאלה מהשולחן הראשון.\"\n- ליווי דמות הרובוט: תמונה עם מסגרת נקייה של דמות הרובוט בצומת שבין מדפי הספרים למעגלים המוארים {{DATA:IMAGE:IMAGE_6}}, עם תווית ברורה: \"דמות: יחד\".\n\nמסגרת 3: עמדת גלילה 100% (סיום הגלילה)\n- תגית מצב: \"גלילה: 100% · מצב Developer\" עם אינדיקטור טרמינל ירקרק-טורקיז.\n- אטמוספירה וצבע: רקע קריר, טכנולוגי ואפלולי (#0F1419, משטח #1B2025, הדגשות טורקיז #3FB79B ומסך מסוף #0A0F14).\n- המשפט המרכזי הענק:\n  \"אני יותם, ואני <span class='font-mono text-[#3FB79B]'>Developer</span>\"\n  (המשפט נשאר בעברית מלאה ומימין לשמאל, ורק המילה Developer כתובה באותיות לטיניות בגופן מונוספייס JetBrains Mono מודגש בטורקיז).\n- שורת תיאור מתחת למשפט: \"כלים לסוכני AI · באנגלית\"\n- משפט המשך מפורט: \"ליד השולחן השני אני בונה כלים לסוכני AI.\"\n- ליווי דמות הרובוט: תמונה ערוכה בקפידה של דמות הרובוט מקליד מול מסך מסוף זוהר בצעיף אדום {{DATA:IMAGE:IMAGE_5}}, עם תווית ברורה: \"דמות: Developer\".\n\n4. אינטראקטיביות וסימולטור חי בתחתית המסך:\n- סליידר גלילה אינטראקטיבי המאפשר למשתמש לגרור מ-0% ל-100% ולראות בזמן אמת הדגמה של שינוי האותיות letter-by-letter והחלפת האווירה.\n- פוטר אלגנטי ומאופק עם חתימת \"יותם פרום\".\n\nאיסורים מחמירים: אין שום מספרים מומצאים, אין תמונות של בני אדם, אין שום קיקרים באנגלית בעמודי עברית (מלבד המילה והטקסט שצויינו במפורש), כל הטקסטים המדויקים נשמרים מילה במילה.## Reference Text Content\nYou should use the following text content extracted from the reference website to populate the design with realistic copy or content.\n\n# Yotam Fromm site — design language (r13)\n\nHebrew-first personal site, RTL, dark theme shown. Three modes: Philosopher (Jewish thought), Together (where the two meet), Developer (AI agent tools, in English).\n\n## Colour\n- Home ground #191210, raised surface #251E1C, text #F2E9DF, muted #B9AA9C, gold thread #D3AE62, rose mark #C0545D, binding red #7A1F2B.\n- Philosopher scene: ground #1C1513, surface #271D1A, accent rose #E07A82, binding #7A1F2B.\n- Together scene: rose and teal (#3FB79B) together.\n- Developer scene: ground #0F1419, surface #1B2025, teal accent #3FB79B, terminal #0A0F14.\n\n## Type\n- Display: Frank Ruhl Libre (Hebrew serif headings, the name).\n- Long reading body: Noto Serif Hebrew 18px, line height 1.6.\n- UI: Miriam Libre. Developer English: Public Sans. Code: JetBrains Mono.\n\n## Shape\n- Rounded cards (16-24px radius), soft shadows, no nested cards, hairline rules. Spacing 4-96px scale.\n- Characters: a small illustrated robot guide in a red scarf, one pose per mode (philosopher robot reading among books; developer robot at a terminal). Show as labelled image placeholders.\n\n## Bans\n- No invented numbers, journals, dates or quotes; no English kickers on Hebrew pages; no photos of people.\n\n",
+      "screenMetadata": {
+       "agentType": "PRO_AGENT",
+       "status": "COMPLETE"
+      },
+      "screenType": "DESIGN",
+      "screenshot": {
+       "downloadUrl": "https://stitch.googleapis.com/v1/projects/618568518483246991/files/8036d618409041d5997fe869068d9bcb:download",
+       "name": "projects/618568518483246991/files/8036d618409041d5997fe869068d9bcb"
+      },
+      "theme": {
+       "bodyFont": "NOTO_SERIF",
+       "bodyFontFamily": "Noto Serif",
+       "colorMode": "DARK",
+       "colorVariant": "FIDELITY",
+       "customColor": "#d3ae62",
+       "font": "NOTO_SERIF",
+       "headlineFont": "NOTO_SERIF",
+       "headlineFontFamily": "Noto Serif",
+       "labelFont": "PUBLIC_SANS",
+       "labelFontFamily": "Public Sans",
+       "namedColors": {
+        "background": "#191210",
+        "binding-red": "#7A1F2B",
+        "developer-ground": "#0F1419",
+        "developer-surface": "#1B2025",
+        "developer-teal": "#3FB79B",
+        "developer-terminal": "#0A0F14",
+        "error": "#ffb4ab",
+        "error_container": "#93000a",
+        "gold-thread": "#D3AE62",
+        "ground-base": "#191210",
+        "inverse_on_surface": "#372e2c",
+        "inverse_primary": "#775a16",
+        "inverse_surface": "#eedfdb",
+        "on_background": "#eedfdb",
+        "on_error": "#690005",
+        "on_error_container": "#ffdad6",
+        "on_primary": "#402d00",
+        "on_primary_container": "#5a4100",
+        "on_primary_fixed": "#261900",
+        "on_primary_fixed_variant": "#5c4300",
+        "on_secondary": "#630c1c",
+        "on_secondary_container": "#ff989d",
+        "on_secondary_fixed": "#40000c",
+        "on_secondary_fixed_variant": "#822530",
+        "on_surface": "#eedfdb",
+        "on_surface_variant": "#d1c5b3",
+        "on_tertiary": "#00382d",
+        "on_tertiary_container": "#004f40",
+        "on_tertiary_fixed": "#002019",
+        "on_tertiary_fixed_variant": "#005142",
+        "outline": "#9a8f7f",
+        "outline_variant": "#4d4638",
+        "philosopher-accent": "#E07A82",
+        "philosopher-ground": "#1C1513",
+        "philosopher-surface": "#271D1A",
+        "primary": "#f1c97a",
+        "primary_container": "#d3ae62",
+        "primary_fixed": "#ffdea1",
+        "primary_fixed_dim": "#e8c173",
+        "rose-mark": "#C0545D",
+        "secondary": "#ffb3b5",
+        "secondary_container": "#822530",
+        "secondary_fixed": "#ffdada",
+        "secondary_fixed_dim": "#ffb3b5",
+        "surface": "#191210",
+        "surface-base": "#251E1C",
+        "surface_bright": "#403735",
+        "surface_container": "#261e1c",
+        "surface_container_high": "#302826",
+        "surface_container_highest": "#3c3330",
+        "surface_container_low": "#211a18",
+        "surface_container_lowest": "#130d0b",
+        "surface_dim": "#191210",
+        "surface_tint": "#e8c173",
+        "surface_variant": "#3c3330",
+        "tertiary": "#6fe2c4",
+        "tertiary_container": "#51c6a9",
+        "tertiary_fixed": "#84f7d8",
+        "tertiary_fixed_dim": "#67dabc",
+        "text-main": "#F2E9DF",
+        "text-muted": "#B9AA9C"
+       },
+       "overrideNeutralColor": "#191210",
+       "overridePrimaryColor": "#d3ae62",
+       "overrideSecondaryColor": "#c0545d",
+       "overrideTertiaryColor": "#3fb79b",
+       "roundness": "ROUND_EIGHT",
+       "spacing": {
+        "gutter": "1.5rem",
+        "gutter-mobile": "1rem",
+        "margin": "2.5rem",
+        "margin-mobile": "1.25rem",
+        "space-2xl": "4rem",
+        "space-3xl": "6rem",
+        "space-lg": "1.5rem",
+        "space-md": "1rem",
+        "space-sm": "0.5rem",
+        "space-xl": "2.5rem",
+        "space-xs": "0.25rem"
+       },
+       "spacingScale": 2,
+       "typography": {
+        "body-reading": {
+         "fontFamily": "Noto Serif",
+         "fontSize": "18px",
+         "fontWeight": "400",
+         "lineHeight": "29px"
+        },
+        "body-sm": {
+         "fontFamily": "Public Sans",
+         "fontSize": "15px",
+         "fontWeight": "400",
+         "lineHeight": "24px"
+        },
+        "code-md": {
+         "fontFamily": "JetBrains Mono",
+         "fontSize": "14px",
+         "fontWeight": "400",
+         "lineHeight": "22px"
+        },
+        "display-lg": {
+         "fontFamily": "Noto Serif",
+         "fontSize": "48px",
+         "fontWeight": "700",
+         "lineHeight": "60px"
+        },
+        "display-lg-mobile": {
+         "fontFamily": "Noto Serif",
+         "fontSize": "34px",
+         "fontWeight": "700",
+         "lineHeight": "44px"
+        },
+        "headline-lg": {
+         "fontFamily": "Noto Serif",
+         "fontSize": "32px",
+         "fontWeight": "600",
+         "lineHeight": "44px"
+        },
+        "headline-md": {
+         "fontFamily": "Noto Serif",
+         "fontSize": "26px",
+         "fontWeight": "600",
+         "lineHeight": "36px"
+        },
+        "headline-sm": {
+         "fontFamily": "Noto Serif",
+         "fontSize": "22px",
+         "fontWeight": "600",
+         "lineHeight": "30px"
+        },
+        "label-md": {
+         "fontFamily": "Public Sans",
+         "fontSize": "14px",
+         "fontWeight": "500",
+         "lineHeight": "20px"
+        },
+        "label-sm": {
+         "fontFamily": "Public Sans",
+         "fontSize": "12px",
+         "fontWeight": "500",
+         "lineHeight": "16px"
+        }
+       }
+      },
+      "title": "יותם פרום — סטוריבורד גלילה (0%, 50%, 100%)",
+      "width": "2560"
+     }
+    ],
+    "theme": {}
+   }
+  },
+  {
+   "text": "עיצבתי עבורך סטוריבורד (Storyboard) מלא ומפורט לחלק המרכזי (Pinned Scroll Experience) בדף הבית של יותם פרום, בעיצוב עברי RTL אלגנטי ובערכת נושא כהה (Dark Theme) הנאמנת לשפת העיצוב.\n\n### עיקרי העיצוב והמבנה:\n\n1. **תצוגת הסטוריבורד (3 מסגרות זו לצד זו):**\n   - **מסגרת 1 (עמדת גלילה 0% · מצב פילוסוף):**\n     - משפט מרכזי: **\"אני יותם, ואני פילוסוף\"** (הדגשת סריף עברית עמוקה בגוון ורד ואדום כריכה).\n     - שורת תיאור: \"מחשבת ישראל ופילוסופיה\".\n     - תוכן נוסף: \"ליד השולחן הראשון אני לומד מחשבת ישראל ופילוסופיה בבר-אילן.\"\n     - דמות רובוט מלווה: הרובוט הלומד לאור נר בין כתבי יד וספרי מחשבה (תווית: **\"דמות: פילוסוף\"**).\n     - אווירה חמה, ספרייתית ומעמיקה (#1C1513).\n   - **מסגרת 2 (עמדת גלילה 50% · מצב יחד):**\n     - משפט מרכזי: **\"אני יותם, ואני יחד\"** (שילוב טיפוגרפי וגווני ורד וטורקיז).\n     - שורת תיאור: \"טכנולוגיה ומחשבה יהודית נפגשות\".\n     - תוכן נוסף: \"הרבה מהכלים שאני בונה התחילו בשאלה מהשולחן הראשון.\"\n     - דמות רובוט מלווה: הרובוט בצומת שבין מדפי הספרים למעגלים זוהרים (תווית: **\"דמות: יחד\"**).\n     - אווירה הרמונית הממזגת חמימות של ספרייה עם זוהר טכנולוגי עדין.\n   - **מסגרת 3 (עמדת גלילה 100% · מצב Developer):**\n     - משפט מרכזי: **\"אני יותם, ואני Developer\"** — המשפט נשאר בעברית מלאה (RTL), כאשר רק המילה `Developer` עוברת לאנגלית בגופן מונוספייס זוהר בטורקיז קוד.\n     - שורת תיאור: \"כלים לסוכני AI · באנגלית\".\n     - תוכן נוסף: \"ליד השולחן השני אני בונה כלים לסוכני AI.\"\n     - דמות רובוט מלווה: הרובוט מקליד במסוף מול מסך קוד ירקרק (תווית: **\"דמות: Developer\"**).\n     - אווירה קרירה, טכנולוגית ואפלולית (#0F1419 / מסוף).\n\n2. **סימולטור גלילה חי (Live Simulation):**\n   - סליידר אינטראקטיבי בתחתית הדף המאפשר התנסות מעשית במעבר הרציף מ-0% ל-100%, עם אנימציה של החלפת המילים והאווירה בזמן אמת.\n\n3. **הקפדה על הכללים והתוכן המדויק:**\n   - ללא תמונות של אנשים, ללא נתונים או ציטוטים מומצאים, טקסט מדויק מילה במילה לפי הדרישה, ועיצוב טיפוגרפי סריפי (Frank Ruhl / Noto Serif) לצד מונוספייס."
+  },
+  {
+   "suggestion": "התאם את התצוגה למובייל (תצוגה אנכית מדורגת)"
+  },
+  {
+   "suggestion": "הוסף אנימציית אותיות אינטראקטיבית מפורטת לסימולטור"
+  },
+  {
+   "suggestion": "החלף את הסטוריבורד לתצוגת עמוד יחיד חי עם גלילה רגילה (Scroll-driven)"
+  }
+ ],
+ "projectId": "618568518483246991",
+ "sessionId": "1294577696453997797"
+}

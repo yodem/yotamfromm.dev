@@ -1,0 +1,300 @@
+name: ci
+
+permissions:
+  contents: read
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, edited, labeled, unlabeled]
+  push:
+    branches: [main]
+  # The full browser set, started by hand.
+  workflow_dispatch:
+
+concurrency:
+  # A full run started by hand has its own group, so it neither waits for a push to main nor holds one up.
+  group: ${{ github.workflow }}-${{ github.event_name == 'workflow_dispatch' && 'full-' || '' }}${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  verify:
+    name: verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: cd web && npm ci
+      - run: bash scripts/verify.sh
+
+  # A new push or edit voids the maintainer's exemption label; it must be re-applied after the latest push.
+  test-integrity-label:
+    name: test-integrity-label
+    if: github.event_name == 'pull_request' && contains(fromJSON('["synchronize","reopened","edited"]'), github.event.action)
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - name: remove tests-removed label
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          set +e
+          out="$(gh api -X DELETE "repos/$REPO/issues/$PR_NUMBER/labels/tests-removed" 2>&1)"
+          rc=$?
+          set -e
+          if [ "$rc" -ne 0 ]; then
+            if printf '%s' "$out" | grep -q 'HTTP 404'; then
+              echo "label not present (ok)"
+            else
+              printf '%s\n' "$out" >&2
+              exit "$rc"
+            fi
+          fi
+
+  # Listing runs the PR's own test code, so it gets a read-only token, no PR text and no secrets.
+  test-integrity-list:
+    name: test-integrity-list
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: cd web && npm ci
+      - name: list head tests with the base gate set
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          listing="$(git ls-tree --name-only "$BASE_SHA" scripts/test_integrity.py)"
+          if [ -z "$listing" ]; then
+            echo "BOOTSTRAP: base has no scripts/test_integrity.py; using the PR copy of the core"
+            TI_DIR="$GITHUB_WORKSPACE/scripts"
+          else
+            git cat-file -e "$BASE_SHA:scripts/test_integrity.py"
+            mkdir -p "$RUNNER_TEMP/ti"
+            git archive "$BASE_SHA" scripts | tar -x -C "$RUNNER_TEMP/ti"
+            TI_DIR="$RUNNER_TEMP/ti/scripts"
+          fi
+          python3 "$TI_DIR/test_integrity.py" list --config "$TI_DIR/test-integrity.json" --tree . --head-sha "$PR_HEAD_SHA" --out "$RUNNER_TEMP/head-list.jsonl"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ti-head-list
+          path: ${{ runner.temp }}/head-list.jsonl
+          retention-days: 1
+          if-no-files-found: error
+
+  # The PR body and head sha come from the event payload of THIS run (never a live fetch), and the core rejects a
+  # head list made for another sha. This closes the overlap where an `edited` or `labeled` run could be judged with a
+  # body or a head that a later push or edit changed. Labels and label events are still read live, which is stricter:
+  # a label removed after the event no longer counts.
+  # The judge never executes head-tree code, except in the BOOTSTRAP case (base has no gate yet; the PR's core
+  # and config run, a documented trust exception reviewed by hand).
+  test-integrity:
+    name: test-integrity
+    needs: [test-integrity-label, test-integrity-list]
+    if: always() && github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: read
+    steps:
+      - name: fail closed unless the label reset and the head listing succeeded
+        env:
+          LABEL_JOB_RESULT: ${{ needs.test-integrity-label.result }}
+          LIST_JOB_RESULT: ${{ needs.test-integrity-list.result }}
+        run: |
+          if [ "$LIST_JOB_RESULT" != "success" ]; then
+            echo "test-integrity: head listing job did not succeed ($LIST_JOB_RESULT); refusing to judge" >&2
+            exit 2
+          fi
+          if [ "$LABEL_JOB_RESULT" != "success" ] && [ "$LABEL_JOB_RESULT" != "skipped" ]; then
+            echo "test-integrity: label reset job failed; refusing to judge with a possibly stale label" >&2
+            exit 2
+          fi
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          name: ti-head-list
+          path: ${{ runner.temp }}/head-list
+      - name: compare test lists (base copy of the core judges the PR)
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          GH_TOKEN: ${{ github.token }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          git worktree add --detach "$RUNNER_TEMP/base" "$BASE_SHA"
+          # Distinguish "absent on base" from other git errors via ls-tree output, not by ||.
+          listing="$(git ls-tree --name-only "$BASE_SHA" scripts/test_integrity.py)"
+          if [ -z "$listing" ]; then
+            echo "BOOTSTRAP: base has no scripts/test_integrity.py; using the PR copy of the core"
+            TI_DIR="$GITHUB_WORKSPACE/scripts"
+          else
+            git cat-file -e "$BASE_SHA:scripts/test_integrity.py"
+            mkdir -p "$RUNNER_TEMP/ti"
+            git archive "$BASE_SHA" scripts | tar -x -C "$RUNNER_TEMP/ti"
+            TI_DIR="$RUNNER_TEMP/ti/scripts"
+          fi
+          # Base dependencies only, in the base worktree; the judge must not execute head code.
+          (cd "$RUNNER_TEMP/base/web" && npm ci)
+          printf '%s' "$PR_BODY" > "$RUNNER_TEMP/pr-body.txt"
+          gh pr view "$PR_NUMBER" --repo "$REPO" --json labels --jq '[.labels[].name]' > "$RUNNER_TEMP/labels.json"
+          gh api --paginate "repos/$REPO/issues/$PR_NUMBER/events" > "$RUNNER_TEMP/events.json"
+          python3 "$TI_DIR/test_integrity.py" run --config "$TI_DIR/test-integrity.json" \
+            --base-tree "$RUNNER_TEMP/base" --head-tree "$GITHUB_WORKSPACE" --base-ref "$BASE_SHA" \
+            --head-list "$RUNNER_TEMP/head-list/head-list.jsonl" --head-sha "$PR_HEAD_SHA" \
+            --pr-body-file "$RUNNER_TEMP/pr-body.txt" --labels-file "$RUNNER_TEMP/labels.json" \
+            --label-events-file "$RUNNER_TEMP/events.json"
+
+  # No secrets and no deployment: both servers run on this machine, the admin against stand-ins. docs/setup/browser-tests.md.
+  e2e:
+    name: e2e
+    if: github.event_name == 'pull_request'
+    # Not ubuntu-latest (26.04): Playwright cannot install Chromium there; go back when web/package.json's Playwright supports it.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: cd web && npm ci
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('web/package-lock.json') }}
+      - run: cd web && npx playwright install --with-deps chromium
+      - run: cd web && npm run build
+      - name: short browser set
+        env:
+          E2E_SHORT: "1"
+          PLAYWRIGHT_JSON_OUTPUT_NAME: e2e-report.json
+        run: cd web && npx playwright test --reporter=line,json
+      - name: every part of the short set ran
+        run: cd web && node tests/e2e/check-short-set.mjs e2e-report.json
+      - uses: actions/upload-artifact@v4
+        if: failure() || cancelled()
+        with:
+          name: e2e-traces
+          path: web/test-results
+          retention-days: 7
+          if-no-files-found: ignore
+
+  e2e-full:
+    name: full browser set
+    if: github.event_name == 'workflow_dispatch'
+    # Not ubuntu-latest (26.04): Playwright cannot install Chromium there; go back when web/package.json's Playwright supports it.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: cd web && npm ci
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('web/package-lock.json') }}
+      - run: cd web && npx playwright install --with-deps chromium
+      - run: cd web && npm run build
+      - name: all browser tests
+        run: cd web && npx playwright test 
+      - uses: actions/upload-artifact@v4
+        if: failure() || cancelled()
+        with:
+          name: e2e-full-traces
+          path: web/test-results
+          retention-days: 7
+          if-no-files-found: ignore
+
+  # One last job with the same name in every repo: green only when every other job succeeded, or was skipped and never
+  # runs on this kind of event. GitHub does not demand it here (the admin commits straight to main); the merge gate reads it.
+  # A new job goes into `needs`, into JOBS and, if some events skip it, into NEVER_RUNS (web/tests/unit/ci-gate.test.ts).
+  gate:
+    name: gate
+    needs: [verify, test-integrity-label, test-integrity-list, test-integrity, e2e, e2e-full]
+    if: always()
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: every job succeeded, or never runs on this event
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+          EVENT: ${{ github.event_name }}
+          ACTION: ${{ github.event.action }}
+        run: |
+          python3 - <<'PY'
+          import json, os, sys
+
+          JOBS = ["verify", "test-integrity-label", "test-integrity-list", "test-integrity", "e2e", "e2e-full"]
+          ONLY_ON_PR = ["test-integrity-label", "test-integrity-list", "test-integrity", "e2e"]
+          NEVER_RUNS = {
+              "push": ONLY_ON_PR + ["e2e-full"],
+              "workflow_dispatch": ONLY_ON_PR,
+              "pull_request:opened": ["test-integrity-label", "e2e-full"],
+              "pull_request:labeled": ["test-integrity-label", "e2e-full"],
+              "pull_request:unlabeled": ["test-integrity-label", "e2e-full"],
+              "pull_request:synchronize": ["e2e-full"],
+              "pull_request:reopened": ["e2e-full"],
+              "pull_request:edited": ["e2e-full"],
+          }
+          event = os.environ["EVENT"]
+          if event == "pull_request":
+              event += ":" + os.environ["ACTION"]
+          needs = json.loads(os.environ["NEEDS"])
+          bad = 0
+          for job in JOBS:
+              result = needs.get(job, {}).get("result", "missing")
+              if result == "success" or (result == "skipped" and job in NEVER_RUNS.get(event, [])):
+                  continue
+              print(f"gate: {job}: {result} on {event}")
+              bad = 1
+          sys.exit(bad)
+          PY

@@ -1,0 +1,185 @@
+{
+  "version": 1,
+  "note": "הרשימה המבוקרת של קטגוריות וסדרות (סבב 2, P5). כל פריט ב-content/items חייב להשתמש בקטגוריה מכאן, במצב שמופיע תחת modes; כל סדרה מכאן, במצב שלה. קטגוריות אינן פריטי ניווט: תלמוד ומחשבת ישראל אינם קישורים בתפריט. אין סדרת תלמוד: אין פריט תלמוד אמיתי (שכבות התלמוד היה פריט דוגמה ונמחק, S8).",
+  "categories": {
+    "medieval-jewish-philosophy": {
+      "he": "פילוסופיה יהודית בימי הביניים",
+      "en": "Medieval Jewish philosophy",
+      "modes": [
+        "philosopher"
+      ],
+      "scope": "הרמב״ם, ר׳ שמריה האיקריטי, נבואה ושלמות"
+    },
+    "modern-jewish-thought": {
+      "he": "הגות יהודית מודרנית",
+      "en": "Modern Jewish thought",
+      "modes": [
+        "philosopher"
+      ],
+      "scope": "רוזנצווייג, בובר, הרמן כהן"
+    },
+    "kabbalah": {
+      "he": "קבלה",
+      "en": "Kabbalah",
+      "modes": [
+        "philosopher"
+      ],
+      "scope": "תולדות הקבלה ומחקרה"
+    },
+    "kabbalah-and-philosophy": {
+      "he": "קבלה ופילוסופיה",
+      "en": "Kabbalah and philosophy",
+      "modes": [
+        "philosopher"
+      ],
+      "scope": "המפגש והוויכוח בין המקובלים לפילוסופים (ר׳ יוסף אשכנזי, שומר אמונים)"
+    },
+    "bible-and-interpretation": {
+      "he": "מקרא ופרשנות",
+      "en": "Bible and interpretation",
+      "modes": [
+        "philosopher"
+      ],
+      "scope": "פרשנות המקרא לשכבותיה (אסתר, שד״ל, יחזקאל)"
+    },
+    "second-temple-judaism": {
+      "he": "ימי הבית השני",
+      "en": "Second Temple Judaism",
+      "modes": [
+        "philosopher"
+      ],
+      "scope": "קומראן, הלכה וכיתות"
+    },
+    "zionism-and-the-state": {
+      "he": "ציונות ומדינה",
+      "en": "Zionism and the state",
+      "modes": [
+        "philosopher"
+      ],
+      "scope": "יום העצמאות, הנופלים והגות על המדינה"
+    },
+    "jewish-thought-and-society": {
+      "he": "הגות וחברה",
+      "en": "Thought and society",
+      "modes": [
+        "philosopher"
+      ],
+      "scope": "מלחמה, שיח ציבורי וחברה ישראלית"
+    },
+    "philosophy": {
+      "he": "פילוסופיה",
+      "en": "Philosophy",
+      "modes": [
+        "philosopher"
+      ],
+      "scope": "הגל, קירקגור, ניטשה"
+    },
+    "judaism-and-technology": {
+      "he": "יהדות וטכנולוגיה",
+      "en": "Judaism and technology",
+      "modes": [
+        "together"
+      ],
+      "scope": "מקור יהודי מול עבודת הפיתוח"
+    },
+    "ai-and-the-craft": {
+      "he": "בינה מלאכותית ומלאכת הפיתוח",
+      "en": "AI and the craft of software",
+      "modes": [
+        "together",
+        "developer"
+      ],
+      "scope": "כלי בינה מלאכותית בעבודה היומיומית"
+    },
+    "ai-workflow": {
+      "he": "workflows עם AI",
+      "en": "AI workflows",
+      "modes": [
+        "developer"
+      ]
+    },
+    "ai-enablement": {
+      "he": "הטמעת בינה מלאכותית",
+      "en": "AI enablement",
+      "modes": [
+        "developer"
+      ]
+    },
+    "tools": {
+      "he": "כלים",
+      "en": "Tools",
+      "modes": [
+        "developer"
+      ]
+    },
+    "websites": {
+      "he": "אתרים",
+      "en": "Websites",
+      "modes": [
+        "developer"
+      ]
+    },
+    "agentic-engineering": {
+      "he": "הנדסה אייג׳נטית",
+      "en": "Agentic engineering",
+      "modes": [
+        "developer"
+      ]
+    },
+    "knowledge-systems": {
+      "he": "מערכות ידע ואחזור",
+      "en": "Knowledge systems and retrieval",
+      "modes": [
+        "developer"
+      ]
+    },
+    "tools-for-scholarship": {
+      "he": "כלים למחקר",
+      "en": "Tools for scholarship",
+      "modes": [
+        "developer",
+        "together"
+      ]
+    },
+    "ai-ethics": {
+      "he": "אתיקה של בינה מלאכותית",
+      "en": "AI ethics",
+      "modes": [
+        "together"
+      ],
+      "scope": "המחיר האנושי והמוסרי של עבודה עם בינה מלאכותית: קשב, ענווה, הרגל"
+    }
+  },
+  "series": {
+    "jewish-philosophy": {
+      "he": "מחשבת ישראל",
+      "en": "Jewish thought",
+      "mode": "philosopher",
+      "basis": "חמשת הפוסטים מן הבלוג religousphilosophy.com, לפי סדר הפרסום. מחשבת ישראל היא סדרה בבלוג ולא פריט ניווט (P2)."
+    },
+    "yahadutechnologia": {
+      "he": "יהדוטכנולוגיה",
+      "en": "Yahadutechnologia",
+      "mode": "together",
+      "basis": "המספור #N בכל פוסט בסדרת הלינקדאין"
+    },
+    "measured-trials": {
+      "he": "השוואות וניסויים",
+      "en": "Comparisons and trials",
+      "mode": "developer",
+      "basis": "הצעת סוכן המפתח בסבב 2 (labels.proposed.json, developer)"
+    },
+    "parashat-hashavua": {
+      "he": "פרשת שבוע",
+      "en": "Weekly Torah portion",
+      "mode": "philosopher",
+      "basis": "סדרה שבועית על פרשת השבוע; Yotam פתח אותה ב-2026-10-29, הפריט הראשון: פילון על שלושת האורחים (וירא)."
+    },
+    "ai-ethics": {
+      "he": "אתיקה של בינה מלאכותית",
+      "en": "AI ethics",
+      "mode": "together",
+      "basis": "סדרה שיותם פתח ב-2026-11-03; הפריט הראשון: המחיר האמיתי של וייב קודינג."
+    }
+  }
+}

@@ -1,0 +1,24 @@
+/* Threaded comments (CommentsSlot). Tokens only; logical properties so RTL needs nothing extra. */
+.comments-list, .comment-replies { list-style: none; padding: var(--sp-0); margin: var(--sp-0); }
+.comment-replies { margin-block-start: var(--sp-3); padding-inline-start: var(--sp-4); border-inline-start: var(--rule) solid var(--line); }
+.comments-list > .comment { padding-block: var(--sp-4); border-block-end: var(--hair) solid var(--line); }
+.comment-replies > .comment { padding-block: var(--sp-3) var(--sp-0); border-block-end: 0; }
+.comment { max-inline-size: var(--measure); }
+.comment[data-highlighted] > article { outline: var(--rule) solid var(--accent); outline-offset: var(--ring-offset); border-radius: var(--r-1); }
+.comment-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-2); margin-block: var(--sp-0) var(--sp-1); color: var(--muted); font-size: var(--step--1); }
+.comment-author { color: var(--text); font-weight: 600; }
+.comment-badge { padding-inline: var(--sp-2); border-radius: var(--r-1); background-color: var(--accent); color: var(--on-accent); font-size: var(--step--1); }
+.comment-body { margin-block: var(--sp-0); white-space: pre-wrap; overflow-wrap: anywhere; }
+.comment-body-removed { color: var(--muted); font-style: italic; }
+.comment-replyto { color: var(--muted); margin-inline-end: var(--sp-2); }
+.comment-actions { display: flex; flex-wrap: wrap; gap: var(--sp-4); margin-block-start: var(--sp-2); }
+.comment-actions button, .comment-more, .comment-reply-cancel {
+  padding: var(--sp-1) var(--sp-0); border: 0; background: none; color: var(--accent); font: inherit; font-size: var(--step--1); cursor: pointer;
+}
+.comment-actions button:hover, .comment-more:hover, .comment-reply-cancel:hover { text-decoration: underline; }
+.comment-actions button:focus-visible, .comment-more:focus-visible, .comment-reply-cancel:focus-visible { outline: var(--ring) solid var(--accent); outline-offset: var(--ring-offset); }
+.comment-more { display: block; margin-block-start: var(--sp-2); }
+.comment-reply-form { margin-block-start: var(--sp-3); padding: var(--sp-3); background-color: var(--surface); border-radius: var(--r-2); }
+.comment-notify { display: flex; align-items: flex-start; gap: var(--sp-2); }
+.comment-notify input { margin-block-start: var(--sp-1); }
+.comment-form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); }

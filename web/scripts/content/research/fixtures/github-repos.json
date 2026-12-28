@@ -1,0 +1,62 @@
+[
+ {
+  "name": "academic-writer",
+  "full_name": "yodem/academic-writer",
+  "html_url": "https://github.com/yodem/academic-writer",
+  "description": "AI-first academic writing assistant for Humanities researchers. Claude Code plugin.",
+  "private": false,
+  "fork": false,
+  "archived": false,
+  "pushed_at": "2026-10-20T17:14:21Z",
+  "topics": [],
+  "visibility": "public"
+ },
+ {
+  "name": "anki",
+  "full_name": "yodem/anki",
+  "html_url": "https://github.com/yodem/anki",
+  "description": null,
+  "private": false,
+  "fork": false,
+  "archived": false,
+  "pushed_at": "2026-06-03T04:59:22Z",
+  "topics": [],
+  "visibility": "public"
+ },
+ {
+  "name": "jewish-philosophy",
+  "full_name": "yodem/jewish-philosophy",
+  "html_url": "https://github.com/yodem/jewish-philosophy",
+  "description": null,
+  "private": false,
+  "fork": false,
+  "archived": false,
+  "pushed_at": "2026-09-27T18:34:01Z",
+  "topics": [],
+  "visibility": "public"
+ },
+ {
+  "name": "maagarim-reader",
+  "full_name": "yodem/maagarim-reader",
+  "html_url": "https://github.com/yodem/maagarim-reader",
+  "description": "Cowork plugin: check Mishnah and Talmud quotes against Maagarim manuscript transcriptions",
+  "private": false,
+  "fork": false,
+  "archived": false,
+  "pushed_at": "2026-08-31T09:38:59Z",
+  "topics": [],
+  "visibility": "public"
+ },
+ {
+  "name": "ovirt-web-ui",
+  "full_name": "yodem/ovirt-web-ui",
+  "html_url": "https://github.com/yodem/ovirt-web-ui",
+  "description": "Modern lightweight UI for standard (non-admin) oVirt users",
+  "private": false,
+  "fork": true,
+  "archived": false,
+  "pushed_at": "2020-05-24T03:49:56Z",
+  "topics": [],
+  "visibility": "public"
+ }
+]

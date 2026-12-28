@@ -1,0 +1,409 @@
+{
+  "title": "Indexing Status",
+  "slug": "indexing-status",
+  "stage": "Deciding",
+  "version": 2,
+  "versions": [
+    {
+      "n": 1,
+      "date": "2026-11-24",
+      "label": "First draft"
+    },
+    {
+      "n": 2,
+      "date": "2026-11-24",
+      "label": "answers: Q1, Q2, Q3, Q4, Q5"
+    }
+  ],
+  "headline": "Tell search engines about new posts, and tell you every day which pages Google has not indexed yet.",
+  "plain": "Chrome on Android hides 'Listen to this page' on the blog posts, and Googlebot has not fetched a single post in a week. Google offers no script to press 'Request indexing', so the site does the two things it can: a daily job pings IndexNow (Bing and friends) for posts that changed, and asks Google's URL Inspection API which pages are not indexed, then emails you that list so you click Request indexing only where it is needed.",
+  "need": [
+    "One daily cron route on Vercel that does both jobs",
+    "An IndexNow key served at the site root",
+    "The existing GA4 service account added as a user on the Search Console property",
+    "A short email to you when something is not indexed"
+  ],
+  "assumes": [
+    "Publishing is a git commit plus a Vercel deploy, so a ping at save time would run before the post is live (facts.md, flush.ts:8)",
+    "The URL Inspection API is read-only and allows 2,000 checks a day per property; the site has under 200 public URLs (research.md)",
+    "IndexNow reaches Bing, Yandex, Naver, Seznam and others, not Google (research.md, indexnow.org)",
+    "No public API presses Request indexing for normal pages; the Indexing API is only for job postings and livestreams (research.md)",
+    "That Listen to this page depends on indexing is inferred, not documented; the daily report will show whether indexed posts get the option back"
+  ],
+  "flow": [
+    {
+      "title": "Every morning",
+      "text": "Vercel calls the new cron route with the cron secret."
+    },
+    {
+      "title": "Ping changed posts",
+      "text": "Posts whose last change is within the past two days go to IndexNow in one request."
+    },
+    {
+      "title": "Ask Google",
+      "text": "Each public URL from the sitemap list goes to URL Inspection; the answer says indexed or not, and when Google last crawled it."
+    },
+    {
+      "title": "Tell you",
+      "text": "If any page is not indexed, you get one email listing them with a link straight to Search Console's inspection for each."
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q1",
+      "q": "When should the site ping IndexNow?",
+      "today": "Nothing pings any search engine; only the sitemap exists.",
+      "why": "Publishing is a deploy, so a ping fired at save time reaches the engines before the post is live and gets a 404.",
+      "pick": "Ping from the daily cron: every post whose last change is in the past two days.",
+      "get": "One small job, no stored state, and a ping only after the post is live.",
+      "skip": "Bing keeps finding posts only when it recrawls the sitemap, often days later.",
+      "options": [
+        {
+          "l": "A",
+          "t": "From the daily cron, posts changed in the past two days"
+        },
+        {
+          "l": "B",
+          "t": "From a Vercel deploy webhook, right after each deploy"
+        },
+        {
+          "l": "C",
+          "t": "No IndexNow; only the Google report"
+        }
+      ],
+      "recommended": "A",
+      "touches": [
+        "outward"
+      ],
+      "status": "settled",
+      "answer": {
+        "choice": "A",
+        "note": "",
+        "at": "2026-11-24T12:44:25.058Z",
+        "by": "Yotam"
+      },
+      "gloss": "IndexNow is a free ping that tells Bing and others a URL changed. Google does not take part."
+    },
+    {
+      "id": "Q2",
+      "q": "Where should the 'not indexed' report go?",
+      "today": "You would have to open Search Console and look page by page.",
+      "why": "The whole point is that you only act when something is wrong.",
+      "pick": "An email to you only when at least one page is not indexed, silent otherwise.",
+      "get": "No noise on good days; one list with direct links on bad days.",
+      "skip": "The check runs but nobody sees its result.",
+      "options": [
+        {
+          "l": "A",
+          "t": "Email only when something is not indexed"
+        },
+        {
+          "l": "B",
+          "t": "A daily email every time, even when all is fine"
+        },
+        {
+          "l": "C",
+          "t": "An admin page only, no email"
+        },
+        {
+          "l": "D",
+          "t": "Email when something is wrong, plus an admin page"
+        }
+      ],
+      "recommended": "A",
+      "touches": [
+        "outward"
+      ],
+      "status": "settled",
+      "answer": {
+        "choice": "A",
+        "note": "",
+        "at": "2026-11-24T12:44:28.107Z",
+        "by": "Yotam"
+      },
+      "gloss": "The report is the list of pages Google says are not in its index."
+    },
+    {
+      "id": "Q3",
+      "q": "Which Google account should the check use?",
+      "today": "A GA4 reader service account exists (GA4_SA_KEY_B64 on Vercel); its scope is hard-coded to analytics.",
+      "why": "Search Console only answers an account you added as a user on the property, so this is an access grant.",
+      "pick": "Reuse the GA4 service account with a second, read-only scope (webmasters.readonly).",
+      "get": "No new key to create or store; you add one email address in Search Console.",
+      "skip": "A new service account means a new key, a new Vercel secret and a new rotation to remember.",
+      "options": [
+        {
+          "l": "A",
+          "t": "Reuse the GA4 service account, read-only Search Console scope"
+        },
+        {
+          "l": "B",
+          "t": "Create a separate service account just for Search Console"
+        }
+      ],
+      "recommended": "A",
+      "touches": [
+        "access"
+      ],
+      "status": "settled",
+      "answer": {
+        "choice": "A",
+        "note": "",
+        "at": "2026-11-24T12:44:31.857Z",
+        "by": "Yotam"
+      },
+      "gloss": "A service account is a robot Google login; its key lives only in Vercel's secrets."
+    },
+    {
+      "id": "Q4",
+      "q": "Should the job also resubmit the sitemap to Google when a new post appears?",
+      "today": "The sitemap was submitted once by hand on 2026-10-28.",
+      "why": "Resubmitting needs write access to Search Console, not just read; Google already rereads a submitted sitemap on its own.",
+      "pick": "No: keep the account read-only.",
+      "get": "The robot can never change anything in Search Console.",
+      "skip": "Nothing is lost; Google rereads the sitemap anyway, just on its own schedule.",
+      "options": [
+        {
+          "l": "A",
+          "t": "No, stay read-only"
+        },
+        {
+          "l": "B",
+          "t": "Yes, resubmit the sitemap when a new post appears (needs Full user and the write scope)"
+        }
+      ],
+      "recommended": "A",
+      "touches": [
+        "access"
+      ],
+      "status": "settled",
+      "answer": {
+        "choice": "B",
+        "note": "Doesn't need to be that you submit it only once, and then it automatically picks it up. I just forgot to set up the search engine for Google Search Console, so please do it. ",
+        "at": "2026-11-24T12:45:06.091Z",
+        "by": "Yotam"
+      },
+      "gloss": "Resubmitting the sitemap asks Google to reread the list of pages sooner."
+    },
+    {
+      "id": "Q5",
+      "q": "May I merge the PR and let Vercel deploy it once review and checks pass?",
+      "today": "Every merge to main deploys to yotamfromm.dev.",
+      "why": "A merge is a production deploy, which is yours to allow.",
+      "pick": "Open a draft PR and wait for your word before merging.",
+      "get": "You see the PR and the review before anything goes live.",
+      "skip": "Nothing ships until you merge it yourself.",
+      "options": [
+        {
+          "l": "A",
+          "t": "Draft PR, I merge after your go-ahead"
+        },
+        {
+          "l": "B",
+          "t": "Merge and deploy on my own once everything passes"
+        }
+      ],
+      "recommended": "A",
+      "touches": [
+        "irreversible",
+        "outward"
+      ],
+      "status": "settled",
+      "answer": {
+        "choice": "B",
+        "note": "",
+        "at": "2026-11-24T12:45:09.058Z",
+        "by": "Yotam"
+      },
+      "gloss": "Merging to main publishes the change to the live site."
+    }
+  ],
+  "defaults": [
+    {
+      "id": "D1",
+      "label": "Which URLs to inspect",
+      "options": [
+        {
+          "l": "a",
+          "t": "Every public page in the sitemap"
+        },
+        {
+          "l": "b",
+          "t": "Blog posts and articles only"
+        }
+      ],
+      "default": "a",
+      "touches": [],
+      "answer": null,
+      "gloss": "The site is small, so checking every page costs nothing and also catches section pages."
+    },
+    {
+      "id": "D2",
+      "label": "When the job runs",
+      "options": [
+        {
+          "l": "a",
+          "t": "Daily at 06:00 UTC (08:00 Israel)"
+        },
+        {
+          "l": "b",
+          "t": "Daily at 03:00 UTC"
+        }
+      ],
+      "default": "a",
+      "touches": [],
+      "answer": null,
+      "gloss": "The email, if any, lands in the morning."
+    },
+    {
+      "id": "D3",
+      "label": "How the IndexNow key is served",
+      "options": [
+        {
+          "l": "a",
+          "t": "A route that answers /<INDEXNOW_KEY>.txt from the env value"
+        },
+        {
+          "l": "b",
+          "t": "A committed file in web/public"
+        }
+      ],
+      "default": "a",
+      "touches": [],
+      "answer": null,
+      "gloss": "The key is public by design; the proxy would otherwise turn any .txt path into a page twin (proxy.ts:12-23)."
+    },
+    {
+      "id": "D4",
+      "label": "Fresh-page grace",
+      "options": [
+        {
+          "l": "a",
+          "t": "Report a page only after it has been live 2 days"
+        },
+        {
+          "l": "b",
+          "t": "Report every unindexed page right away"
+        }
+      ],
+      "default": "a",
+      "touches": [],
+      "answer": null,
+      "gloss": "Google usually needs a day or two for a new post; without grace every new post triggers an email."
+    }
+  ],
+  "challenge": {
+    "does": "It replaces a manual, forgettable Search Console round with a daily job that pings what it can and lists what only you can click.",
+    "alternatives": "The simplest version is a calendar reminder to open Search Console's Pages report weekly; no code, but it relies on memory and shows no per-post crawl dates.",
+    "consequences": "If Listen to this page turns out not to depend on indexing, the report still keeps the posts findable in search, but the Chrome option stays missing and needs its own investigation."
+  },
+  "history": [
+    {
+      "id": "H1",
+      "at": "2026-11-24",
+      "by": "owner",
+      "text": "Build both IndexNow and the daily status check; run the sign-in on the Mac.",
+      "quote": "do both and i can sign in, maybe you should run it on my mac",
+      "superseded_by": null
+    },
+    {
+      "id": "H2",
+      "at": "2026-11-24",
+      "by": "owner",
+      "text": "Requests should be automatic.",
+      "quote": "please do the requests and it should be automatic",
+      "superseded_by": null
+    },
+    {
+      "id": "H3",
+      "at": "2026-11-24T12:44:25.058Z",
+      "by": "Yotam",
+      "text": "Q1: A From the daily cron, posts changed in the past two days",
+      "quote": "",
+      "superseded_by": null
+    },
+    {
+      "id": "H4",
+      "at": "2026-11-24T12:44:28.107Z",
+      "by": "Yotam",
+      "text": "Q2: A Email only when something is not indexed",
+      "quote": "",
+      "superseded_by": null
+    },
+    {
+      "id": "H5",
+      "at": "2026-11-24T12:44:31.857Z",
+      "by": "Yotam",
+      "text": "Q3: A Reuse the GA4 service account, read-only Search Console scope",
+      "quote": "",
+      "superseded_by": null
+    },
+    {
+      "id": "H6",
+      "at": "2026-11-24T12:45:06.091Z",
+      "by": "Yotam",
+      "text": "Q4: B Yes, resubmit the sitemap when a new post appears (needs Full user and the write scope)",
+      "quote": "Doesn't need to be that you submit it only once, and then it automatically picks it up. I just forgot to set up the search engine for Google Search Console, so please do it. ",
+      "superseded_by": null
+    },
+    {
+      "id": "H7",
+      "at": "2026-11-24T12:45:09.058Z",
+      "by": "Yotam",
+      "text": "Q5: B Merge and deploy on my own once everything passes",
+      "quote": "",
+      "superseded_by": null
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "title": "Commit the plan",
+      "plain": "Record the approved plan in the branch."
+    },
+    {
+      "n": 2,
+      "title": "Google token with a chosen scope",
+      "plain": "Let the existing service-account code ask for a Search Console scope as well as the GA4 one."
+    },
+    {
+      "n": 3,
+      "title": "IndexNow key route and client",
+      "plain": "Serve the key file and send one bulk ping for a list of URLs."
+    },
+    {
+      "n": 4,
+      "title": "URL Inspection client and report",
+      "plain": "Inspect each URL, keep the not-indexed ones past the grace period, and build the email."
+    },
+    {
+      "n": 5,
+      "title": "Daily cron route",
+      "plain": "Wire both jobs into one cron route guarded by the cron secret, add the schedule, the env names and the docs."
+    },
+    {
+      "n": 6,
+      "title": "Live check",
+      "plain": "After deploy, run the route once and read the real answer from Google and IndexNow."
+    }
+  ],
+  "test": "Call the cron route with the secret: IndexNow answers 200 or 202, and the email lists exactly the pages Search Console shows as not indexed.",
+  "ships": "One daily job on yotamfromm.dev; you get an email only when a page needs a Request indexing click.",
+  "out": [
+    "Pressing Request indexing automatically (Google offers no API for normal pages)",
+    "Using the Indexing API for blog posts (against Google's terms)",
+    "Changing the post layout for Listen to this page before the report shows whether indexing fixes it"
+  ],
+  "opener": {
+    "after": "new posts reach Bing within a day and you learn each morning which pages Google still has not indexed",
+    "day": "add the service account email in Search Console once, set INDEXNOW_KEY on Vercel, then only act on the email",
+    "cost": "about two hours of building and one small daily job, free within both APIs' limits"
+  },
+  "spend": {
+    "lead": "Opus",
+    "engines": "Claude subagents",
+    "tier": "low",
+    "tier_plain": "a small feature, well inside the weekly limit",
+    "dev_server": false
+  }
+}

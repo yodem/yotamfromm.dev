@@ -1,0 +1,9 @@
+// Runs in <head> of the developer pages before first paint. When the visitor arrives from a non-developer page of the
+// same origin (the Hebrew side) by a plain navigation (not a reload, not back/forward), it sets data-entry on <html>;
+// motion.css then shows a skeleton for a moment and lets the content rise in. The same data the `pagereveal` event
+// carries is read from navigation.activation (from.url, navigationType) where it exists, else from document.referrer
+// and the Navigation Timing type. Nothing is hidden by CSS unless this sets the attribute, so no JS means the page
+// renders as it always did; under prefers-reduced-motion it does nothing. The attribute is cleared when the content-rise
+// animation (entry-in, on main's content) ends, so later in-app navigations inside the developer root never replay it;
+// a ~3s timer started at DOMContentLoaded is the fallback. Wrapped in try. next.config.ts allows this exact string by its CSP hash.
+export const entryScript = `(function(){try{var w=window,m=w.matchMedia;if(!m||m("(prefers-reduced-motion: reduce)").matches)return;var a=w.navigation&&w.navigation.activation,u,t;if(a){u=a.from&&a.from.url;t=a.navigationType}else{u=document.referrer;var e=w.performance&&performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];t=e&&e.type}if(!u||t==="reload"||t==="traverse"||t==="back_forward")return;var p=new URL(u,location.href);if(p.origin!==location.origin||/^\\/developer(\\/|$)/.test(p.pathname))return;var r=document.documentElement;r.setAttribute("data-entry","");var c=function(){r.removeAttribute("data-entry");document.removeEventListener("animationend",n)},n=function(v){v.animationName==="entry-in"&&c()};document.addEventListener("animationend",n);document.addEventListener("DOMContentLoaded",function(){setTimeout(c,3000)})}catch(e){}})();`;

@@ -1,0 +1,17 @@
+I'll wait for the background timer, then poll again.
+
+Still no screen record; I'll wait 90 seconds and poll again.
+
+I'll poll again once the timer finishes.
+
+The screen still isn't listed. I'll wait two minutes and poll again.
+
+About 9 minutes in and the screen still isn't listed. I'll wait three minutes and check again; my limit is about 18 minutes.
+
+About 12 minutes in and still no screen. I'll wait four more minutes and check again.
+
+About 17 minutes in and still no screen; the project hasn't changed since 20:30. I'll do one last poll in 75 seconds.
+
+The PNG for phil-a-light (project 18219716944316741273) does not exist: Stitch never produced the screen. The generation call timed out, and the screen list was still empty after about 19 minutes of polling. The project last changed at 20:30.
+
+Stitch did create a design system ("The Philosopher's Desk") and the illustration. The project thumbnail is that illustration, not a page screenshot. I saved it as `.phil-a-light-illustration.jpg`. `phil-a-light.json` records `png:false` and `html:false`.

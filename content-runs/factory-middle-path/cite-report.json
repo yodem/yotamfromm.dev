@@ -1,0 +1,20 @@
+{
+  "citations": {
+    "evidence": 20,
+    "verified": 20,
+    "citePassAttempt0": {
+      "rewrite": [],
+      "needsReview": []
+    }
+  },
+  "facts": {
+    "repos": "repos.json is empty: the body states no number or factory fact from his repos; fact-check exit 0 after removing bibliographic numbers (2024, Bekker 183b-184a, chapter 34) from the sources list"
+  },
+  "rewrites": [],
+  "needsReview": [],
+  "notes": [
+    "Liebes pages are OCR; quotes verified against the scanned text, not the printed page (footnote says so)",
+    "Tversky quotes are second-hand (footnotes say so)",
+    "Sophistical Refutations: Hebrew paraphrase in the body, English quote in the footnote"
+  ]
+}

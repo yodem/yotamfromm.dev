@@ -1,0 +1,79 @@
+/* The CV page (r6 G25) and Yotam's portrait (G20). Full width (G9): a side column and a main column that fill the
+   container; only running text keeps a reading measure. Logical properties only; tokens from DESIGN.md. */
+.cv-page {
+  display: grid;
+  gap: var(--sp-6) var(--sp-8);
+  grid-template-columns: minmax(0, 1fr);
+  padding-block-end: var(--sp-8);
+}
+@media (min-width: 64rem) {
+  .cv-page { grid-template-columns: minmax(var(--margin-w), var(--spine-w)) minmax(0, 1fr); align-items: start; }
+  .cv-side { position: sticky; inset-block-start: var(--sp-6); }
+}
+
+.cv-portrait {
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: var(--photo-ratio);
+  object-fit: cover;
+  border-radius: var(--r-image);
+  background-color: var(--soft);
+}
+.cv-portrait-md { max-inline-size: var(--photo-max); }
+.cv-portrait-sm { max-inline-size: var(--sp-9); border-radius: var(--r-card); }
+
+.cv-side { display: grid; gap: var(--sp-4); align-content: start; }
+.cv-name { font-family: var(--font-display); font-size: var(--step-2); line-height: var(--lh-head); margin: var(--sp-0); }
+.cv-now { display: grid; gap: var(--sp-1); }
+.cv-now .employer { margin: var(--sp-0); }
+.cv-now-label { color: var(--muted); font-size: var(--step--1); }
+.cv-links { list-style: none; margin: var(--sp-0); padding: var(--sp-0); display: grid; gap: var(--sp-2); }
+.cv-links a { overflow-wrap: anywhere; }
+.cv-download { display: grid; gap: var(--sp-2); justify-items: start; }
+.cv-hint { color: var(--muted); font-size: var(--step--1); margin: var(--sp-0); max-inline-size: var(--measure); }
+
+.cv-main { display: grid; gap: var(--sp-7); min-inline-size: 0; }
+.cv-section { display: grid; gap: var(--sp-4); padding-block-start: var(--sp-5); border-block-start: var(--hair) solid var(--line); }
+.cv-section-title { font-family: var(--font-display); font-size: var(--step-3); line-height: var(--lh-head); margin: var(--sp-0); }
+.cv-group { display: grid; gap: var(--sp-2); }
+.cv-org { font-size: var(--step-1); margin: var(--sp-0); }
+.cv-text, .cv-entries li { max-inline-size: var(--measure-wide); line-height: var(--lh-long); overflow-wrap: anywhere; }
+.cv-text { margin: var(--sp-0); }
+.cv-entries { margin: var(--sp-0); padding-inline-start: var(--sp-5); display: grid; gap: var(--sp-2); }
+
+.cv-skills { display: grid; gap: var(--sp-4); margin: var(--sp-0); }
+@media (min-width: 80rem) {
+  .cv-skills { grid-template-columns: repeat(auto-fill, minmax(var(--term-max), 1fr)); }
+}
+.cv-skill-row { display: grid; gap: var(--sp-2); }
+.cv-skill-row dt { font-weight: var(--w-bold); }
+.cv-skill-row dd { margin: var(--sp-0); }
+.cv-chips { list-style: none; margin: var(--sp-0); padding: var(--sp-0); display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.cv-chips li {
+  padding-block: var(--sp-1);
+  padding-inline: var(--sp-3);
+  border: var(--hair) solid var(--line);
+  border-radius: var(--r-pill);
+  background-color: var(--surface);
+  font-size: var(--step--1);
+  overflow-wrap: anywhere;
+}
+
+.cv-project-list { list-style: none; margin: var(--sp-0); padding: var(--sp-0); display: grid; gap: var(--sp-5); }
+@media (min-width: 48rem) {
+  .cv-project-list { grid-template-columns: repeat(auto-fill, minmax(var(--term-max), 1fr)); }
+}
+.cv-project-list li { display: grid; gap: var(--sp-1); align-content: start; }
+.cv-project-title { font-size: var(--step-1); font-weight: var(--w-bold); overflow-wrap: anywhere; }
+.cv-more { margin: var(--sp-0); }
+
+@media print {
+  .cv-page { display: block; }
+  .cv-side { position: static; display: grid; grid-template-columns: var(--sp-9) minmax(0, 1fr); gap: var(--sp-2) var(--sp-4); }
+  .cv-side .cv-portrait { grid-row: span 3; max-inline-size: var(--sp-9); }
+  .cv-download, .cv-more { display: none; }
+  .cv-section { break-inside: avoid; }
+}
+
+/* r8 C3: a visible tag on a timeline entry, for example volunteering (R-UX-09) */
+.cv-tl-tag { padding-inline: var(--sp-3); border-radius: var(--r-pill); border: var(--hair) solid var(--accent); color: var(--text); font-weight: var(--w-bold); }

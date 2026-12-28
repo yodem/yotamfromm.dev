@@ -1,0 +1,22 @@
+{
+  "mode": "developer",
+  "type": "article",
+  "slug": "software-factory-foundations",
+  "title": "Before the software factory: the parts it is made of",
+  "category": "ai-workflow",
+  "tags": [
+    "workflow",
+    "multi-agent",
+    "planning",
+    "code-review",
+    "testing",
+    "claude-code"
+  ],
+  "publishedAt": "2026-11-26",
+  "run": "content-runs/software-factory-foundations",
+  "channels": [
+    "linkedin"
+  ],
+  "lang": "en",
+  "summary": "A software factory is the parts every development flow needs anyway, joined into a line. Before connecting them, ask ten questions of your own flow: what the research says about each, and what a good answer looks like."
+}

@@ -1,0 +1,77 @@
+/* Motion system (DESIGN.md v1 "Motion"). Transforms and opacity only; nothing that carries text ever rests
+   transparent or is caught faded; every rule sits behind prefers-reduced-motion: no-preference, and a final
+   reduce block switches all motion off. Durations are tokens: --dur-*, --stagger, --stagger-max, --type-*. */
+
+@keyframes rise-in { from { transform: translateY(var(--rise)); } }
+@keyframes vt-out { to { opacity: 0; transform: translateY(calc(var(--rise) * -1)); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(var(--rise)); } }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes entry-in { from { opacity: 0; transform: translateY(var(--rise)); } }
+@keyframes entry-skel-out { to { opacity: 0; visibility: hidden; } }
+@keyframes entry-shimmer { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+@keyframes settle { from { transform: scale(1.04); } }
+
+/* The entry skeleton is only ever shown by html[data-entry] below, inside no-preference. */
+[data-entry-skeleton] { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* View Transitions between pages. Document navigations (every mode switch) need no script. */
+  @view-transition { navigation: auto; }
+  /* The new page's mode colour shows through between the two snapshots. */
+  ::view-transition { background-color: var(--soft); }
+  ::view-transition-old(root) { animation: vt-out var(--dur-vt-old) var(--ease) both; }
+  ::view-transition-new(root) { animation: vt-in var(--dur-vt-new) var(--ease) var(--dur-exit) both; }
+  /* The header holds still; the mode thumb slides from the old segment to the new one. */
+  .site-header { view-transition-name: site-header; }
+  .mode-toggle a[aria-current="true"] .mode-thumb { view-transition-name: mode-thumb; }
+  .mode-toggle ul[data-pending] a[aria-current="true"] .mode-thumb { view-transition-name: none; }
+  .mode-toggle a[data-pressed="true"] .mode-thumb { view-transition-name: mode-thumb; }
+  ::view-transition-group(mode-thumb) { animation-duration: var(--dur-enter); animation-timing-function: var(--ease); }
+  ::view-transition-group(site-header) { animation-duration: var(--dur-enter); }
+
+  /* List stagger: items rise into place --stagger apart, the run capped at --stagger-max. Transform only. */
+  .stagger > * { animation: rise-in var(--dur-enter) var(--ease) backwards; }
+  .stagger > :nth-child(2) { animation-delay: var(--stagger); }
+  .stagger > :nth-child(3) { animation-delay: calc(var(--stagger) * 2); }
+  .stagger > :nth-child(4) { animation-delay: calc(var(--stagger) * 3); }
+  .stagger > :nth-child(5) { animation-delay: calc(var(--stagger) * 4); }
+  .stagger > :nth-child(6) { animation-delay: calc(var(--stagger) * 5); }
+  .stagger > :nth-child(7) { animation-delay: calc(var(--stagger) * 6); }
+  .stagger > :nth-child(8) { animation-delay: calc(var(--stagger) * 7); }
+  .stagger > :nth-child(n + 9) { animation-delay: min(calc(var(--stagger) * 8), var(--stagger-max)); }
+
+  /* Entering the developer side from the Hebrew side (entry-script.ts sets data-entry; without it none of this applies):
+     skeleton bars hold for --dur-entry-hold while the real content waits transparent (still in the page and the
+     accessibility tree), then the content rises in over --dur-entry-rise. The skeleton is aria-hidden and fades out.
+     entry-script.ts clears data-entry on the animationend of entry-in (keep that name in step), with a timer as fallback. */
+  html[data-entry] main { position: relative; }
+  html[data-entry] [data-entry-skeleton] {
+    display: grid; gap: var(--sp-3); align-content: start; pointer-events: none;
+    position: absolute; inset-inline: max(var(--gutter), 2.5%); inset-block-start: var(--sp-6);
+    animation: entry-skel-out var(--dur-exit) var(--ease) var(--dur-entry-hold) forwards;
+  }
+  html[data-entry] .entry-bar { position: relative; overflow: hidden; display: block; block-size: var(--sp-4); inline-size: 100%; border-radius: var(--r-1); background: var(--soft); }
+  html[data-entry] .entry-bar::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, transparent, var(--surface), transparent); animation: entry-shimmer var(--dur-step) linear infinite; }
+  html[data-entry] .entry-bar-title { block-size: var(--sp-6); inline-size: 60%; }
+  html[data-entry] .entry-bar-short { inline-size: 70%; }
+  html[data-entry] .entry-bar-block { block-size: var(--sp-8); margin-block-start: var(--sp-3); }
+  html[data-entry] #main > :not([data-entry-skeleton]) { animation: entry-in var(--dur-entry-rise) var(--ease) var(--dur-entry-hold) backwards; }
+
+  /* TypeOnce: the untyped rest keeps its space; a solid (not blinking) caret marks where typing is. */
+  .type-once[data-typing] .tl-rest { visibility: hidden; }
+
+  /* The article's image settles in once (decoration, so opacity is allowed here). */
+  .image-slot[data-reveal="true"] img { animation: settle var(--dur-step) var(--ease) both, fade-in var(--dur-enter) var(--ease) both; }
+}
+
+/* Reveal on scroll: rises into place as it enters, where scroll-driven animations exist. Visible at rest. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal { animation: rise-in linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

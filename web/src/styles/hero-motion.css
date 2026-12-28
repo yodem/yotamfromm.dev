@@ -1,0 +1,53 @@
+/* The hero's small movements (r12, back from r10's hero-loop.css with its keyframes and timings): the lamp's light breathes,
+   dust drifts in it, sparks twinkle round the developer's screens and both characters blink now and then. Boxes:
+   hero-motion-boxes.css, generated per band picture by scripts/images/hero-spots.mjs; no layer rises above the antenna
+   tips, so nothing moves over the headline. Only when motion is welcome: otherwise the layers are not shown and the
+   picture is a still. Transform and opacity only; the picture itself never moves or changes size. */
+.home-hero-frame { container-type: size; }
+/* the stage is a size container: its cqi (a hundredth of the picture's width on screen) sizes the heads' sway */
+.hm-stage { position: absolute; pointer-events: none; display: none; container-type: size; }
+.hm-lamp, .hm-mote, .hm-spark, .hm-eye, .hm-head { position: absolute; display: block; pointer-events: none; }
+/* r12, round 2: each head is a crop of the band's picture over the same spot (its picture, place and mask are per band in
+   hero-motion-boxes.css), so at rest it is the picture itself; its picture moves a little inside its still box, the edge
+   fading into the picture under it, so no seam shows */
+.hm-head { background-repeat: no-repeat; mask-repeat: no-repeat; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hm-stage { display: block; }
+
+  /* the lamp breathes */
+  .hm-lamp {
+    mix-blend-mode: soft-light; opacity: 0.1; background-image: radial-gradient(closest-side, var(--thread), transparent);
+    animation: hm-lamp var(--dur-loop-nod) ease-in-out infinite alternate;
+  }
+  /* dust drifts up through its light */
+  .hm-mote {
+    inline-size: 0.4%; aspect-ratio: 1; border-radius: var(--r-pill); background-color: var(--thread); opacity: 0;
+    animation: hm-mote var(--dur-loop-mote) linear infinite; animation-delay: calc(var(--dur-loop-mote) * var(--i) * -0.13);
+  }
+  /* sparks twinkle round the screens */
+  .hm-spark {
+    inline-size: 0.6%; aspect-ratio: 1; border-radius: var(--r-pill); background-color: var(--term-agent); opacity: 0;
+    animation: hm-twinkle var(--dur-loop-flicker) ease-in-out infinite; animation-delay: calc(var(--dur-loop-flicker) * var(--i) * -0.37);
+  }
+  /* each head sways and bobs, slow and calm, the two out of step (the keyframes are per band: hero-motion-boxes.css) */
+  .hm-head { animation-duration: var(--dur-loop-flicker); animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+  .hm-head-1 { animation-duration: calc(var(--dur-loop-flicker) * 1.3); animation-delay: calc(var(--dur-loop-flicker) * -0.4); }
+  /* a blink: a dark lid passes over each eye for a moment; the two characters blink out of step. Each lid also moves with
+     its head (the second animation, the head's timing). r14 (reader): the robot blinks about 1.5s after load and every 5s,
+     the other every 7s, so a visitor sees it without waiting */
+  .hm-eye {
+    opacity: 0; background-image: radial-gradient(closest-side, var(--term-bg) 70%, transparent);
+    animation-duration: var(--dur-loop-blink), var(--dur-loop-flicker); animation-timing-function: linear, ease-in-out;
+    animation-iteration-count: infinite; animation-delay: calc(var(--dur-loop-blink) * -0.65), calc(var(--dur-loop-flicker) * 0);
+  }
+  .hm-eye-2, .hm-eye-3 {
+    animation-duration: calc(var(--dur-loop-blink) * 1.4), calc(var(--dur-loop-flicker) * 1.3);
+    animation-delay: calc(var(--dur-loop-blink) * 1.4 * -0.45), calc(var(--dur-loop-flicker) * -0.4);
+  }
+}
+
+@keyframes hm-lamp { from { opacity: 0.08; } to { opacity: 0.5; } }
+@keyframes hm-mote { 0% { opacity: 0; transform: translate(0, 0); } 20% { opacity: 0.85; } 100% { opacity: 0; transform: translate(-200%, -1200%); } }
+@keyframes hm-twinkle { 0%, 100% { opacity: 0.05; transform: scale(0.6); } 50% { opacity: 0.9; transform: scale(1.1); } }
+@keyframes hm-blink { 0%, 95%, 100% { opacity: 0; } 96.5% { opacity: 0.85; } }

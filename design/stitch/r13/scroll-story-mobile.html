@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+
+<html class="dark" dir="rtl" lang="he"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>יותם פרום | דף בית</title>
+<!-- Google Fonts: Frank Ruhl Libre, Noto Serif Hebrew, Public Sans, JetBrains Mono -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Noto+Serif+Hebrew:wght@300;400;600;700&amp;family=Public+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS v3 with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "error-container": "#93000a",
+            "inverse-on-surface": "#362f2c",
+            "on-tertiary-fixed": "#002019",
+            "surface-container-low": "#211a18",
+            "text-primary": "#F2E9DF",
+            "developer-surface": "#1B2025",
+            "surface-tint": "#e8c173",
+            "primary-container": "#d3ae62",
+            "surface-container": "#251e1c",
+            "primary-fixed": "#ffdea1",
+            "on-tertiary": "#00382d",
+            "tertiary-fixed": "#84f7d8",
+            "surface-bright": "#403735",
+            "philosopher-rose": "#E07A82",
+            "background": "#181210",
+            "inverse-surface": "#ede0dc",
+            "philosopher-ground": "#1C1513",
+            "outline-variant": "#4d4638",
+            "error": "#ffb4ab",
+            "surface-raised": "#251E1C",
+            "on-error-container": "#ffdad6",
+            "secondary": "#ffb3b5",
+            "secondary-container": "#822530",
+            "on-error": "#690005",
+            "inverse-primary": "#775a16",
+            "on-tertiary-fixed-variant": "#005142",
+            "surface": "#181210",
+            "developer-terminal": "#0A0F14",
+            "on-primary-container": "#5a4100",
+            "secondary-fixed": "#ffdada",
+            "on-secondary": "#630c1c",
+            "on-secondary-fixed-variant": "#822530",
+            "surface-variant": "#3b3331",
+            "developer-ground": "#0F1419",
+            "on-primary": "#402d00",
+            "surface-container-lowest": "#130d0b",
+            "surface-container-highest": "#3b3331",
+            "on-surface-variant": "#d1c5b3",
+            "philosopher-surface": "#271D1A",
+            "surface-container-high": "#302826",
+            "on-surface": "#ede0dc",
+            "secondary-fixed-dim": "#ffb3b5",
+            "binding-red": "#7A1F2B",
+            "ground-base": "#191210",
+            "tertiary-fixed-dim": "#67dabc",
+            "text-muted": "#B9AA9C",
+            "on-background": "#ede0dc",
+            "on-primary-fixed-variant": "#5c4300",
+            "on-secondary-fixed": "#40000c",
+            "surface-dim": "#181210",
+            "tertiary": "#6fe2c4",
+            "tertiary-container": "#51c6a9",
+            "primary-fixed-dim": "#e8c173",
+            "primary": "#f1c97a",
+            "on-secondary-container": "#ff989d",
+            "on-primary-fixed": "#261900",
+            "outline": "#9a8f7f",
+            "on-tertiary-container": "#004f40"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1.5rem",
+            "space-sm": "0.5rem",
+            "margin": "3rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2.5rem",
+            "space-md": "1rem",
+            "margin-mobile": "1.25rem",
+            "gutter-mobile": "1rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "body-ui": ["Public Sans"],
+            "code-xs": ["JetBrains Mono"],
+            "label-md": ["Public Sans"],
+            "headline-lg-mobile": ["Noto Serif Hebrew", "Noto Serif"],
+            "display-hero-mobile": ["Frank Ruhl Libre", "Noto Serif Hebrew"],
+            "headline-md": ["Frank Ruhl Libre", "Noto Serif Hebrew"],
+            "label-caption": ["Public Sans"],
+            "body-reading": ["Noto Serif Hebrew", "Noto Serif"],
+            "display-hero": ["Frank Ruhl Libre", "Noto Serif Hebrew"],
+            "headline-lg": ["Frank Ruhl Libre", "Noto Serif Hebrew"],
+            "code-sm": ["JetBrains Mono"],
+            "body-sm": ["Public Sans"]
+          },
+          "fontSize": {
+            "body-ui": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "code-xs": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-md": ["13px", { "lineHeight": "18px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "headline-lg-mobile": ["26px", { "lineHeight": "36px", "fontWeight": "600" }],
+            "display-hero-mobile": ["32px", { "lineHeight": "42px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "headline-md": ["24px", { "lineHeight": "34px", "fontWeight": "600" }],
+            "label-caption": ["11px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+            "body-reading": ["18px", { "lineHeight": "28.8px", "fontWeight": "400" }],
+            "display-hero": ["48px", { "lineHeight": "60px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-lg": ["32px", { "lineHeight": "44px", "fontWeight": "600" }],
+            "code-sm": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-family: 'Material Symbols Outlined';
+      font-weight: normal;
+      font-style: normal;
+      font-size: 24px;
+      line-height: 1;
+      display: inline-block;
+      text-transform: none;
+      letter-spacing: normal;
+      word-wrap: normal;
+      white-space: nowrap;
+      direction: ltr;
+    }
+
+    /* Ambient background gradient mapping across the scroll trajectory */
+    .scrolly-canvas {
+      background: linear-gradient(
+        180deg,
+        #1C1513 0%,
+        #191210 22%,
+        #211818 42%,
+        #181A1C 65%,
+        #0F1419 85%,
+        #0A0F14 100%
+      );
+    }
+
+    /* Delicate hairline boundary styling */
+    .hairline-border {
+      border: 1px solid rgba(242, 233, 223, 0.08);
+    }
+    .hairline-divider {
+      border-color: rgba(242, 233, 223, 0.08);
+    }
+  </style>
+</head>
+<body class="bg-ground-base text-text-primary font-body-ui antialiased selection:bg-binding-red/40 selection:text-text-primary">
+<!-- TopNavBar (Shared Component from JSON) -->
+<header class="fixed top-0 inset-x-0 w-full z-50 bg-surface/90 dark:bg-surface/90 backdrop-blur-md border-b border-outline-variant/30 dark:border-outline-variant/30 transition-all duration-200 ease-in-out">
+<div class="flex items-center justify-between px-gutter md:px-margin max-w-7xl mx-auto h-16 dir-rtl">
+<!-- Product / Brand Name -->
+<a class="font-headline-md text-headline-md font-semibold text-text-primary dark:text-text-primary tracking-normal hover:text-primary dark:hover:text-primary transition-colors duration-200" href="#">
+        יותם פרום
+      </a>
+<!-- Navigation Links Cluster with Active State ("יחד" is active) -->
+<nav class="hidden md:flex items-center gap-space-lg">
+<a class="text-text-muted dark:text-text-muted font-normal hover:text-primary dark:hover:text-primary transition-colors duration-200 font-body-sm text-body-sm" href="#philosopher">
+          פילוסוף
+        </a>
+<a class="text-primary dark:text-primary font-medium border-b border-primary pb-1 hover:text-primary dark:hover:text-primary transition-colors duration-200 font-body-sm text-body-sm" href="#together">
+          יחד
+        </a>
+<a class="text-text-muted dark:text-text-muted font-normal hover:text-primary dark:hover:text-primary transition-colors duration-200 font-body-sm text-body-sm" href="#developer">
+          Developer
+        </a>
+</nav>
+<!-- Trailing Action: Menu Button -->
+<div class="flex items-center gap-space-sm">
+<button aria-label="תפריט" class="text-text-muted hover:text-primary p-2 rounded-lg transition-colors duration-200 flex items-center justify-center" type="button">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Scrollytelling Experience Canvas -->
+<main class="scrolly-canvas min-h-screen pt-24 pb-20 relative overflow-hidden">
+<!-- Editorial Mode Segmented Indicator (Docked subtly at top) -->
+<div class="max-w-7xl mx-auto px-gutter md:px-margin mb-8 flex justify-center">
+<div class="inline-flex items-center p-1 rounded-full bg-surface-container-high/60 hairline-border backdrop-blur-sm">
+<div class="px-3 py-1 rounded-full text-text-muted font-label-caption text-label-caption flex items-center gap-1.5 opacity-60">
+<span class="w-1.5 h-1.5 rounded-full bg-philosopher-rose"></span>
+<span>פילוסוף</span>
+</div>
+<div class="px-4 py-1 rounded-full bg-surface-raised font-label-md text-label-md text-text-primary flex items-center gap-2 shadow-sm border border-philosopher-rose/30">
+<span class="w-2 h-2 rounded-full bg-gradient-to-r from-philosopher-rose to-tertiary"></span>
+<span class="font-medium">יחד</span>
+<span class="font-code-xs text-code-xs text-primary font-mono tracking-wider text-[10px] px-1 py-0.2 bg-primary/10 rounded">פוקוס נוכחי</span>
+</div>
+<div class="px-3 py-1 rounded-full text-text-muted font-label-caption text-label-caption flex items-center gap-1.5 opacity-60">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span>Developer</span>
+</div>
+</div>
+</div>
+<!-- Scrollytelling 3-Column Layout -->
+<div class="max-w-7xl mx-auto px-gutter md:px-margin">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg lg:gap-space-xl items-start relative">
+<!-- START COLUMN (Right in RTL): Sticky Robot Guide Character Container -->
+<aside class="lg:col-span-4 lg:sticky lg:top-28 order-1">
+<div class="bg-surface-raised/80 backdrop-blur-md rounded-2xl hairline-border p-space-lg relative overflow-hidden shadow-2xl transition-all duration-300">
+<!-- Vignette Header & Status Indicators -->
+<div class="flex items-center justify-between pb-space-md border-b hairline-divider mb-space-md">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-binding-red animate-pulse"></span>
+<span class="font-label-caption text-label-caption text-philosopher-rose font-medium">מדריך המסע</span>
+</div>
+<!-- Subtle State Trajectory Breadcrumbs -->
+<div class="flex items-center gap-2 font-label-caption text-label-caption text-text-muted">
+<span class="opacity-40 line-through">פילוסוף</span>
+<span class="text-outline-variant font-body-ui text-xs">←</span>
+<span class="text-text-primary font-semibold text-primary">יחד</span>
+<span class="text-outline-variant font-body-ui text-xs">←</span>
+<span class="opacity-40">Developer</span>
+</div>
+</div>
+<!-- Contextual Robot Vignette Illustration Container -->
+<div class="relative w-full aspect-[4/5] rounded-xl overflow-hidden bg-ground-base/80 hairline-border flex flex-col justify-between p-space-md group">
+<!-- Image with descriptive AI prompt -->
+<img class="absolute inset-0 w-full h-full object-cover object-center opacity-85 transition-opacity duration-500 group-hover:opacity-95" data-alt="A stylized miniature brass automaton robot wearing a bright woven crimson scarf, sitting at an ancient mahogany lectern surrounded by open Hebrew philosophical manuscripts while a subtle luminescent teal holographic interface floats above the parchment. The scene is bathed in warm candlelight and soft cyan terminal radiance within a midnight library study, rendered in deep warm darks, rose accents, and refined scholarly realism." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6RfPkibPEpWomHulC8_2B_NA0FnamEXupvj28Ci_SMa0n5kQtQwVxl8jDMgceIep3AQC8zAxZjiwqT2Fi4yI383zUOnVAFzM1-NzBpmhUfeR1uf6I8-lGoqa1BWJ2ka81n50LtjVWqNRDABsYhc9yao89U4m_F_rA18-rK2NmwAIK82LoF4-PBY9vRZ5YVxxalCqGSEPT-ZDqVnnfFmS-9eX3cDq6r6bcVCTSQLfmAqM2_kTCjP9qYUiHBPITOPblLEnykvRX_g"/>
+<!-- Overlay Gradient for legibility and tone -->
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest/30 to-transparent pointer-events-none"></div>
+<!-- Top Vignette Badges -->
+<div class="relative z-10 flex justify-between items-start">
+<span class="bg-binding-red/90 text-text-primary px-2.5 py-1 rounded-full font-label-caption text-label-caption font-semibold tracking-wide shadow-md">
+                  צעיף אדום
+                </span>
+<span class="bg-developer-terminal/80 backdrop-blur-sm text-tertiary px-2 py-0.5 rounded border border-tertiary/20 font-code-xs text-code-xs font-mono">
+                  sys:mode::together
+                </span>
+</div>
+<!-- Bottom Vignette Description Label: "דמות: יחד" -->
+<div class="relative z-10 space-y-2 bg-ground-base/90 backdrop-blur-md p-3.5 rounded-lg border border-primary/20">
+<div class="flex items-center justify-between">
+<span class="font-headline-md text-base font-semibold text-text-primary flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-philosopher-rose"></span>
+                    דמות: יחד
+                  </span>
+<span class="text-tertiary text-xs font-mono font-medium">פעיל עכשיו</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted leading-relaxed">
+                  הרובוט ליד שולחן העבודה, מחזיק בספר עברי נושן כשמולו מרצד מסוף פקודות וסוכני בינה מלאכותית.
+                </p>
+<!-- Sub-indicators for passed and upcoming chapters -->
+<div class="pt-2 border-t hairline-divider grid grid-cols-2 gap-2 text-xs">
+<div class="flex items-center gap-1.5 text-text-muted/60 font-label-caption text-label-caption">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+<span>דמות: פילוסוף (עבר)</span>
+</div>
+<div class="flex items-center gap-1.5 text-text-muted/60 font-label-caption text-label-caption justify-end">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary/50"></span>
+<span>דמות: Developer (בקרוב)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Chapter Context Commentary Footer -->
+<div class="mt-space-md pt-space-sm border-t hairline-divider flex items-center justify-between font-label-caption text-label-caption text-text-muted">
+<span>פרק 2 מתוך 3</span>
+<span class="text-primary font-mono text-[11px]">מחשבה ⇄ קוד</span>
+</div>
+</div>
+</aside>
+<!-- CENTER / READING COLUMN: Three Chapters Scrolling Continuously -->
+<div class="lg:col-span-7 space-y-28 md:space-y-40 py-6 order-2">
+<!-- CHAPTER 1: פילוסוף (Scrolled slightly up, fading out gracefully) -->
+<article class="relative group opacity-45 hover:opacity-80 transition-opacity duration-300 pr-4 border-r-2 border-outline-variant/30" id="philosopher">
+<div class="mb-3 flex items-center gap-2">
+<span class="font-label-caption text-label-caption uppercase tracking-wider text-philosopher-rose font-medium">שולחן ראשון</span>
+<span class="w-8 h-px bg-outline-variant/40"></span>
+</div>
+<h2 class="font-headline-lg text-headline-lg md:text-display-hero text-text-primary mb-2 font-bold tracking-tight">
+              פילוסוף
+            </h2>
+<h3 class="font-headline-md text-headline-md text-philosopher-rose/90 mb-6 font-medium">
+              מחשבת ישראל ופילוסופיה
+            </h3>
+<div class="space-y-4 max-w-prose">
+<p class="font-body-reading text-body-reading text-text-muted leading-relaxed">
+                ליד השולחן הראשון אני לומד מחשבת ישראל ופילוסופיה בבר-אילן.
+              </p>
+<p class="font-body-reading text-body-reading text-text-muted leading-relaxed">
+                חיבור בין טקסטים עתיקים למחשבה מודרנית, עיון במקורות ויצירת דיאלוג פילוסופי מעמיק.
+              </p>
+</div>
+<div class="mt-8 flex items-center gap-4 text-text-muted/70 font-label-caption text-label-caption">
+<span class="px-2.5 py-1 rounded bg-philosopher-surface/60 hairline-border">עיון ופרשנות</span>
+<span class="px-2.5 py-1 rounded bg-philosopher-surface/60 hairline-border">בר-אילן</span>
+</div>
+</article>
+<!-- CHAPTER 2: יחד (CURRENT ACTIVE / ENTERING FRAME - HIGH CONTRAST FOCUS) -->
+<article class="relative bg-surface-container/60 p-space-lg md:p-space-xl rounded-2xl hairline-border shadow-2xl relative overflow-hidden transition-all duration-300 ring-1 ring-primary/20" id="together">
+<!-- Dual Accent Glow Ribbon (Rose & Teal Thread) -->
+<div class="absolute -top-1 inset-x-0 h-1 bg-gradient-to-r from-philosopher-rose via-primary to-tertiary"></div>
+<div class="absolute -right-20 -top-20 w-44 h-44 bg-philosopher-rose/10 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute -left-20 -bottom-20 w-44 h-44 bg-tertiary/10 rounded-full blur-3xl pointer-events-none"></div>
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-philosopher-rose to-tertiary animate-pulse"></span>
+<span class="font-label-caption text-label-caption uppercase tracking-wider text-primary font-semibold">נקודת הסינתזה והחיבור</span>
+</div>
+<span class="font-code-xs text-code-xs text-text-muted font-mono bg-ground-base/80 px-2 py-0.5 rounded border border-outline-variant/40">
+                פרק פעיל
+              </span>
+</div>
+<h2 class="font-display-hero-mobile md:font-display-hero text-display-hero-mobile md:text-display-hero text-text-primary mb-3 font-bold tracking-tight">
+              יחד
+            </h2>
+<h3 class="font-headline-md text-headline-md text-primary mb-8 font-medium">
+              טכנולוגיה ומחשבה יהודית נפגשות
+            </h3>
+<div class="space-y-5 max-w-prose">
+<p class="font-body-reading text-body-reading text-text-primary font-normal leading-relaxed text-lg md:text-xl">
+                הרבה מהכלים שאני בונה התחילו בשאלה מהשולחן הראשון.
+              </p>
+<p class="font-body-reading text-body-reading text-text-primary font-normal leading-relaxed text-lg md:text-xl">
+                נקודת המפגש שבה עולם הרוח ומבנה הנתונים מפרים זה את זה ויוצרים תובנות חדשות.
+              </p>
+</div>
+<!-- Interdisciplinary Anchor Badge Set -->
+<div class="mt-8 pt-6 border-t hairline-divider flex flex-wrap items-center gap-3">
+<span class="px-3 py-1 rounded-full text-xs font-body-sm bg-philosopher-rose/10 text-philosopher-rose border border-philosopher-rose/30">
+                מחשבת ישראל
+              </span>
+<span class="text-text-muted text-xs">×</span>
+<span class="px-3 py-1 rounded-full text-xs font-body-sm bg-tertiary/10 text-tertiary border border-tertiary/30">
+                סוכני AI
+              </span>
+<span class="text-text-muted text-xs">＝</span>
+<span class="px-3 py-1 rounded-full text-xs font-body-sm bg-primary/10 text-primary border border-primary/30">
+                כלים דיאלוגיים חדשים
+              </span>
+</div>
+</article>
+<!-- CHAPTER 3: Developer (Entering further down - crisp terminal aesthetic) -->
+<article class="relative group opacity-65 hover:opacity-100 transition-opacity duration-300 pr-4 border-r-2 border-tertiary/30" id="developer">
+<div class="mb-3 flex items-center gap-2">
+<span class="font-label-caption text-label-caption uppercase tracking-wider text-tertiary font-medium">שולחן שני</span>
+<span class="w-8 h-px bg-tertiary/30"></span>
+</div>
+<!-- English letters heading as requested -->
+<h2 class="font-display-hero-mobile md:font-display-hero text-display-hero-mobile md:text-display-hero text-text-primary mb-2 font-bold tracking-tight font-code-sm" dir="ltr" style="text-align: right;">
+              Developer
+            </h2>
+<h3 class="font-headline-md text-headline-md text-tertiary mb-6 font-medium">
+              כלים לסוכני AI · באנגלית
+            </h3>
+<div class="space-y-4 max-w-prose">
+<p class="font-body-reading text-body-reading text-text-muted leading-relaxed">
+                ליד השולחן השני אני בונה כלים לסוכני AI.
+              </p>
+<p class="font-body-reading text-body-reading text-text-muted leading-relaxed">
+                פיתוח מערכות אוטונומיות, פרוטוקולים ותשתיות לקבלת החלטות מבוססות מודלי שפה.
+              </p>
+</div>
+<!-- Terminal-like micro telemetry block -->
+<div class="mt-8 p-4 rounded-xl bg-developer-terminal hairline-border font-code-sm text-code-sm text-text-muted space-y-1.5" dir="ltr">
+<div class="flex items-center justify-between text-xs text-outline mb-1">
+<span>agent-environment // terminal</span>
+<span class="text-tertiary">ready</span>
+</div>
+<p class="text-tertiary/90">$ init_protocol --context "Talmudic Heuristics"</p>
+<p class="text-text-muted/70">&gt; Building multi-agent decision substrates</p>
+</div>
+</article>
+</div>
+<!-- END COLUMN (Left in RTL): Thin Vertical Spine with 3 Indicator Dots -->
+<aside class="lg:col-span-1 hidden lg:flex flex-col items-center sticky top-36 order-3 h-96 py-8">
+<!-- Continuous Vertical Spine Rule -->
+<div class="relative w-px h-full bg-outline-variant/30 flex flex-col justify-between items-center">
+<!-- Dot 1: פילוסוף (Passed) -->
+<a class="group relative flex items-center justify-center -translate-y-2 focus:outline-none" href="#philosopher" title="פילוסוף">
+<span class="w-3.5 h-3.5 rounded-full bg-surface-container border border-outline-variant/60 group-hover:border-philosopher-rose transition-colors duration-200"></span>
+<!-- Tooltip text pointing inwards -->
+<span class="absolute right-6 opacity-0 group-hover:opacity-100 transition-opacity duration-150 font-label-caption text-label-caption text-text-muted whitespace-nowrap bg-surface-raised px-2 py-0.5 rounded hairline-border pointer-events-none">
+                פילוסוף (עבר)
+              </span>
+</a>
+<!-- Dot 2: יחד (Currently Glowing / Selected) -->
+<a class="group relative flex items-center justify-center focus:outline-none" href="#together" title="יחד (פעיל)">
+<span class="absolute w-6 h-6 rounded-full bg-primary/20 animate-ping"></span>
+<span class="w-4 h-4 rounded-full bg-primary ring-4 ring-primary/25 border-2 border-background shadow-lg transition-transform duration-200"></span>
+<!-- Tooltip text -->
+<span class="absolute right-6 opacity-100 font-label-caption text-label-caption text-primary font-medium whitespace-nowrap bg-surface-raised px-2.5 py-1 rounded hairline-border border-primary/40 shadow-md">
+                יחד · פעיל
+              </span>
+</a>
+<!-- Dot 3: Developer (Upcoming) -->
+<a class="group relative flex items-center justify-center translate-y-2 focus:outline-none" href="#developer" title="Developer">
+<span class="w-3.5 h-3.5 rounded-full bg-surface-container border border-outline-variant/60 group-hover:border-tertiary transition-colors duration-200"></span>
+<!-- Tooltip text -->
+<span class="absolute right-6 opacity-0 group-hover:opacity-100 transition-opacity duration-150 font-label-caption text-label-caption text-text-muted whitespace-nowrap bg-surface-raised px-2 py-0.5 rounded hairline-border pointer-events-none">
+                Developer (הבא)
+              </span>
+</a>
+</div>
+<!-- Bottom micro-label for axis -->
+<span class="mt-8 font-label-caption text-[10px] text-text-muted/50 tracking-widest uppercase rotate-90 origin-center whitespace-nowrap">
+            ציר מסע
+          </span>
+</aside>
+</div>
+</div>
+</main>
+<!-- Footer (Shared Component from JSON) -->
+<footer class="w-full bg-ground-base dark:bg-ground-base border-t border-outline-variant/20 dark:border-outline-variant/20 font-body-sm text-body-sm">
+<div class="max-w-7xl mx-auto px-gutter md:px-margin py-space-xl flex flex-col md:flex-row justify-between items-center gap-space-md dir-rtl">
+<!-- Brand & Copyright -->
+<div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-right">
+<span class="font-headline-md text-headline-md text-text-primary dark:text-text-primary font-semibold">
+          יותם פרום
+        </span>
+<span class="text-text-muted dark:text-text-muted font-normal text-xs sm:text-sm">
+          © 2025 יותם פרום. כל הזכויות שמורות.
+        </span>
+</div>
+<!-- Footer Navigation Links -->
+<nav class="flex flex-wrap items-center justify-center gap-space-md md:gap-space-lg">
+<a class="text-text-muted dark:text-text-muted hover:text-primary dark:hover:text-primary transition-colors duration-150" href="#">
+          מחשבות
+        </a>
+<a class="text-text-muted dark:text-text-muted hover:text-primary dark:hover:text-primary transition-colors duration-150" href="#">
+          קוד
+        </a>
+<a class="text-text-muted dark:text-text-muted hover:text-primary dark:hover:text-primary transition-colors duration-150" href="#">
+          אודות
+        </a>
+<a class="text-text-muted dark:text-text-muted hover:text-primary dark:hover:text-primary transition-colors duration-150" href="#">
+          יצירת קשר
+        </a>
+</nav>
+</div>
+</footer>
+</body></html>

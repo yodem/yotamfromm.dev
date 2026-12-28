@@ -1,0 +1,366 @@
+{
+ "outputComponents": [
+  {
+   "design": {
+    "screens": [
+     {
+      "designSystem": {
+       "designSystem": {
+        "displayName": "Sefer & Thought",
+        "styleGuidelines": "## Brand & Style\n\nThis design system translates the intimacy, gravity, and tactile craftsmanship of high-end traditional Hebrew bookbinding and academic philosophy into an uncompromising digital reading experience. Designed RTL-first (Right-to-Left), it rejects the ephemeral, glossy aesthetics of modern web publishing in favor of deep archival permanence, intellectual gravitas, and typographic restraint.\n\nThe aesthetic philosophy centers on **archival literary minimalism** combined with **scholarly book craft**. Surfaces evoke aged rag paper dyed deep umber and bound in morocco leather, while typographic ink feels stamped in soft unbleached parchment and accented with antique gold leaf and crushed-madder red. The interface steps entirely out of the reader's periphery, treating every screen as an exquisite codex leaf intended for deep, sustained contemplation.\n\n## Layout & Spacing\n\nThe reading canvas recreates the classic Golden Canon page proportions of fine art books:\n\n- **Desktop Layout (≥ 1200px)**: An asymmetrical scholarly reading layout. The primary reading column (660px) is flanked on the outer edge (the right margin in RTL books, or outer margins in facing leaves) by an expansive marginalia rail (220px–260px) dedicated to scholarly commentary, glosses, cross-references, and translations.\n- **Tablet Layout (768px - 1199px)**: Marginalia collapses into an expandable gutter margin or docked inline callouts placed immediately below referenced sentences.\n- **Mobile Layout (< 768px)**: Pure single-column focus. Footnotes, biblical/talmudic cross-references, and marginalia transform into discrete bottom sheets or expandable inline drawer cards triggered by supralinear sigils.\n- **Vertical Rhythm**: Spacing is calibrated in multiples of the line height (approximately 30px–34px), preserving an unbroken baseline rhythm throughout text bodies, pull quotes, and ornament separators.\n\n## Elevation & Depth\n\nThis design system avoids synthetic drop shadows or modern multi-layer diffuse blurs. Depth is conveyed strictly through papercraft, bookbinding relief, and optical contrast:\n\n- **Base Ground (`#1C1513`)**: The absolute desk/spine plane.\n- **Surface Elevation (`#271D1A`)**: Marginalia leaves, floating bookmark overlays, and navigation panels sit directly on the ground plane, separated solely by hairlines (`1px solid rgba(211, 174, 98, 0.18)` or `1px solid rgba(185, 170, 156, 0.12)`).\n- **Inlaid Wells**: Blockquotes, translated parallel passages, and philosophical definitions appear slightly inset using an inner hairline border and a minute background drop to `#181210`.\n- **Physical Highlights**: Focused elements (such as active annotations) receive a faint, warm amber edge gleam rather than a diffuse glow, reinforcing the feeling of raking lamp light over pressed rag paper.\n\n## Components\n\n### Buttons & Reading Actions\n- **Primary Action**: Clean rectangular boundary in Binding Red (`#7A1F2B`) with Text Base (`#F2E9DF`) text, bordered by a faint 1px hairline in Gold Thread (`#D3AE62`). On hover, background shifts to a saturated crimson with gold shimmer.\n- **Secondary Action (Text/Ghost)**: Borderless or framed in `1px solid rgba(185, 170, 156, 0.25)`, labeled in UI Miriam Libre with subtle letter-spacing.\n- **Marginalia Anchor**: Tiny superscript Hebrew characters or antique numerals in Rose Accent (`#E07A82`) that gently highlight the corresponding lateral note when hovered.\n\n### Marginalia & Sidenote Blocks\n- Desktop notes float in the side column, aligned precisely to the baseline of their parent reference.\n- Typeset in 13px Noto Serif with muted unbleached text (`#B9AA9C`) and a vertical gold thread border along the inner margin (`border-inline-start: 1px solid rgba(211, 174, 98, 0.3)`).\n\n### Ornamental Dividers & Hairlines\n- Section breaks feature a subtle centered printer's fleuron ornament flanked by tapering hairlines rendered in Binding Red (`#7A1F2B`) and Gold Thread (`#D3AE62`).\n- No thick separators or rounded dividers are permitted.\n\n### Blockquotes & Responsa Insets\n- Indented symmetrically (`padding: 1.5rem 2rem`), bordered on the right side (RTL start) by a `2px solid #D3AE62` rule.\n- Styled in italicized/scriptural weight with slightly diminished scale and heightened line-height.\n\n### Inputs & Search Fields\n- Minimalist text wells: Ground background (`#1C1513`), surrounded by `1px solid rgba(185, 170, 156, 0.2)`. On focus, transitions cleanly to `1px solid #D3AE62` with zero box-shadow. Placeholder text set in muted parchment.\n\n### Reading Progress & Folio Bar\n- A slender top or bottom running rule (1px height) in `#342723`, filled progressively by Gold Thread (`#D3AE62`).\n- Accompanying chapter marker display rendered in tiny UI Miriam Libre caps.",
+        "theme": {
+         "bodyFont": "NOTO_SERIF",
+         "bodyFontFamily": "Noto Serif",
+         "colorMode": "DARK",
+         "colorVariant": "FIDELITY",
+         "customColor": "#e07a82",
+         "designMd": "---\nname: Sefer & Thought\ncolors:\n  surface: '#16130d'\n  surface-dim: '#16130d'\n  surface-bright: '#3d3832'\n  surface-container-lowest: '#110e08'\n  surface-container-low: '#1f1b15'\n  surface-container: '#231f19'\n  surface-container-high: '#2e2923'\n  surface-container-highest: '#39342d'\n  on-surface: '#eae1d7'\n  on-surface-variant: '#dac0c1'\n  inverse-surface: '#eae1d7'\n  inverse-on-surface: '#343029'\n  outline: '#a28b8c'\n  outline-variant: '#544243'\n  surface-tint: '#ffb2b6'\n  primary: '#ffb2b6'\n  on-primary: '#5e1520'\n  primary-container: '#e07a82'\n  on-primary-container: '#5e1520'\n  inverse-primary: '#99424b'\n  secondary: '#ffb3b5'\n  on-secondary: '#630c1c'\n  secondary-container: '#822530'\n  on-secondary-container: '#ff989d'\n  tertiary: '#e8c173'\n  on-tertiary: '#402d00'\n  tertiary-container: '#b6934a'\n  on-tertiary-container: '#402d00'\n  error: '#ffb4ab'\n  on-error: '#690005'\n  error-container: '#93000a'\n  on-error-container: '#ffdad6'\n  primary-fixed: '#ffdadb'\n  primary-fixed-dim: '#ffb2b6'\n  on-primary-fixed: '#40000d'\n  on-primary-fixed-variant: '#7b2b35'\n  secondary-fixed: '#ffdada'\n  secondary-fixed-dim: '#ffb3b5'\n  on-secondary-fixed: '#40000c'\n  on-secondary-fixed-variant: '#822530'\n  tertiary-fixed: '#ffdea1'\n  tertiary-fixed-dim: '#e8c173'\n  on-tertiary-fixed: '#261900'\n  on-tertiary-fixed-variant: '#5c4300'\n  background: '#16130d'\n  on-background: '#eae1d7'\n  surface-variant: '#39342d'\ntypography:\n  headline-xl:\n    fontFamily: Noto Serif\n    fontSize: 44px\n    fontWeight: '700'\n    lineHeight: 58px\n    letterSpacing: -0.01em\n  headline-xl-mobile:\n    fontFamily: Noto Serif\n    fontSize: 30px\n    fontWeight: '700'\n    lineHeight: 40px\n  headline-lg:\n    fontFamily: Noto Serif\n    fontSize: 32px\n    fontWeight: '600'\n    lineHeight: 44px\n  headline-lg-mobile:\n    fontFamily: Noto Serif\n    fontSize: 24px\n    fontWeight: '600'\n    lineHeight: 34px\n  headline-md:\n    fontFamily: Noto Serif\n    fontSize: 24px\n    fontWeight: '600'\n    lineHeight: 34px\n  headline-sm:\n    fontFamily: Noto Serif\n    fontSize: 20px\n    fontWeight: '600'\n    lineHeight: 30px\n  body-lg:\n    fontFamily: Noto Serif\n    fontSize: 19px\n    fontWeight: '400'\n    lineHeight: 34px\n  body-md:\n    fontFamily: Noto Serif\n    fontSize: 17px\n    fontWeight: '400'\n    lineHeight: 30px\n  marginalia:\n    fontFamily: Noto Serif\n    fontSize: 13px\n    fontWeight: '400'\n    lineHeight: 20px\n  drop-cap:\n    fontFamily: Noto Serif\n    fontSize: 68px\n    fontWeight: '700'\n    lineHeight: 62px\n  label-md:\n    fontFamily: Noto Sans\n    fontSize: 14px\n    fontWeight: '500'\n    lineHeight: 20px\n    letterSpacing: 0.02em\n  label-sm:\n    fontFamily: Noto Sans\n    fontSize: 12px\n    fontWeight: '500'\n    lineHeight: 16px\n    letterSpacing: 0.04em\nspacing:\n  gutter: 2rem\n  gutter-mobile: 1rem\n  margin: 3rem\n  margin-mobile: 1.25rem\n  space-xs: 0.25rem\n  space-sm: 0.5rem\n  space-md: 1rem\n  space-lg: 1.75rem\n  space-xl: 3rem\n---\n\n## Brand & Style\n\nThis design system translates the intimacy, gravity, and tactile craftsmanship of high-end traditional Hebrew bookbinding and academic philosophy into an uncompromising digital reading experience. Designed RTL-first (Right-to-Left), it rejects the ephemeral, glossy aesthetics of modern web publishing in favor of deep archival permanence, intellectual gravitas, and typographic restraint.\n\nThe aesthetic philosophy centers on **archival literary minimalism** combined with **scholarly book craft**. Surfaces evoke aged rag paper dyed deep umber and bound in morocco leather, while typographic ink feels stamped in soft unbleached parchment and accented with antique gold leaf and crushed-madder red. The interface steps entirely out of the reader's periphery, treating every screen as an exquisite codex leaf intended for deep, sustained contemplation.\n\n## Colors\n\nThe palette balances warm organic darkness with warm, low-fatigue illumination:\n\n- **Ground (`#1C1513`)**: Deepest umber leather base; absorbs peripheral glare, creating a private reading sanctuary.\n- **Surface (`#271D1A`)**: Elevated parchment-in-shadow tone for marginalia panels, reading cards, and book jackets.\n- **Surface Subtle (`#342723`)**: Subtle delineation for hovered rows, inset citations, or active reading markers.\n- **Text Base (`#F2E9DF`)**: Unbleached flax ink; delivers crisp typographic contrast without the harsh optical glare of pure white.\n- **Muted Text (`#B9AA9C`)**: Secondary text, marginalia, translation commentary, and meta notes.\n- **Accent Rose (`#E07A82`)**: Primary interactive and editorial highlight; used for inline commentary markers, active reading progress, and drop-cap filigree.\n- **Binding Red (`#7A1F2B`)**: Deep morocco leather crimson; anchors section divider rules, rubrics, chapter headings, and key structural marks.\n- **Gold Thread (`#D3AE62`)**: Gilded accents, decorative vignettes, folios, marginalia numerals, and archival stamps.\n\n## Typography\n\nTypographic scale and styling emulate classical Hebrew codices and letterpress typography:\n\n- **RTL Directionality**: All text blocks flow right-to-left (`direction: rtl`).\n- **Reading Measure & Justification**: Primary prose is set to a strict reading column of 58–66 characters per line (~640px to 680px), fully justified (`text-align: justify`) with active Hebrew hyphenation rules and balanced word spacing.\n- **First-Line Indentation**: In accordance with traditional printed volumes, paragraphs skip vertical block margins and instead apply a `1.75em` right-indentation (`text-indent: 1.75em`), with the first paragraph following any heading or ornament set flush.\n- **Drop Caps**: Chapter and section openings deploy a 3-line dropped capital float (`float: right; margin-left: 0.75rem; margin-top: 0.15rem`), accented in Gold Thread (`#D3AE62`) or Binding Red (`#7A1F2B`).\n- **Folio & Running Headers**: Running heads, chapter titles, and Hebrew letter pagination (Aleph, Bet, Gimel...) sit in muted micro-type with generous letter-spacing.\n\n## Layout & Spacing\n\nThe reading canvas recreates the classic Golden Canon page proportions of fine art books:\n\n- **Desktop Layout (≥ 1200px)**: An asymmetrical scholarly reading layout. The primary reading column (660px) is flanked on the outer edge (the right margin in RTL books, or outer margins in facing leaves) by an expansive marginalia rail (220px–260px) dedicated to scholarly commentary, glosses, cross-references, and translations.\n- **Tablet Layout (768px - 1199px)**: Marginalia collapses into an expandable gutter margin or docked inline callouts placed immediately below referenced sentences.\n- **Mobile Layout (< 768px)**: Pure single-column focus. Footnotes, biblical/talmudic cross-references, and marginalia transform into discrete bottom sheets or expandable inline drawer cards triggered by supralinear sigils.\n- **Vertical Rhythm**: Spacing is calibrated in multiples of the line height (approximately 30px–34px), preserving an unbroken baseline rhythm throughout text bodies, pull quotes, and ornament separators.\n\n## Elevation & Depth\n\nThis design system avoids synthetic drop shadows or modern multi-layer diffuse blurs. Depth is conveyed strictly through papercraft, bookbinding relief, and optical contrast:\n\n- **Base Ground (`#1C1513`)**: The absolute desk/spine plane.\n- **Surface Elevation (`#271D1A`)**: Marginalia leaves, floating bookmark overlays, and navigation panels sit directly on the ground plane, separated solely by hairlines (`1px solid rgba(211, 174, 98, 0.18)` or `1px solid rgba(185, 170, 156, 0.12)`).\n- **Inlaid Wells**: Blockquotes, translated parallel passages, and philosophical definitions appear slightly inset using an inner hairline border and a minute background drop to `#181210`.\n- **Physical Highlights**: Focused elements (such as active annotations) receive a faint, warm amber edge gleam rather than a diffuse glow, reinforcing the feeling of raking lamp light over pressed rag paper.\n\n## Shapes\n\nThe shape system is strictly sharp (`roundedness: 0`), reflecting cut book leaves, untrimmed parchment, leather spine corners, and historic Hebrew letterpress framing. \n\n- All containers, citation cards, inputs, buttons, and popovers maintain crisp, unrounded 90-degree corners.\n- Decorative framing relies on single or double hairlines, corner brackets, and typographical printers' flowers (*fleurons*), rather than modern radius geometry.\n\n## Components\n\n### Buttons & Reading Actions\n- **Primary Action**: Clean rectangular boundary in Binding Red (`#7A1F2B`) with Text Base (`#F2E9DF`) text, bordered by a faint 1px hairline in Gold Thread (`#D3AE62`). On hover, background shifts to a saturated crimson with gold shimmer.\n- **Secondary Action (Text/Ghost)**: Borderless or framed in `1px solid rgba(185, 170, 156, 0.25)`, labeled in UI Miriam Libre with subtle letter-spacing.\n- **Marginalia Anchor**: Tiny superscript Hebrew characters or antique numerals in Rose Accent (`#E07A82`) that gently highlight the corresponding lateral note when hovered.\n\n### Marginalia & Sidenote Blocks\n- Desktop notes float in the side column, aligned precisely to the baseline of their parent reference.\n- Typeset in 13px Noto Serif with muted unbleached text (`#B9AA9C`) and a vertical gold thread border along the inner margin (`border-inline-start: 1px solid rgba(211, 174, 98, 0.3)`).\n\n### Ornamental Dividers & Hairlines\n- Section breaks feature a subtle centered printer's fleuron ornament flanked by tapering hairlines rendered in Binding Red (`#7A1F2B`) and Gold Thread (`#D3AE62`).\n- No thick separators or rounded dividers are permitted.\n\n### Blockquotes & Responsa Insets\n- Indented symmetrically (`padding: 1.5rem 2rem`), bordered on the right side (RTL start) by a `2px solid #D3AE62` rule.\n- Styled in italicized/scriptural weight with slightly diminished scale and heightened line-height.\n\n### Inputs & Search Fields\n- Minimalist text wells: Ground background (`#1C1513`), surrounded by `1px solid rgba(185, 170, 156, 0.2)`. On focus, transitions cleanly to `1px solid #D3AE62` with zero box-shadow. Placeholder text set in muted parchment.\n\n### Reading Progress & Folio Bar\n- A slender top or bottom running rule (1px height) in `#342723`, filled progressively by Gold Thread (`#D3AE62`).\n- Accompanying chapter marker display rendered in tiny UI Miriam Libre caps.",
+         "font": "NOTO_SERIF",
+         "headlineFont": "NOTO_SERIF",
+         "headlineFontFamily": "Noto Serif",
+         "labelFont": "NOTO_SANS",
+         "labelFontFamily": "Noto Sans",
+         "namedColors": {
+          "background": "#16130d",
+          "error": "#ffb4ab",
+          "error_container": "#93000a",
+          "inverse_on_surface": "#343029",
+          "inverse_primary": "#99424b",
+          "inverse_surface": "#eae1d7",
+          "on_background": "#eae1d7",
+          "on_error": "#690005",
+          "on_error_container": "#ffdad6",
+          "on_primary": "#5e1520",
+          "on_primary_container": "#5e1520",
+          "on_primary_fixed": "#40000d",
+          "on_primary_fixed_variant": "#7b2b35",
+          "on_secondary": "#630c1c",
+          "on_secondary_container": "#ff989d",
+          "on_secondary_fixed": "#40000c",
+          "on_secondary_fixed_variant": "#822530",
+          "on_surface": "#eae1d7",
+          "on_surface_variant": "#dac0c1",
+          "on_tertiary": "#402d00",
+          "on_tertiary_container": "#402d00",
+          "on_tertiary_fixed": "#261900",
+          "on_tertiary_fixed_variant": "#5c4300",
+          "outline": "#a28b8c",
+          "outline_variant": "#544243",
+          "primary": "#ffb2b6",
+          "primary_container": "#e07a82",
+          "primary_fixed": "#ffdadb",
+          "primary_fixed_dim": "#ffb2b6",
+          "secondary": "#ffb3b5",
+          "secondary_container": "#822530",
+          "secondary_fixed": "#ffdada",
+          "secondary_fixed_dim": "#ffb3b5",
+          "surface": "#16130d",
+          "surface_bright": "#3d3832",
+          "surface_container": "#231f19",
+          "surface_container_high": "#2e2923",
+          "surface_container_highest": "#39342d",
+          "surface_container_low": "#1f1b15",
+          "surface_container_lowest": "#110e08",
+          "surface_dim": "#16130d",
+          "surface_tint": "#ffb2b6",
+          "surface_variant": "#39342d",
+          "tertiary": "#e8c173",
+          "tertiary_container": "#b6934a",
+          "tertiary_fixed": "#ffdea1",
+          "tertiary_fixed_dim": "#e8c173"
+         },
+         "overrideNeutralColor": "#f2e9df",
+         "overridePrimaryColor": "#e07a82",
+         "overrideSecondaryColor": "#7a1f2b",
+         "overrideTertiaryColor": "#d3ae62",
+         "spacing": {
+          "gutter": "2rem",
+          "gutter-mobile": "1rem",
+          "margin": "3rem",
+          "margin-mobile": "1.25rem",
+          "space-lg": "1.75rem",
+          "space-md": "1rem",
+          "space-sm": "0.5rem",
+          "space-xl": "3rem",
+          "space-xs": "0.25rem"
+         },
+         "spacingScale": 2,
+         "typography": {
+          "body-lg": {
+           "fontFamily": "Noto Serif",
+           "fontSize": "19px",
+           "fontWeight": "400",
+           "lineHeight": "34px"
+          },
+          "body-md": {
+           "fontFamily": "Noto Serif",
+           "fontSize": "17px",
+           "fontWeight": "400",
+           "lineHeight": "30px"
+          },
+          "drop-cap": {
+           "fontFamily": "Noto Serif",
+           "fontSize": "68px",
+           "fontWeight": "700",
+           "lineHeight": "62px"
+          },
+          "headline-lg": {
+           "fontFamily": "Noto Serif",
+           "fontSize": "32px",
+           "fontWeight": "600",
+           "lineHeight": "44px"
+          },
+          "headline-lg-mobile": {
+           "fontFamily": "Noto Serif",
+           "fontSize": "24px",
+           "fontWeight": "600",
+           "lineHeight": "34px"
+          },
+          "headline-md": {
+           "fontFamily": "Noto Serif",
+           "fontSize": "24px",
+           "fontWeight": "600",
+           "lineHeight": "34px"
+          },
+          "headline-sm": {
+           "fontFamily": "Noto Serif",
+           "fontSize": "20px",
+           "fontWeight": "600",
+           "lineHeight": "30px"
+          },
+          "headline-xl": {
+           "fontFamily": "Noto Serif",
+           "fontSize": "44px",
+           "fontWeight": "700",
+           "letterSpacing": "-0.01em",
+           "lineHeight": "58px"
+          },
+          "headline-xl-mobile": {
+           "fontFamily": "Noto Serif",
+           "fontSize": "30px",
+           "fontWeight": "700",
+           "lineHeight": "40px"
+          },
+          "label-md": {
+           "fontFamily": "Noto Sans",
+           "fontSize": "14px",
+           "fontWeight": "500",
+           "letterSpacing": "0.02em",
+           "lineHeight": "20px"
+          },
+          "label-sm": {
+           "fontFamily": "Noto Sans",
+           "fontSize": "12px",
+           "fontWeight": "500",
+           "letterSpacing": "0.04em",
+           "lineHeight": "16px"
+          },
+          "marginalia": {
+           "fontFamily": "Noto Serif",
+           "fontSize": "13px",
+           "fontWeight": "400",
+           "lineHeight": "20px"
+          }
+         }
+        }
+       },
+       "name": "assets/65bf4833f7cf4826a126a064023ee89a",
+       "version": "1"
+      },
+      "deviceType": "DESKTOP",
+      "generatedBy": "figaro_agent",
+      "height": "4160",
+      "htmlCode": {
+       "downloadUrl": "https://stitch.googleapis.com/v1/projects/618568518483246991/files/4d4ff27de8534c15a3a6a3919515a150:download",
+       "mimeType": "text/html",
+       "name": "projects/618568518483246991/files/4d4ff27de8534c15a3a6a3919515a150"
+      },
+      "id": "87e57ddb63934aafaf572a8d9f1fe621",
+      "name": "projects/618568518483246991/screens/87e57ddb63934aafaf572a8d9f1fe621",
+      "prompt": "A philosopher article page in Hebrew, right-to-left (RTL), dark theme (Philosopher mode: ground #1C1513, surface #271D1A, accent rose #E07A82, binding #7A1F2B, gold thread #D3AE62, text #F2E9DF, muted #B9AA9C).\nSingle chapter view like turning pages of a book.\n\nHeader:\n- Site name: 'יותם פרום' (display serif font Frank Ruhl Libre)\n- Menu button on one side\n- A small button in the header: 'ייצוא / לסוכן' (with an icon)\n\nTop Chapter Indicator & Navigation:\n- Small article title: 'העובדה והמטען: היחס אל העובדה בשיח שלאחר טבח שמחת תורה'\n- Chapter indicator with 6 progress segments/bars (the 1st filled in rose #E07A82 / gold thread #D3AE62, the remaining 5 subtle/dimmed)\n- Current chapter name: 'מבוא' (פרק 1)\n\nLayout Structure (Desktop):\n- Right-to-Left (dir=\"rtl\") layout.\n- Right side (desktop narrow sticky sidebar column):\n  Full chapter list with current chapter highlighted:\n  1. מבוא (Active, highlighted with rose/gold thread accent, book icon or roman numeral)\n  2. אני-אתה, אני-לז והמטען הקודם לעובדה\n  3. שני צירים: הבנה מול הסכמה\n  4. מעגלי קרבה\n  5. סיכום\n  6. ביבליוגרפיה\n  Also contains small robot guide placeholder indicator ('רובוט פילוסוף קורא בין ספרים - סרט אדום') and reading time estimate.\n\n- Center/Main Reading Canvas:\n  A justified, elegant book-like page with generous margins, fine hairline borders, and subtle book gutter/binding shadow (#7A1F2B hue):\n  - Cover image slot labelled 'תמונת שער (placeholder)' (styled tastefully as an architectural/scholarly book plate frame with fine gold/rose hairline borders)\n  - Chapter title: 'פרק א׳: מבוא'\n  - Opening body with an authentic Hebrew drop cap (אות פתיחה מוגדלת - ״ב״ מעוטרת ומובלטת) for the opening text:\n    \"במאמר זה אבחן את היחס שבין העובדה הממשית לבין המטען הנפשי והתרבותי שהאדם מביא עמו אליה, ואת האופן שבו מטען זה שבר את השפה שבינינו, בתוך העם היהודי, מאז טבח שמחת תורה.[1]\"\n  - Paragraph continuation repeating and expanding the verbatim text:\n    \"במאמר זה אבחן את היחס שבין העובדה הממשית לבין המטען הנפשי והתרבותי שהאדם מביא עמו אליה, ואת האופן שבו מטען זה שבר את השפה שבינינו, בתוך העם היהודי, מאז טבח שמחת תורה.[2]\"\n  - Distinctive Jewish philosophical blockquote with gold/rose binding accent bar:\n    ״מי שמתו מוטל לפניו, פטור מקריאת שמע, מן התפלה ומן התפלין״ (משנה ברכות ג, א)\n  - Additional repeated paragraph reflecting on the quote:\n    \"במאמר זה אבחן את היחס שבין העובדה הממשית לבין המטען הנפשי והתרבותי שהאדם מביא עמו אליה, ואת האופן שבו מטען זה שבר את השפה שבינינו, בתוך העם היהודי, מאז טבח שמחת תורה.\"\n  - Footnote section at bottom of reading sheet:\n    [1] הערה 1: על מושג העובדה והתודעה הקהילתית.\n    [2] הערה 2: השוו למשנת אבלות ותפיסת הזמן.\n\nBottom of Chapter Book-Turning Navigation:\n- Thin page progress line / reading progress rule across the card bottom.\n- Two large tactile book-turning buttons:\n  - On the start side (in RTL, the right side / forward): 'הפרק הבא: אני-אתה, אני-לז' (prominent button with arrow pointing forward in reading order)\n  - On the end side (in RTL, the left side / previous): 'הקודם' (subtle / disabled-looking button since this is chapter 1)\n\nDesign details & typography:\n- Frank Ruhl Libre for headings and chapter titles\n- Noto Serif Hebrew for body reading, line-height 1.7, justified text alignment (text-justify)\n- Rounded cards (16-24px), dark warm leather / parchment ground (#1C1513, #271D1A), gold thread hairline dividers, rose mark accents (#E07A82, #7A1F2B). Strictly no invented English kickers on Hebrew pages, no photos of people. Direction strictly RTL.",
+      "screenMetadata": {
+       "agentType": "PRO_AGENT",
+       "status": "COMPLETE"
+      },
+      "screenType": "DESIGN",
+      "screenshot": {
+       "downloadUrl": "https://stitch.googleapis.com/v1/projects/618568518483246991/files/069e2caecc5a447cb980b4f40bf09e4a:download",
+       "name": "projects/618568518483246991/files/069e2caecc5a447cb980b4f40bf09e4a"
+      },
+      "theme": {
+       "bodyFont": "NOTO_SERIF",
+       "bodyFontFamily": "Noto Serif",
+       "colorMode": "DARK",
+       "colorVariant": "FIDELITY",
+       "customColor": "#e07a82",
+       "font": "NOTO_SERIF",
+       "headlineFont": "NOTO_SERIF",
+       "headlineFontFamily": "Noto Serif",
+       "labelFont": "NOTO_SANS",
+       "labelFontFamily": "Noto Sans",
+       "namedColors": {
+        "background": "#16130d",
+        "error": "#ffb4ab",
+        "error_container": "#93000a",
+        "inverse_on_surface": "#343029",
+        "inverse_primary": "#99424b",
+        "inverse_surface": "#eae1d7",
+        "on_background": "#eae1d7",
+        "on_error": "#690005",
+        "on_error_container": "#ffdad6",
+        "on_primary": "#5e1520",
+        "on_primary_container": "#5e1520",
+        "on_primary_fixed": "#40000d",
+        "on_primary_fixed_variant": "#7b2b35",
+        "on_secondary": "#630c1c",
+        "on_secondary_container": "#ff989d",
+        "on_secondary_fixed": "#40000c",
+        "on_secondary_fixed_variant": "#822530",
+        "on_surface": "#eae1d7",
+        "on_surface_variant": "#dac0c1",
+        "on_tertiary": "#402d00",
+        "on_tertiary_container": "#402d00",
+        "on_tertiary_fixed": "#261900",
+        "on_tertiary_fixed_variant": "#5c4300",
+        "outline": "#a28b8c",
+        "outline_variant": "#544243",
+        "primary": "#ffb2b6",
+        "primary_container": "#e07a82",
+        "primary_fixed": "#ffdadb",
+        "primary_fixed_dim": "#ffb2b6",
+        "secondary": "#ffb3b5",
+        "secondary_container": "#822530",
+        "secondary_fixed": "#ffdada",
+        "secondary_fixed_dim": "#ffb3b5",
+        "surface": "#16130d",
+        "surface_bright": "#3d3832",
+        "surface_container": "#231f19",
+        "surface_container_high": "#2e2923",
+        "surface_container_highest": "#39342d",
+        "surface_container_low": "#1f1b15",
+        "surface_container_lowest": "#110e08",
+        "surface_dim": "#16130d",
+        "surface_tint": "#ffb2b6",
+        "surface_variant": "#39342d",
+        "tertiary": "#e8c173",
+        "tertiary_container": "#b6934a",
+        "tertiary_fixed": "#ffdea1",
+        "tertiary_fixed_dim": "#e8c173"
+       },
+       "overrideNeutralColor": "#f2e9df",
+       "overridePrimaryColor": "#e07a82",
+       "overrideSecondaryColor": "#7a1f2b",
+       "overrideTertiaryColor": "#d3ae62",
+       "spacing": {
+        "gutter": "2rem",
+        "gutter-mobile": "1rem",
+        "margin": "3rem",
+        "margin-mobile": "1.25rem",
+        "space-lg": "1.75rem",
+        "space-md": "1rem",
+        "space-sm": "0.5rem",
+        "space-xl": "3rem",
+        "space-xs": "0.25rem"
+       },
+       "spacingScale": 2,
+       "typography": {
+        "body-lg": {
+         "fontFamily": "Noto Serif",
+         "fontSize": "19px",
+         "fontWeight": "400",
+         "lineHeight": "34px"
+        },
+        "body-md": {
+         "fontFamily": "Noto Serif",
+         "fontSize": "17px",
+         "fontWeight": "400",
+         "lineHeight": "30px"
+        },
+        "drop-cap": {
+         "fontFamily": "Noto Serif",
+         "fontSize": "68px",
+         "fontWeight": "700",
+         "lineHeight": "62px"
+        },
+        "headline-lg": {
+         "fontFamily": "Noto Serif",
+         "fontSize": "32px",
+         "fontWeight": "600",
+         "lineHeight": "44px"
+        },
+        "headline-lg-mobile": {
+         "fontFamily": "Noto Serif",
+         "fontSize": "24px",
+         "fontWeight": "600",
+         "lineHeight": "34px"
+        },
+        "headline-md": {
+         "fontFamily": "Noto Serif",
+         "fontSize": "24px",
+         "fontWeight": "600",
+         "lineHeight": "34px"
+        },
+        "headline-sm": {
+         "fontFamily": "Noto Serif",
+         "fontSize": "20px",
+         "fontWeight": "600",
+         "lineHeight": "30px"
+        },
+        "headline-xl": {
+         "fontFamily": "Noto Serif",
+         "fontSize": "44px",
+         "fontWeight": "700",
+         "letterSpacing": "-0.01em",
+         "lineHeight": "58px"
+        },
+        "headline-xl-mobile": {
+         "fontFamily": "Noto Serif",
+         "fontSize": "30px",
+         "fontWeight": "700",
+         "lineHeight": "40px"
+        },
+        "label-md": {
+         "fontFamily": "Noto Sans",
+         "fontSize": "14px",
+         "fontWeight": "500",
+         "letterSpacing": "0.02em",
+         "lineHeight": "20px"
+        },
+        "label-sm": {
+         "fontFamily": "Noto Sans",
+         "fontSize": "12px",
+         "fontWeight": "500",
+         "letterSpacing": "0.04em",
+         "lineHeight": "16px"
+        },
+        "marginalia": {
+         "fontFamily": "Noto Serif",
+         "fontSize": "13px",
+         "fontWeight": "400",
+         "lineHeight": "20px"
+        }
+       }
+      },
+      "title": "העובדה והמטען - מבוא (קריאת מאמר)",
+      "width": "2560"
+     }
+    ],
+    "theme": {}
+   }
+  },
+  {
+   "text": "עיצבתי את דף המאמר במצב **פילוסוף** (RTL, ערכת נושא כהה ויוקרתית) המדמה קריאה בספר מהודר פרק אחר פרק:\n\n### מאפייני העיצוב המרכזיים:\n1. **סרגל עליון (Header)**:\n   - שם האתר: **יותם פרום** בטיפוגרפיית Frank Ruhl Libre קלאסית.\n   - כפתור תפריט בצד אחד, וכפתור ייעודי **״ייצוא / לסוכן״** בצד השני.\n2. **מחוון פרקים ושם המאמר**:\n   - כותרת המאמר המלאה: *״העובדה והמטען: היחס אל העובדה בשיח שלאחר טבח שמחת תורה״*.\n   - מחוון התקדמות בעל 6 מקטעים (המקטע הראשון מודגש בצבע ורד/זהב, ושאר ה-5 עמומים).\n   - ציון שם הפרק הפעיל: **״מבוא״** (פרק 1).\n3. **עמוד הספר המרכזי**:\n   - פורמט דף מיושר (justified) בעל שוליים רחבים, הצללה עדינה של כריכת ספר וקווי מתאר דקים.\n   - אזור ייעודי לתמונת שער: **״תמונת שער (placeholder)״**.\n   - אות פתיחה שמוטה ומעוטרת (**Drop Cap**) בעברית באות **ב׳**.\n   - גוף הטקסט המדויק עם מראי מקום להערות שוליים `[1]` ו-`[2]`.\n   - ציטוט מובלט ומהודר עם שולי זהב/בורדו: *״מי שמתו מוטל לפניו, פטור מקריאת שמע, מן התפלה ומן התפלין״* (משנה ברכות ג, א).\n   - מגש הערות שוליים ומראי מקומות בתחתית הדף.\n4. **עמודת ניווט צדדית (Desktop Sidebar)**:\n   - פירוט כל 6 פרקי המאמר (מבוא, אני-אתה, שני צירים, מעגלי קרבה, סיכום, ביבליוגרפיה) עם הדגשה ברורה של הפרק הנוכחי ומדדי קריאה.\n   - רמז לדמות המדריך (רובוט פילוסוף).\n5. **דפדוף בתחתית הפרק**:\n   - קו התקדמות דק (Page progress line).\n   - שני כפתורי דפדוף בולטים: **״הפרק הבא: אני-אתה, אני-לז״** (בצד הימין/פתיחה ב-RTL) וכפתור **״הקודם״** (בצד השמאל)."
+  },
+  {
+   "suggestion": "הצג את פרק ב׳: ״אני-אתה, אני-לז והמטען הקודם לעובדה״ במצב קריאה"
+  },
+  {
+   "suggestion": "הוסף פופ-אפ אינטראקטיבי להערות השוליים בלחיצה על המראי מקום"
+  },
+  {
+   "suggestion": "התאם את התצוגה לתצוגת מובייל (Mobile view)"
+  }
+ ],
+ "projectId": "618568518483246991",
+ "sessionId": "8118594424157850397"
+}

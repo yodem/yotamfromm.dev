@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>יותם פרום — עמוד הבית</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;600&family=Miriam+Libre:wght@400;600;700&family=Noto+Serif+Hebrew:wght@300;400;500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ground: '#191210',
+            surface: '#251E1C',
+            'surface-bright': '#362B28',
+            'surface-philosopher': '#271D1A',
+            'ground-philosopher': '#1C1513',
+            'surface-together': '#252021',
+            'surface-dev': '#1B2025',
+            'ground-dev': '#0F1419',
+            'text-primary': '#F2E9DF',
+            'text-muted': '#B9AA9C',
+            'gold-thread': '#D3AE62',
+            'rose-accent': '#C0545D',
+            'rose-bright': '#E07A82',
+            'binding-red': '#7A1F2B',
+            'teal-dev': '#3FB79B',
+          },
+          fontFamily: {
+            display: ['"Frank Ruhl Libre"', 'serif'],
+            serifHebrew: ['"Noto Serif Hebrew"', 'serif'],
+            ui: ['"Miriam Libre"', 'sans-serif'],
+            devSans: ['"Public Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #191210;
+      color: #F2E9DF;
+      font-family: 'Noto Serif Hebrew', serif;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+    
+    /* Scroll track styling for mobile carousel */
+    .snap-carousel {
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .snap-carousel::-webkit-scrollbar {
+      display: none;
+    }
+    .snap-card {
+      scroll-snap-align: center;
+      scroll-snap-stop: always;
+    }
+
+    /* Subdued decorative glow & borders */
+    .subtle-card-border {
+      border: 1px solid rgba(211, 174, 98, 0.16);
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .subtle-card-border:hover {
+      border-color: rgba(211, 174, 98, 0.35);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7);
+    }
+    
+    /* Custom indicator line styling */
+    .indicator-pill {
+      transition: all 0.35s ease;
+    }
+    .indicator-pill.active {
+      width: 2rem;
+      background-color: #D3AE62;
+    }
+
+    /* Subtle texture and radial background */
+    .hero-radial {
+      background: radial-gradient(circle at 50% 25%, rgba(63, 183, 155, 0.04) 0%, rgba(224, 122, 130, 0.05) 35%, rgba(25, 18, 16, 0) 70%);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-ground text-text-primary selection:bg-rose-accent/30 selection:text-text-primary">
+
+  <!-- PAGE HEADER -->
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-ground/85 border-b border-[#2d221e]/80 transition-colors">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Site Logo / Name -->
+      <a href="#" class="group flex items-center gap-3.5 focus:outline-none">
+        <span class="w-2.5 h-2.5 rounded-full bg-rose-accent group-hover:scale-125 transition-transform duration-300"></span>
+        <div class="flex flex-col">
+          <span class="font-display text-2xl font-bold tracking-tight text-text-primary group-hover:text-gold-thread transition-colors">
+            יותם פרום
+          </span>
+          <span class="font-ui text-[11px] text-text-muted tracking-wider">
+            מחשבת ישראל · AI סוכנים
+          </span>
+        </div>
+      </a>
+
+      <!-- Navigation & Menu Button -->
+      <div class="flex items-center gap-4">
+        <nav class="hidden md:flex items-center gap-8 font-ui text-sm text-text-muted">
+          <a href="#rail" class="text-text-primary hover:text-gold-thread transition-colors font-medium">עולמות</a>
+          <a href="#" class="hover:text-gold-thread transition-colors">כתבים</a>
+          <a href="#" class="hover:text-gold-thread transition-colors">פרויקטים</a>
+          <a href="#" class="hover:text-gold-thread transition-colors">אודות</a>
+        </nav>
+
+        <!-- Menu button -->
+        <button type="button" aria-label="תפריט" class="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-surface border border-[#3b2d28] hover:border-gold-thread/40 text-text-primary font-ui text-sm font-medium transition-all group focus:outline-none focus:ring-2 focus:ring-gold-thread/50">
+          <span class="hidden sm:inline-block text-text-muted group-hover:text-text-primary text-xs">תפריט</span>
+          <svg class="w-5 h-5 text-gold-thread" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+          </svg>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- INTRO HEADER HERO STRIP -->
+  <section class="hero-radial pt-14 pb-8 sm:pt-20 sm:pb-12 px-5 sm:px-8 text-center max-w-4xl mx-auto">
+    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface border border-gold-thread/20 mb-5">
+      <span class="w-1.5 h-1.5 rounded-full bg-gold-thread animate-pulse"></span>
+      <span class="font-ui text-xs text-gold-thread font-medium">שלושת המרחבים האישיים</span>
+    </div>
+    
+    <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold text-text-primary tracking-tight leading-[1.25] mb-5">
+      מחשבה, טכנולוגיה, ומה שנפגש ביניהן
+    </h1>
+    
+    <p class="font-serifHebrew text-base sm:text-lg text-text-muted max-w-2xl mx-auto leading-relaxed">
+      גלילה לאורך הדף מניעה את מסילת המצבים — עברו בין עולמות המחקר, כלי הפיתוח והחיבור המשותף.
+    </p>
+
+    <!-- Visual scroll hint badge -->
+    <div class="mt-8 flex items-center justify-center gap-2 text-text-muted/60 font-ui text-xs">
+      <svg class="w-4 h-4 animate-bounce text-gold-thread" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+      </svg>
+      <span>גלילה אנכית מניעה את המסילה</span>
+    </div>
+  </section>
+
+  <!-- HORIZONTAL RAIL / PINNED SECTION WRAPPER -->
+  <!-- 
+    Desktop: pinned container (sticky) inside a taller scroll track to translate vertical scroll sideways.
+    Centered on "יחד" with "פילוסוף" partially leaving on right (RTL start) and "Developer" peeking on left.
+    Mobile: Horizontal swipeable carousel with snapping & edge peek.
+  -->
+  <section id="rail" class="relative">
+    
+    <!-- DESKTOP PINNED HORIZONTAL RAIL (Visible on lg screens) -->
+    <div class="hidden lg:block relative h-[250vh]" id="desktop-scroll-track">
+      <div class="sticky top-20 h-[calc(100vh-5rem)] overflow-hidden flex flex-col justify-between py-6">
+        
+        <!-- Subtle rail status bar -->
+        <div class="max-w-7xl mx-auto w-full px-8 flex items-center justify-between text-xs font-ui text-text-muted">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-rose-bright"></span>
+            <span>מצב נוכחי מוצג במרכז: <strong class="text-gold-thread font-semibold">יחד</strong></span>
+          </div>
+          <div class="flex items-center gap-3">
+            <button id="rail-prev-btn" class="p-2 rounded-lg bg-surface border border-gold-thread/20 hover:border-gold-thread text-text-primary transition-all" title="הזז ימינה">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </button>
+            <button id="rail-next-btn" class="p-2 rounded-lg bg-surface border border-gold-thread/20 hover:border-gold-thread text-text-primary transition-all" title="הזז שמאלה">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- The moving cards container (RTL translation) -->
+        <div class="relative w-full flex items-center justify-center my-auto overflow-visible py-4">
+          <div id="desktop-rail-slider" class="flex items-stretch gap-8 transition-transform duration-500 ease-out will-change-transform" style="transform: translateX(0px);">
+            
+            <!-- CARD 1: פילוסוף (Leaving to the right / edge) -->
+            <article class="w-[430px] shrink-0 rounded-3xl bg-surface-philosopher subtle-card-border p-7 flex flex-col justify-between shadow-2xl relative group transition-all duration-300 opacity-80 hover:opacity-100">
+              <!-- Top Image with Label -->
+              <div>
+                <div class="relative w-full h-56 rounded-2xl overflow-hidden mb-6 bg-ground-philosopher border border-[#40312c]">
+                  <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_DeYqh7sZtBTrVyGegKeTxoYFOSGW3zDgqUPCDnUyXRrfZRe4R1C5wAM8TY0tz2ZETupp78zCMqUcQIyg-ohdLvqur9DBas1ARW53FFgJSEcyscM8LQHWMUOaTDBCxBLQ1DfrMUrDLTeOfb4V8gLM5CsoqjQ79sdSY1Ju2SdGRbDvYhK936tskoOmlDL0myNwN-PXGQtrck-1aBC6km5iQupM5KF4tM06H7YCPQLw4yiK9QSfXpWg1YQ0_kmKAcWKXa-OHx3zoA" alt="דמות: פילוסוף" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700">
+                  <div class="absolute top-3 right-3 bg-ground-philosopher/90 backdrop-blur-md px-3 py-1 rounded-full border border-rose-bright/30 font-ui text-xs text-rose-bright font-medium flex items-center gap-1.5 shadow-md">
+                    <span class="w-1.5 h-1.5 rounded-full bg-rose-bright"></span>
+                    דמות: פילוסוף
+                  </div>
+                </div>
+
+                <!-- Text Block -->
+                <div class="mb-4">
+                  <div class="font-ui text-xs font-semibold text-rose-bright mb-1 tracking-wide">מרחב ראשון</div>
+                  <h2 class="font-display text-3xl font-bold text-text-primary mb-2">
+                    פילוסוף
+                  </h2>
+                  <p class="font-ui text-sm text-gold-thread font-medium mb-3">
+                    מחשבת ישראל ופילוסופיה
+                  </p>
+                  <p class="font-serifHebrew text-[16px] leading-[1.65] text-text-muted">
+                    ליד השולחן הראשון אני לומד מחשבת ישראל ופילוסופיה בבר-אילן.
+                  </p>
+                </div>
+              </div>
+
+              <!-- CTA Button -->
+              <div class="pt-6 border-t border-[#3d2e29] mt-4 flex items-center justify-between">
+                <a href="#philosopher" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-2xl bg-surface border border-rose-bright/30 text-text-primary font-ui text-sm font-semibold hover:bg-rose-accent hover:text-white transition-all shadow-sm group/btn">
+                  <span>כניסה</span>
+                  <svg class="w-4 h-4 -scale-x-100 group-hover/btn:-translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                  </svg>
+                </a>
+                <span class="font-mono text-xs text-text-muted/60">01 / 03</span>
+              </div>
+            </article>
+
+            <!-- CARD 2: יחד (CENTERED & FOCUSED) -->
+            <article class="w-[470px] shrink-0 rounded-3xl bg-surface-together border-2 border-gold-thread/40 p-8 flex flex-col justify-between shadow-[0_25px_60px_-15px_rgba(211,174,98,0.18)] relative group scale-105 z-10 transition-all duration-300">
+              <!-- Top Image with Label -->
+              <div>
+                <div class="relative w-full h-64 rounded-2xl overflow-hidden mb-6 bg-ground border border-gold-thread/30 shadow-inner">
+                  <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWyxqYTMikBrpCyro6rKA9Hn8BbmKznsWHMWm6oFIXxpwXGu9DhdI2Au5DH2AgLHpPXrXt7wkKMuKpimIPns5XVKaD0oeu_ySpPnkZRMKhWH-NlMFIL5GqW62YqQotGhBquV255E-olOSlX-X3luulykIuQJJOYmsQv91VaTZOcZP5SoWb74V6wy2g5k6_SksT8bntDrXr5xfC0fq24wSS8VP4_iY40If37ty2VhMTMJeOyzH47YmtvFzcerIUHS9wwDKDg_ArXg" alt="דמות: יחד" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700">
+                  <div class="absolute top-3 right-3 bg-ground/90 backdrop-blur-md px-3.5 py-1 rounded-full border border-gold-thread/50 font-ui text-xs text-gold-thread font-medium flex items-center gap-1.5 shadow-lg">
+                    <span class="w-2 h-2 rounded-full bg-teal-dev animate-ping"></span>
+                    <span class="w-2 h-2 rounded-full bg-gold-thread -mr-3.5"></span>
+                    דמות: יחד
+                  </div>
+                  <!-- Dual color ribbon -->
+                  <div class="absolute bottom-0 inset-x-0 h-1 bg-gradient-to-r from-rose-accent via-gold-thread to-teal-dev"></div>
+                </div>
+
+                <!-- Text Block -->
+                <div class="mb-4">
+                  <div class="inline-flex items-center gap-2 font-ui text-xs font-semibold text-teal-dev mb-1.5 tracking-wide">
+                    <span>נקודת המפגש</span>
+                    <span class="w-1 h-1 rounded-full bg-gold-thread"></span>
+                    <span class="text-rose-bright">סינתזה</span>
+                  </div>
+                  <h2 class="font-display text-4xl font-bold text-text-primary mb-2 flex items-center gap-3">
+                    יחד
+                    <span class="text-xs font-ui px-2 py-0.5 rounded-full bg-gold-thread/15 text-gold-thread border border-gold-thread/30">מרכזי</span>
+                  </h2>
+                  <p class="font-ui text-base text-gold-thread font-medium mb-3">
+                    טכנולוגיה ומחשבה יהודית נפגשות
+                  </p>
+                  <p class="font-serifHebrew text-[17px] leading-[1.7] text-text-primary/95">
+                    הרבה מהכלים שאני בונה התחילו בשאלה מהשולחן הראשון.
+                  </p>
+                </div>
+              </div>
+
+              <!-- CTA Button -->
+              <div class="pt-6 border-t border-gold-thread/20 mt-4 flex items-center justify-between">
+                <a href="#together" class="inline-flex items-center gap-2.5 px-7 py-3 rounded-2xl bg-gold-thread text-ground font-ui text-sm font-bold hover:bg-[#dfbd72] hover:shadow-lg transition-all shadow-md group/btn">
+                  <span>כניסה</span>
+                  <svg class="w-4 h-4 -scale-x-100 group-hover/btn:-translate-x-1.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                  </svg>
+                </a>
+                <span class="font-mono text-xs text-gold-thread font-bold tracking-widest">02 / 03</span>
+              </div>
+            </article>
+
+            <!-- CARD 3: Developer (Peeking in from left in RTL) -->
+            <article class="w-[430px] shrink-0 rounded-3xl bg-surface-dev subtle-card-border p-7 flex flex-col justify-between shadow-2xl relative group transition-all duration-300 opacity-80 hover:opacity-100">
+              <!-- Top Image with Label -->
+              <div>
+                <div class="relative w-full h-56 rounded-2xl overflow-hidden mb-6 bg-ground-dev border border-[#233139]">
+                  <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlattyDmJiXBTkxZ7uSuCREv42GfSuORrOB8gtxKybJJWjPhiC2K8-Q4kRsKb0Bz56SCQTNFiayMhWZPoHDpjogxtDQ1cDQsYYhfsZ-mbC_Rw5urxK58edqmHobPhOb4xwbzNMn-fLeeRbG6dd_nHXyvh-PEFuNwircb9dnehCtzwY7LTPJwB89DjDqlAs1qYb9aOjeK_iu8AFovrcYrJGt52Xk-3lBxO70BYg-nZEYpbo3Di61Pww_eMl2GWjEMrEWvYfvfx8rw" alt="דמות: Developer" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700">
+                  <div class="absolute top-3 right-3 bg-ground-dev/90 backdrop-blur-md px-3 py-1 rounded-full border border-teal-dev/40 font-ui text-xs text-teal-dev font-medium flex items-center gap-1.5 shadow-md">
+                    <span class="w-1.5 h-1.5 rounded-full bg-teal-dev"></span>
+                    דמות: Developer
+                  </div>
+                </div>
+
+                <!-- Text Block -->
+                <div class="mb-4">
+                  <div class="font-mono text-xs font-semibold text-teal-dev mb-1 tracking-wide">MODE_03 // CODE</div>
+                  <h2 class="font-devSans text-3xl font-bold text-text-primary tracking-tight mb-2">
+                    Developer
+                  </h2>
+                  <p class="font-ui text-sm text-teal-dev font-medium mb-3">
+                    כלים לסוכני AI · באנגלית
+                  </p>
+                  <p class="font-serifHebrew text-[16px] leading-[1.65] text-text-muted">
+                    ליד השולחן השני אני בונה כלים לסוכני AI.
+                  </p>
+                </div>
+              </div>
+
+              <!-- CTA Button -->
+              <div class="pt-6 border-t border-[#233139] mt-4 flex items-center justify-between">
+                <a href="#developer" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-2xl bg-surface-dev border border-teal-dev/40 text-teal-dev font-ui text-sm font-semibold hover:bg-teal-dev hover:text-ground-dev transition-all shadow-sm group/btn">
+                  <span>כניסה</span>
+                  <svg class="w-4 h-4 -scale-x-100 group-hover/btn:-translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                  </svg>
+                </a>
+                <span class="font-mono text-xs text-text-muted/60">03 / 03</span>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <!-- THREE DOTS & MODE NAMES INDICATOR (Under the rail) -->
+        <div class="max-w-md mx-auto w-full px-4 pt-4 flex flex-col items-center gap-3">
+          <!-- Dots -->
+          <div class="flex items-center justify-center gap-3" id="desktop-indicator-dots">
+            <button data-index="0" class="w-2.5 h-2.5 rounded-full bg-[#4a3a35] hover:bg-gold-thread transition-all duration-300" aria-label="פילוסוף"></button>
+            <button data-index="1" class="w-8 h-2.5 rounded-full bg-gold-thread transition-all duration-300 shadow-sm" aria-label="יחד"></button>
+            <button data-index="2" class="w-2.5 h-2.5 rounded-full bg-[#4a3a35] hover:bg-teal-dev transition-all duration-300" aria-label="Developer"></button>
+          </div>
+          <!-- Mode Names Tabs -->
+          <div class="flex items-center gap-6 font-ui text-sm">
+            <button data-index="0" class="text-text-muted hover:text-rose-bright transition-colors desktop-nav-tab">פילוסוף</button>
+            <button data-index="1" class="text-gold-thread font-bold border-b-2 border-gold-thread pb-0.5 desktop-nav-tab">יחד</button>
+            <button data-index="2" class="text-text-muted hover:text-teal-dev transition-colors desktop-nav-tab font-devSans">Developer</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- MOBILE SWIPEABLE CAROUSEL (Visible on small & medium screens) -->
+    <div class="lg:hidden py-6 px-4">
+      
+      <!-- Instructions & swipe indicator -->
+      <div class="flex items-center justify-between text-xs font-ui text-text-muted mb-4 px-2">
+        <span class="flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-gold-thread"></span>
+          <span>החלקו ימינה ושמאלה לצפייה במצבים</span>
+        </span>
+        <span class="font-mono text-[11px] text-gold-thread">כרטיס 2 מתוך 3</span>
+      </div>
+
+      <!-- Swipeable snap container -->
+      <!-- With padding and peek: cards occupy ~85vw so next/prev card peeks in -->
+      <div id="mobile-carousel" class="snap-carousel flex items-stretch gap-4 overflow-x-auto pb-6 px-2 scroll-smooth">
+        
+        <!-- CARD 1: פילוסוף -->
+        <article class="snap-card w-[84vw] max-w-[360px] shrink-0 rounded-2xl bg-surface-philosopher subtle-card-border p-5 flex flex-col justify-between shadow-xl">
+          <div>
+            <div class="relative w-full h-48 rounded-xl overflow-hidden mb-4 bg-ground-philosopher border border-[#40312c]">
+              <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_DeYqh7sZtBTrVyGegKeTxoYFOSGW3zDgqUPCDnUyXRrfZRe4R1C5wAM8TY0tz2ZETupp78zCMqUcQIyg-ohdLvqur9DBas1ARW53FFgJSEcyscM8LQHWMUOaTDBCxBLQ1DfrMUrDLTeOfb4V8gLM5CsoqjQ79sdSY1Ju2SdGRbDvYhK936tskoOmlDL0myNwN-PXGQtrck-1aBC6km5iQupM5KF4tM06H7YCPQLw4yiK9QSfXpWg1YQ0_kmKAcWKXa-OHx3zoA" alt="דמות: פילוסוף" class="w-full h-full object-cover object-center">
+              <div class="absolute top-2.5 right-2.5 bg-ground-philosopher/90 px-3 py-0.5 rounded-full border border-rose-bright/30 font-ui text-[11px] text-rose-bright font-medium flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-rose-bright"></span>
+                דמות: פילוסוף
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <div class="font-ui text-[11px] font-semibold text-rose-bright mb-1">מרחב ראשון</div>
+              <h2 class="font-display text-2xl font-bold text-text-primary mb-1">פילוסוף</h2>
+              <p class="font-ui text-xs text-gold-thread font-medium mb-2.5">מחשבת ישראל ופילוסופיה</p>
+              <p class="font-serifHebrew text-[15px] leading-relaxed text-text-muted">
+                ליד השולחן הראשון אני לומד מחשבת ישראל ופילוסופיה בבר-אילן.
+              </p>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-[#3d2e29] mt-3 flex items-center justify-between">
+            <a href="#philosopher" class="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-surface border border-rose-bright/30 text-text-primary font-ui text-xs font-semibold hover:bg-rose-accent hover:text-white transition-all">
+              <span>כניסה</span>
+              <svg class="w-3.5 h-3.5 -scale-x-100" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </a>
+            <span class="font-mono text-[11px] text-text-muted">01 / 03</span>
+          </div>
+        </article>
+
+        <!-- CARD 2: יחד (Centered / focused on load) -->
+        <article id="mobile-center-card" class="snap-card w-[84vw] max-w-[360px] shrink-0 rounded-2xl bg-surface-together border-2 border-gold-thread/40 p-5 flex flex-col justify-between shadow-2xl">
+          <div>
+            <div class="relative w-full h-48 rounded-xl overflow-hidden mb-4 bg-ground border border-gold-thread/30">
+              <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWyxqYTMikBrpCyro6rKA9Hn8BbmKznsWHMWm6oFIXxpwXGu9DhdI2Au5DH2AgLHpPXrXt7wkKMuKpimIPns5XVKaD0oeu_ySpPnkZRMKhWH-NlMFIL5GqW62YqQotGhBquV255E-olOSlX-X3luulykIuQJJOYmsQv91VaTZOcZP5SoWb74V6wy2g5k6_SksT8bntDrXr5xfC0fq24wSS8VP4_iY40If37ty2VhMTMJeOyzH47YmtvFzcerIUHS9wwDKDg_ArXg" alt="דמות: יחד" class="w-full h-full object-cover object-center">
+              <div class="absolute top-2.5 right-2.5 bg-ground/90 px-3 py-0.5 rounded-full border border-gold-thread/40 font-ui text-[11px] text-gold-thread font-medium flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold-thread"></span>
+                דמות: יחד
+              </div>
+              <div class="absolute bottom-0 inset-x-0 h-1 bg-gradient-to-r from-rose-accent via-gold-thread to-teal-dev"></div>
+            </div>
+
+            <div class="mb-3">
+              <div class="inline-flex items-center gap-1.5 font-ui text-[11px] font-semibold text-teal-dev mb-1">
+                <span>מרחב המפגש</span>
+              </div>
+              <h2 class="font-display text-2xl font-bold text-text-primary mb-1 flex items-center gap-2">
+                יחד
+                <span class="text-[10px] font-ui px-1.5 py-0.5 rounded bg-gold-thread/20 text-gold-thread">מרכזי</span>
+              </h2>
+              <p class="font-ui text-xs text-gold-thread font-medium mb-2.5">טכנולוגיה ומחשבה יהודית נפגשות</p>
+              <p class="font-serifHebrew text-[15px] leading-relaxed text-text-primary">
+                הרבה מהכלים שאני בונה התחילו בשאלה מהשולחן הראשון.
+              </p>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-gold-thread/20 mt-3 flex items-center justify-between">
+            <a href="#together" class="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-xl bg-gold-thread text-ground font-ui text-xs font-bold hover:bg-[#dfbd72] transition-all shadow-md">
+              <span>כניסה</span>
+              <svg class="w-3.5 h-3.5 -scale-x-100" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </a>
+            <span class="font-mono text-[11px] text-gold-thread font-bold">02 / 03</span>
+          </div>
+        </article>
+
+        <!-- CARD 3: Developer (Peeking in) -->
+        <article class="snap-card w-[84vw] max-w-[360px] shrink-0 rounded-2xl bg-surface-dev subtle-card-border p-5 flex flex-col justify-between shadow-xl">
+          <div>
+            <div class="relative w-full h-48 rounded-xl overflow-hidden mb-4 bg-ground-dev border border-[#233139]">
+              <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlattyDmJiXBTkxZ7uSuCREv42GfSuORrOB8gtxKybJJWjPhiC2K8-Q4kRsKb0Bz56SCQTNFiayMhWZPoHDpjogxtDQ1cDQsYYhfsZ-mbC_Rw5urxK58edqmHobPhOb4xwbzNMn-fLeeRbG6dd_nHXyvh-PEFuNwircb9dnehCtzwY7LTPJwB89DjDqlAs1qYb9aOjeK_iu8AFovrcYrJGt52Xk-3lBxO70BYg-nZEYpbo3Di61Pww_eMl2GWjEMrEWvYfvfx8rw" alt="דמות: Developer" class="w-full h-full object-cover object-center">
+              <div class="absolute top-2.5 right-2.5 bg-ground-dev/90 px-3 py-0.5 rounded-full border border-teal-dev/40 font-ui text-[11px] text-teal-dev font-medium flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-teal-dev"></span>
+                דמות: Developer
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <div class="font-mono text-[11px] font-semibold text-teal-dev mb-1">MODE_03 // CODE</div>
+              <h2 class="font-devSans text-2xl font-bold text-text-primary mb-1 tracking-tight">Developer</h2>
+              <p class="font-ui text-xs text-teal-dev font-medium mb-2.5">כלים לסוכני AI · באנגלית</p>
+              <p class="font-serifHebrew text-[15px] leading-relaxed text-text-muted">
+                ליד השולחן השני אני בונה כלים לסוכני AI.
+              </p>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-[#233139] mt-3 flex items-center justify-between">
+            <a href="#developer" class="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-surface-dev border border-teal-dev/40 text-teal-dev font-ui text-xs font-semibold hover:bg-teal-dev hover:text-ground-dev transition-all">
+              <span>כניסה</span>
+              <svg class="w-3.5 h-3.5 -scale-x-100" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </a>
+            <span class="font-mono text-[11px] text-text-muted">03 / 03</span>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Mobile Indicators: three dots and mode names -->
+      <div class="mt-4 flex flex-col items-center gap-3">
+        <div class="flex items-center justify-center gap-2.5" id="mobile-dots">
+          <button data-card="0" class="w-2.5 h-2.5 rounded-full bg-[#4a3a35] transition-all" aria-label="פילוסוף"></button>
+          <button data-card="1" class="w-7 h-2.5 rounded-full bg-gold-thread transition-all" aria-label="יחד"></button>
+          <button data-card="2" class="w-2.5 h-2.5 rounded-full bg-[#4a3a35] transition-all" aria-label="Developer"></button>
+        </div>
+        <div class="flex items-center gap-6 font-ui text-xs text-text-muted">
+          <button data-card="0" class="mobile-tab-btn hover:text-rose-bright">פילוסוף</button>
+          <button data-card="1" class="mobile-tab-btn text-gold-thread font-bold border-b border-gold-thread pb-0.5">יחד</button>
+          <button data-card="2" class="mobile-tab-btn hover:text-teal-dev font-devSans">Developer</button>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- BRIEF FOOTER COMPASS -->
+  <footer class="mt-20 border-t border-[#2d221e] py-10 px-5 sm:px-8 bg-ground text-center text-xs font-ui text-text-muted">
+    <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <span class="font-display font-bold text-text-primary text-sm">יותם פרום</span>
+        <span>—</span>
+        <span>מרחב אישי רב-תחומי</span>
+      </div>
+      <div class="flex items-center gap-4 text-text-muted/70">
+        <span>עברית ראשונה</span>
+        <span>•</span>
+        <span>RTL</span>
+        <span>•</span>
+        <span>שלושה מצבים</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- INTERACTIVITY SCRIPT FOR SCROLL-DRIVEN HORIZONTAL RAIL & CAROUSEL SYNC -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Mobile center focus on initial load
+      const mobileCarousel = document.getElementById('mobile-carousel');
+      const mobileCenterCard = document.getElementById('mobile-center-card');
+      if (mobileCarousel && mobileCenterCard) {
+        // Scroll so the center card ("יחד") is centered with "פילוסוף" leaving and "Developer" peeking
+        setTimeout(() => {
+          const cardLeft = mobileCenterCard.offsetLeft;
+          const cardWidth = mobileCenterCard.offsetWidth;
+          const carouselWidth = mobileCarousel.offsetWidth;
+          mobileCarousel.scrollLeft = cardLeft - (carouselWidth / 2) + (cardWidth / 2);
+        }, 100);
+      }
+
+      // 2. Mobile Dots & Tabs synchronization on scroll
+      const mobileDots = document.querySelectorAll('#mobile-dots button');
+      const mobileTabs = document.querySelectorAll('.mobile-tab-btn');
+      const cards = mobileCarousel ? mobileCarousel.querySelectorAll('article') : [];
+
+      if (mobileCarousel && cards.length) {
+        mobileCarousel.addEventListener('scroll', () => {
+          const center = mobileCarousel.scrollLeft + mobileCarousel.offsetWidth / 2;
+          let closestIndex = 1;
+          let minDistance = Infinity;
+
+          cards.forEach((card, idx) => {
+            const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+            const dist = Math.abs(center - cardCenter);
+            if (dist < minDistance) {
+              minDistance = dist;
+              closestIndex = idx;
+            }
+          });
+
+          // Update mobile dots
+          mobileDots.forEach((dot, idx) => {
+            if (idx === closestIndex) {
+              dot.className = "w-7 h-2.5 rounded-full bg-gold-thread transition-all";
+            } else {
+              dot.className = "w-2.5 h-2.5 rounded-full bg-[#4a3a35] transition-all";
+            }
+          });
+
+          // Update mobile tabs
+          mobileTabs.forEach((tab, idx) => {
+            if (idx === closestIndex) {
+              tab.className = "mobile-tab-btn text-gold-thread font-bold border-b border-gold-thread pb-0.5 " + (idx === 2 ? 'font-devSans' : '');
+            } else {
+              tab.className = "mobile-tab-btn text-text-muted hover:text-text-primary " + (idx === 2 ? 'font-devSans' : '');
+            }
+          });
+        }, { passive: true });
+
+        // Click on dots or tabs to scroll mobile carousel
+        function scrollToCard(index) {
+          if (cards[index]) {
+            const cardLeft = cards[index].offsetLeft;
+            const cardWidth = cards[index].offsetWidth;
+            const carouselWidth = mobileCarousel.offsetWidth;
+            mobileCarousel.scrollTo({
+              left: cardLeft - (carouselWidth / 2) + (cardWidth / 2),
+              behavior: 'smooth'
+            });
+          }
+        }
+
+        mobileDots.forEach((btn, idx) => btn.addEventListener('click', () => scrollToCard(idx)));
+        mobileTabs.forEach((btn, idx) => btn.addEventListener('click', () => scrollToCard(idx)));
+      }
+
+      // 3. Desktop scroll-driven horizontal rail pinning
+      const scrollTrack = document.getElementById('desktop-scroll-track');
+      const railSlider = document.getElementById('desktop-rail-slider');
+      const desktopDots = document.querySelectorAll('#desktop-indicator-dots button');
+      const desktopTabs = document.querySelectorAll('.desktop-nav-tab');
+
+      // Modes offset configuration in RTL layout:
+      // In RTL, 0 is centered on 'יחד' (Card 2).
+      // Sliding towards philosopher (Card 1) moves slider right (+X).
+      // Sliding towards developer (Card 3) moves slider left (-X).
+      const stepOffset = 510; // width + gap
+      let currentDesktopIdx = 1; // 0: Philosopher, 1: Together, 2: Developer
+
+      function updateDesktopRail(index) {
+        currentDesktopIdx = index;
+        // Index 1 (יחד) is transform 0px
+        // Index 0 (פילוסוף) is +stepOffset px
+        // Index 2 (Developer) is -stepOffset px
+        const targetTranslate = (1 - index) * stepOffset;
+        if (railSlider) {
+          railSlider.style.transform = `translateX(${targetTranslate}px)`;
+        }
+
+        // Highlight cards
+        const dCards = railSlider ? railSlider.querySelectorAll('article') : [];
+        dCards.forEach((c, idx) => {
+          if (idx === index) {
+            c.classList.add('scale-105', 'z-10', 'opacity-100');
+            c.classList.remove('opacity-80');
+          } else {
+            c.classList.remove('scale-105', 'z-10', 'opacity-100');
+            c.classList.add('opacity-80');
+          }
+        });
+
+        // Update indicator dots
+        desktopDots.forEach((dot, idx) => {
+          if (idx === index) {
+            dot.className = "w-8 h-2.5 rounded-full bg-gold-thread transition-all duration-300 shadow-sm";
+          } else {
+            dot.className = "w-2.5 h-2.5 rounded-full bg-[#4a3a35] hover:bg-gold-thread transition-all duration-300";
+          }
+        });
+
+        // Update tab names
+        desktopTabs.forEach((tab, idx) => {
+          if (idx === index) {
+            tab.className = "text-gold-thread font-bold border-b-2 border-gold-thread pb-0.5 desktop-nav-tab " + (idx === 2 ? 'font-devSans' : '');
+          } else {
+            tab.className = "text-text-muted hover:text-text-primary transition-colors desktop-nav-tab " + (idx === 2 ? 'font-devSans' : '');
+          }
+        });
+      }
+
+      // Vertical scroll listener to drive horizontal rail
+      window.addEventListener('scroll', () => {
+        if (!scrollTrack || window.innerWidth < 1024) return;
+        const rect = scrollTrack.getBoundingClientRect();
+        const totalScrollable = scrollTrack.offsetHeight - window.innerHeight;
+        if (totalScrollable <= 0) return;
+
+        // Progress from 0 (entry) to 1 (exit)
+        const progress = Math.min(Math.max(-rect.top / totalScrollable, 0), 1);
+        
+        // Map progress [0..1] to states [0, 1, 2]
+        // 0.0 - 0.33 -> 0 (פילוסוף)
+        // 0.33 - 0.66 -> 1 (יחד)
+        // 0.66 - 1.0 -> 2 (Developer)
+        let mappedIndex = 1;
+        if (progress < 0.3) {
+          mappedIndex = 0;
+        } else if (progress > 0.7) {
+          mappedIndex = 2;
+        } else {
+          mappedIndex = 1;
+        }
+
+        if (mappedIndex !== currentDesktopIdx) {
+          updateDesktopRail(mappedIndex);
+        }
+      }, { passive: true });
+
+      // Button controls
+      const prevBtn = document.getElementById('rail-prev-btn');
+      const nextBtn = document.getElementById('rail-next-btn');
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+          const next = Math.max(0, currentDesktopIdx - 1);
+          updateDesktopRail(next);
+        });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          const next = Math.min(2, currentDesktopIdx + 1);
+          updateDesktopRail(next);
+        });
+      }
+
+      desktopDots.forEach((dot, idx) => dot.addEventListener('click', () => updateDesktopRail(idx)));
+      desktopTabs.forEach((tab, idx) => tab.addEventListener('click', () => updateDesktopRail(idx)));
+
+      // Initialize with center state ("יחד")
+      updateDesktopRail(1);
+    });
+  </script>
+</body>
+</html>

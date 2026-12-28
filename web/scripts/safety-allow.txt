@@ -1,0 +1,11 @@
+# Exact lines (trimmed) the safety scans let through although a pattern matches them: reader placeholders in real
+# commands and configs on public pages. One line, matched whole; change a character and it is blocked again.
+# Each entry names its page above it. Add a line only for a placeholder, never a value (r12, review round 3).
+# content/how-i-work/tools.md
+claude mcp add --transport http --scope user stitch https://stitch.googleapis.com/mcp --header "X-Goog-Api-Key: <key>"
+# content/items/developer/learn-toolkit.md
+"headers": { "x-api-key": "${user_config.exa_api_key}" }
+# content/items/developer/nli-newspapers-mcp.md
+?api_key=<your-api-key>
+# content/items/developer/nli-newspapers-mcp.md
+"NLI_API_KEY": "<your-nli-api-key>"

@@ -1,0 +1,56 @@
+{
+  "slug": "knowledge-system",
+  "order": 4,
+  "kind": "practices",
+  "title": "How my agents keep a library",
+  "summary": "An audit found 12 of my 15 auto-updating manuscripts had never changed, and 68% of my books sat on no shelf, so a project's shelf could not point the librarian to them. This is how I rebuilt Trove's shelves and end-of-task writes, how I measure whether it pays for itself, and the commands to set it up.",
+  "practices": [
+    {
+      "id": "two-stores",
+      "title": "Two knowledge collections that never mix",
+      "why": "A personal collection for every project that is not work, and a separate collection for work, with no links between them. The write guard that used to block a write into the wrong tree at the level of the tool call was retired on 3 November 2026, so I now check the split myself.",
+      "examples": []
+    },
+    {
+      "id": "silent-library",
+      "title": "A research library that is read when the subject fits and silent otherwise",
+      "why": "Trove (formerly CandleKeep) is the main research library. A library that is always on is as broken as one that is never on.",
+      "examples": [
+        "A project shelf is a set of dependencies, not a folder: it decides which books are relevant to a task, so the task does not have to deal with the whole library. On 18 November 2026 the Agent Engineering shelf of the personal collection holds 35 books, out of 157 items in the library."
+      ]
+    },
+    {
+      "id": "living-manuscripts",
+      "title": "Manuscripts that are updated when a task ends",
+      "why": "This is where a session's knowledge accumulates in the library instead of evaporating. The problem found in the audit of 25 August 2026 was in the mechanism, not in topic coverage: 12 of 15 manuscripts were frozen across 42 sessions.",
+      "examples": [
+        "The fix is a stop hook that blocks once and requires an explicit decision instead of a silent skip.",
+        "The end of a session has its own skill, /close, which writes one dated entry per touched manuscript and then verifies that a book changed."
+      ]
+    },
+    {
+      "id": "memory-verify",
+      "title": "Automatic memory is an observation, so it is checked against the current state",
+      "why": "Memory files are point-in-time observations, not live state, and they can go stale. One was 78 days old and already carried a factual correction, so a claim from memory is checked against the current state before it is treated as fact.",
+      "examples": []
+    },
+    {
+      "id": "save-on-real-change",
+      "title": "Write only on a real change",
+      "why": "The rule is to record an architecture decision, a new project, a stack change or an explicit request, not after every session. A Stop hook asks once for /close when my message reads as a wrap-up and the session has no ledger row; it blocks the stop once and does not force a save.",
+      "examples": [
+        "A real dive into a new subject has a heavier path: a learning plugin that runs research and produces a study package in NotebookLM, integrated with the library."
+      ]
+    }
+  ],
+  "source": {
+    "book": "cmv2pma4n0kqi0jl9opqfqys7",
+    "bookTitle": "Personal · Way of Work & AI Practice",
+    "pages": [
+      {
+        "page": 15,
+        "title": "How I Work — Knowledge System"
+      }
+    ]
+  }
+}

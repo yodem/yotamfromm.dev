@@ -1,0 +1,77 @@
+/* יחד (DESIGN.md v1, "the meeting"): warm paper with dark terminal islands, rose (--accent, --mark) and
+   teal (--accent-2) together, the binding thread (--thread) as the seam. Developer-like structure: a blog plus
+   series, rows not cards. Tokens only; logical properties only. The post page's signature moment is the image
+   settling in (ImageSlot reveal, motion.css). */
+
+/* One track that may shrink below its content (minmax(0, 1fr)): a long row must never widen the page. */
+.bt-home, .bt-post, .bt-series-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-7); }
+
+/* ---------- hero: title, lead ---------- */
+.bt-hero { display: grid; gap: var(--sp-3); min-inline-size: 0; max-inline-size: min(100%, var(--measure-wide)); }
+.bt-title { font-family: var(--font-display); font-size: var(--display); font-weight: var(--w-bold); line-height: var(--lh-head); }
+.bt-lead { font-size: var(--step-1); line-height: var(--lh-body); color: var(--text); max-inline-size: var(--measure); }
+
+/* Part marks: the ordinal only (R-AP-28). */
+.bt-part { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-2); color: var(--text); font-size: var(--step--1); line-height: var(--lh-body); font-weight: var(--w-bold); }
+
+/* ---------- sections ---------- */
+.bt-section { display: grid; gap: var(--sp-4); }
+.bt-section-title { font-size: var(--step-3); padding-block-end: var(--sp-2); border-block-end: var(--hair) solid var(--line); }
+
+/* Tags (r6 G22): the site's chips in the body face, no mono "#tag" file look. */
+.bt-tags { list-style: none; display: flex; flex-wrap: wrap; gap: var(--sp-2); margin: var(--sp-0); padding: var(--sp-0); }
+.bt-tags a {
+  display: inline-block; padding: var(--sp-1) var(--sp-3); border-radius: var(--r-pill); background-color: var(--soft);
+  color: var(--text); font-family: var(--font-body); font-size: var(--step--1); line-height: var(--lh-body); text-decoration: none;
+}
+.bt-tags a:hover { text-decoration: underline; }
+.bt-tags a:focus-visible { background-color: var(--accent); color: var(--on-accent); }
+
+/* ---------- a post, Read mode (r6 G22: the philosopher's reading layout, reading.css .read-*) ---------- */
+/* The head: title, lead, meta and series place under a rose-to-teal gradient spine (rose at the start side, the
+   philosopher's; teal at the end, the developer's). The gradient is a rule above the text, never its ground. */
+.bt-read-head {
+  position: relative; display: grid; gap: var(--sp-3); padding-block: var(--sp-6) var(--sp-5);
+  border-block-end: var(--hair) solid var(--thread);
+}
+.bt-read-head::before {
+  content: ""; position: absolute; inset-block-start: 0; inset-inline: 0; block-size: var(--sp-2);
+  border-radius: var(--r-pill); background-image: linear-gradient(to left, var(--mark), var(--accent-2));
+}
+.bt-read-head .read-meta { justify-self: start; }
+.bt-series-head { display: grid; gap: var(--sp-3); max-inline-size: var(--measure-wide); }
+.bt-post-title { font-family: var(--font-display); font-size: var(--display); font-weight: var(--w-bold); line-height: var(--lh-head); }
+.bt-post-lead { font-size: var(--step-1); line-height: var(--lh-body); max-inline-size: calc(var(--measure) + 4 * var(--sp-7)); }
+/* r12 (Yotam: the post covers were made smaller, "you didnt do it for" together): the whole 16:9 picture, as wide as the
+   cover cap allows (under 45% of the screen height), at the start edge, as on developer posts; never a full-width strip */
+@media (max-width: 63.99rem) { .bt-post .image-slot.bt-post-image { inline-size: min(100%, calc(var(--cover-cap) * 16 / 9)); max-inline-size: none; max-block-size: none; aspect-ratio: var(--image-ratio); justify-self: start; } }
+.bt-post-series { margin: 0; font-size: var(--step--1); line-height: var(--lh-body); color: var(--muted); }
+.bt-post-series a { color: var(--text); font-weight: var(--w-bold); }
+.bt-abstract h2 { font-size: var(--step-1); }
+/* the prose in the philosopher's reading face (the code islands keep the mono) */
+.read-together .read-body { font-family: var(--font-serif-body); font-size: var(--step-long); }
+
+/* Body: reading column; verse islands (blockquote) and code islands (pre) set off as the two voices. */
+.bt-prose > * + * { margin-block-start: var(--sp-4); }
+.bt-prose > p, .bt-prose ul, .bt-prose ol { margin-block-end: var(--sp-0); }
+.bt-prose h2 { font-size: var(--step-2); margin-block-start: var(--sp-6); }
+.bt-prose h3 { font-size: var(--step-1); margin-block-start: var(--sp-5); }
+.bt-prose blockquote {
+  margin-inline: var(--sp-0); padding: var(--sp-4) var(--sp-5); background-color: var(--surface);
+  border-inline-start: var(--ring) solid var(--mark); border-radius: var(--r-card);
+  font-family: var(--font-display); font-size: var(--step-2); line-height: var(--lh-verse);
+}
+.bt-prose blockquote > * + * { margin-block-start: var(--sp-2); }
+.bt-prose pre {
+  direction: ltr; text-align: start; padding: var(--sp-4); background-color: var(--term-bg); color: var(--term-ink);
+  border: var(--hair) solid var(--term-line); border-inline-start: var(--ring) solid var(--accent-2);
+  border-radius: var(--r-term); line-height: var(--lh-long); overflow-x: auto;
+}
+.bt-prose pre code { color: inherit; }
+.bt-prose pre ::selection { background-color: var(--term-line); color: var(--term-ink); }
+.bt-prose :not(pre) > code { background-color: var(--soft); color: var(--text); }
+.bt-prose hr { border-block-start: var(--rule) dashed var(--thread); }
+
+/* End of reading: the next part (in the aside, a .read-next card) and the series link. */
+.bt-next-done { color: var(--muted); }
+.bt-next-series { font-weight: var(--w-bold); }

@@ -1,0 +1,59 @@
+{
+  "maintainers": [
+    "yodem"
+  ],
+  "label": "tests-removed",
+  "suites": [
+    {
+      "name": "vitest",
+      "cwd": "web",
+      "cmd": [
+        "npx",
+        "vitest",
+        "list",
+        "--json"
+      ],
+      "format": "vitest-json"
+    },
+    {
+      "name": "playwright",
+      "cwd": "web",
+      "cmd": [
+        "npx",
+        "playwright",
+        "test",
+        "--list",
+        "--reporter=json"
+      ],
+      "format": "playwright-json"
+    },
+    {
+      "name": "playwright-layout",
+      "cwd": "web",
+      "cmd": [
+        "npx",
+        "playwright",
+        "test",
+        "--list",
+        "--reporter=json",
+        "-c",
+        "playwright.layout.config.ts"
+      ],
+      "format": "playwright-json"
+    }
+  ],
+  "guarded": [
+    ".github/workflows/**",
+    "scripts/test_integrity.py",
+    "scripts/test-integrity.*",
+    "scripts/verify.sh",
+    "scripts/TEST-INTEGRITY.md",
+    "scripts/tests/**",
+    "web/vitest.config.ts",
+    "web/playwright.config.ts",
+    "web/playwright.layout.config.ts"
+  ],
+  "guarded_package_scripts": [
+    "web/package.json"
+  ]
+}

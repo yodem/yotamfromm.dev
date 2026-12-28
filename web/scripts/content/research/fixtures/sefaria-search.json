@@ -1,0 +1,77 @@
+{
+ "hits": {
+  "total": {
+   "value": 2531,
+   "relation": "eq"
+  },
+  "hits": [
+   {
+    "_id": "Avodah Zarah 4b:1 (William Davidson Edition - Aramaic [he])",
+    "_score": 32.51339,
+    "_source": {
+     "ref": "Avodah Zarah 4b:1",
+     "heRef": "עבודה זרה ד׳ ב:א׳",
+     "version": "William Davidson Edition - Aramaic",
+     "lang": "he",
+     "categories": [
+      "Talmud",
+      "Bavli",
+      "Seder Nezikin"
+     ],
+     "exact": "וידע דעת עליון אפשר דעת בהמתו לא הוה ידע דעת עליון מי הוה ידע",
+     "comp_date": 450
+    }
+   },
+   {
+    "_id": "Avodah Zarah 4b:1 (Wikisource Talmud Bavli [he])",
+    "_score": 32.51339,
+    "_source": {
+     "ref": "Avodah Zarah 4b:1",
+     "heRef": "עבודה זרה ד׳ ב:א׳",
+     "version": "Wikisource Talmud Bavli",
+     "lang": "he",
+     "categories": [
+      "Talmud",
+      "Bavli",
+      "Seder Nezikin"
+     ],
+     "exact": " ויודע דעת עליון אפשר דעת בהמתו לא הוה ידע דעת עליון מי הוה ידע",
+     "comp_date": 450
+    }
+   },
+   {
+    "_id": "Avodah Zarah 4b:1 (William Davidson Edition - Vocalized Aramaic [he])",
+    "_score": 32.51339,
+    "_source": {
+     "ref": "Avodah Zarah 4b:1",
+     "heRef": "עבודה זרה ד׳ ב:א׳",
+     "version": "William Davidson Edition - Vocalized Aramaic",
+     "lang": "he",
+     "categories": [
+      "Talmud",
+      "Bavli",
+      "Seder Nezikin"
+     ],
+     "exact": "״וְיֹדֵעַ דַּעַת עֶלְיוֹן״ — אֶפְשָׁר דַּעַת בְּהֶמְתּוֹ לָא הֲוָה יָדַע, דַּעַת עֶלְיוֹן מִי הֲוָה יָדַע?",
+     "comp_date": 450
+    }
+   },
+   {
+    "_id": "Ein Yaakov, Sanhedrin 11:95 (Daat [he])",
+    "_score": 32.43814,
+    "_source": {
+     "ref": "Ein Yaakov, Sanhedrin 11:95",
+     "heRef": "עין יעקב, סנהדרין י״א:צ״ה",
+     "version": "Daat",
+     "lang": "he",
+     "categories": [
+      "Midrash",
+      "Aggadah"
+     ],
+     "exact": "רכא: ויודע דעת עליון השתא דעת בהמתו לא הוה ידע דעת עליון הוה ידע וכו':",
+     "comp_date": 1490
+    }
+   }
+  ]
+ }
+}

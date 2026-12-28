@@ -1,0 +1,119 @@
+# The allowlist behind /developer/how-i-work (r8 D6). DEFAULT DENY: a skill or plugin appears on the site only if it is
+# named here. `node scripts/how-i-work/sync.mjs` reads ~/.claude/skills/*/SKILL.md and
+# ~/.claude/plugins/installed_plugins.json, keeps the entries below that are really installed, and writes
+# content/how-i-work.json. Add an entry, re-run, commit the JSON; no component changes.
+#
+# Fields: id, kind (skill|plugin, default skill), source (installed name; a trailing * matches a family, default id),
+# title (English), how (one English line: how I use it), group (a group id below), link (optional public https page).
+# NEVER add: herdr (scripts/safety-patterns.txt forbids the name on the public site), personal-task or meeting skills, course or study skills, team or employer-internal
+# tooling, or anything whose text carries a host path, an address or a key. The generator also refuses such text.
+#
+# Principles: his public practice, from the trial write-ups on this site (the multi-agent trials, deterministic gates)
+# and his own working rules. No private detail.
+
+groups:
+  - { id: process, title: "Process and planning" }
+  - { id: review, title: "Checking and review" }
+  - { id: knowledge, title: "Knowledge and research" }
+  - { id: build, title: "Building and making" }
+
+entries:
+  - id: drive
+    title: "drive"
+    how: "Runs one goal from the idea to a checked result: sizes it, matches it to existing knowledge, plans with success checks, builds, verifies and reviews."
+    group: process
+  - id: superpowers
+    kind: plugin
+    title: "superpowers"
+    how: "A kit of working habits: brainstorming before building, a written plan, tests before code and code review."
+    group: process
+  - id: feature-dev
+    kind: plugin
+    title: "feature-dev"
+    how: "A structured path for a large feature: understand the existing code, design the architecture, and only then write."
+    group: process
+
+  - id: code-review-x
+    title: "code-review-x"
+    how: "A cross-tool review of every non-trivial change: a different tool reads the diff before I call it done."
+    group: review
+  - id: playwright
+    kind: plugin
+    title: "playwright"
+    how: "Opens a real browser and checks that the site really works, not only that the tests pass."
+    group: review
+
+  - id: trove
+    title: "trove"
+    how: "My library of books. Before planning or architecture work the agent pulls from it and cites pages."
+    group: knowledge
+  - id: ai-radar
+    title: "ai-radar"
+    how: "Takes a link, a post or an image about an AI tool or practice, and files it as a recommendation with a grade of evidence."
+    group: knowledge
+  - id: learn-toolkit
+    kind: plugin
+    title: "learn-toolkit"
+    how: "Research on a subject across several sources in parallel, one agent per source, and filing of the findings."
+    group: knowledge
+  - id: tavily
+    source: "tavily-*"
+    title: "tavily"
+    how: "Search, extraction and crawling of the web, with results shaped for an agent."
+    group: knowledge
+  - id: academic-ingest
+    title: "academic-ingest"
+    how: "Uploads academic papers to the library while keeping the source's page numbers and footnotes."
+    group: knowledge
+  - id: academic-book-ingest
+    title: "academic-book-ingest"
+    how: "Uploads a whole book with a nested table of contents in which every chapter jumps to the real page."
+    group: knowledge
+  - id: book-curator
+    title: "book-curator"
+    how: "Adds one quality book to a field on each run, reads it in full and summarizes it by concept."
+    group: knowledge
+
+  - id: academic-writer
+    kind: plugin
+    source: "academic-writer-*"
+    title: "academic-writer"
+    how: "My plugin for academic writing: every quote is checked against the source before it enters the draft."
+    group: build
+  - id: frontend-design
+    kind: plugin
+    title: "frontend-design"
+    how: "Helps build interfaces with a considered design instead of defaults."
+    group: build
+  - id: stitch
+    kind: plugin
+    source: "stitch-*"
+    title: "stitch"
+    how: "Creates and refines design screens with Google's Stitch, and turns them into code."
+    group: build
+  - id: explainer-video
+    title: "explainer-video"
+    how: "Turns an engineering change or an incident into an explainer video in Remotion that a non-expert can follow."
+    group: build
+  - id: video-studio
+    kind: plugin
+    title: "video-studio"
+    how: "Video editing and cutting short clips."
+    group: build
+
+principles:
+  - id: plan-first
+    title: "A plan before building"
+    text: "Any work with several moving parts starts with a written plan that has verification steps in it. When the work drifts from the plan, I stop and re-plan instead of pushing on."
+  - id: code-decides
+    title: "Code decides, not the model"
+    text: "What can be written as a script, a hook or an exit code is written as code. Caps, gates and routing are not left to a model's judgment, because a model can be talked into things."
+  - id: model-per-task
+    title: "The model fits the task"
+    text: "A small model for mechanical work, a mid-size one for judgment and review, and the largest for planning and hard decisions."
+  - id: verify-then-claim
+    title: "Check before saying we are done"
+    text: "A claim that the task is finished is checked against the evidence: the tests, the diff and the output. Every non-trivial change gets one review in a different tool."
+  - id: start-simple
+    title: "Start simple"
+    text: "The default is one model without orchestration. In a trial I ran, four medium tasks passed the same hidden tests with every method: multi-agent orchestration took 53 minutes and $8.92, a single model took 7 minutes and $2.46."

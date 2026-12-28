@@ -1,0 +1,72 @@
+version: 1
+note: >-
+  רשימת הנושאים (E1). הצעות נשארות במצב proposed (מוצע) עד שיותם מאשר אותן. priority: 1 הוא הבא בתור, בכל מצב בנפרד.
+  ההצעות הראשונות נגזרו רק מפערים בתוכן הקיים (קטגוריות ב-labels.json בלי פריט או עם פריט אחד), לא מרעיונות חדשים.
+topics:
+  - id: gap-agentic-engineering
+    slug: gap-agentic-engineering
+    topic: 'פריט ראשון לקטגוריה "הנדסה אייג׳נטית"'
+    mode: developer
+    angle: >-
+      הקטגוריה agentic-engineering מוגדרת ב-labels.json למצב המפתח ואין בה אף פריט. לבדוק אם אחד הפוסטים הקיימים
+      על בידוד ושערים שייך לכאן, או שצריך פריט חדש.
+    priority: 1
+    status: proposed
+    sources:
+      - 'web/content/labels.json#categories.agentic-engineering'
+      - web/content/items/developer/worktree-isolation.md
+      - web/content/items/developer/deterministic-gates.md
+    createdAt: '2026-10-24'
+  - id: gap-knowledge-systems
+    slug: gap-knowledge-systems
+    topic: 'פריט ראשון לקטגוריה "מערכות ידע ואחזור"'
+    mode: developer
+    angle: >-
+      הקטגוריה knowledge-systems מוגדרת ב-labels.json ואין בה אף פריט. שני הפריטים על אחזור מספרים ב-Trove מסווגים
+      כרגע תחת ai-workflow.
+    priority: 2
+    status: proposed
+    sources:
+      - 'web/content/labels.json#categories.knowledge-systems'
+      - web/content/items/developer/trove-vs-pageindex.md
+      - web/content/trash/developer/trove-reader-benchmark.md
+    createdAt: '2026-10-24'
+  - id: gap-tools-for-scholarship
+    slug: gap-tools-for-scholarship
+    topic: 'פריט ראשון לקטגוריה "כלים למחקר"'
+    mode: together
+    angle: >-
+      הקטגוריה tools-for-scholarship מוגדרת למצבים מפתח ויחד ואין בה אף פריט. כלי המחקר הקיימים מסווגים כרגע תחת
+      tools במצב המפתח.
+    priority: 1
+    status: proposed
+    sources:
+      - 'web/content/labels.json#categories.tools-for-scholarship'
+      - web/content/items/developer/maagarim-reader.md
+      - web/content/items/developer/nli-newspapers-mcp.md
+      - web/content/trash/developer/hebrew-linguistics-data.md
+    createdAt: '2026-10-24'
+  - id: gap-kabbalah
+    slug: gap-kabbalah
+    topic: 'פריט נוסף בקטגוריה "קבלה"'
+    mode: philosopher
+    angle: >-
+      בקטגוריה kabbalah יש פריט אחד בלבד, מאמר הביקורת על "חלון ההזדמנויות של הקבלה".
+    priority: 1
+    status: proposed
+    sources:
+      - 'web/content/labels.json#categories.kabbalah'
+      - web/content/items/philosopher/review-idel-kabbalah-window-of-opportunity.md
+    createdAt: '2026-10-24'
+  - id: gap-second-temple-judaism
+    slug: gap-second-temple-judaism
+    topic: 'פריט נוסף בקטגוריה "ימי הבית השני"'
+    mode: philosopher
+    angle: >-
+      בקטגוריה second-temple-judaism יש פריט אחד בלבד, העבודה על ההלכה והפילוסופיה בקומראן.
+    priority: 2
+    status: proposed
+    sources:
+      - 'web/content/labels.json#categories.second-temple-judaism'
+      - web/content/items/philosopher/qumran-halakha-and-philosophy.md
+    createdAt: '2026-10-24'

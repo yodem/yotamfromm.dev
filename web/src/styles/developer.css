@@ -1,0 +1,65 @@
+/* Developer surfaces: the project story rows, the blog with covers (r8: the explorer and tabs are gone, see
+   src/components/developer/developer-ui.css for the hero, project list and how-I-work), and Read mode for projects, posts and the CV. A-dark palette through the developer scene tokens. Tokens only
+   (scripts/check-tokens.mjs). Logical properties only. Imported by the (developer) pages. */
+
+/* ---------- page head ---------- */
+.dev-head { display: grid; gap: var(--sp-3); max-inline-size: calc(var(--measure) + 4 * var(--sp-7)); margin-block-end: var(--sp-6); }
+.dev-title { font-size: var(--display); line-height: var(--lh-head); }
+.dev-head .lead { color: var(--muted); }
+.dev-section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--sp-2) var(--sp-4); margin-block-end: var(--sp-4); }
+.dev-section-head .section-title { margin-block-end: var(--sp-0); }
+.dev-section-head .more { margin-block-start: var(--sp-0); font-size: var(--step--1); }
+
+/* ---------- project story rows: a dot per part, not cards ---------- */
+.dev-story { display: grid; gap: var(--sp-4); }
+/* r11: grid children may shrink below their content, so a long command line in a code block scrolls in its own box (pre is
+   overflow-x: auto) instead of widening the whole column past a phone's width */
+.dev-read .item > *, .dev-story > *, .dev-story-rows > *, .dev-story-row > * { min-inline-size: 0; }
+.dev-story-rows { list-style: none; margin: var(--sp-0); padding: var(--sp-0); display: grid; gap: var(--sp-5); }
+.dev-story-row { display: grid; gap: var(--sp-2); padding-inline-start: var(--sp-5); border-inline-start: var(--rule) solid var(--line); }
+.dev-story-head { display: flex; align-items: center; gap: var(--sp-2); font-size: var(--step-1); }
+.dev-story-dot { inline-size: var(--dot); block-size: var(--dot); border-radius: var(--r-pill); flex: none; background-color: var(--thread); }
+.dev-story-row[data-part="built"] .dev-story-dot { background-color: var(--accent-2); }
+.dev-story-row[data-part="changed"] .dev-story-dot { background-color: var(--mark); }
+.dev-story-text { line-height: var(--lh-long); }
+.dev-story-text > :last-child { margin-block-end: var(--sp-0); }
+.dev-links { list-style: none; display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); margin: var(--sp-0); padding: var(--sp-0); }
+
+/* ---------- Read mode: projects, posts, CV ---------- */
+.dev-read .item { gap: var(--sp-5); }
+.dev-read .item-head .page-title { font-size: var(--display); }
+.dev-read .item-body, .dev-read .dev-story-rest { max-inline-size: var(--measure); }
+.dev-read .item-body { line-height: var(--lh-long); }
+/* r10: the post's or project's image keeps its own 16:9 (the covers are drawn 16:9, so a 21:9 strip cut the top and bottom
+   off), as wide as the height cap allows and no wider than the page, on the title's side. */
+.dev-read .item > .image-slot { inline-size: min(100%, calc(var(--cover-cap) * 16 / 9)); max-inline-size: none; aspect-ratio: var(--image-ratio); justify-self: start; }
+/* the story parts (problem, built, changed) sit side by side where there is room; each keeps a readable line */
+@media (min-width: 64rem) {
+  .dev-read .dev-story-rows { grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--measure) / 2)), 1fr)); gap: var(--sp-6); }
+}
+/* r6 G9: a developer post fills the width: the body column (~52rem, about 83ch) and, beside it, the end of reading
+   (comments, next to read, the newsletter). The head and the image span both columns. */
+@media (min-width: 80rem) {
+  .dev-read .item-body, .dev-read .dev-story-rest, .dev-read .abstract, .dev-read .lead {
+    max-inline-size: calc(var(--measure) + 4 * var(--sp-7));
+  }
+  .dev-read .item:has(> .end-of-reading) {
+    grid-template-columns: minmax(0, calc(var(--measure) + 4 * var(--sp-7))) minmax(calc(var(--margin-w) - var(--sp-7)), 1fr);
+    column-gap: var(--sp-7); align-items: start;
+  }
+  .dev-read .item:has(> .end-of-reading) > * { grid-column: 1; }
+  .dev-read .item:has(> .end-of-reading) > :is(.draft-banner, .item-head, .image-slot) { grid-column: 1 / -1; }
+  .dev-read .item:has(> .end-of-reading) > .end-of-reading { grid-column: 2; grid-row: 3 / span 4; margin-block-start: var(--sp-0); }
+  .dev-read .end-of-reading .slot, .dev-read .end-of-reading .rows { max-inline-size: none; }
+}
+.dev-read pre {
+  background-color: var(--term-bg); color: var(--term-ink); border: var(--hair) solid var(--term-line);
+  border-radius: var(--r-term); line-height: var(--lh-long);
+}
+.dev-read pre code { color: inherit; }
+.dev-read pre::selection, .dev-read pre ::selection { background-color: var(--term-line); color: var(--term-ink); }
+.dev-read :not(pre) > code { background-color: var(--soft); color: var(--text); }
+.dev-read .dev-story-row { padding-inline-start: var(--sp-5); }
+.dev-read .dev-story-head { font-size: var(--step-2); }
+.dev-contact { padding-block-start: var(--sp-5); border-block-start: var(--hair) solid var(--line); max-inline-size: var(--measure); }
+.dev-cv .section { max-inline-size: var(--measure); }

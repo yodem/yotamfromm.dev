@@ -1,0 +1,76 @@
+{
+  "slug": "working-modes",
+  "order": 3,
+  "kind": "practices",
+  "title": "How I take a goal from idea to merged change",
+  "summary": "A heavy agent workflow matched plain Opus on hidden tests while taking up to 2.8 times as long and 2.6 times the cost, so I replaced it with /drive: nine visible stages, two approval gates, planning moves of my own, a lead that writes no product code, checks the lead re-runs itself, and one review from a different model family.",
+  "practices": [
+    {
+      "id": "one-context",
+      "title": "Default: one context and delegated batches",
+      "why": "Most work is not orchestrated. Using orchestration when one context is enough is the most common way to waste money. The main context holds planning, coordination and judgment, and multi-step work goes to one mid-size sub-agent per coherent batch.",
+      "examples": [
+        "The hard caps live in the environment settings, not in prose."
+      ]
+    },
+    {
+      "id": "workflow-script",
+      "title": "An orchestration script for large work whose split is known in advance",
+      "why": "Claude Code's Workflow tool is a JavaScript script that orchestrates sub-agents deterministically, instead of asking a model to remember to split the work. The gain is wall-clock time, and each agent's tool output stays out of the main context.",
+      "examples": [
+        "In /drive it is a standing opt-in for a stage with four or more independent units, such as research questions, a migration's batches or review lenses.",
+        "Every script must declare a cap of at most 60 agents and launch each agent through one counted wrapper; a hook refuses the script otherwise."
+      ]
+    },
+    {
+      "id": "deep-research",
+      "title": "Deep research: one agent per source, and only a summary comes back",
+      "why": "Each sub-agent returns a summary in one fixed shape of address, title, type, why it matters and key claims, and never raw pages. That way the research does not flood the context that called it.",
+      "examples": [
+        "Technology: four agents, across search engines, community search and the research library.",
+        "Philosophy: three agents, and for Judaism three, where the first and authoritative source is Sefaria's text library.",
+        "The local output is always produced. A study package and a book in the research library are optional, each behind its own gate."
+      ]
+    },
+    {
+      "id": "process-skills",
+      "title": "Process before implementation",
+      "why": "The superpowers kit enforces one rule: process skills before implementation skills. The chain is brainstorming, a written plan, execution, tests first and verification before finishing. The kit is still installed, but inside /drive the planning is now my own six moves (Read, Scope, Ask, Challenge, Write, Attack), and its brainstorming and plan-writing run only as the comparison arm of a trial.",
+      "examples": [
+        "No production code without a test that failed first.",
+        "No claim of completion without fresh evidence run in the same message."
+      ]
+    },
+    {
+      "id": "planner-executors",
+      "title": "One planner that never edits code, and one-shot executors",
+      "why": "The planner judges the result, and the executor's claim of success is not evidence. The handoff is a path to a file plus two to five boolean acceptance criteria, not pasted prose.",
+      "examples": [
+        "Since 17 November 2026 the /drive lead writes no product code on any model: it sizes, asks, plans, briefs, verifies, reviews and closes, and another agent builds.",
+        "A step that writes files goes through one command that runs the checks itself and allows one writer per worktree. Since 1 December 2026 the builders are Claude subagents only, Sonnet and Haiku; Codex, Antigravity and Cursor no longer build.",
+        "It fits when the work needs its own context budget, or a session I can attach to by hand.",
+        "For a short, bounded reading task, a sub-agent inside the same process is better."
+      ]
+    },
+    {
+      "id": "trial-verdict",
+      "title": "Trying a new tool ends in a verdict with reasons",
+      "why": "This is a way of working in its own right, not idle curiosity, and it gives a verdict, not a feeling. I read the code for traps, run its tests if it has any, test the mechanism at no cost where possible, and rule adopt, try or reject.",
+      "examples": [
+        "One trial ended with the verdict \"try\", with the traps that were found.",
+        "Another review of a code read overturned a security classification that had not been verified.",
+        "My own planning moves inside /drive are on trial against the superpowers ones, scored on plan edits after approval, review findings, questions asked and tokens before approval. There is no verdict yet."
+      ]
+    }
+  ],
+  "source": {
+    "book": "cmv2pma4n0kqi0jl9opqfqys7",
+    "bookTitle": "Personal · Way of Work & AI Practice",
+    "pages": [
+      {
+        "page": 19,
+        "title": "How I Work: Working Modes"
+      }
+    ]
+  }
+}

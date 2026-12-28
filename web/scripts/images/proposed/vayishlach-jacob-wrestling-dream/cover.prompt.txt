@@ -1,0 +1,47 @@
+Make one illustration for an article on a personal website.
+
+THE PIECE
+Title (for your understanding only; do not write it in the image): מי נאבק עם יעקב? על פרשנות, חלום ורווחים בסיפור
+Central idea: A sparse story leaves gaps (who was the man, why the fight, what the limp means) and each age filled them with its own tools; the range of readings is what keeps the Torah alive.
+Show this one concrete image from the text: a shallow ford of a stream at first light, a plain walking staff leaning against a flat stone on the bank, and a thin band of pale light on the horizon above dark water
+Why this image (the sentence or idea it illustrates): the Jabbok crossing where Jacob was left alone until dawn, with the staff he carried and the first light at which the man asks to be let go
+
+STYLE GUIDE (shared by every image on the site)
+## Family
+One visual family for the whole site: quiet, material, made by hand. Every image shows one concrete thing taken from
+the piece's own text (an object, a place, a gesture of materials), never a generic "technology" or "spirituality"
+picture. The image carries a fact about its post; it is not decoration.
+
+## Medium
+Flat-lit still life in a printmaking register: risograph or linocut texture, visible paper grain, two or three ink
+layers with slight misregistration. Matte, no gloss, no 3D render look, no photo-realism, no lens effects.
+
+## Composition
+- Landscape 16:9 (the site crops to 1600 x 900).
+- One subject, placed off centre, with generous empty paper around it; a calm, legible silhouette at small sizes.
+- The right-hand third stays quieter than the left (the page is right-to-left and the title sits near it).
+- Seen straight on or from slightly above. Simple shapes, few objects, no clutter.
+
+## Palette family
+Warm paper grounds and deep, committed inks. Each mode below takes its own variant of this family; the variants share
+the paper, the grain and the binding thread gold `#B08A3E`, so the three modes read as one site.
+
+## Never appears
+- No faces, no people, no figures or silhouettes of people, no hands, no body parts.
+- No likeness of Yotam or of any real person.
+- No text of any kind: no letters, words, numbers, Hebrew or Latin script, logos, signatures, watermarks, captions,
+  readable code or readable screens. Pages, scrolls and screens show only abstract lines standing in for text.
+- No brand marks, no product names, no app icons.
+- No gradients used as glow, no neon, no lens flare, no glossy 3D.
+
+MODE COLOURS (philosopher)
+The study and the book.
+Sepia `#2A211B` for the darkest marks.
+Red owns 30-60% of the image; it is not a cream image with a red dot.
+Colours (flat ink layers on the paper; they set colour only, never extra objects): #FAF6EE, #F1E6D6, #C0545D, #7A1F2B, #B08A3E, #2A211B.
+
+SUBJECT RULE: draw only the concrete image above, recognisably. Do not add a terminal or screen panel, a gold or
+binding thread, a stitch or seam, circles, discs or abstract shapes unless the concrete image itself names them.
+
+HARD RULES, AGAIN: no text, letters, numbers or script of any kind; no people, no faces, no hands, no likeness of
+anyone; landscape 16:9; one concrete subject on quiet paper.

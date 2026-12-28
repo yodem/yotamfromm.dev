@@ -1,0 +1,29 @@
+Waiting for the timer, then I'll retry the screen list.
+
+I've done 2 of the 15 retries. I'll check the screen list again once the timer ends.
+
+I've done 3 of the 15 retries and the project still lists no screens. I'll check again once the timer ends.
+
+I've done 4 of the 15 retries and the project still lists no screens. I'll check again once the timer ends.
+
+I've done 5 of the 15 retries and the project still lists no screens. I'll check again once the timer ends.
+
+I've done 6 of the 15 retries and the project still lists no screens. I'll check again once the timer ends.
+
+I've done 7 of the 15 retries and the project still lists no screens. I'll check again once the timer ends.
+
+I've done 8 of the 15 retries and the project still lists no screens. I'll check again once the timer ends.
+
+I've done 9 of the 15 retries and the project still lists no screens. I'll check again once the timer ends.
+
+I've done 10 of the 15 retries and the project still lists no screens. I'll check again once the timer ends.
+
+I've done 11 of the 15 retries and the project still lists no screens. I'll check again once the timer ends.
+
+I've done 12 of the 15 retries and the project still lists no screens. I'll check again once the timer ends.
+
+I've done 13 of the 15 retries and the project still lists no screens. I'll check again once the timer ends.
+
+I've done 14 of the 15 retries and the project still lists no screens. The last check runs when this timer ends.
+
+No full-page screen for between-light: the project lists no screens on all 15 checks, so `png` and `html` are false in `between-light.json`, and `between-light.thumb.jpg` is only the 1376x768 landscape JPEG thumbnail. I may have overwritten an earlier `between-light.json` without reading it first, since an older `between-light.asset.png` was already there.

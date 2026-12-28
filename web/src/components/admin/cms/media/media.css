@@ -1,0 +1,19 @@
+/* Media Library (G23 part 2): full width, the grid grows its columns with the screen (G9). Tokens only. */
+.cms-media { display: grid; gap: var(--sp-4); min-inline-size: 0; }
+.cms-media-tools { display: grid; gap: var(--sp-4); grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 64rem) { .cms-media-tools { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 2fr); } }
+.cms-media-kinds { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-3); margin: var(--sp-0); padding: var(--sp-2) var(--sp-3); border: var(--hair) solid var(--line); border-radius: var(--r-input); }
+.cms-media-kinds legend { padding-inline: var(--sp-1); font-weight: var(--w-medium); }
+.cms-media-upload { display: grid; gap: var(--sp-2); padding: var(--sp-3) var(--sp-4); background-color: var(--surface); border: var(--hair) solid var(--line); border-radius: var(--radius); }
+.cms-media-upload h2 { margin: var(--sp-0); font-size: var(--step-0); }
+.cms-media-status { margin: var(--sp-0); }
+.cms-media-grid { display: grid; gap: var(--sp-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--margin-w)), 1fr)); margin: var(--sp-0); padding: var(--sp-0); list-style: none; }
+.cms-media-card { display: grid; grid-template-rows: auto 1fr; min-inline-size: 0; overflow: hidden; background-color: var(--surface); border: var(--hair) solid var(--line); border-radius: var(--radius); }
+.cms-media-card[data-kind="staged"] { border-style: dashed; }
+.cms-media-img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: var(--image-ratio); object-fit: cover; background-color: var(--soft); }
+.cms-media-body { display: grid; gap: var(--sp-2); align-content: start; padding: var(--sp-3); min-inline-size: 0; }
+.cms-media-body p { margin: var(--sp-0); }
+.cms-media-src { font-size: var(--step--1); overflow-wrap: anywhere; }
+.cms-media-facts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); font-size: var(--step--1); color: var(--muted); }
+.cms-media-body summary { min-block-size: var(--tap); display: flex; align-items: center; cursor: pointer; }
+.cms-media-body summary:focus-visible { outline: var(--ring) solid var(--accent); outline-offset: var(--ring-offset); }

@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>r13 mocks</title><style>
+:root{color-scheme:dark}body{margin:0;background:#191210;color:#F2E9DF;font:16px/1.5 system-ui,sans-serif}
+.wrap{max-width:1500px;margin:0 auto;padding:32px 16px 64px}h1{font-family:Georgia,serif;margin:0 0 6px}
+h2{font-family:Georgia,serif;margin:48px 0 0;border-top:1px solid #3A2E2A;padding-top:24px}
+.lead{color:#B9AA9C;max-width:75ch;margin:0}.opt{margin-top:28px}.opt h3{margin:0}.opt p{color:#B9AA9C;margin:4px 0 12px;max-width:80ch}
+.row{display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap}
+.phone{width:390px;height:844px;border:10px solid #3A2E2A;border-radius:36px;overflow:hidden;background:#000;flex:none}
+.phone iframe{width:390px;height:844px;border:0}
+.desk{width:640px;height:420px;border:1px solid #3A2E2A;border-radius:8px;overflow:hidden;flex:none;background:#000}
+.desk iframe{width:1280px;height:840px;border:0;transform:scale(.5);transform-origin:0 0}
+.links a{color:#D3AE62;margin-inline-end:14px;font-size:14px}
+</style></head><body><div class="wrap">
+<h1>Reader feedback: pick an article layout and a home scroll</h1>
+<p class="lead">Live Stitch pages, each in a phone frame (390px) and a desktop frame (1280px, shown at half size). Scroll inside a frame, or use "open full page". Stitch's filler copy (dates, little labels, footers) is placeholder and won't ship.</p>
+<h2>Article layout</h2>
+<section class="opt"><h3>A · Book page (my pick)</h3><p>Justified text with hyphenation, a drop cap per chapter, first-line indents, footnotes in the margin. One scroll. About a day to build.</p>
+<p class="links"><a href="art-book-mobile.html" target="_blank">open phone page</a><a href="art-book-desktop.html" target="_blank">open desktop page</a></p>
+<div class="row"><div class="phone"><iframe src="art-book-mobile.html" title="A · Book page (my pick), phone" loading="lazy"></iframe></div>
+<div class="desk"><iframe src="art-book-desktop.html" title="A · Book page (my pick), desktop" loading="lazy"></iframe></div></div></section>
+<section class="opt"><h3>B · Chapter at a time</h3><p>One chapter per screen, a chapter bar and a big 'next chapter' button. Answers Ben most strongly. Two to three days; deep links and search need care.</p>
+<p class="links"><a href="art-chapter-mobile.html" target="_blank">open phone page</a><a href="art-chapter-desktop.html" target="_blank">open desktop page</a></p>
+<div class="row"><div class="phone"><iframe src="art-chapter-mobile.html" title="B · Chapter at a time, phone" loading="lazy"></iframe></div>
+<div class="desk"><iframe src="art-chapter-desktop.html" title="B · Chapter at a time, desktop" loading="lazy"></iframe></div></div></section>
+<section class="opt"><h3>C · Typography only</h3><p>A narrower justified column, more line height, hairlines under chapter headings. A few hours.</p>
+<p class="links"><a href="art-type-mobile.html" target="_blank">open phone page</a><a href="art-type-desktop.html" target="_blank">open desktop page</a></p>
+<div class="row"><div class="phone"><iframe src="art-type-mobile.html" title="C · Typography only, phone" loading="lazy"></iframe></div>
+<div class="desk"><iframe src="art-type-desktop.html" title="C · Typography only, desktop" loading="lazy"></iframe></div></div></section>
+<h2>Home scroll (pass 2)</h2>
+<section class="opt"><h3>1 · Scrollytelling (my pick)</h3><p>Three chapters scroll normally; only the robot guide stays sticky and changes pose; the ground blends between modes. Native CSS scroll-driven animations, no library.</p>
+<p class="links"><a href="scroll-story-mobile.html" target="_blank">open phone page</a><a href="scroll-story-desktop.html" target="_blank">open desktop page</a></p>
+<div class="row"><div class="phone"><iframe src="scroll-story-mobile.html" title="1 · Scrollytelling (my pick), phone" loading="lazy"></iframe></div>
+<div class="desk"><iframe src="scroll-story-desktop.html" title="1 · Scrollytelling (my pick), desktop" loading="lazy"></iframe></div></div></section>
+<section class="opt"><h3>2 · Book with turning pages</h3><p>A pinned open book; each scroll step turns a page. Needs Motion or GSAP for the page curl; cramped on a phone.</p>
+<p class="links"><a href="scroll-book-mobile.html" target="_blank">open phone page</a><a href="scroll-book-desktop.html" target="_blank">open desktop page</a></p>
+<div class="row"><div class="phone"><iframe src="scroll-book-mobile.html" title="2 · Book with turning pages, phone" loading="lazy"></iframe></div>
+<div class="desk"><iframe src="scroll-book-desktop.html" title="2 · Book with turning pages, desktop" loading="lazy"></iframe></div></div></section>
+<section class="opt"><h3>3 · Card rail</h3><p>Three big cards on a rail: swipe with snap on a phone, a pinned sideways track on desktop.</p>
+<p class="links"><a href="scroll-rail-mobile.html" target="_blank">open phone page</a><a href="scroll-rail-desktop.html" target="_blank">open desktop page</a></p>
+<div class="row"><div class="phone"><iframe src="scroll-rail-mobile.html" title="3 · Card rail, phone" loading="lazy"></iframe></div>
+<div class="desk"><iframe src="scroll-rail-desktop.html" title="3 · Card rail, desktop" loading="lazy"></iframe></div></div></section>
+<section class="opt"><h3>4 · One sentence (unusual)</h3><p>'אני יותם, ואני ____': the last word re-forms from פילוסוף to יחד to Developer. Eases the jump into English.</p>
+<p class="links"><a href="scroll-sentence-mobile.html" target="_blank">open phone page</a><a href="scroll-sentence-desktop.html" target="_blank">open desktop page</a></p>
+<div class="row"><div class="phone"><iframe src="scroll-sentence-mobile.html" title="4 · One sentence (unusual), phone" loading="lazy"></iframe></div>
+<div class="desk"><iframe src="scroll-sentence-desktop.html" title="4 · One sentence (unusual), desktop" loading="lazy"></iframe></div></div></section>
+</div></body></html>

@@ -1,0 +1,20 @@
+{
+  "slug": "software-factory-standards",
+  "mode": "developer",
+  "date": "2026-12-17",
+  "revision": "2 (shortened after Yotam's feedback)",
+  "facts": {
+    "command": "pipeline.mjs fact-check draft.md repos.json",
+    "verified": ["25 components (Trove cmxhsaz2l103o0lmjwob58bdj p1)"],
+    "unverified": [],
+    "rewritten": []
+  },
+  "quotes": {
+    "evidence": "13 entries (29 unused entries deleted), verify-quotes: 13 match",
+    "draft": "8 quoted spans in the draft; each is covered by a verified evidence quote (checked by script, normalised for punctuation)",
+    "citePassAttempt0": "lists paragraphs 4, 9 and 15 because the parenthetical after each quote is a markdown link, not the entry's citation string; the wording matches. Developer mode gates on facts, so attempt 1 (--write) was not run.",
+    "sahar": "No Sahar Carmel words are quoted: the paragraph is a paraphrase without quote marks, from the YouTube auto-captions (sahar-no-answer, sahar-expose, sahar-people, sahar-owners in evidence.json)."
+  },
+  "claimsWithoutNumbers": "Read against sources: Sahar paraphrase against the caption lines; the pointer block and the CI check against claude-skills/drive/docs-convention.md; the plan depths against snapshots/research-10-planning.md.",
+  "needsReview": []
+}

@@ -1,0 +1,7 @@
+{
+  "mode": {"value": "developer", "reason": "AI-enablement practice: how to plan with coding agents, and his /drive skill."},
+  "type": {"value": "article", "reason": "Confirmed by Yotam at ideate: long, a survey plus a design."},
+  "category": {"value": "ai-workflow", "reason": "Existing category used by 14 developer items about how he works with agents."},
+  "series": {"value": null, "reason": "Not part n of m. 'measured-trials' fits only once DRV-43 has a verdict; the follow-up post could join it."},
+  "tags": {"value": ["planning", "claude-code", "workflow", "multi-agent", "skills", "experiments"], "reason": "English like every developer item's tags; reuse workflow, claude-code, multi-agent, experiments; add planning and skills."}
+}

@@ -1,0 +1,35 @@
+{
+  "slug": "vayeshev-philo-joseph-statesman",
+  "date": "2026-12-03",
+  "mode": "philosopher",
+  "checks": [
+    "citations"
+  ],
+  "verifyQuotes": {
+    "entries": 35,
+    "verified": 35,
+    "niqqudDiffersAllowed": [
+      "ios-67-b",
+      "ios-71",
+      "ios-75",
+      "ios-76",
+      "ios-77",
+      "ios-78",
+      "ios-65-desire"
+    ],
+    "note": "Philo Hebrew quotes simplified by Yotam's call (2026-12-03): niqqud dropped (allowNiqqudDifference), the book's em dashes turned into commas; ios-78 extended to the whole tragic quotation in §78."
+  },
+  "draftQuotes": 16,
+  "attempt0": {
+    "rewrite": [],
+    "needsReview": []
+  },
+  "attempt1": {
+    "rewrite": [],
+    "needsReview": []
+  },
+  "thesisCheck": "ok",
+  "rewritten": [],
+  "needsReview": [],
+  "notQuoted": "English passages (Yonge, Colson) are paraphrased without quote marks; §79 is given as Philo's narration in the author's own sentence, not quoted."
+}

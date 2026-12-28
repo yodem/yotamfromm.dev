@@ -1,0 +1,23 @@
+---
+mode: "together"
+type: "post"
+title: "יהדוטכנולוגיה #6 – התורה היא קוד פתוח?"
+summary: ""
+category: "judaism-and-technology"
+series: {"slug":"yahadutechnologia","order":6}
+tags: ["קוד פתוח","תורה שבעל פה"]
+lang: "he"
+status: "published"
+publishedAt: "2024-11-07"
+source: {"kind":"drive","ref":"1NI5-VpdFkgcOrhXjDvbBsqg5TSUbeotJjCzRI4-TJ_8","note":"exact Google Drive export (text/markdown) via the connector's download_file_content; LinkedIn series; section: פוסט 6 7.11.24 קוד פתוח"}
+sample: false
+image: {"src": "/media/yahadutechnologia-06/cover.webp", "alt": "ארון ספרים מעץ בלי דלתות, עמוס מאות ספרים ישנים ופתוח לכול, ועל הרצפה לפניו כתר קטן ואת חפירה, שניהם מונחים בצד", "prompt": "Make one illustration for an article on a personal website.\n\nTHE PIECE\nTitle (for your understanding only; do not write it in the image): יהדוטכנולוגיה #6 – התורה היא קוד פתוח?\nCentral idea: Judaism is open source, with hundreds of books open to everyone, but studying Torah has its own licence: to teach and not to profit from it.\nShow this one concrete image from the text: a doorless wooden bookcase packed with hundreds of old books standing open, and on the floor before it a small crown and a spade, both set aside\nWhy this image (the sentence or idea it illustrates): Judaism is open source, hundreds of books, but not a crown to be glorified with nor a spade to dig with\n\nSTYLE GUIDE (shared by every image on the site)\n## Family\nOne visual family for the whole site: quiet, material, made by hand. Every image shows one concrete thing taken from\nthe piece's own text (an object, a place, a gesture of materials), never a generic \"technology\" or \"spirituality\"\npicture. The image carries a fact about its post; it is not decoration.\n\n## Medium\nFlat-lit still life in a printmaking register: risograph or linocut texture, visible paper grain, two or three ink\nlayers with slight misregistration. Matte, no gloss, no 3D render look, no photo-realism, no lens effects.\n\n## Composition\n- Landscape 16:9 (the site crops to 1600 x 900).\n- One subject, placed off centre, with generous empty paper around it; a calm, legible silhouette at small sizes.\n- The right-hand third stays quieter than the left (the page is right-to-left and the title sits near it).\n- Seen straight on or from slightly above. Simple shapes, few objects, no clutter.\n\n## Palette family\nWarm paper grounds and deep, committed inks. Each mode below takes its own variant of this family; the variants share\nthe paper, the grain and the binding thread gold `#B08A3E`, so the three modes read as one site.\n\n## Never appears\n- No faces, no people, no figures or silhouettes of people, no hands, no body parts.\n- No likeness of Yotam or of any real person.\n- No text of any kind: no letters, words, numbers, Hebrew or Latin script, logos, signatures, watermarks, captions,\n  readable code or readable screens. Pages, scrolls and screens show only abstract lines standing in for text.\n- No brand marks, no product names, no app icons.\n- No gradients used as glow, no neon, no lens flare, no glossy 3D.\n\nMODE COLOURS (together)\nThe meeting of the two.\nColours (flat ink layers on the paper; they set colour only, never extra objects): #FAF6EE, #10161D, #C0545D, #1E8A73, #B08A3E.\n\nSUBJECT RULE: draw only the concrete image above, recognisably. Do not add a terminal or screen panel, a gold or\nbinding thread, a stitch or seam, circles, discs or abstract shapes unless the concrete image itself names them.\n\nHARD RULES, AGAIN: no text, letters, numbers or script of any kind; no people, no faces, no hands, no likeness of\nanyone; landscape 16:9; one concrete subject on quiet paper.", "provider": "codex"}
+---
+
+יהדוטכנולוגיה \#6 \- התורה היא קוד פתוח?  
+אין הרבה מה להגיד על קוד פתוח. זה קוד שהוא פתוח לכולם, ואפשר לעשות בו שימוש לפי רשיון מסוים. אני יכול ללכת לגיט של מוצר מסוים, לקרוא את הקוד ולהבין פחות או יותר מה קורה שם.
+
+בעניין הזה, היהדות היא ממש open-source. ישנם מאות ספרים שבעזרתם ניתן להבין מה זה יהדות, תורה, תורה שבעל פה, פילוסופיה יהודית וכו'. אנחנו לא מסתירים כלום. אבל היהדות היא הרבה יותר מזה.   
+בהתאם לסיבה שבגללה אדם לומד תורה, מקצים לו משאבים בשכל כדי לקלוט אותה, ולאחר מכן כדי  ללמד אותה \- "הַלּוֹמֵד תּוֹרָה עַל מְנָת לְלַמֵּד, מַסְפִּיקִין בְּיָדוֹ לִלְמֹד וּלְלַמֵּד"(מסכת אבות, ד', ה'). ובנוגע ללימוד תורה בשביל כסף או כבוד, חכמים אוסרים על זה לחלוטין \- "אַל תַּעֲשֵׂם עֲטָרָה לְהִתְגַּדֵּל בָּהֶם, וְלֹא קַרְדֹּם לַחְפֹּר בָּהֶם"(שם).
+
+תדמיינו איזה עולם היה לנו אם כל המפתחים היו כותבים קוד פתוח, ותורמים לקוד פתוח. היינו קהילה אחת גדולה של מפתחים, שואבים השראה אחד מהשני ועוזרים אחד לשני. לAI היה חומר איכותי בלתי מוגבל לשאוב ממנו מידע והעולם היה מתפתח בצורה איכותית יותר, מוסרית יותר ומהירה הרבה יותר.

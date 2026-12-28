@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>יותם פרום — סטוריבורד גלילה אינטראקטיבי</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&family=Miriam+Libre:wght@400;700&family=Noto+Serif+Hebrew:wght@300;400;600;700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Frank Ruhl Libre"', 'serif'],
+            serif: ['"Noto Serif Hebrew"', 'serif'],
+            ui: ['"Miriam Libre"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+            sans: ['"Public Sans"', 'sans-serif'],
+          },
+          colors: {
+            ground: '#191210',
+            surface: '#251E1C',
+            textMain: '#F2E9DF',
+            muted: '#B9AA9C',
+            gold: '#D3AE62',
+            rose: '#C0545D',
+            binding: '#7A1F2B',
+            teal: '#3FB79B',
+            devGround: '#0F1419',
+            devSurface: '#1B2025',
+            philGround: '#1C1513',
+            philSurface: '#271D1A',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #120d0b;
+      color: #F2E9DF;
+      font-family: 'Miriam Libre', sans-serif;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #3A2E2A;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#120d0b] text-[#F2E9DF] p-4 sm:p-6 md:p-8 flex flex-col items-center">
+
+  <!-- Header -->
+  <header class="w-full max-w-7xl mb-8 border-b border-[#2C221F] pb-4 flex items-center justify-between">
+    <div class="flex items-center gap-4">
+      <div class="w-2.5 h-2.5 rounded-full bg-[#D3AE62] shadow-[0_0_8px_rgba(211,174,98,0.6)]"></div>
+      <h1 class="font-display font-extrabold text-2xl sm:text-3xl tracking-wide text-[#F2E9DF]">
+        יותם פרום
+      </h1>
+      <span class="text-xs px-2.5 py-0.5 rounded-full border border-[#3A2D28] bg-[#1E1614] text-[#B9AA9C] font-mono mr-2">
+        Scroll Morph Narrative · r13
+      </span>
+    </div>
+    
+    <div class="flex items-center gap-4">
+      <div class="hidden md:flex items-center gap-6 text-sm text-[#B9AA9C]">
+        <span class="hover:text-[#F2E9DF] transition-colors cursor-pointer">אודות המבנה</span>
+        <span class="hover:text-[#F2E9DF] transition-colors cursor-pointer">שני השולחנות</span>
+        <span class="hover:text-[#F2E9DF] transition-colors cursor-pointer font-mono text-xs">EN / עב</span>
+      </div>
+      <button class="flex items-center gap-2 px-3.5 py-1.5 rounded-lg border border-[#3A2D28] bg-[#1E1715] hover:border-[#D3AE62]/50 hover:bg-[#251E1C] transition-all text-sm font-ui text-[#F2E9DF]" aria-label="תפריט">
+        <span>תפריט</span>
+        <svg class="w-4 h-4 stroke-[#D3AE62]" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Narrative Banner & Scroll Simulation Explanation -->
+  <div class="w-full max-w-7xl mb-8 p-5 rounded-2xl border border-[#332622] bg-[#191210]/90 backdrop-blur shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+    <div class="space-y-1">
+      <div class="flex items-center gap-2">
+        <span class="text-[#D3AE62] font-serif text-lg font-bold">מבנה המסך המקובע (Pinned Storyboard):</span>
+        <span class="text-xs px-2 py-0.5 rounded bg-[#2A1F1B] text-[#D3AE62] border border-[#43322B]">3 מקטעי גלילה</span>
+      </div>
+      <p class="text-sm text-[#B9AA9C] max-w-3xl leading-relaxed">
+        באתר המלא, משפט הליבה מוצמד למרכז המסך (Sticky Pin). בגלילה עמוקה, המילה האחרונה מתפרקת ונבנית אות אחר אות תוך שינוי הדרגתי של טמפרטורת הרקע, הצבע המדגיש, וציטוט ההרחבה.
+      </p>
+    </div>
+    <div class="flex items-center gap-3 shrink-0 self-end md:self-auto">
+      <div class="flex items-center gap-1.5 text-xs text-[#B9AA9C] bg-[#150F0E] px-3 py-1.5 rounded-full border border-[#2D211D]">
+        <span class="w-2 h-2 rounded-full bg-[#E07A82]"></span> פילוסוף
+        <span class="mx-1">←</span>
+        <span class="w-2 h-2 rounded-full bg-[#3FB79B]"></span> יחד
+        <span class="mx-1">←</span>
+        <span class="w-2 h-2 rounded-full bg-[#3FB79B] ring-1 ring-[#0F1419]"></span> Developer
+      </div>
+    </div>
+  </div>
+
+  <!-- Storyboard: 3 Frames side by side on desktop, stacked on mobile -->
+  <main class="w-full max-w-7xl grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+    <!-- FRAME 1: 0% - פילוסוף -->
+    <section class="group relative rounded-3xl border border-[#3A2422] bg-[#1C1513] p-6 sm:p-7 flex flex-col justify-between min-h-[580px] shadow-2xl transition-all duration-300 hover:border-[#E07A82]/50 hover:shadow-[0_12px_40px_rgba(224,122,130,0.1)]">
+      
+      <!-- Top Meta / Indicator -->
+      <div>
+        <div class="flex items-center justify-between border-b border-[#2C1F1C] pb-4 mb-6">
+          <div class="flex items-center gap-2.5">
+            <span class="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-[#2C191B] text-[#E07A82] border border-[#7A1F2B]/60">
+              0% SCROLL
+            </span>
+            <span class="text-xs text-[#B9AA9C] font-ui">מצב התחלתי · חם וספרי</span>
+          </div>
+          <span class="text-xs text-[#7A1F2B] font-mono font-semibold uppercase tracking-wider">Frame 01</span>
+        </div>
+
+        <!-- Mode Badge & Title -->
+        <div class="mb-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#271D1A] border border-[#3E2925] text-xs text-[#E07A82] font-serif">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#E07A82]"></span>
+            <span>מחשבת ישראל ופילוסופיה</span>
+          </div>
+        </div>
+
+        <!-- The Central Sentence Simulation -->
+        <div class="py-10 text-center relative flex flex-col items-center justify-center">
+          <div class="text-2xl sm:text-3xl font-display font-medium text-[#F2E9DF] leading-snug">
+            אני יותם, ואני
+          </div>
+          <div class="mt-2 text-4xl sm:text-5xl font-display font-black text-[#E07A82] tracking-tight">
+            פילוסוף
+          </div>
+          <!-- Underline ornament -->
+          <div class="w-16 h-0.5 bg-gradient-to-r from-transparent via-[#E07A82] to-transparent mt-3 opacity-70"></div>
+        </div>
+
+        <!-- Description Line -->
+        <div class="text-center px-2 mb-8">
+          <p class="font-serif text-[17px] text-[#F2E9DF] leading-relaxed font-light">
+            ״ליד השולחן הראשון אני לומד מחשבת ישראל ופילוסופיה בבר-אילן.״
+          </p>
+        </div>
+      </div>
+
+      <!-- Character Card & Footer Context -->
+      <div class="pt-4 border-t border-[#291D1A]">
+        <div class="flex items-center gap-3.5 p-3 rounded-2xl bg-[#241A17] border border-[#3A2824]">
+          <!-- Illustrated robot guide placeholder -->
+          <div class="w-14 h-14 rounded-xl bg-[#1A1210] border border-[#7A1F2B]/60 flex flex-col items-center justify-center relative overflow-hidden shrink-0 group-hover:scale-105 transition-transform">
+            <svg class="w-8 h-8 text-[#E07A82]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="5" y="4" width="14" height="12" rx="3"></rect>
+              <line x1="12" y1="1" x2="12" y2="4"></line>
+              <circle cx="9" cy="9" r="1.2" fill="currentColor"></circle>
+              <circle cx="15" cy="9" r="1.2" fill="currentColor"></circle>
+              <!-- red scarf accent -->
+              <path d="M7 16 C9 18, 15 18, 17 16 L18 19 L15 19 L14 22 L10 22 L9 19 L6 19 Z" fill="#7A1F2B" stroke="#C0545D" stroke-width="1"></path>
+            </svg>
+            <div class="absolute bottom-0 inset-x-0 h-1 bg-[#E07A82]"></div>
+          </div>
+          <div class="overflow-hidden">
+            <div class="text-xs font-mono font-bold text-[#E07A82] flex items-center gap-1.5">
+              <span>דמות: פילוסוף</span>
+            </div>
+            <p class="text-xs text-[#B9AA9C] mt-0.5 truncate font-serif">
+              רובוט בצעיף בורדו קורא בין ספרים
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-3 flex items-center justify-between text-[11px] text-[#B9AA9C]/70 font-mono">
+          <span>רקע: #1C1513</span>
+          <span>הדגשה: #E07A82 (ורד)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FRAME 2: 50% - יחד -->
+    <section class="group relative rounded-3xl border border-[#3B382A] bg-[#191613] p-6 sm:p-7 flex flex-col justify-between min-h-[580px] shadow-2xl transition-all duration-300 hover:border-[#D3AE62]/50 hover:shadow-[0_12px_40px_rgba(211,174,98,0.1)]">
+      
+      <!-- Top Meta / Indicator -->
+      <div>
+        <div class="flex items-center justify-between border-b border-[#2D2821] pb-4 mb-6">
+          <div class="flex items-center gap-2.5">
+            <span class="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-[#28241B] text-[#D3AE62] border border-[#D3AE62]/40">
+              50% SCROLL
+            </span>
+            <span class="text-xs text-[#B9AA9C] font-ui">מפגש שני העולמות · זהב וטורקיז</span>
+          </div>
+          <span class="text-xs text-[#D3AE62] font-mono font-semibold uppercase tracking-wider">Frame 02</span>
+        </div>
+
+        <!-- Mode Badge & Title -->
+        <div class="mb-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#241F1A] border border-[#3D3326] text-xs text-[#D3AE62] font-serif">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#3FB79B]"></span>
+            <span>טכנולוגיה ומחשבה יהודית נפגשות</span>
+          </div>
+        </div>
+
+        <!-- The Central Sentence Simulation -->
+        <div class="py-10 text-center relative flex flex-col items-center justify-center">
+          <div class="text-2xl sm:text-3xl font-display font-medium text-[#F2E9DF] leading-snug">
+            אני יותם, ואני
+          </div>
+          <div class="mt-2 text-4xl sm:text-5xl font-display font-black text-transparent bg-clip-text bg-gradient-to-r from-[#D3AE62] via-[#E07A82] to-[#3FB79B] tracking-tight">
+            יחד
+          </div>
+          <!-- Underline ornament dual tones -->
+          <div class="w-16 h-0.5 bg-gradient-to-r from-[#E07A82] via-[#D3AE62] to-[#3FB79B] mt-3 opacity-80"></div>
+        </div>
+
+        <!-- Description Line -->
+        <div class="text-center px-2 mb-8">
+          <p class="font-serif text-[17px] text-[#F2E9DF] leading-relaxed font-light">
+            ״הרבה מהכלים שאני בונה התחילו בשאלה מהשולחן הראשון.״
+          </p>
+        </div>
+      </div>
+
+      <!-- Character Card & Footer Context -->
+      <div class="pt-4 border-t border-[#2A231C]">
+        <div class="flex items-center gap-3.5 p-3 rounded-2xl bg-[#231E18] border border-[#382E22]">
+          <!-- Illustrated robot guide placeholder -->
+          <div class="w-14 h-14 rounded-xl bg-[#171310] border border-[#D3AE62]/40 flex flex-col items-center justify-center relative overflow-hidden shrink-0 group-hover:scale-105 transition-transform">
+            <svg class="w-8 h-8 text-[#D3AE62]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="5" y="4" width="14" height="12" rx="3"></rect>
+              <line x1="12" y1="1" x2="12" y2="4"></line>
+              <circle cx="9" cy="9" r="1.2" fill="#E07A82"></circle>
+              <circle cx="15" cy="9" r="1.2" fill="#3FB79B"></circle>
+              <path d="M7 16 C9 18, 15 18, 17 16 L18 19 L15 19 L14 22 L10 22 L9 19 L6 19 Z" fill="#7A1F2B" stroke="#D3AE62" stroke-width="1"></path>
+            </svg>
+            <div class="absolute bottom-0 inset-x-0 h-1 bg-gradient-to-r from-[#E07A82] to-[#3FB79B]"></div>
+          </div>
+          <div class="overflow-hidden">
+            <div class="text-xs font-mono font-bold text-[#D3AE62] flex items-center gap-1.5">
+              <span>דמות: יחד</span>
+            </div>
+            <p class="text-xs text-[#B9AA9C] mt-0.5 truncate font-serif">
+              רובוט מגשר עם ספר ומעגל דיגיטלי
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-3 flex items-center justify-between text-[11px] text-[#B9AA9C]/70 font-mono">
+          <span>רקע: #191613 (מעבר)</span>
+          <span>שזירת: זהב (#D3AE62) וטורקיז (#3FB79B)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FRAME 3: 100% - Developer (English switch softly) -->
+    <section class="group relative rounded-3xl border border-[#1E2E33] bg-[#0F1419] p-6 sm:p-7 flex flex-col justify-between min-h-[580px] shadow-2xl transition-all duration-300 hover:border-[#3FB79B]/50 hover:shadow-[0_12px_40px_rgba(63,183,155,0.1)]">
+      
+      <!-- Top Meta / Indicator -->
+      <div>
+        <div class="flex items-center justify-between border-b border-[#182329] pb-4 mb-6">
+          <div class="flex items-center gap-2.5">
+            <span class="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-[#142327] text-[#3FB79B] border border-[#3FB79B]/40">
+              100% SCROLL
+            </span>
+            <span class="text-xs text-[#B9AA9C] font-ui">מצב מפתח · טרמינל ו-AI</span>
+          </div>
+          <span class="text-xs text-[#3FB79B] font-mono font-semibold uppercase tracking-wider">Frame 03</span>
+        </div>
+
+        <!-- Mode Badge & Title -->
+        <div class="mb-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#162026] border border-[#23353E] text-xs text-[#3FB79B] font-serif">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#3FB79B]"></span>
+            <span>כלים לסוכני AI · באנגלית</span>
+          </div>
+        </div>
+
+        <!-- The Central Sentence Simulation: Hebrew sentence stays, only the word turns English monospace -->
+        <div class="py-10 text-center relative flex flex-col items-center justify-center">
+          <div class="text-2xl sm:text-3xl font-display font-medium text-[#F2E9DF] leading-snug">
+            אני יותם, ואני
+          </div>
+          <div class="mt-2 text-3xl sm:text-4xl lg:text-[40px] font-mono font-bold text-[#3FB79B] tracking-wide inline-flex items-center gap-1 dir-ltr">
+            <span>Developer</span>
+            <span class="inline-block w-2.5 h-7 bg-[#3FB79B] animate-pulse rounded-[1px] mr-1"></span>
+          </div>
+          <!-- Terminal hairline accent -->
+          <div class="w-16 h-0.5 bg-gradient-to-r from-transparent via-[#3FB79B] to-transparent mt-3 opacity-80"></div>
+        </div>
+
+        <!-- Description Line -->
+        <div class="text-center px-2 mb-8">
+          <p class="font-serif text-[17px] text-[#F2E9DF] leading-relaxed font-light">
+            ״ליד השולחן השני אני בונה כלים לסוכני AI.״
+          </p>
+        </div>
+      </div>
+
+      <!-- Character Card & Footer Context -->
+      <div class="pt-4 border-t border-[#182329]">
+        <div class="flex items-center gap-3.5 p-3 rounded-2xl bg-[#151D24] border border-[#21313A]">
+          <!-- Illustrated robot guide placeholder -->
+          <div class="w-14 h-14 rounded-xl bg-[#0B1015] border border-[#3FB79B]/40 flex flex-col items-center justify-center relative overflow-hidden shrink-0 group-hover:scale-105 transition-transform">
+            <svg class="w-8 h-8 text-[#3FB79B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="5" y="4" width="14" height="12" rx="3"></rect>
+              <line x1="12" y1="1" x2="12" y2="4"></line>
+              <rect x="8" y="8" width="8" height="4" rx="1" fill="#1B2025" stroke="#3FB79B" stroke-width="0.8"></rect>
+              <path d="M7 16 C9 18, 15 18, 17 16 L18 19 L15 19 L14 22 L10 22 L9 19 L6 19 Z" fill="#7A1F2B" stroke="#C0545D" stroke-width="1"></path>
+            </svg>
+            <div class="absolute bottom-0 inset-x-0 h-1 bg-[#3FB79B]"></div>
+          </div>
+          <div class="overflow-hidden">
+            <div class="text-xs font-mono font-bold text-[#3FB79B] flex items-center gap-1.5">
+              <span>דמות: Developer</span>
+            </div>
+            <p class="text-xs text-[#B9AA9C] mt-0.5 truncate font-mono">
+              רובוט בצעיף אדום ליד מסוף קוד
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-3 flex items-center justify-between text-[11px] text-[#B9AA9C]/70 font-mono">
+          <span>רקע: #0F1419 (צינון כהה)</span>
+          <span>פונט: JetBrains Mono (#3FB79B)</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Interactive Scroll Progress Mockup & Mechanics Explanation -->
+  <footer class="w-full max-w-7xl mt-10 p-6 rounded-2xl border border-[#2D211D] bg-[#16100E] flex flex-col sm:flex-row items-center justify-between gap-6 text-sm">
+    <div class="flex items-center gap-4">
+      <div class="w-8 h-8 rounded-full bg-[#251B18] border border-[#3E2D27] flex items-center justify-center font-mono text-xs text-[#D3AE62]">
+        ↓
+      </div>
+      <div>
+        <div class="font-ui font-semibold text-[#F2E9DF] text-sm">מנגנון הטרנספורמציה (Scroll-Pinned Kinetic Typography)</div>
+        <div class="text-xs text-[#B9AA9C] font-serif mt-0.5">
+          המשפט העברי הבסיסי ״אני יותם, ואני״ נשאר יציב לחלוטין בכל 3 המצבים. האותיות של המילה האחרונה מתחלפות בפירוק עדין של Opacity/Y-shift תוך שמירה על RTL טבעי.
+        </div>
+      </div>
+    </div>
+    
+    <div class="flex items-center gap-3 shrink-0">
+      <div class="text-xs font-mono px-3 py-1.5 rounded-lg border border-[#3A2A25] bg-[#1B1311] text-[#D3AE62]">
+        Frank Ruhl Libre + JetBrains Mono
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

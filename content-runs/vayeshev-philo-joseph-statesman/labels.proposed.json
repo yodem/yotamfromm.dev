@@ -1,0 +1,57 @@
+{
+  "slug": "vayeshev-philo-joseph-statesman",
+  "status": "proposed",
+  "date": "2026-12-03",
+  "note": "Proposed by the label step. Copied into meta.json so the draft item builds (category is required by the schema); Yotam accepts or edits each label in the admin panel.",
+  "mode": {
+    "value": "philosopher",
+    "reason": "A parasha post on Philo, in Hebrew; no developer content."
+  },
+  "type": {
+    "value": "post",
+    "reason": "A weekly parasha post (דבר תורה), not an article or study."
+  },
+  "category": {
+    "value": "bible-and-interpretation",
+    "reason": "Every parashat-hashavua post so far, including the earlier Philo parasha post (vayera-philo-three-visitors), uses it."
+  },
+  "series": {
+    "value": {
+      "slug": "parashat-hashavua",
+      "order": 6
+    },
+    "reason": "Kept from meta.json: the weekly parasha series, after vayishlach (order 5)."
+  },
+  "tags": [
+    {
+      "value": "פילון",
+      "reason": "The piece reads Philo's On Joseph, On Dreams II and Allegorical Interpretation III."
+    },
+    {
+      "value": "אלגוריה",
+      "reason": "Potiphar as the multitude, his wife as desire, the coat as the constitution."
+    },
+    {
+      "value": "בראשית",
+      "reason": "Genesis 37-40 and 50:19 are quoted."
+    },
+    {
+      "value": "ימי הבית השני",
+      "reason": "Philo of Alexandria, first century."
+    },
+    {
+      "value": "תולדות הפרשנות",
+      "reason": "Two opposite readings of Joseph inside one interpreter."
+    }
+  ],
+  "needsNewTag": [
+    {
+      "value": "פרשת וישב",
+      "reason": "Each parasha post carries its parasha tag (פרשת ויצא, פרשת וישלח...); this one is not registered in web/content/tags.json yet, so it is left out of meta.json."
+    },
+    {
+      "value": "פילוסופיה מדינית",
+      "reason": "The piece is about the statesman and the crowd; no registered philosopher tag names political philosophy."
+    }
+  ]
+}

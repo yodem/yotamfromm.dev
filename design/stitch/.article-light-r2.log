@@ -1,0 +1,9 @@
+Still nothing; waiting for the background timer.
+
+Poll 2 came back empty. I'm waiting another 45 seconds.
+
+Poll 3 is still empty. I'll check again in 45 seconds.
+
+The timer is running, and I'll check for screen and HTML ids when it ends.
+
+article-light-r2 · projectId 3056837865220386314 · PNG exists (verified as `PNG image data`, 2560×11954) · no HTML: the screen list stayed empty after the generation call timed out, so there was no `html_code.name` to download.

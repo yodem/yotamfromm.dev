@@ -1,0 +1,3 @@
+#!/bin/sh
+# Runs the quick verify before each commit. Enable with scripts/install-hooks.sh (web's `npm ci` also sets core.hooksPath).
+exec "$(git rev-parse --show-toplevel)/scripts/verify" --fast

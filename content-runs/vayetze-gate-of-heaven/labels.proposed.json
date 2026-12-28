@@ -1,0 +1,7 @@
+{
+  "mode": { "value": "philosopher", "reason": "Torah text read against the ancient Near East; approved at ideate." },
+  "type": { "value": "post", "reason": "Weekly parasha post; approved at ideate." },
+  "category": { "value": "bible-and-interpretation", "reason": "Existing category for the three earlier parasha posts; this one is a biblical text read in its context." },
+  "series": { "value": { "slug": "parashat-hashavua", "order": 4 }, "reason": "Next in the parasha series (orders 1-3 taken)." },
+  "tags": { "value": ["פרשת ויצא", "סולם יעקב", "בבל", "המזרח הקדום", "זיקורת", "בית אל"], "reason": "The parasha, the image, and the comparative frame the post rests on." }
+}

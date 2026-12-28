@@ -1,0 +1,24 @@
+/* "How the site works" (admin/ai/how). Tokens and logical properties only; the pipeline is an ordered list, the state
+   is always text. */
+.how-parts { list-style: none; display: grid; gap: var(--sp-4); grid-template-columns: minmax(0, 1fr); padding: var(--sp-0); margin: var(--sp-0); }
+@media (min-width: 48rem) { .how-parts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.how-parts > li > h3 { margin-block: var(--sp-0) var(--sp-2); font-size: var(--step-1); }
+.how-parts > li > p { margin: var(--sp-0); }
+.how-steps { list-style: none; display: grid; gap: var(--sp-3); padding: var(--sp-0); margin-block: var(--sp-3); counter-reset: how-step; }
+.how-steps > li { counter-increment: how-step; position: relative; padding: var(--sp-3) var(--sp-4); padding-inline-start: var(--sp-6); background-color: var(--surface); border: var(--hair) solid var(--line); border-radius: var(--radius); }
+.how-steps > li::before { content: counter(how-step); position: absolute; inset-inline-start: var(--sp-3); inset-block-start: var(--sp-3); inline-size: var(--sp-4); block-size: var(--sp-4); display: grid; place-items: center; border-radius: var(--radius); background-color: var(--soft); color: var(--text); font-weight: var(--w-bold); font-size: var(--step--1); }
+.how-steps > li[data-who="you"] { background-color: var(--sel); border-color: var(--accent); }
+.how-steps h3 { margin-block: var(--sp-0) var(--sp-1); font-size: var(--step-0); }
+.how-steps ol, .how-steps p { margin: var(--sp-0); }
+.how-steps ol { padding-inline-start: var(--sp-4); }
+.how-steps li li { padding: var(--sp-0); border: 0; background: none; }
+.how-steps li li::before { content: none; }
+.how-skills { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--sp-1) var(--sp-4); margin: var(--sp-0); }
+.how-skills dt { font-family: var(--font-mono); font-size: var(--step--1); }
+.how-skills dd { margin: var(--sp-0); }
+.how-statuses { display: flex; flex-wrap: wrap; gap: var(--sp-2); list-style: none; padding: var(--sp-0); margin: var(--sp-0); }
+.how-statuses > li { padding: var(--sp-1) var(--sp-3); border: var(--hair) solid var(--line); border-radius: var(--radius); background-color: var(--surface); }
+.how-links a { display: inline-flex; align-items: center; min-block-size: var(--tap); }
+.how-links a:focus-visible, .how-link:focus-visible { outline: var(--ring) solid var(--accent); outline-offset: var(--ring-offset); }
+.how-live[data-live="on"] { border-inline-start: var(--ring) solid var(--ok); }
+.how-live[data-live="off"] { border-inline-start: var(--ring) solid var(--thread); }

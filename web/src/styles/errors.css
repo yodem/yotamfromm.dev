@@ -1,0 +1,8 @@
+/* Error pages (404, 403, 500) in every mode and the admin's 403: the pose beside the text, stacked on a phone. Tokens only. */
+.err { display: grid; gap: var(--sp-6); align-items: center; padding-block: var(--sp-7); }
+.err-pose { inline-size: 100%; max-inline-size: calc(var(--sp-8) * 5); block-size: auto; justify-self: center; border-radius: var(--r-card); }
+.err-text { display: grid; gap: var(--sp-3); align-content: center; min-inline-size: 0; }
+.err-code { margin: var(--sp-0); font-family: var(--font-mono); font-size: var(--step--1); color: var(--muted); }
+.err-ref { margin: var(--sp-0); font-family: var(--font-mono); font-size: var(--step--1); color: var(--muted); }
+.err .actions { margin-block-start: var(--sp-3); }
+@media (min-width: 48rem) { .err { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); } }

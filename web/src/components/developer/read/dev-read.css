@@ -1,0 +1,366 @@
+/* The developer reading page, direction B "article and sidebar" (r12). DESIGN.md tokens only (scripts/check-tokens.mjs),
+   logical properties only. Scoped under .dr (the <article>), so the shared reading styles of other modes never reach it.
+   - The title area is one large card: chips, the title across the whole card, then the standfirst and the author line
+     beside the cover.
+   - From 64rem: the article column (code and tables take its full width, running text keeps a 42rem line, about 70
+     characters at 18px) and a sticky sidebar: the contents card (the one raised card), the agent card (outlined) and the
+     post-info card (a quiet panel). Below 64rem: a sticky "Contents" bar above the article, the cards after it.
+   - Code is a panel with a bar, like GitHub's: terminal and code blocks are dark islands in both themes; prompt blocks
+     are paper with the prompt amber along their start edge, and wrap instead of scrolling. */
+
+.dr { display: grid; gap: var(--sp-6); min-inline-size: 0; }
+.dr > *, .dr-layout > *, .dr-main > * { min-inline-size: 0; }
+
+/* ---------- the title area ---------- */
+.dr .dr-head {
+  display: grid; gap: var(--sp-5); max-inline-size: none;
+  padding: var(--sp-5) var(--sp-4); border-radius: var(--r-block);
+  background-color: var(--surface); box-shadow: var(--shadow-soft);
+}
+.dr-head-text { display: grid; gap: var(--sp-4); align-content: start; min-inline-size: 0; }
+.dr-chips { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin: var(--sp-0); }
+.dr-chip {
+  display: inline-flex; align-items: center; min-block-size: calc(var(--tap) - var(--sp-3)); padding-inline: var(--sp-3);
+  border-radius: var(--r-pill); background-color: var(--soft); color: var(--text);
+  font-family: var(--font-body); font-size: var(--step--1); font-weight: var(--w-medium); line-height: var(--lh-body); text-decoration: none;
+}
+.dr-chip-quiet { background-color: transparent; box-shadow: inset 0 0 0 var(--hair) var(--line); color: var(--muted); }
+a.dr-chip:hover { text-decoration: underline; text-decoration-thickness: var(--hair); }
+.dr .dr-title {
+  font-family: var(--head-font); font-weight: var(--w-bold); font-size: var(--display); line-height: var(--lh-head);
+  letter-spacing: var(--track-head); text-wrap: balance; max-inline-size: none;
+}
+.dr-standfirst { font-size: var(--step-0); line-height: var(--lh-body); color: var(--muted); max-inline-size: calc(var(--measure) + var(--sp-4)); text-wrap: pretty; }
+.dr-byline { display: flex; align-items: center; gap: var(--sp-3); }
+.dr-avatar {
+  inline-size: var(--sp-7); block-size: var(--sp-7); flex: none; border-radius: var(--r-pill); object-fit: cover;
+  background-color: var(--soft); box-shadow: 0 0 0 var(--rule) var(--surface), 0 0 0 calc(var(--rule) + var(--hair)) var(--line);
+}
+.dr-byline-text { display: grid; gap: var(--sp-0); min-inline-size: 0; }
+.dr-author { font-weight: var(--w-bold); font-size: var(--step-0); line-height: var(--lh-body); }
+.dr-byline .meta { gap: var(--sp-0) var(--sp-3); }
+.dr-byline .type { font-weight: var(--w-medium); color: var(--text); }
+.dr .dr-cover { margin: var(--sp-0); inline-size: 100%; max-inline-size: none; aspect-ratio: var(--image-ratio); border-radius: var(--r-image); overflow: hidden; }
+.dr .dr-cover img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+
+@media (min-width: 48rem) {
+  .dr .dr-head { padding: var(--sp-6); }
+  .dr-standfirst { font-size: var(--step-1); }
+}
+@media (min-width: 64rem) {
+  /* the title runs across the card; the standfirst and the author line sit beside the cover */
+  .dr .dr-head { grid-template-columns: minmax(0, 1fr) minmax(0, calc(var(--measure) * 0.75)); grid-template-rows: auto auto; column-gap: var(--sp-7); row-gap: var(--sp-4); align-items: start; }
+  .dr-head-text { display: contents; }
+  .dr-chips { grid-column: 1 / -1; }
+  .dr .dr-title { grid-column: 1 / -1; }
+  .dr-standfirst { grid-column: 1; }
+  .dr-byline { grid-column: 1; align-self: end; }
+  .dr .dr-cover { grid-column: 2; grid-row: 3 / span 2; align-self: end; }
+}
+
+/* ---------- the phone contents bar ---------- */
+.dr-bar-wrap { position: sticky; inset-block-start: var(--sp-0); z-index: 4; margin-block: calc(-1 * var(--sp-2)); }
+.dr-bar {
+  position: relative; border-radius: var(--r-card); background-color: var(--surface); box-shadow: var(--shadow-lift);
+  font-family: var(--font-body); font-size: var(--step--1); line-height: var(--lh-body); overflow: hidden;
+}
+.dr-bar summary {
+  display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: var(--sp-2);
+  min-block-size: var(--tap); padding-inline: var(--sp-4); cursor: pointer; list-style: none;
+}
+.dr-bar summary::-webkit-details-marker { display: none; }
+.dr-bar-title { font-weight: var(--w-bold); color: var(--text); }
+.dr-bar-count { color: var(--muted); font-variant-numeric: tabular-nums; }
+.dr-bar-now { color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dr-bar-chev { display: inline-grid; place-items: center; color: var(--muted); }
+.dr-bar-chev svg { inline-size: var(--sp-4); block-size: var(--sp-4); transition: transform var(--dur-hover) var(--ease); }
+.dr-bar details[open] .dr-bar-chev svg { transform: rotate(180deg); }
+.dr-bar-panel {
+  display: grid; gap: var(--sp-3); padding: var(--sp-2) var(--sp-4) var(--sp-4);
+  max-block-size: calc(var(--screen-h) * 0.6); overflow-y: auto; overscroll-behavior: contain;
+  border-block-start: var(--hair) solid var(--line);
+}
+.dr-bar .dr-progress { position: absolute; inset-inline: var(--sp-0); inset-block-end: var(--sp-0); margin: var(--sp-0); border-radius: var(--r-0); }
+@media (min-width: 64rem) { .dr-bar-wrap { display: none; } }
+
+/* ---------- the two columns ----------
+   r12 (Yotam: "make the text reach almost to the sidebar"): the article fills the space up to the sidebar, one gutter
+   between them, and the running text takes the whole column (54rem from 80rem, 1.35 x --measure: about 85 to 90
+   characters a line at 20px).
+   r12 wide (Yotam, at 2000px: "look at the remaining space on the page"): the page block (title card, article, sidebar)
+   is as wide as the article plus the sidebar and is centred under the header, so any free space splits evenly on both
+   sides. From 96rem it grows: a 60rem article at --step-2 (about 80 characters a line) and a 21rem sidebar. The widths
+   are repeated literally in each rule (a shared custom property would not be a DESIGN.md token). */
+.dr-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-7); align-items: start; }
+@media (min-width: 64rem) {
+  .dr { inline-size: 100%; margin-inline: auto; max-inline-size: calc(var(--measure) * 1.35 + var(--gutter) + var(--spine-w) + var(--sp-6)); }
+  .dr-layout {
+    grid-template-columns: minmax(0, calc(var(--measure) * 1.35)) calc(var(--spine-w) + var(--sp-6));
+    justify-content: center; column-gap: var(--gutter);
+  }
+}
+@media (min-width: 80rem) {
+  .dr { max-inline-size: calc(var(--measure) * 1.35 + var(--gutter) + var(--spine-w) + var(--sp-7)); }
+  .dr-layout { grid-template-columns: minmax(0, calc(var(--measure) * 1.35)) calc(var(--spine-w) + var(--sp-7)); }
+}
+@media (min-width: 96rem) {
+  .dr { max-inline-size: calc(var(--measure) * 1.5 + var(--gutter) + var(--spine-w) + var(--sp-9)); }
+  .dr-layout { grid-template-columns: minmax(0, calc(var(--measure) * 1.5)) calc(var(--spine-w) + var(--sp-9)); }
+}
+/* the breadcrumb trail above the page lines up with the centred block */
+@media (min-width: 64rem) {
+  .crumbs:has(+ main .dr) > * { max-inline-size: calc(var(--measure) * 1.35 + var(--gutter) + var(--spine-w) + var(--sp-6)); margin-inline: auto; }
+}
+@media (min-width: 80rem) {
+  .crumbs:has(+ main .dr) > * { max-inline-size: calc(var(--measure) * 1.35 + var(--gutter) + var(--spine-w) + var(--sp-7)); }
+}
+@media (min-width: 96rem) {
+  .crumbs:has(+ main .dr) > * { max-inline-size: calc(var(--measure) * 1.5 + var(--gutter) + var(--spine-w) + var(--sp-9)); }
+}
+.dr-main { display: grid; gap: var(--sp-6); }
+
+/* ---------- the article ---------- */
+.dr .dr-body { max-inline-size: none; font-family: var(--body-font); font-size: var(--step-long); line-height: var(--lh-long); overflow-wrap: break-word; }
+/* the running text takes the whole column (r12): from 80rem the line is long, so the type steps up to 20px */
+.dr-body > :is(p, ul, ol, blockquote, .dr-h, hr, dl, h4, h5, h6, section) { max-inline-size: none; }
+@media (min-width: 80rem) { .dr .dr-body { font-size: var(--step-1); } .dr .dr-body :not(pre) > code { font-size: var(--step-0); } }
+
+.dr .dr-body > p, .dr .dr-body > ul, .dr .dr-body > ol { margin-block: var(--sp-0) var(--sp-5); }
+/* r13: running paragraphs justified on both sides, like the philosopher articles. English hyphenates (the browser has
+   the dictionary), which keeps the word gaps even on a phone; a Hebrew paragraph inside a developer page does not. */
+.dr .dr-body > p, .dr .dr-body > blockquote > p { text-align: justify; text-justify: inter-word; text-align-last: start; hyphens: auto; }
+.dr .dr-body > p:lang(he), .dr .dr-body > blockquote > p:lang(he) { hyphens: none; }
+.dr-body > :last-child { margin-block-end: var(--sp-0); }
+/* base.css sets the English body leading on every element (:lang(en)); the article's running text keeps the long one */
+.dr .dr-body :is(p, li, blockquote, dd, dt) { line-height: var(--lh-long); }
+.dr-body strong { font-weight: var(--w-bold); color: var(--text); }
+.dr-body a { overflow-wrap: anywhere; }
+
+/* headings: a hair rule over each chapter, the anchor link beside the heading */
+.dr-h { display: flex; align-items: baseline; gap: var(--sp-2); }
+.dr-h2 { margin-block: var(--sp-8) var(--sp-4); padding-block-start: var(--sp-6); border-block-start: var(--hair) solid var(--line); }
+.dr-body > .dr-h2:first-child { margin-block-start: var(--sp-0); padding-block-start: var(--sp-0); border-block-start: 0; }
+.dr-h3 { margin-block: var(--sp-6) var(--sp-3); }
+.dr-h4, .dr-h5, .dr-h6 { margin-block: var(--sp-5) var(--sp-2); }
+.dr .dr-body .dr-h :is(h2, h3, h4, h5, h6) { margin: var(--sp-0); font-family: var(--head-font); font-weight: var(--w-bold); line-height: var(--lh-head); letter-spacing: var(--track-head); scroll-margin-block-start: calc(var(--tap) + var(--sp-6)); }
+.dr .dr-body .dr-h h2 { font-size: var(--step-3); }
+.dr .dr-body .dr-h h3 { font-size: var(--step-2); }
+.dr .dr-body .dr-h :is(h4, h5, h6) { font-size: var(--step-1); }
+.dr-anchor {
+  flex: none; display: inline-grid; place-items: center; inline-size: var(--sp-6); block-size: var(--sp-6);
+  border-radius: var(--r-pill); color: var(--muted); text-decoration: none; transform: translateY(var(--hair));
+}
+.dr-anchor svg { inline-size: var(--sp-4); block-size: var(--sp-4); }
+.dr-anchor:hover { color: var(--accent); background-color: var(--soft); }
+@media (min-width: 64rem) { .dr .dr-body .dr-h :is(h2, h3, h4, h5, h6) { scroll-margin-block-start: var(--sp-6); } }
+
+/* lists, quotes, steps, rules */
+.dr .dr-body :is(ul, ol) { padding-inline-start: var(--sp-5); }
+.dr-body li { margin-block-end: var(--sp-2); padding-inline-start: var(--sp-1); }
+.dr-body li::marker { color: var(--mark); font-weight: var(--w-bold); }
+.dr-body li > :is(ul, ol) { margin-block: var(--sp-2) var(--sp-0); }
+.dr .dr-body blockquote {
+  margin: var(--sp-0) var(--sp-0) var(--sp-5); padding: var(--sp-4) var(--sp-5);
+  border-inline-start: var(--ring) solid var(--mark); border-start-end-radius: var(--r-2); border-end-end-radius: var(--r-2);
+  background-color: var(--soft); color: var(--text); font-size: var(--step-0); line-height: var(--lh-long);
+}
+.dr-body blockquote > * + * { margin-block-start: var(--sp-3); }
+.dr-body blockquote p { margin: var(--sp-0); }
+.dr .dr-body .dr-lead { padding-inline-start: var(--sp-4); border-inline-start: var(--rule) solid var(--line); }
+.dr-body hr { border: 0; border-block-start: var(--hair) solid var(--line); margin-block: var(--sp-7); }
+.dr-body :not(pre) > code { font-size: var(--step--1); padding: var(--sp-0) var(--sp-1); border-radius: var(--r-1); background-color: var(--soft); color: var(--text); }
+
+/* tables: the full column, their own sideways scroll on a phone */
+.dr-table { margin-block: var(--sp-0) var(--sp-5); overflow-x: auto; border-radius: var(--r-2); box-shadow: inset 0 0 0 var(--hair) var(--line); }
+.dr .dr-table table { margin: var(--sp-0); inline-size: 100%; font-size: var(--step--1); line-height: var(--lh-body); }
+.dr .dr-table :is(th, td) { padding: var(--sp-2) var(--sp-3); }
+.dr .dr-table th { background-color: var(--soft); font-weight: var(--w-bold); }
+.dr .dr-table tr:last-child td { border-block-end: 0; }
+.dr .dr-table td code { white-space: nowrap; }
+@media (min-width: 48rem) { .dr .dr-table td code { white-space: normal; } }
+
+/* ---------- code and prompt blocks ---------- */
+.dr-code {
+  margin: var(--sp-0) var(--sp-0) var(--sp-5); border-radius: var(--r-term); overflow: hidden;
+  background-color: var(--term-bg); color: var(--term-ink); box-shadow: 0 0 0 var(--hair) var(--term-line);
+}
+.dr-code-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3);
+  min-block-size: calc(var(--tap) - var(--sp-1)); padding-block: var(--sp-1); padding-inline: var(--sp-4) var(--sp-2);
+  background-color: var(--term-bar); color: var(--term-muted); border-block-end: var(--hair) solid var(--term-line);
+  font-family: var(--font-body); font-size: var(--step--1); line-height: var(--lh-body);
+}
+.dr-code-label { display: inline-flex; align-items: center; gap: var(--sp-2); font-weight: var(--w-medium); }
+.dr-code-glyph { inline-size: var(--sp-4); block-size: var(--sp-4); flex: none; }
+.dr-code[data-kind="terminal"] .dr-code-glyph { color: var(--term-ok); }
+.dr-code-actions:empty { display: none; }
+.dr .dr-code pre {
+  margin: var(--sp-0); padding: var(--sp-3) var(--sp-4); border: 0; border-radius: var(--r-0);
+  background-color: transparent; color: inherit; overflow-x: auto;
+  font-size: var(--step--1); line-height: var(--lh-long); tab-size: 2;
+}
+.dr .dr-code pre code { color: inherit; background: none; padding: var(--sp-0); font-size: inherit; white-space: pre; }
+.dr .dr-code pre:focus-visible { outline: var(--rule) solid var(--term-ok); outline-offset: calc(-1 * var(--rule)); }
+@media (min-width: 48rem) { .dr .dr-code pre { padding: var(--sp-4) var(--sp-5); } }
+.dr-code pre::selection, .dr-code pre ::selection { background-color: var(--term-line); color: var(--term-ink); }
+.dr-diff-add { color: var(--term-add); }
+.dr-diff-del { color: var(--term-del); }
+.dr-diff-hunk { color: var(--term-agent); }
+
+/* the copy button */
+.dr-copy {
+  display: inline-flex; align-items: center; gap: var(--sp-1);
+  min-block-size: calc(var(--tap) - var(--sp-3)); padding-inline: var(--sp-3);
+  border: var(--hair) solid var(--term-line); border-radius: var(--r-button); background-color: transparent; color: var(--term-ink);
+  font: inherit; font-weight: var(--w-medium); cursor: pointer;
+  transition: background-color var(--dur-hover) var(--ease);
+}
+.dr-copy svg { inline-size: var(--sp-4); block-size: var(--sp-4); flex: none; }
+.dr-copy:hover { background-color: var(--term-line); }
+.dr-copy[data-state="done"] { border-color: var(--term-ok); color: var(--term-ok); }
+.dr-copy[data-state="failed"] { border-color: var(--term-del); color: var(--term-del); }
+.dr-code .dr-copy:focus-visible { background-color: var(--term-ink); color: var(--term-bg); outline-color: var(--term-ink); }
+
+/* prompts: paper, the prompt amber along the start edge, wrapped lines */
+.dr-code[data-kind="prompt"] {
+  background-color: var(--raised); color: var(--text);
+  border-inline-start: var(--ring) solid var(--thread); box-shadow: 0 0 0 var(--hair) var(--line);
+}
+.dr-code[data-kind="prompt"] .dr-code-bar { background-color: transparent; color: var(--text); border-block-end-color: var(--line); }
+.dr-code[data-kind="prompt"] .dr-code-glyph { color: var(--thread); }
+.dr .dr-code[data-kind="prompt"] pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
+.dr .dr-code[data-kind="prompt"] pre:focus-visible { outline-color: var(--accent); }
+.dr-code[data-kind="prompt"] pre::selection, .dr-code[data-kind="prompt"] pre ::selection { background-color: var(--sel); color: var(--text); }
+.dr-code[data-kind="prompt"] .dr-copy { border-color: var(--line); color: var(--text); }
+.dr-code[data-kind="prompt"] .dr-copy:hover { background-color: var(--soft); }
+.dr-code[data-kind="prompt"] .dr-copy[data-state="done"] { border-color: var(--ok); color: var(--ok); }
+.dr-code[data-kind="prompt"] .dr-copy:focus-visible { background-color: var(--accent); color: var(--on-accent); outline-color: var(--accent); }
+
+/* ---------- the sidebar ---------- */
+.dr-side { display: grid; gap: var(--sp-4); align-content: start; font-family: var(--font-body); font-size: var(--step--1); line-height: var(--lh-body); }
+@media (min-width: 64rem) {
+  .dr-side {
+    position: sticky; inset-block-start: var(--sp-5);
+    max-block-size: calc(var(--screen-h) - 2 * var(--sp-5)); overflow-y: auto; overscroll-behavior: contain;
+    scrollbar-width: thin; padding: var(--ring); margin: calc(-1 * var(--ring));
+  }
+}
+.dr-card-title { margin: var(--sp-0); font-family: var(--font-body); font-size: var(--step-0); font-weight: var(--w-bold); line-height: var(--lh-body); color: var(--text); }
+
+/* the contents card: the one raised card */
+.dr .dr-toc { display: none; }
+@media (min-width: 64rem) {
+  .dr .dr-toc {
+    display: grid; gap: var(--sp-3); padding: var(--sp-4); max-inline-size: none;
+    border-radius: var(--r-card); background-color: var(--surface); box-shadow: var(--shadow-soft);
+  }
+}
+.dr-toc-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-3); }
+.dr-toc-count { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dr-progress { display: block; block-size: var(--sp-1); border-radius: var(--r-pill); background-color: var(--line); overflow: hidden; }
+.dr-progress-fill { display: block; block-size: 100%; background-color: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform var(--dur-exit) linear; }
+.dr-steps { display: flex; justify-content: space-between; gap: var(--sp-2); }
+.dr .dr-step {
+  display: inline-flex; align-items: center; gap: var(--sp-1); min-block-size: calc(var(--tap) - var(--sp-3)); padding-inline: var(--sp-3);
+  border-radius: var(--r-button); box-shadow: inset 0 0 0 var(--hair) var(--line); color: var(--text); text-decoration: none; font-weight: var(--w-medium);
+}
+.dr .dr-step svg { inline-size: var(--sp-4); block-size: var(--sp-4); }
+.dr a.dr-step:hover { box-shadow: inset 0 0 0 var(--hair) var(--accent); color: var(--accent); }
+.dr .dr-step[data-off] { box-shadow: none; color: var(--muted); }
+
+.dr-toc-list, .dr-toc-sub { list-style: none; margin: var(--sp-0); padding: var(--sp-0); display: grid; gap: var(--sp-0); }
+.dr-toc-item { position: relative; padding-inline-start: var(--sp-5); }
+/* the rail: a dot per section, filled once read; a line joins them */
+.dr-toc-item::before {
+  content: ""; position: absolute; inset-inline-start: var(--sp-0); inset-block-start: calc(var(--sp-2) + var(--hair));
+  inline-size: var(--dot); block-size: var(--dot); border-radius: var(--r-pill); box-sizing: border-box;
+  background-color: var(--surface); box-shadow: inset 0 0 0 var(--rule) var(--line);
+}
+.dr-toc-item:not(:last-child)::after {
+  content: ""; position: absolute; inset-inline-start: calc(var(--dot) / 2 - var(--hair)); inline-size: var(--rule);
+  inset-block: calc(var(--sp-2) + var(--hair) + var(--dot)) calc(-1 * (var(--sp-2) + var(--hair)));
+  background-color: var(--line);
+}
+.dr-toc-item[data-state="done"]::before { background-color: var(--accent); box-shadow: none; }
+.dr-toc-item[data-state="done"]::after { background-color: var(--accent); }
+.dr-toc-item[data-state="current"]::before { background-color: var(--accent); box-shadow: 0 0 0 var(--ring) var(--sel); }
+.dr .dr-toc-list a {
+  display: block; padding: var(--sp-1) var(--sp-2); border-radius: var(--r-1);
+  color: var(--muted); text-decoration: none; overflow-wrap: anywhere;
+}
+.dr .dr-toc-list a:hover { color: var(--text); text-decoration: underline; text-decoration-thickness: var(--hair); }
+.dr .dr-toc-list a[aria-current="location"] { background-color: var(--soft); color: var(--text); font-weight: var(--w-bold); }
+.dr .dr-toc-sub a { padding-inline-start: var(--sp-3); font-size: var(--step--1); }
+
+/* the agent card: outlined, not raised */
+.dr-agent { display: grid; gap: var(--sp-3); padding: var(--sp-4); border-radius: var(--r-card); box-shadow: inset 0 0 0 var(--hair) var(--line); background-color: var(--bg); }
+.dr .dr-agent .item-export { min-inline-size: 0; }
+.dr .dr-agent .export { display: block; }
+.dr .dr-agent .export-toggle { inline-size: 100%; justify-content: center; }
+@media (min-width: 48rem) { .dr .dr-agent .export-panel { position: static; inline-size: 100%; margin-block-start: var(--sp-2); } }
+/* the share menu sits in the same card (2026-11-03): the same in-card layout as the export panel */
+.dr .dr-agent .item-share { min-inline-size: 0; }
+.dr .dr-agent .share { display: block; }
+.dr .dr-agent .share-toggle { inline-size: 100%; justify-content: center; }
+@media (min-width: 48rem) { .dr .dr-agent .share-panel { position: static; inline-size: 100%; margin-block-start: var(--sp-2); } }
+
+/* the post-info card: a quiet panel of facts */
+.dr-info { display: grid; gap: var(--sp-3); padding: var(--sp-4); border-radius: var(--r-card); background-color: var(--soft); color: var(--text); }
+.dr-info-list { display: grid; gap: var(--sp-0); margin: var(--sp-0); }
+.dr-info-list > div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--sp-1) var(--sp-3); padding-block: var(--sp-2); border-block-start: var(--hair) solid var(--line); }
+.dr-info-list > div:first-child { border-block-start: 0; padding-block-start: var(--sp-0); }
+.dr-info-list dt { color: var(--muted); }
+.dr-info-list dd { margin: var(--sp-0); text-align: end; font-weight: var(--w-medium); }
+.dr-info-list .dr-info-tags { display: grid; justify-content: stretch; }
+.dr-info-list .dr-info-tags dd { text-align: start; }
+.dr-info-chips { list-style: none; display: flex; flex-wrap: wrap; gap: var(--sp-1); margin: var(--sp-0); padding: var(--sp-0); }
+.dr-info-chips a {
+  display: inline-block; padding: var(--sp-0) var(--sp-2); border-radius: var(--r-pill); background-color: var(--surface);
+  color: var(--text); font-weight: var(--w-regular); text-decoration: none;
+}
+.dr-info-chips a:hover { text-decoration: underline; }
+.dr-links { font-size: var(--step--1); }
+
+/* ---------- after the article ---------- */
+.dr-tags .tags { margin: var(--sp-0); }
+.dr-end { display: grid; gap: var(--sp-6); margin-block-start: var(--sp-0); max-inline-size: calc(var(--measure) * 1.35); }
+.dr-next { display: grid; gap: var(--sp-3); padding: var(--sp-5); border-radius: var(--r-card); background-color: var(--surface); box-shadow: var(--shadow-soft); }
+.dr-next h2 { font-size: var(--step-2); }
+.dr-end .slot, .dr-end .rows { max-inline-size: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dr-progress-fill, .dr-copy, .dr-bar-chev svg { transition: none; }
+}
+
+/* reading.css (the other modes' reading page) also styles .read-contents, which the contents card carries for the shared
+   tests and tools. It is loaded by the blog index, the How I work pages and the philosopher routes, and after a
+   client-side move it stays on the page: its "grid-area: contents" then put the card in an implicit second sidebar
+   column (the agent card squeezed to a letter wide beside the post-info card), and its link rail and sticky position
+   leaked in. The sidebar is one column of full-width cards whatever else is loaded. */
+.dr .dr-side { grid-template-columns: minmax(0, 1fr); }
+.dr .dr-side > * { grid-area: auto; grid-column: 1 / -1; min-inline-size: 0; }
+.dr .dr-side .dr-toc { position: static; inset: auto; }
+.dr .dr-toc .dr-toc-list a { border-inline-start: 0; font-family: inherit; font-size: inherit; line-height: inherit; }
+.dr .dr-toc .dr-toc-list a:hover { border-inline-start-color: transparent; }
+.dr .dr-toc :is(.dr-toc-list, .dr-toc-sub) { gap: var(--sp-0); }
+
+/* from 96rem the column is 60rem, so the type steps up once more (24px, about 80 characters a line) and the headings
+   with it, so a chapter heading stays above the running text */
+@media (min-width: 96rem) {
+  .dr .dr-body { font-size: var(--step-2); }
+  .dr .dr-body :not(pre) > code { font-size: var(--step-1); }
+  .dr .dr-body .dr-h h2 { font-size: var(--step-4); }
+  .dr .dr-body .dr-h h3 { font-size: var(--step-3); }
+  .dr .dr-body .dr-h :is(h4, h5, h6) { font-size: var(--step-2); }
+  .dr .dr-body blockquote { font-size: var(--step-1); }
+  .dr .dr-code pre, .dr .dr-table table { font-size: var(--step-0); }
+  .dr .dr-head { grid-template-columns: minmax(0, 1fr) minmax(0, var(--measure)); }
+  .dr-end { max-inline-size: calc(var(--measure) * 1.5); }
+  .dr-side { font-size: var(--step-0); }
+}
+
+/* H4-12 (reading.css): Hebrew running text justifies word by word from 32rem; an item not yet rewritten in English keeps
+   that on this page. English stays start-aligned (no hyphenation, so justified English would open rivers). */
+@media (min-width: 32rem) {
+  .dr .dr-body > p:lang(he), .dr .dr-standfirst:lang(he) { text-align: justify; text-justify: inter-word; text-align-last: start; hyphens: none; }
+}

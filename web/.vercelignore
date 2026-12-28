@@ -1,0 +1,11 @@
+node_modules
+.next
+.env*
+.e2e-next
+.e2e-content
+.e2e-uploads
+test-results
+playwright-report
+*.tsbuildinfo
+.mcp.json
+private

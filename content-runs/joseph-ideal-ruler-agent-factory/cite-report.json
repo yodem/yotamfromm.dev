@@ -1,0 +1,52 @@
+{
+  "mode": "together",
+  "quotes": {
+    "entries": 30,
+    "verified": 30,
+    "byStatus": {
+      "niqqud-differs": 5,
+      "match": 25
+    },
+    "simplified": [
+      "ios-67-b",
+      "ios-75",
+      "ios-76",
+      "ios-77",
+      "ios-65-desire"
+    ],
+    "inDraft": 30,
+    "failingInDraft": 0
+  },
+  "simplifiedQuotes": "Yotam's call (2026-12-03): the Hebrew quotes of the speech and Desire's demand drop the translation's niqqud and its em dashes (ios-77 → comma); those entries carry allowNiqqudDifference: true and verify as niqqud-differs (letters word for word).",
+  "sectionNumbers": {
+    "verifiedOn": "Perseus Scaife, Yonge translation with Cohn's section numbers (urn:cts:greekLit:tlg0018.tlg021.1st1K-eng1), 2026-12-03",
+    "counsel": "§§ 110-115 (fifth part 111, sheaves 112, exact count 113, overseer 114)",
+    "administration": "158 (a fifth collected each year), 162 (storehouses opened; constant eye on the future)",
+    "ending": "§§ 269-270",
+    "approximateLeft": []
+  },
+  "rewrites": [
+    "none: cite-pass attempt 0 listed no paragraph"
+  ],
+  "addedEvidence": [
+    "ios-57",
+    "ios-114-overseer",
+    "ios-158-collect",
+    "spotify-most-serious (text as captured in repos.json)"
+  ],
+  "needsReview": [],
+  "thesis-check": "ok",
+  "fact-check": "no unverified numbers (60 lines and 500 lines trace to repos.json, Trove p.111)",
+  "prose-shape": {
+    "pass": true,
+    "headings": 4,
+    "dashes": 0,
+    "listItems": 0,
+    "quotes": 0
+  },
+  "caveats": [
+    "Translator of על יוסף in the Hebrew volume is not named in the footnote (not on the photographed pages; the catalogue does not name it).",
+    "The Spotify quote is checked against the excerpt the evidence step captured, not a fresh fetch of the page.",
+    "§79 (ios-79-he) is paraphrased, not quoted: it is Philo's narration after the speech (§§67-78)."
+  ]
+}

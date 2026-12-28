@@ -1,0 +1,6 @@
+{
+  "health_url": "https://yotamfromm.dev/",
+  "rollback": "./rollback.sh --to <deployment-url>",
+  "kill_switch": "NEWSLETTER_LIVE",
+  "watch_minutes": 10
+}

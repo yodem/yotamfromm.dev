@@ -1,0 +1,183 @@
+{
+  "version": 1,
+  "status": "draft",
+  "note": "תחומי העבודה בצד המפתח, כתוכן שאפשר לערוך. נבחרו מתוך ספרי Trove האישיים של יותם ומתוך המאגרים שלו ב-GitHub. כל פרויקט מסופר כסיפור: הבעיה, מה נבנה, מה השתנה. לכל חלק בסיפור יש מקור תחת sources. חלק שאין לו מקור הושמט ומסומן ב-flags. הכול טיוטה עד שיותם מאשר. סבב 2 (2026-10-23): כל פרויקט בתחום מצביע על פריט אמיתי ב-content/items/developer באותו slug.",
+  "sources": {
+    "PL-p26": { "kind": "trove", "book": "cmv2pkm0r0ki20jl9ww8w7gfl", "page": 26, "title": "Plugins · academic-writer · Academic Writer" },
+    "PL-p53": { "kind": "trove", "book": "cmv2pkm0r0ki20jl9ww8w7gfl", "page": 53, "title": "Academic Writer 0.15.0 — release for non-technical researchers (2026-10-01)" },
+    "PJ-p238": { "kind": "trove", "book": "cmv2pmm3d0kyb0jl95737rxlv", "page": 238, "title": "PJ · Projects · academic-writer · current state (auto)" },
+    "PL-p74": { "kind": "trove", "book": "cmv2pkm0r0ki20jl9ww8w7gfl", "page": 74, "title": "Maagarim Reader — Talmud quote check + Tanakh nikud" },
+    "PJ-p12": { "kind": "trove", "book": "cmv2pmm3d0kyb0jl95737rxlv", "page": 12, "title": "PJ · Projects · claude-obsidian" },
+    "PJ-p27": { "kind": "trove", "book": "cmv2pmm3d0kyb0jl95737rxlv", "page": 27, "title": "PJ · Projects · Trove reader-model benchmark" },
+    "PJ-p3": { "kind": "trove", "book": "cmv2pmm3d0kyb0jl95737rxlv", "page": 3, "title": "PJ · Projects · students-ai — בינה יתרה" },
+    "PL-p91": { "kind": "trove", "book": "cmv2pkm0r0ki20jl9ww8w7gfl", "page": 91, "title": "learn-toolkit v2.0.0: three skills to one domain-aware /learn (2026-08-25)" },
+    "GH-academic-writer": { "kind": "github", "ref": "https://github.com/yodem/academic-writer", "title": "README" },
+    "GH-ale": { "kind": "github", "ref": "https://github.com/yodem/agentic-label-engineering", "title": "README" },
+    "GH-repos": { "kind": "github", "ref": "https://github.com/yodem", "title": "gh repo list yodem, 2026-10-23: visibility and descriptions" },
+    "ITEM-yt24": { "kind": "item", "ref": "together/yahadutechnologia-24", "title": "יהדוטכנולוגיה #24 – עם (ופלאגין) של לומדים (Yotam's own post, imported draft)" },
+    "DECISION-maagarim": { "kind": "decision", "ref": "docs/artifact/index.html", "title": "Yotam's answers, v2: \"maagarim-reader shown\" (spec question Q9)" },
+    "PJ-p24": { "kind": "trove", "book": "cmv2pmm3d0kyb0jl95737rxlv", "page": 24, "title": "PJ · Projects · NLI Newspapers MCP" },
+    "GH-nli": { "kind": "github", "ref": "https://github.com/yodem/nli-newspapers-mcp", "title": "README" }
+  },
+  "areas": [
+    {
+      "slug": "tools-for-scholarship",
+      "order": 1,
+      "lead": true,
+      "status": "draft",
+      "title": "כלים למחקר ולכתיבה במדעי הרוח",
+      "summary": "כלים לחוקרים במדעי הרוח: כתיבה אקדמית בעברית ובאנגלית עם בדיקת ציטוטים מול המקורות, ובדיקת ציטוטים מהתלמוד מול נוסח כתבי היד.",
+      "projects": [
+        {
+          "slug": "academic-writer",
+          "name": "Academic Writer",
+          "status": "draft",
+          "links": [{ "kind": "code", "href": "https://github.com/yodem/academic-writer" }, { "kind": "site", "href": "https://yodem.github.io/academic-writer/" }],
+          "story": {
+            "problem": {
+              "text": "חוקר במדעי הרוח צריך להגיע מנושא גולמי למאמר מוכן עם הערות שוליים, בעברית או באנגלית, והציטוטים בו צריכים לעמוד בדרישות מחמירות.",
+              "sources": ["GH-academic-writer", "PL-p26"]
+            },
+            "built": {
+              "text": "פלאגין ל-Claude Code שמלווה את כל חיי המאמר: רעיון, חיפוש מקורות, כתיבה של כל פרק בנפרד דרך צנרת בדיקות איכות, ביקורת ציטוטים, ובסוף קובץ Word. בודק הציטוטים הוא שער קשיח שנסגר כשהוא נכשל, והוא נפרד מהכלים שמשכתבים סגנון.",
+              "sources": ["PL-p26", "GH-academic-writer"]
+            },
+            "changed": {
+              "text": "בגרסה 0.15.0 (1 באוקטובר 2026) הפלאגין הותאם לחוקרים שאינם אנשי טכנולוגיה: ההתקנה מסבירה כל רכיב במשפט אחד ושואלת לפני כל התקנה, ומדריך שעובד גם בלי רשת וגם מימין לשמאל מסביר את העבודה.",
+              "sources": ["PL-p53"]
+            }
+          },
+          "flags": []
+        },
+        {
+          "slug": "maagarim-reader",
+          "name": "Maagarim Reader",
+          "status": "draft",
+          "links": [{ "kind": "code", "href": "https://github.com/yodem/maagarim-reader" }],
+          "story": {
+            "problem": {
+              "text": "ציטוט מהמשנה, מהתוספתא או מהבבלי בתוך מאמר צריך להתאים לנוסח של עדי הנוסח, ופסוקים שמצוטטים בלי ניקוד צריכים ניקוד נכון.",
+              "sources": ["PL-p74"]
+            },
+            "built": {
+              "text": "פלאגין שבודק ציטוטים מילה במילה בקובץ Word מול עדי הנוסח הדיפלומטיים במאגרים, ומשאיר הערות בעברית ושינויים במעקב. סקריפט נוסף מאתר פסוקים בלי ניקוד דרך ה-API הציבורי של ספריא ומוסיף להם ניקוד בלי טעמים, גם הוא כשינויים במעקב שהכותב מאשר או דוחה.",
+              "sources": ["PL-p74"]
+            }
+          },
+          "flags": ["changed-missing: אין במקורות תוצאה מתועדת; יותם משלים", "shown: מוצג לפי DECISION-maagarim"]
+        }
+      ]
+    },
+    {
+      "slug": "agentic-engineering",
+      "order": 2,
+      "status": "draft",
+      "title": "עבודה עם סוכני קוד שאפשר לבדוק",
+      "summary": "כשכמה סוכנים עובדים יחד, ההחלטה אם משימה גמורה עוברת מהסוכנים אל קוד שמריץ את הבדיקות בעצמו.",
+      "projects": [
+        {
+          "slug": "agentic-label-engineering",
+          "name": "Agentic Label Engineering (ale)",
+          "status": "draft",
+          "links": [{ "kind": "code", "href": "https://github.com/yodem/agentic-label-engineering" }],
+          "story": {
+            "problem": {
+              "text": "כשכמה סוכני קוד עובדים מאותה תוכנית, נקודת התורפה היא המילה \"גמרתי\": סוכן יכול לדווח שסיים כשהבדיקות נכשלות, לחרוג מהקבצים שהוקצו לו, או להיתקע בלי שאיש ישים לב.",
+              "sources": ["GH-ale"]
+            },
+            "built": {
+              "text": "כלי שורת פקודה בשם ale. המתזמר כותב לכל משימה תווית: מי מבצע אותה, אילו קבצים מותר לשנות, ו-2 עד 5 פקודות שמוכיחות שהיא גמורה. כל תביעה, דופק והגשה נרשמים ביומן שרק מוסיפים אליו, והמצב מחושב מהיומן. כלב שמירה בלי מודל מסמן משימות תקועות וחריגות.",
+              "sources": ["GH-ale"]
+            },
+            "changed": {
+              "text": "רק ale verify, שמריץ את פקודות הקבלה בעצמו, יכול לסמן משימה כמאושרת, כך שאף סוכן לא מסמן את העבודה של עצמו כגמורה. הפרוטוקול עובד עם Claude Code, עם Pi ועם Codex, והכלי עדיין לפני גרסה 1.0.",
+              "sources": ["GH-ale"]
+            }
+          },
+          "flags": []
+        }
+      ]
+    },
+    {
+      "slug": "knowledge-systems",
+      "order": 3,
+      "status": "draft",
+      "title": "ספריות מקורות לסוכנים, ומדידה של מי קורא בהן",
+      "summary": "מקורות שסוכן יכול לחפש בהם ולקרוא, ומדידה של איזה מודל קורא אותם ומצטט אותם נכון.",
+      "projects": [
+        {
+          "slug": "trove-reader-benchmark",
+          "name": "מדד הקוראים של Trove",
+          "status": "draft",
+          "links": [],
+          "story": {
+            "problem": {
+              "text": "בחיפוש בספריית המקורות, שלב הקריאה הוא השלב היקר, והשאלה הייתה אם מודל זול יותר יכול לקרוא את הדפים במקום המודל היקר.",
+              "sources": ["PJ-p27"]
+            },
+            "built": {
+              "text": "מדד שמריץ את הספרן פעם אחת לכל שאלה ומעביר את אותה רשימת קריאה לכמה מודלים קוראים, כך שרק הקורא משתנה. כל ציטוט נבדק מול טקסט הדף אחרי נרמול של ניקוד, מירכאות ומקפים, וכלל ההחלטה נקבע לפני הריצה.",
+              "sources": ["PJ-p27"]
+            },
+            "changed": {
+              "text": "בסבב השני ההחלטה הייתה להישאר עם Sonnet: Gemini Flash עמד ברף האיכות אבל לא ברף העלות. העברית עבדה בכל המודלים שנבדקו.",
+              "sources": ["PJ-p27"]
+            }
+          },
+          "flags": ["no-link: מאגר מקומי בלי עותק מרוחק"]
+        },
+        {
+          "slug": "nli-newspapers-mcp",
+          "name": "NLI Newspapers MCP",
+          "status": "draft",
+          "links": [],
+          "story": {
+            "problem": {
+              "text": "ארכיון העיתונות היהודית ההיסטורית של הספרייה הלאומית יושב על שתי מערכות נפרדות: קטלוג אחד, וחיפוש בטקסט המלא שמוגן ודורש דפדפן אמיתי.",
+              "sources": ["PJ-p24"]
+            },
+            "built": {
+              "text": "שרת MCP שמחבר את שתי המערכות לשישה כלים: חיפוש בקטלוג, פרטי עיתון, חיפוש בטקסט המלא, רשימת עיתונים, גיליונות לפי תאריך, וטקסט של עמוד. הבדיקות רצות בלי רשת, מול תשובות שמורות.",
+              "sources": ["PJ-p24", "GH-nli"]
+            }
+          },
+          "flags": ["changed-missing: אין במקורות תוצאה מתועדת; יותם משלים", "link-in-item: הקישור למאגר הציבורי נמצא בעמוד הפריט; רשימת המאגרים בבדיקת areas קודמת לו"]
+        }
+      ]
+    },
+    {
+      "slug": "study-automation",
+      "order": 4,
+      "status": "draft",
+      "title": "אוטומציות ללימודים",
+      "summary": "כלים שמעבירים חומרי לימוד ומחקר אל המקום שבו אפשר ללמוד מהם: נושא חדש למסלול מחקר מסודר.",
+      "projects": [
+        {
+          "slug": "learn-toolkit",
+          "name": "learn-toolkit",
+          "status": "draft",
+          "links": [{ "kind": "code", "href": "https://github.com/yodem/learn-toolkit" }],
+          "story": {
+            "problem": { "text": "ללמוד טכנולוגיה חדשה מתחיל בחיפוש תמים ונגמר בעשרות טאבים פתוחים ובתחושה שלמרות שקראנו המון, לא באמת הבנו.", "sources": ["ITEM-yt24"] },
+            "built": {
+              "text": "פלאגין ל-Claude Code עם פקודה אחת, /learn, שמזהה את תחום הנושא (טכנולוגיה, פילוסופיה או יהדות) ובוחרת לפיו אסטרטגיית מחקר וכלים, ומכריזה על התחום לפני שהמחקר מתחיל.",
+              "sources": ["PL-p91"]
+            },
+            "changed": { "text": "בגרסה 2.0.0 (25 באוגוסט 2026) שלוש פקודות אוחדו לפקודה אחת בלי לאבד יכולת.", "sources": ["PL-p91"] }
+          },
+          "flags": []
+        }
+      ]
+    }
+  ],
+  "considered": [
+    { "name": "hebrew-book-producer", "why": "פלאגין ציבורי להפקת ספרים בעברית; לא נקרא לעומק הלילה, מועמד לתחום הראשון", "sources": ["GH-repos"] },
+    { "name": "students-ai (בינה יתרה)", "why": "המאגר פרטי וההקלטות עוד לא התחילו; לא מוצג עד שיותם יחליט", "sources": ["PJ-p3"] },
+    { "name": "video-studio", "why": "המאגר פרטי; לא מוצג עד שיותם יחליט", "sources": ["GH-repos"] },
+    {
+      "name": "ויקי LLM על אובסידיאן (llm-wiki-vault)",
+      "why": "הוצא מתחום מערכות הידע בסבב 2: אין לו פריט באתר, מאגר הכספת פרטי, והתוסף הוא פרויקט של אדם אחר",
+      "sources": ["PJ-p12"]
+    }
+  ]
+}

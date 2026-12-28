@@ -1,0 +1,222 @@
+/* Reading typography and the Read layout (DESIGN.md v1 "Layout", "Type"). Shared: any mode may import it
+   (`import "@/styles/reading.css"`) and use the .read-* classes; every face and size comes from the scene's role
+   tokens (--body-font, --body-size, --head-font), so the Philosopher scene reads in Noto Serif Hebrew 18px / 1.6 and
+   the other scenes in their own faces. Token-only (scripts/check-tokens.mjs), logical properties only.
+   Imported by components/philosopher/Reader.tsx and ReadHead.tsx. */
+
+/* ---- one post or article ---- */
+.read { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); }
+
+/* A2: a long unbreakable link text (a URL in a footnote or the body) must not widen the page. A minmax(0, 1fr) track
+   contributes no min-content width, and overflow-wrap: anywhere (not break-word) lowers each block's min-content, so
+   the URL breaks inside its column instead of pushing the grid past the viewport. It breaks a word only when the word
+   cannot fit, so Hebrew prose is untouched. */
+.read-body, .read-glosses, .read-contents, .read-abstract { overflow-wrap: anywhere; }
+
+/* the head: title first, then type, date and reading time under it (no kicker above the title) */
+.read-title { font-family: var(--head-font); font-size: var(--display); line-height: var(--lh-head); max-inline-size: var(--measure-wide); }
+.read-meta {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4);
+  /* r4 H4-10: a soft rounded outline in the text's own colour (it sits on the head band), not a hard rule */
+  margin-block-start: var(--sp-5); padding: var(--sp-2) var(--sp-4); border-radius: var(--r-pill);
+  box-shadow: inset 0 0 0 var(--hair) currentColor;
+  font-family: var(--font-body); font-size: var(--step--1); line-height: var(--lh-body); color: var(--muted);
+}
+/* 2026-11-03 (Yotam): a middle dot between the meta items (date · reading time · views) */
+.read-meta { column-gap: var(--sp-2); }
+.read-meta > :not(:empty) ~ :not(:empty)::before { content: "·"; margin-inline-end: var(--sp-2); opacity: 0.7; }
+.read-type { font-weight: var(--w-bold); }
+
+/* the trail under the head: category, series and part */
+.read-trail {
+  display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-5); padding-block: var(--sp-1) var(--sp-3);
+  border-block-end: var(--hair) solid var(--line);
+  font-family: var(--font-body); font-size: var(--step--1); line-height: var(--lh-body); color: var(--muted);
+}
+
+/* the image: 21:9, the ratio reserved before it loads */
+.read-figure { inline-size: 100%; }
+.read-cover { min-inline-size: 0; }
+.image-slot.read-image { max-inline-size: none; aspect-ratio: var(--image-ratio-wide); max-block-size: var(--cover-cap); }
+/* B5.3: on wide screens 21:9 of ~90rem is ~620px; cap it so the first paragraph is in the first screen (img covers). */
+/* 0.75 × --measure = 30rem (~480px), from tokens only. */
+@media (min-width: 80rem) { .image-slot.read-image { max-block-size: min(calc(var(--measure) * 0.75), var(--cover-cap)); } }
+
+/* The opener (article cover, option B): the cover and the text beside it (title, date and meta, then the summary or the
+   abstract) make one block. From 64rem two equal columns, vertically centred, so nothing stays empty with or without an
+   abstract; the cover keeps its own 16:9 and fills its column. Below 64rem they stack: cover, then text. Logical
+   properties only, so right-to-left pages mirror it. Used by the philosopher Reader (inside the band), TogetherPost and
+   ItemPage. Specificity (0,3,0) beats the base .image-slot.read-image cover cap (21:9, capped height). */
+.read-opener { display: grid; gap: var(--sp-5); min-inline-size: 0; }
+.read-opener-text { display: grid; gap: var(--sp-4); align-content: center; justify-items: start; min-inline-size: 0; }
+/* 2026-11-03 (Yotam): the meta chip sits close under the lead; series and export form one quiet row below it */
+.read-opener-text > .read-meta { margin-block-start: var(--sp-2); }
+.read-opener-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-5); }
+.read-opener-text > .read-title { max-inline-size: none; }
+.item-head.read-opener, .bt-read-head.read-opener { max-inline-size: none; }
+@media (min-width: 64rem) {
+  .read-opener { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--sp-8); align-items: center; }
+  /* the mode heads (.bt-read-head, .item-head) set their own gap; the opener's column gap must win over it */
+  .read-opener.bt-read-head, .read-opener.item-head, .read-opener.read-figure { column-gap: var(--sp-8); }
+  .read-opener > .read-cover { inline-size: 100%; min-inline-size: 0; }
+  /* the whole 16:9 picture, as wide as its column but never taller than the cover cap (r12: under 45% of the screen
+     height; at 2000x1100 a full column was 516px high); a narrower cover keeps to the outer edge */
+  .read-opener .read-cover .image-slot { inline-size: min(100%, calc(var(--cover-cap) * 16 / 9)); max-inline-size: none; aspect-ratio: var(--image-ratio); max-block-size: none; margin-inline: 0; }
+  .read-opener-text > .read-abstract, .read-opener-text > .abstract { max-inline-size: none; }
+  /* r9 P3: with an abstract beside the cover the first body line must still reach the first screen at 1440x900 (an
+     80-word abstract under a three-line title was 12px short): a tighter column and endpaper, only when there is one */
+  .read-opener-text:has(> .read-abstract) { gap: var(--sp-3); }
+  .read-opener-text > .read-abstract { padding: var(--sp-4); }
+}
+
+/* r6 G10: contents (inline-start column) | body | aside: the glosses and next to read (inline-end column). The layout
+   spans the cover's width; the body keeps its line length and the side columns take the rest of the page. One column
+   on phones; body plus aside from 64rem; all three from 80rem when the piece has chapters. */
+.read-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); margin-block-start: var(--sp-3); }
+/* minmax(0, 1fr): an implicit auto track grows to the body's min-content, so one long `pre` line widened the column
+   past a phone screen (kant-songs-gadfly-chorus); the code block scrolls inside itself instead */
+.read-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); min-inline-size: 0; max-inline-size: var(--measure); }
+.read-aside { display: grid; gap: var(--sp-6); align-content: start; min-inline-size: 0; }
+
+.read-body { font-family: var(--body-font); font-size: var(--body-size); line-height: var(--lh-long); max-inline-size: var(--measure); }
+.read-body > p, .read-body > ul, .read-body > ol, .read-body > blockquote { margin-block: var(--sp-0) var(--sp-4); }
+.read-body h2 {
+  font-family: var(--head-font); font-size: var(--step-3); line-height: var(--lh-head);
+  margin-block: var(--sp-7) var(--sp-3); scroll-margin-block-start: var(--sp-6);
+}
+.read-body h2:first-child { margin-block-start: var(--sp-0); }
+.read-body h3 { font-size: var(--step-2); margin-block: var(--sp-6) var(--sp-2); }
+.read-body li { margin-block-end: var(--sp-2); }
+.read-body li::marker { color: var(--mark); }
+.read-body blockquote {
+  padding: var(--sp-4) var(--sp-5); background-color: var(--surface); border-inline-start: var(--ring) solid var(--mark);
+  font-family: var(--head-font); font-size: var(--step-1); line-height: var(--lh-verse);
+}
+.read-body blockquote p { margin: var(--sp-0); }
+.read-body sup { line-height: var(--lh-head); }
+.read-body sup a { font-family: var(--font-body); padding-inline: var(--sp-1); }
+.read-body hr { border: 0; border-block-start: var(--hair) solid var(--thread); margin-block: var(--sp-7); }
+
+/* the abstract (articles): an endpaper with the binding along its head */
+.read-abstract {
+  display: grid; gap: var(--sp-2); padding: var(--sp-5); background-color: var(--soft); color: var(--text);
+  border-block-start: var(--ring) solid var(--band-deep); border-radius: var(--radius);
+}
+.read-abstract h2 { font-size: var(--step-1); }
+.read-abstract p { font-family: var(--body-font); font-size: var(--body-size); line-height: var(--lh-long); }
+
+.read-tags .tags { margin: var(--sp-0); }
+
+/* margin titles: the contents and the glosses */
+.read-margin-title, .read-glosses .footnotes > h2 {
+  font-family: var(--font-body); font-size: var(--step--1); font-weight: var(--w-bold); line-height: var(--lh-body);
+  color: var(--muted); margin-block-end: var(--sp-2);
+}
+
+/* contents: the post's sections, in order */
+.read-contents { padding: var(--sp-4); background-color: var(--surface); border-radius: var(--radius); max-inline-size: var(--measure); }
+.read-contents ol { list-style: none; margin: var(--sp-0); padding: var(--sp-0); display: grid; gap: var(--sp-1); }
+.read-contents a {
+  display: block; padding-block: var(--sp-1); padding-inline-start: var(--sp-3); border-inline-start: var(--rule) solid var(--line);
+  color: var(--text); font-family: var(--font-body); font-size: var(--step--1); line-height: var(--lh-body); text-decoration: none;
+}
+.read-contents a:hover { border-inline-start-color: var(--accent); color: var(--accent); text-decoration: underline; }
+
+/* glosses: the footnotes, in the regular body face at a smaller size (r6 G45: no Rashi script) */
+.read-glosses { min-inline-size: 0; max-inline-size: var(--measure); font-family: var(--font-serif-body); font-size: var(--step-0); line-height: var(--lh-long); color: var(--text); }
+.read-glosses .footnotes > h2.sr-only {
+  position: static; inline-size: auto; block-size: auto; overflow: visible; clip-path: none; white-space: normal;
+}
+.read-glosses ol { margin: var(--sp-0); padding-inline-start: var(--sp-5); display: grid; gap: var(--sp-3); }
+.read-glosses li::marker { color: var(--accent-2); font-family: var(--font-body); }
+.read-glosses li:target { background-color: var(--sel); }
+.read-glosses p { margin: var(--sp-0); }
+.read-glosses a { font-family: var(--font-body); }
+
+/* The column templates are repeated literally (a shared custom property would not be a DESIGN.md token). */
+@media (min-width: 64rem) {
+  .read-layout {
+    grid-template-columns: minmax(0, var(--measure)) minmax(0, 1fr);
+    grid-template-areas: "contents aside" "main aside"; column-gap: var(--sp-7); align-items: start;
+  }
+  .read-layout:not(:has(> .read-contents)) { grid-template-areas: "main aside"; }
+  .read-contents { grid-area: contents; }
+  .read-main { grid-area: main; }
+  .read-aside { grid-area: aside; }
+  .read-glosses { padding-inline-start: var(--sp-4); border-inline-start: var(--hair) solid var(--thread); font-size: var(--step--1); max-inline-size: none; }
+  /* the related cards stack in the aside's width (two across where it is wide) */
+  .read-aside .read-next .card-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--measure) / 2)), 1fr)); }
+}
+@media (min-width: 80rem) {
+  .read-layout {
+    /* the body column is about 52rem (--measure + 4 x --sp-7, ~83ch), the side columns share the rest, never narrower
+       than about 11rem (--margin-w - --sp-7) */
+    grid-template-columns: minmax(0, calc(var(--measure) + 4 * var(--sp-7))) minmax(calc(var(--margin-w) - var(--sp-7)), 1fr);
+    column-gap: var(--sp-7);
+  }
+  .read-layout:has(> .read-contents) {
+    grid-template-columns:
+      minmax(calc(var(--margin-w) - var(--sp-7)), 1fr)
+      minmax(0, calc(var(--measure) + 4 * var(--sp-7)))
+      minmax(calc(var(--margin-w) - var(--sp-7)), 1fr);
+    grid-template-areas: "contents main aside";
+  }
+  .read-main, .read-body { max-inline-size: calc(var(--measure) + 4 * var(--sp-7)); }
+  .read-contents { position: sticky; inset-block-start: var(--sp-6); padding: var(--sp-0); background-color: transparent; max-inline-size: none; }
+
+  /* end of reading under the same columns: comments under the body, the newsletter in the aside's column */
+  .read-end { grid-template-columns: minmax(0, calc(var(--measure) + 4 * var(--sp-7))) minmax(calc(var(--margin-w) - var(--sp-7)), 1fr); column-gap: var(--sp-7); align-items: start; }
+  .read:has(> .read-layout > .read-contents) > .read-end {
+    grid-template-columns:
+      minmax(calc(var(--margin-w) - var(--sp-7)), 1fr)
+      minmax(0, calc(var(--measure) + 4 * var(--sp-7)))
+      minmax(calc(var(--margin-w) - var(--sp-7)), 1fr);
+  }
+  .read:has(> .read-layout > .read-contents) > .read-end > * { grid-column: 2; }
+  .read:has(> .read-layout > .read-contents) > .read-end > .slot-subscribe { grid-column: 3; }
+  /* a chaptered piece's next to read sits here, across the body and aside columns (its side columns are narrow) */
+  .read:has(> .read-layout > .read-contents) > .read-end > .read-next { grid-column: 2 / -1; }
+  .read-end > .slot-subscribe:not(:only-child) { grid-column: 2; grid-row: 1; }
+  .read:has(> .read-layout > .read-contents) > .read-end > .slot-subscribe:not(:only-child) { grid-column: 3; }
+}
+
+/* end of reading: comments and the newsletter (next to read sits in the aside, or here when the piece has chapters) */
+.read-end { display: grid; gap: var(--sp-7); margin-block-start: var(--sp-7); inline-size: 100%; }
+.read-end .slot { max-inline-size: none; }
+.read-next {
+  display: grid; gap: var(--sp-3); padding: var(--sp-5); background-color: var(--surface);
+  border-radius: var(--r-card); box-shadow: var(--shadow-soft);
+}
+.read-next h2 { font-size: var(--step-2); }
+
+/* ---- shared Read pages in the home scene (about, privacy, contact, tags) ---- */
+.read-page { display: grid; gap: var(--sp-6); }
+.read-pagehead {
+  display: grid; gap: var(--sp-3); max-inline-size: var(--measure-wide);
+  padding-block-end: var(--sp-5); border-block-end: var(--hair) solid var(--thread);
+}
+.read-pagehead h1 { font-family: var(--font-display); font-size: var(--display); }
+.read-pagehead-lead { font-size: var(--step-1); line-height: var(--lh-body); color: var(--muted); max-inline-size: var(--measure); }
+.read-page-foot { max-inline-size: var(--measure); padding-block-start: var(--sp-4); border-block-start: var(--hair) solid var(--line); }
+.read-form {
+  max-inline-size: var(--measure); padding: var(--sp-6) var(--sp-5); background-color: var(--surface); color: var(--text);
+  border-block-start: var(--ring) solid var(--band-deep); border-radius: var(--radius);
+}
+.read-form .contact-form { max-inline-size: none; }
+
+/* ---- H4-12: running text is justified ----
+   Paragraphs of the body, the abstract and the lead/summary justify word by word (Hebrew is never hyphenated); the
+   last line stays start-aligned. Hebrew text only (:lang(he)): English prose, without hyphenation, would open rivers
+   between the words, so the English developer pages stay start-aligned. Headings, buttons, nav, lists of short items, card titles, verse quotes and the
+   narrow glosses stay start-aligned (they are not matched here). Hebrew posts and articles in every mode justify at
+   every width, phones included (Yotam, 2026-11-20: "make sure all the blogs/article are justified"). The wide
+   developer layout keeps its own min-width, since .read-wide only exists from 32rem up. */
+:is(.read-body > p, .read-abstract p, .read-together .bt-post-lead):lang(he) {
+  text-align: justify; text-justify: inter-word; text-align-last: start; hyphens: none;
+}
+@media (min-width: 32rem) {
+  :is(.dev-read.read-wide .item-body > p, .dev-read.read-wide .abstract p, .dev-read.read-wide .lead,
+      .dev-read.read-wide .dev-story-text > p, .dev-read.read-wide .dev-story-rest > p):lang(he) {
+    text-align: justify; text-justify: inter-word; text-align-last: start; hyphens: none;
+  }
+}

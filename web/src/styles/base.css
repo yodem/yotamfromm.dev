@@ -1,0 +1,166 @@
+/* Base: reset, type, links, focus, selection, scrollbars, forms, buttons, helpers. Every value is a DESIGN.md v1
+   token (scripts/check-tokens.mjs). Logical properties only. */
+
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  block-size: 100%; background-color: var(--bg); color: var(--text);
+  font-family: var(--body-font); font-size: 100%;
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+  scrollbar-color: var(--muted) var(--bg); /* themed scrollbars (thumb, track) */
+  caret-color: var(--accent);
+  hanging-punctuation: first;
+}
+body {
+  margin: var(--sp-0); min-block-size: 100%; display: flex; flex-direction: column;
+  background-color: var(--bg); color: var(--text);
+  font-family: var(--body-font); font-size: var(--body-size); line-height: var(--lh-long);
+  font-weight: var(--w-regular); letter-spacing: var(--track-body);
+  overflow-wrap: break-word; text-rendering: optimizeLegibility;
+}
+:lang(en) { line-height: var(--lh-body); }
+
+/* A data-mode on any element below <html> re-themes its subtree (tokens.css); `.scene` paints that ground. */
+.scene { background-color: var(--bg); color: var(--text); }
+
+h1, h2, h3, h4 {
+  margin: var(--sp-0); font-family: var(--head-font); font-weight: var(--head-weight);
+  line-height: var(--lh-head); letter-spacing: var(--track-none); text-wrap: balance; color: var(--text);
+}
+h1:lang(en), h2:lang(en), h3:lang(en) { letter-spacing: var(--track-head); }
+h1 { font-size: var(--step-4); }
+h2 { font-size: var(--step-3); }
+h3 { font-size: var(--step-1); }
+h4 { font-size: var(--step-0); }
+p { margin: var(--sp-0); text-wrap: pretty; }
+ul, ol { margin-block: var(--sp-0) var(--sp-4); padding-inline-start: var(--sp-5); }
+img, svg, video { display: block; max-inline-size: 100%; }
+img, video { block-size: auto; }
+code, pre, kbd, samp { font-family: var(--font-mono); font-size: var(--step--1); }
+code { background-color: var(--soft); border-radius: var(--r-1); padding-inline: var(--sp-1); overflow-wrap: anywhere; }
+/* r9 UX P1 (R-HE-08): code is Latin; isolate it so "/work" or "~/.claude" never reorders inside a Hebrew line. */
+code, kbd, samp { direction: ltr; unicode-bidi: isolate; }
+pre { overflow-x: auto; padding: var(--sp-4); background-color: var(--surface); border-radius: var(--r-card); line-height: var(--lh-body); }
+pre code { background: none; padding: var(--sp-0); overflow-wrap: normal; }
+blockquote { margin-inline: var(--sp-0); padding-inline-start: var(--sp-4); border-inline-start: var(--rule) solid var(--mark); }
+/* r9 UX P2-1: prose tables get row rules and a header ground, at the column's width in a smaller step. Cells wrap
+   between words only, so numbers and names stay whole; no scroll box (axe would require it to be focusable). */
+.prose table, .read-body table { inline-size: 100%; border-collapse: collapse; margin-block: var(--sp-4); font-size: var(--step--1); }
+.prose :is(th, td), .read-body :is(th, td) { padding: var(--sp-1) var(--sp-2); border-block-end: var(--hair) solid var(--line); text-align: start; vertical-align: top; overflow-wrap: break-word; }
+.prose th, .read-body th { background-color: var(--soft); }
+hr { border: 0; border-block-start: var(--hair) solid var(--line); margin-block: var(--sp-6); }
+cite { font-style: normal; }
+button, input, select, textarea { font: inherit; letter-spacing: inherit; }
+[hidden] { display: none !important; }
+
+/* Links: underlined inline, thicker on hover. */
+a {
+  color: var(--accent); text-decoration-line: underline; text-decoration-thickness: var(--hair);
+  text-underline-offset: var(--underline-offset); text-decoration-skip-ink: auto;
+}
+a:hover { text-decoration-thickness: var(--rule); }
+
+/* Focus: a background-colour fill (plus an outline for controls that have no text to fill). Never removed. */
+:focus-visible { outline: var(--rule) solid var(--accent); outline-offset: var(--ring-offset); }
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  background-color: var(--accent); color: var(--on-accent); text-decoration-color: var(--on-accent);
+  outline-offset: var(--sp-0); border-radius: var(--r-1);
+}
+a:focus-visible *, button:focus-visible * { color: inherit; }
+input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: var(--ring) solid var(--accent); outline-offset: var(--sp-0); background-color: var(--raised);
+}
+main:focus { outline: none; }
+
+/* Selection and the caret, themed. */
+::selection { background-color: var(--sel); color: var(--text); }
+
+/* GA4 reading depth: ReadProgress's empty anchor after the body stays out of flow, so it never adds a grid or flex gap. */
+.ga-end { position: absolute; inline-size: 0; block-size: 0; overflow: hidden; pointer-events: none; }
+
+/* Skip link: first in the tab order, a filled pill when focused. */
+.sr-only, .visually-hidden, .skip:not(:focus) {
+  position: absolute; inline-size: var(--hair); block-size: var(--hair); overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.skip:focus {
+  position: absolute; z-index: 20; inset-block-start: var(--sp-3); inset-inline-start: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4); background-color: var(--accent); color: var(--on-accent);
+  border-radius: var(--r-pill); font-family: var(--font-body); font-weight: var(--w-bold);
+}
+
+/* r6 G9 (Yotam: "use all of the space"): no centred max-width box. Header, main and footer share one fluid box, so
+   their edges line up on every page; the gutter is --gutter on phones and about 2.5% of the width on wide screens
+   (44px at 1440, 48px at 1920, 64px at 2560). The only width limit left on the site is the line length of running
+   text (--measure, and about 52rem for the wide reading column); grids and side columns fill the rest. */
+.container { inline-size: 100%; max-inline-size: none; margin-inline: auto; padding-inline: max(var(--gutter), 2.5%); }
+main { flex: 1; }
+main.container { padding-block: var(--sp-6) var(--sp-8); }
+
+.icon { inline-size: var(--sp-5); block-size: var(--sp-5); flex: none; }
+.stack > * + * { margin-block-start: var(--sp-4); }
+.prose { max-inline-size: var(--measure); }
+/* body media (lib/rehype-media.ts): an image, a video or a YouTube embed, set between paragraphs at the text measure */
+.prose figure.media-figure, .read-body figure.media-figure { display: grid; gap: var(--sp-2); max-inline-size: var(--measure); margin-block: var(--sp-5); margin-inline: var(--sp-0); }
+.media-figure img, .media-figure video { display: block; inline-size: 100%; block-size: auto; border-radius: var(--r-image); background-color: var(--surface); }
+.media-frame { position: relative; aspect-ratio: var(--image-ratio); overflow: hidden; border-radius: var(--r-image); background-color: var(--surface); }
+.media-frame iframe { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; border: 0; }
+.media-figure figcaption { color: var(--muted); font-family: var(--font-body); font-size: var(--step--1); line-height: var(--lh-body); }
+.prose > p, .prose ul, .prose ol { margin-block-end: var(--sp-4); }
+.prose h2 { font-size: var(--step-2); margin-block: var(--sp-6) var(--sp-3); }
+.prose h2:first-child { margin-block-start: var(--sp-0); }
+.muted, .hint { color: var(--muted); }
+.hint { font-size: var(--step--1); line-height: var(--lh-body); }
+.small { font-size: var(--step--1); }
+
+/* Buttons: one primary per view; the secondary is the same shape, outlined. */
+.actions, .cta-row { display: flex; flex-wrap: wrap; gap: var(--sp-3); list-style: none; padding: var(--sp-0); margin: var(--sp-0); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2);
+  min-block-size: var(--tap); min-inline-size: var(--tap); padding-inline: var(--sp-5);
+  border: var(--rule) solid var(--accent); border-radius: var(--r-button); background-color: transparent;
+  color: var(--accent); font-family: var(--font-body); font-weight: var(--w-bold); text-decoration: none; cursor: pointer;
+  transition: transform var(--dur-hover) var(--ease);
+}
+.btn:hover { background-color: var(--soft); text-decoration: none; }
+.btn:active { transform: translateY(var(--hair)); }
+.btn-primary, .btn-primary:hover { background-color: var(--accent); color: var(--on-accent); }
+.btn-primary:hover { text-decoration: underline; text-decoration-thickness: var(--hair); }
+.btn:disabled { cursor: default; color: var(--muted); border-color: var(--muted); background-color: transparent; }
+
+.tags { list-style: none; display: flex; flex-wrap: wrap; gap: var(--sp-2); padding: var(--sp-0); margin: var(--sp-4) var(--sp-0) var(--sp-0); }
+.tags li, .chip {
+  display: inline-block; padding: var(--sp-1) var(--sp-3); border-radius: var(--r-pill); background-color: var(--soft);
+  color: var(--text); font-family: var(--font-body); font-size: var(--step--1); line-height: var(--lh-body);
+}
+.notice { padding: var(--sp-4) var(--sp-5); background-color: var(--surface); border-inline-start: var(--rule) solid var(--mark); border-radius: var(--r-2); max-inline-size: var(--measure); }
+.more { margin-block-start: var(--sp-5); }
+.link-list, .link-row { list-style: none; display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-6); padding: var(--sp-0); margin: var(--sp-0); }
+
+/* Forms: one column, at most --measure; labels above fields; errors say what to fix (the pages write them). */
+label { display: block; font-family: var(--font-body); font-weight: var(--w-bold); margin-block-end: var(--sp-1); }
+input, textarea, select {
+  inline-size: 100%; max-inline-size: var(--measure); min-block-size: var(--tap); padding: var(--sp-2) var(--sp-3);
+  color: var(--text); background-color: var(--raised); border: var(--hair) solid var(--muted); border-radius: var(--r-input);
+}
+textarea { resize: vertical; }
+input[type="checkbox"], input[type="radio"] { inline-size: auto; min-block-size: 0; accent-color: var(--accent); }
+[aria-invalid="true"] { border: var(--rule) solid var(--accent); }
+.form { display: grid; gap: var(--sp-5); max-inline-size: var(--measure); padding: var(--sp-6) var(--sp-5); background-color: var(--surface); border-radius: var(--r-card); box-shadow: var(--shadow-soft); }
+.form-title { font-size: var(--step-2); }
+.field { display: grid; gap: var(--sp-2); }
+.form .btn { justify-self: start; }
+.form-status:empty { display: none; }
+.form-status, .form-error { padding: var(--sp-3) var(--sp-4); background-color: var(--soft); border-radius: var(--r-2); }
+.contact-form, .comment-form { display: grid; gap: var(--sp-4); max-inline-size: var(--measure); }
+.contact-form > *, .comment-form > * { margin-block: var(--sp-0); }
+.counter { white-space: nowrap; }
+.email a, .email-link a { font-size: var(--step-1); overflow-wrap: anywhere; }
+.contact-status { display: none; }
+.contact-status:target { display: block; }
+.hp { position: absolute; inline-size: var(--hair); block-size: var(--hair); overflow: hidden; clip-path: inset(50%); }
+.comment-list { list-style: none; padding: var(--sp-0); margin: var(--sp-0) var(--sp-0) var(--sp-5); }
+.comment { padding-block: var(--sp-4); border-block-end: var(--hair) solid var(--line); max-inline-size: var(--measure); }
+
+@media print {
+  .site-header, .site-footer, .skip, .slot { display: none; }
+}

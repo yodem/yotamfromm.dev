@@ -1,0 +1,21 @@
+// Hebrew interface copy of the comments UI. Client-safe (a plain module, no server imports). Gender neutral: infinitive,
+// plural or impersonal ("להשיב", "שלחו לי מייל כשמישהו עונה לי"). Error messages live in messages.ts.
+export const COPY = {
+  reply: "להשיב",
+  cancelReply: "ביטול",
+  collapse: "לכווץ שרשור",
+  expand: "להרחיב שרשור",
+  moreOne: "+ תגובה נוספת אחת בשרשור",
+  more: (n: number) => `+ ${n} תגובות נוספות בשרשור`,
+  removed: "התגובה הוסרה",
+  authorBadge: "הכותב",
+  replyingTo: (name: string) => `↩ ${name}`,
+  replyLabel: "תשובה",
+  commentLabel: "תגובה",
+  publishReply: "פרסום התשובה",
+  publish: "פרסום תגובה",
+  notify: "שלחו לי מייל כשמישהו עונה לי",
+  notifyHint: "קודם יישלח מייל אישור, ורק אחריו יגיעו מיילים. בכל מייל יש קישור להפסקה.",
+  threadOf: (name: string) => `תגובה מאת ${name}`,
+  replyTo: (name: string) => `השבה לתגובה של ${name}`,
+} as const;

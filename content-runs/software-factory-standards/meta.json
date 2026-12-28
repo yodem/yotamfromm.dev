@@ -1,0 +1,21 @@
+{
+  "mode": "developer",
+  "type": "article",
+  "slug": "software-factory-standards",
+  "title": "The standards are the software factory",
+  "category": "ai-workflow",
+  "tags": [
+    "software-factory",
+    "workflow",
+    "planning",
+    "code-review",
+    "knowledge-management"
+  ],
+  "publishedAt": "2026-12-17",
+  "run": "content-runs/software-factory-standards",
+  "channels": [
+    "linkedin"
+  ],
+  "lang": "en",
+  "summary": "My software factory artifact covers every component and is getting a standards layer. The standards have to come from the team: a plan's depth, the definition of a bug and a docs layout as examples, and why you start small and add one standard per iteration."
+}

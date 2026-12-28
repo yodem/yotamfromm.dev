@@ -1,0 +1,27 @@
+{
+  "title": "יהדוטכנולוגיה #33 – איזה סוג מפתח היה יעקב?",
+  "mode": "together",
+  "type": "post",
+  "category": "judaism-and-technology",
+  "series": {
+    "slug": "yahadutechnologia",
+    "order": 33
+  },
+  "tags": [
+    "ניסיון",
+    "רמב״ם",
+    "פרודקשן",
+    "חשבון נפש"
+  ],
+  "status": "accepted by Yotam 2026-12-25 (\"yes and images\")",
+  "reasons": {
+    "category": "same as #31",
+    "series": "he asked for the יהדוטכנולוגיה style; #32 is the prayer post, already published",
+    "tags": {
+      "ניסיון": "persistence in the craft",
+      "רמב״ם": "Hiring 13:7 carries the responsibility section",
+      "פרודקשן": "on-call and code ownership",
+      "חשבון נפש": "the reflection before Pharaoh"
+    }
+  }
+}

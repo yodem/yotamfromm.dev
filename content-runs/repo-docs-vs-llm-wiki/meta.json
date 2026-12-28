@@ -1,0 +1,20 @@
+{
+  "mode": "developer",
+  "type": "article",
+  "slug": "repo-docs-vs-llm-wiki",
+  "title": "What goes in the repo, and what goes in the LLM wiki",
+  "category": "knowledge-systems",
+  "tags": [
+    "knowledge-management",
+    "llm-wiki",
+    "trove",
+    "claude-code"
+  ],
+  "publishedAt": "2026-11-26",
+  "run": "content-runs/repo-docs-vs-llm-wiki",
+  "channels": [
+    "linkedin"
+  ],
+  "lang": "en",
+  "summary": "Where should your agents' memory live? The options for knowledge about one repo, knowledge across repos and short-term memory, what I recommend for each (close to the Sochnei HaBina podcast), and what an audit of my own setup found."
+}

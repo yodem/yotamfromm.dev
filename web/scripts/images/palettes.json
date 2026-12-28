@@ -1,0 +1,6 @@
+{
+  "$comment": "Image palettes per mode, from the root DESIGN.md v0 (light theme), matching content/image-style.md. Lives outside src/ because the token gate bans colour literals in app source; the placeholder provider draws with these.",
+  "philosopher": { "paper": "#FAF6EE", "surface": "#F1E6D6", "ink": "#2A211B", "accent": "#C0545D", "accent2": "#7A1F2B", "thread": "#B08A3E" },
+  "developer": { "paper": "#F5F6F2", "surface": "#FFFFFF", "ink": "#141A20", "accent": "#1E8A73", "accent2": "#C98318", "thread": "#4D4DC4", "terminal": "#10161D" },
+  "together": { "paper": "#FAF6EE", "surface": "#F1E6D6", "ink": "#2A211B", "accent": "#C0545D", "accent2": "#1E8A73", "thread": "#B08A3E", "terminal": "#10161D" }
+}

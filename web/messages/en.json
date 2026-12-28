@@ -1,0 +1,581 @@
+{
+  "_scope": [
+    "header", "modes", "nav", "footer", "content", "labels", "developer", "writing", "cv",
+    "employer", "breadcrumbs", "notFound", "howIWork", "guide", "slots", "export", "agents", "seo",
+    "home.doors.developer", "home.explain.developer", "home.more.developer", "home.fan", "philosopher.ui.contents", "philosopher.ui.chapterTime",
+    "philosopher.ui.nextReading", "errors.developer", "mail.sentFrom", "share", "notify.digest"
+  ],
+  "header": {
+    "name": "Yotam Fromm",
+    "skip": "Skip to the main content",
+    "sections": "Sections",
+    "modeGroup": "Mode",
+    "theme": "Dark theme",
+    "menu": "Menu",
+    "closeMenu": "Close the menu"
+  },
+  "modes": {
+    "developer": "Developer",
+    "together": "Together",
+    "philosopher": "Philosopher"
+  },
+  "nav": {
+    "home": "Home",
+    "overview": "Overview",
+    "cv": "CV",
+    "articles": "Articles",
+    "about": "About",
+    "contact": "Contact",
+    "blog": "Blog",
+    "projects": "Projects",
+    "posts": "Blog",
+    "series": "Series"
+  },
+  "footer": {
+    "label": "Site",
+    "privacy": "Privacy",
+    "rss": "RSS feed",
+    "copyright": "© 2026 Yotam Fromm",
+    "terms": "Terms of use",
+    "noTracking": "No tracking."
+  },
+  "content": {
+    "sample": "Sample: Yotam writes the real version",
+    "tags": "Tags",
+    "published": "Published",
+    "updated": "Updated",
+    "readingTime": "{count, plural, one {# min read} other {# min read}}",
+    "seriesPartOf": "Part {n} of the series",
+    "category": "Category",
+    "series": "Series",
+    "seriesPart": "{n}",
+    "abstract": "Abstract",
+    "nextToRead": "Next to read",
+    "empty": "Nothing here yet.",
+    "type": {
+      "post": "Post",
+      "article": "Article",
+      "study": "Study",
+      "project": "Project"
+    }
+  },
+  "labels": {
+    "tagTitle": "Tag: {tag}",
+    "tagLeadMode": "Everything tagged this way, in {mode}.",
+    "tagElsewhere": "This tag also appears in other modes.",
+    "tagAllModes": "All modes together",
+    "tagByMode": "The same tag, mode by mode",
+    "seriesTitle": "Series: {name}",
+    "categoryTitle": "Category: {name}"
+  },
+  "breadcrumbs": {
+    "aria": "Breadcrumbs",
+    "home": "Home",
+    "backPrefix": "Back to ",
+    "backHome": "Back to the home page",
+    "howIWork": "How I work",
+    "privacy": "Privacy"
+  },
+  "employer": {
+    "line": "Full Stack Engineer at Sefaria"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "There is nothing at this address. The page may have moved, or the link may have been mistyped.",
+    "home": "Back to the home page"
+  },
+  "errors": {
+    "developer": {
+      "retry": "Try again",
+      "home": "Developer home",
+      "latest": "Latest posts",
+      "ref": "Reference: {id}",
+      "404": {
+        "label": "404 · Not found",
+        "title": "git log --all has no trace of this page",
+        "line": "Maybe it was rebased out of history. Or it never existed. Both are valid states."
+      },
+      "403": {
+        "label": "403 · Forbidden",
+        "title": "Permission denied (publickey)",
+        "line": "Nice try, though."
+      },
+      "500": {
+        "label": "500 · Server error",
+        "title": "It works on my machine",
+        "line": "Retrying usually helps."
+      }
+    }
+  },
+  "writing": {
+    "title": "Blog",
+    "intro": "Short posts on how and why I work the way I do: the workflows, the tools and the checks."
+  },
+  "developer": {
+    "metaTitle": "Developer",
+    "metaDescription": "Tools for AI agents: Claude Code plugins, multi-agent workflows and quote checking.",
+    "title": "I build tools that help AI agents work precisely.",
+    "lead": "Claude Code plugins, multi-agent workflows and a writing pipeline that checks every quote against its source. Most were built for research on Jewish texts.",
+    "projectsTitle": "What I built",
+    "writingTitle": "Latest from the blog",
+    "allWriting": "The whole blog",
+    "contactLine": "Want to talk about this?",
+    "contactLink": "Get in touch",
+    "primaryWork": "My primary workspace is the open-source Sefaria codebase, where I work every day:",
+    "primaryWorkLink": "Sefaria-Project on GitHub",
+    "allProjects": "All projects",
+    "projectsIndex": {
+      "title": "Projects",
+      "lead": "Every project, each with its own page."
+    },
+    "ui": {
+      "story": {
+        "problem": "The problem",
+        "built": "What I built",
+        "changed": "What changed"
+      },
+      "links": "Links",
+      "outcome": {
+        "shipped": "Shipped",
+        "active": "Active",
+        "paused": "Paused",
+        "failed": "Did not work out"
+      }
+    },
+    "hero": {
+      "contact": "Get in touch"
+    },
+    "how": {
+      "title": "How I work",
+      "lead": "The principles I follow when I work with AI agents, and the tools I actually use.",
+      "all": "All tools and principles",
+      "pageLead": "The principles I follow when I work with AI agents, and the tools I actually use, each with a line on how.",
+      "kind": {
+        "skill": "Skill",
+        "plugin": "Plugin"
+      },
+      "updated": "Updated",
+      "regenerates": "The list is generated from my real setup: it reads the skills and plugins installed on my machine and shows only the ones I approved by hand for publication. Anything not on the approved list does not appear here.",
+      "deepDive": "Each principle below has a full page behind it: six components with the practices, the reasons, real examples and the sources. This is the part of the site with the most inside it.",
+      "digDeeper": "Dig deeper",
+      "principlesTitle": "Principles"
+    }
+  },
+  "howIWork": {
+    "cardsTitle": "Components",
+    "cardsLead": "Each part of how I work has its own page: what I do, and why.",
+    "practicesCount": "{count, plural, one {# practice} other {# practices}}",
+    "toolsCount": "{count, plural, one {# tool} other {# tools}}",
+    "readMinutes": "{count} min read",
+    "open": "Read the full component",
+    "whyLabel": "Why",
+    "examplesLabel": "Examples",
+    "sourceTitle": "Source",
+    "sourceBook": "This component was written from pages of {book} in my Trove library:",
+    "sourcePage": "{title}, page {page}",
+    "next": "Next component: {title}",
+    "back": "Back to all components",
+    "toolsLead": "The list is generated from the skills and plugins installed on my machine, and shows only those I approved by hand for publication.",
+    "practicesTitle": "Practices"
+  },
+  "cv": {
+    "title": "CV",
+    "name": "Yotam Fromm",
+    "description": "Yotam Fromm's CV: experience, projects and skills.",
+    "portraitAlt": "Yotam Fromm",
+    "now": "Today",
+    "download": "Download the CV (PDF)",
+    "downloadHint": "If the download is not available, the print dialog opens: choose \"Save as PDF\" in it.",
+    "more": "More",
+    "projectsAll": "All projects",
+    "about": "About",
+    "contact": "Contact",
+    "pdfUnavailable": "The PDF cannot be generated on the server yet. You can save the CV page as a PDF from your browser's print dialog.",
+    "sections": {
+      "summary": "Summary",
+      "experience": "Experience",
+      "projects": "Projects",
+      "skills": "Skills",
+      "education": "Education and training",
+      "speaking": "Speaking and teaching",
+      "awards": "Awards",
+      "community": "Community involvement",
+      "links": "Links"
+    },
+    "orgs": {
+      "IDF, Intelligence": "IDF, Intelligence",
+      "Sheba Medical Center, ARC": "Sheba Medical Center, ARC",
+      "Red Hat": "Red Hat",
+      "Sefaria": "Sefaria",
+      "Bar-Ilan University": "Bar-Ilan University",
+      "IDF, Combat Engineering": "IDF, Combat Engineering"
+    },
+    "timelineTitle": "The road to today",
+    "timelineLead": "Newest to oldest: work, service, study, community and awards. Filter by kind, and open any stop for details.",
+    "guideHint": "This is Yotam's road, newest to oldest. You can filter by kind and open any stop for details.",
+    "filterLabel": "Filter by kind",
+    "filterAll": "All",
+    "kinds": {
+      "work": "Work",
+      "army": "Military service",
+      "education": "Study",
+      "community": "Community",
+      "award": "Award"
+    },
+    "currentBadge": "Today",
+    "expand": "Details",
+    "collapse": "Close",
+    "relatedLabel": "On this site:",
+    "undated": "Along the way",
+    "count": "{n} stops",
+    "empty": "No stops of this kind.",
+    "linkLabels": {
+      "projects": "Projects",
+      "writing": "Blog",
+      "philosopher": "Philosophy and Jewish thought",
+      "about": "About"
+    },
+    "tl": {
+      "sefaria": {
+        "role": "Full Stack Engineer",
+        "org": "Sefaria",
+        "dates": "2025 to present",
+        "blurb": "LLM-based features, retrieval and agents on a platform for Jewish texts."
+      },
+      "biu-ba": {
+        "role": "B.A. in Philosophy and Jewish Thought",
+        "org": "Bar-Ilan University, Honors Program",
+        "dates": "2024 to present",
+        "blurb": "Studying alongside work: Bible, Talmud and Jewish philosophy next to general philosophy, with a focus on philosophy."
+      },
+      "idf": {
+        "role": "Career service, Intelligence: developer and technology team lead",
+        "org": "IDF, Intelligence",
+        "dates": "2022 to 2025",
+        "blurb": "A cloud infrastructure dashboard, an architectural redesign and leading a team."
+      },
+      "sheba": {
+        "role": "Building a new emergency-room system (volunteer)",
+        "org": "Sheba Medical Center, ARC",
+        "dates": "2022 to 2024",
+        "blurb": "Volunteer work: an emergency-room system in React, FastAPI, GraphQL and MongoDB."
+      },
+      "openu": {
+        "role": "Philosophy",
+        "org": "The Open University",
+        "dates": "2022 to 2024",
+        "blurb": "Studies before the degree at Bar-Ilan."
+      },
+      "unit8200": {
+        "role": "\"From Combat to 8200\"",
+        "org": "Unit 8200",
+        "dates": "2022",
+        "blurb": "The training track from combat service to the unit, in 2022."
+      },
+      "service": {
+        "role": "Regular military service, sergeant in combat engineering",
+        "org": "IDF",
+        "dates": "December 2019 to about August 2022 (2 years and 8 months)",
+        "blurb": "Combat engineering training in 2020 and the sergeant course in 2021, an outstanding soldier, and at the end of service the \"From Combat to 8200\" track."
+      },
+      "redhat-intern": {
+        "role": "Frontend intern",
+        "org": "Red Hat",
+        "dates": "2019",
+        "blurb": "Work experience in a professional development environment."
+      },
+      "eilat": {
+        "role": "Year of service in Eilat",
+        "org": "Neta, at-risk youth and mentoring",
+        "dates": "2018 to 2019",
+        "blurb": "A year with at-risk youth, before the draft."
+      },
+      "taekwondo": {
+        "role": "Taekwondo black belt",
+        "org": "Taekwondo",
+        "dates": "2018",
+        "blurb": "Black belt."
+      },
+      "makerspace": {
+        "role": "Led the business plan of a youth makerspace",
+        "org": "The Ra'anana makerspace",
+        "dates": "2017 to 2018",
+        "blurb": "The plan was not carried out because Yotam was drafted."
+      },
+      "golan": {
+        "role": "Golan Club",
+        "org": "Community involvement",
+        "dates": "2016 to 2018",
+        "blurb": "Bringing teenagers on the autism spectrum together with teenagers who are not."
+      },
+      "redhat-vr": {
+        "role": "Led an open-source VR project, as a high-school student",
+        "org": "Red Hat",
+        "dates": "2015 to 2018",
+        "blurb": "A collaborative VR project with a Red Hat employee: from ROSVR through HeartstoneVR, a card game in the browser, to Project Loki, a VR platform on minimal hardware."
+      },
+      "ostrovsky": {
+        "role": "Computer science major",
+        "org": "Ostrovsky High School, Ra'anana",
+        "dates": "2015 to 2018",
+        "blurb": "Computer science studies in high school."
+      },
+      "rose": {
+        "role": "Outstanding student at ROSE",
+        "org": "Red Hat",
+        "dates": "2015",
+        "blurb": "A Red Hat Python course."
+      },
+      "teaching": {
+        "role": "Speaking and teaching",
+        "org": "Prompt engineering and harness engineering",
+        "dates": "No single date",
+        "blurb": "Talks on working with LLMs and on agents, for engineering teams."
+      },
+      "courses": {
+        "role": "Courses",
+        "org": "Udemy and more",
+        "dates": "2018 to 2026",
+        "blurb": "From a web bootcamp to Claude Code."
+      },
+      "youth-movement": {
+        "role": "Youth movement instructor",
+        "org": "The Ministry of Education youth movement",
+        "dates": "Six years",
+        "blurb": "Instructing in a youth movement."
+      }
+    },
+    "currentRole": "Full Stack Engineer at Sefaria",
+    "tags": {
+      "volunteer": "Volunteer"
+    },
+    "extLinks": {
+      "rosvr": "ROSVR on GitHub",
+      "heartstone": "HeartstoneVR on GitHub",
+      "loki": "Project Loki on GitHub"
+    }
+  },
+  "slots": {
+    "comments": "Comments",
+    "subscribe": "Yotam's newsletter",
+    "subscribeSent": "Thanks! If this is a new signup, a welcome email is on its way.",
+    "subscribeInvalid": "That address was not accepted. Check that it is a full email address, for example name@example.com, and try again.",
+    "subscribeRateLimited": "Too many sign-up requests came from this network. Wait a few minutes and try again.",
+    "subscribeUnavailable": "Signing up is not available right now. Try again later."
+  },
+  "share": {
+    "button": "Share",
+    "copyLink": "Copy link",
+    "copied": "Link copied",
+    "copyFailed": "Copy failed. You can copy the address from the address bar.",
+    "close": "Close",
+    "endLead": "Share it with someone it would interest:",
+    "networks": {
+      "whatsapp": "WhatsApp",
+      "facebook": "Facebook",
+      "linkedin": "LinkedIn",
+      "x": "X",
+      "telegram": "Telegram",
+      "email": "Email"
+    }
+  },
+  "export": {
+    "button": "Download",
+    "menuLabel": "Download this page",
+    "markdown": "Markdown",
+    "copyMarkdown": "Copy Markdown",
+    "downloadMarkdown": "Download the .md file",
+    "pdf": "PDF",
+    "downloadPdf": "Download PDF",
+    "docx": "Word",
+    "downloadDocx": "Download a Word (.docx) file",
+    "agents": "For agents",
+    "agentsHint": "Addresses that AI agents can read:",
+    "pageMd": "This page as Markdown",
+    "siteLlms": "Site map for agents",
+    "copyAgentLine": "Copy a ready-made line for your agent",
+    "copied": "Copied",
+    "copyFailed": "Copying did not work. You can select the text and copy it by hand.",
+    "close": "Close",
+    "agentLine": "Read {mdUrl} (Yotam Fromm, {title})",
+    "actions": {
+      "button": "for agents too",
+      "menuLabel": "This page, for agents",
+      "title": "Every page here is open to agents too",
+      "copyPage": "Copy the page",
+      "copyPageHint": "Markdown",
+      "viewMd": "View the .md",
+      "llms": "llms.txt",
+      "llmsHint": "Site map for agents",
+      "copyLlmsLink": "Copy the link to llms.txt",
+      "openClaude": "Open in Claude",
+      "openClaudeHint": "claude.ai",
+      "openChatgpt": "Open in ChatGPT",
+      "openChatgptHint": "chatgpt.com",
+      "prompt": "Read this page and help me understand it: {url}",
+      "downloadDocx": "Download the page as a Word file",
+      "downloadDocxHint": ".docx",
+      "newTab": "Opens in a new tab",
+      "copied": "Copied",
+      "copyFailed": "Copying did not work. You can select the text and copy it by hand.",
+      "tipLabel": "A reminder about the agents menu",
+      "tip": "Every page here is open to your AI agent too. From the menu below you can copy a page, open it in Claude or ChatGPT, or download it.",
+      "tipGotIt": "Got it",
+      "tipOff": "Do not remind me",
+      "close": "Close"
+    }
+  },
+  "guide": {
+    "noteLabel": "A note from the guide",
+    "close": "Close the note",
+    "alt": {
+      "base": "The guide, a small illustrated robot, waving hello",
+      "together": "Two versions of the guide, the developer and the philosopher, in an epic handshake",
+      "developer": "The guide conducting agents and terminal windows",
+      "philosopher": "The guide reading a book on a pile of books"
+    },
+    "hints": {
+      "developerHome": "This is the developer side: projects and a blog. You can start with the projects.",
+      "togetherHome": "Together is where the two sides meet. You can start with the newest post or with a series.",
+      "philosopherHome": "Here are Jewish thought and philosophy: articles and a blog. You can start with the newest reading.",
+      "developerWriting": "The whole developer blog, newest first.",
+      "developerProjects": "All the projects. Each project's page tells the problem, what was built and what changed.",
+      "togetherPosts": "All the posts of Together, newest first.",
+      "series": "A series is a few parts worth reading in order.",
+      "philosopherBlog": "Posts and study notes. You can also enter through a series or a topic.",
+      "philosopherArticles": "Long articles, with an abstract and chapters.",
+      "articleEnd": "You have finished reading. Want to keep going?",
+      "articleEndNext": "Read the next one",
+      "articleEndSubscribe": "Subscribe to the newsletter"
+    }
+  },
+  "seo": {
+    "aiAssisted": "Written with AI assistance from Yotam's experiment logs",
+    "updatedOn": "Updated {date}",
+    "byline": "By {name}",
+    "homeCrumb": "Home",
+    "aboutCrumb": "About",
+    "descriptionSuffix": "Yotam Fromm's personal site: software development, AI and Jewish thought."
+  },
+  "agents": {
+    "devSeries": {
+      "indexTitle": "Series",
+      "indexLead": "A few posts worth reading in order.",
+      "pageTitle": "Series: {name}",
+      "lead": "{count, plural, one {# post} other {# posts}}, in order.",
+      "stripCount": "{count, plural, one {# post} other {# posts}}",
+      "stripLink": "All the posts in the series",
+      "backToBlog": "Back to the blog"
+    },
+    "llms": {
+      "twinsNote": "Every page on the site has two twins: Markdown (add .md to the page address, for example /about.md) and plain text (.txt, for example /about.txt); the home page is /index.md and /index.txt. The file /llms-full.txt holds all the published content in one run.",
+      "sitePages": "The site",
+      "optional": "Optional",
+      "fullTitle": "All the published content",
+      "txtLabel": "Plain text"
+    },
+    "txt": {
+      "url": "Page address",
+      "updated": "Updated",
+      "markdown": "Markdown version",
+      "llms": "Site map for agents"
+    },
+    "pages": {
+      "developer": "Developer",
+      "developerWriting": "Blog",
+      "developerProjects": "Projects",
+      "developerCv": "CV",
+      "together": "Together",
+      "togetherPosts": "Blog",
+      "togetherSeries": "Series",
+      "philosopher": "Philosopher",
+      "philosopherBlog": "Blog",
+      "philosopherArticles": "Articles",
+      "philosopherSeries": "Series",
+      "contact": "Contact",
+      "tag": "Tag"
+    },
+    "lines": {
+      "seriesIndex": "All the series, the most recently active first.",
+      "blog": "All the posts, newest first.",
+      "series": "The items in the series, in order.",
+      "category": "The items in the category, newest first.",
+      "tag": "The items with the tag, newest first.",
+      "contact": "A contact form for Yotam.",
+      "cv": "Yotam's CV, from the published facts.",
+      "htmlPage": "The full page",
+      "empty": "Nothing has been published here yet."
+    },
+    "types": {
+      "post": "Post",
+      "article": "Article",
+      "study": "Study note",
+      "project": "Project"
+    },
+    "meta": {
+      "author": "Yotam Fromm",
+      "published": "Published",
+      "updated": "Updated",
+      "category": "Category",
+      "series": "Series",
+      "tags": "Tags",
+      "abstract": "Abstract"
+    }
+  },
+  "home": {
+    "doors": {
+      "developer": {
+        "title": "Developer",
+        "enter": "Enter the developer side",
+        "short": "Tools for AI agents"
+      }
+    },
+    "explain": {
+      "developer": "I build tools for AI agents: Claude Code plugins and workflows in which several agents work together. Many of them are made for research: writing, quoting and reading Jewish texts."
+    },
+    "more": {
+      "developer": {
+        "p1": "I'm a Full Stack engineer at Sefaria. I build tools that help AI agents work precisely.",
+        "p2": "Claude Code plugins, workflows where several agents work together, and a writing pipeline that checks every quote against its source. Most of them were built for research on Jewish texts.",
+        "p3": "Each project page covers the problem, what was built and what changed. The blog has short posts on how and why I work the way I do."
+      }
+    },
+    "fan": {
+      "label": "Newest: {mode}",
+      "total": "{count, plural, one {One piece} other {# pieces}} so far",
+      "types": {
+        "post": "{count, plural, one {one post} other {# posts}}",
+        "article": "{count, plural, one {one article} other {# articles}}",
+        "study": "{count, plural, one {one study note} other {# study notes}}",
+        "project": "{count, plural, one {one project} other {# projects}}"
+      }
+    }
+  },
+  "philosopher": {
+    "ui": {
+      "contents": "Chapters",
+      "chapterTime": "{n, plural, =1 {1 min} other {# min}}",
+      "nextReading": "Next reading"
+    }
+  },
+  "mail": {
+    "sentFrom": "Sent automatically from {host}."
+  },
+  "notify": {
+    "digest": {
+      "event": "Weekly update",
+      "heading": "What was published this week",
+      "intro": "I'm Yotam Fromm, a Full Stack engineer at Sefaria, studying Jewish thought and philosophy at Bar-Ilan. I write about philosophy, technology and what sits between them, and I build tools for agents.",
+      "subjectMore": "{title} and {n} more",
+      "preheader": "{titles}",
+      "read": "Read the post",
+      "sectionLink": "All {name} posts",
+      "minutes": "{n} min read",
+      "footer": "You received this email because you subscribed to Yotam Fromm's newsletter.",
+      "unsubscribe": "Unsubscribe",
+      "heroAlt": "Illustration: two versions of the same character sit at one desk, one with terminal screens, the other with books.",
+      "portraitAlt": "Yotam Fromm",
+      "author": "Yotam Fromm"
+    }
+  }
+}

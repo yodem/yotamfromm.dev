@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+
+<html class="dark" dir="rtl" lang="he"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>העובדה והמטען: היחס אל העובדה בשיח שלאחר טבח שמחת תורה | יותם פרום</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;600;700;800&amp;family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&amp;family=Public+Sans:wght@400;500;600&amp;family=Miriam+Libre:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "developer-surface": "#1B2025",
+            "inverse-primary": "#775a16",
+            "on-tertiary-fixed-variant": "#005142",
+            "surface-container-lowest": "#130d0b",
+            "on-secondary-fixed": "#40000c",
+            "tertiary-fixed": "#84f7d8",
+            "developer-teal": "#3FB79B",
+            "on-surface-variant": "#d1c5b3",
+            "secondary": "#ffb3b5",
+            "rose-mark": "#C0545D",
+            "text-main": "#F2E9DF",
+            "on-primary-container": "#5a4100",
+            "on-background": "#eedfdb",
+            "on-secondary-container": "#ff989d",
+            "surface": "#191210",
+            "philosopher-surface": "#271D1A",
+            "on-tertiary-container": "#004f40",
+            "philosopher-ground": "#1C1513",
+            "surface-container": "#261e1c",
+            "surface-variant": "#3c3330",
+            "surface-tint": "#e8c173",
+            "primary": "#f1c97a",
+            "on-secondary-fixed-variant": "#822530",
+            "text-muted": "#B9AA9C",
+            "philosopher-accent": "#E07A82",
+            "tertiary-fixed-dim": "#67dabc",
+            "on-primary": "#402d00",
+            "background": "#191210",
+            "on-error-container": "#ffdad6",
+            "binding-red": "#7A1F2B",
+            "inverse-surface": "#eedfdb",
+            "ground-base": "#191210",
+            "secondary-fixed-dim": "#ffb3b5",
+            "primary-fixed": "#ffdea1",
+            "on-surface": "#eedfdb",
+            "developer-ground": "#0F1419",
+            "on-secondary": "#630c1c",
+            "inverse-on-surface": "#372e2c",
+            "on-primary-fixed": "#261900",
+            "gold-thread": "#D3AE62",
+            "primary-container": "#d3ae62",
+            "error-container": "#93000a",
+            "developer-terminal": "#0A0F14",
+            "secondary-container": "#822530",
+            "secondary-fixed": "#ffdada",
+            "on-primary-fixed-variant": "#5c4300",
+            "tertiary-container": "#51c6a9",
+            "outline": "#9a8f7f",
+            "surface-container-highest": "#3c3330",
+            "surface-container-high": "#302826",
+            "error": "#ffb4ab",
+            "surface-dim": "#191210",
+            "on-tertiary-fixed": "#002019",
+            "primary-fixed-dim": "#e8c173",
+            "on-error": "#690005",
+            "surface-container-low": "#211a18",
+            "outline-variant": "#4d4638",
+            "surface-bright": "#403735",
+            "tertiary": "#6fe2c4",
+            "on-tertiary": "#00382d",
+            "surface-base": "#251E1C"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "gutter-mobile": "1rem",
+            "space-lg": "1.5rem",
+            "margin": "2.5rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2.5rem",
+            "space-2xl": "4rem",
+            "gutter": "1.5rem",
+            "margin-mobile": "1.25rem",
+            "space-xs": "0.25rem",
+            "space-3xl": "6rem"
+          },
+          "fontFamily": {
+            "code-md": ["JetBrains Mono"],
+            "body-reading": ["Frank Ruhl Libre", "Noto Serif", "serif"],
+            "label-sm": ["Public Sans", "sans-serif"],
+            "headline-sm": ["Frank Ruhl Libre", "serif"],
+            "body-sm": ["Public Sans", "sans-serif"],
+            "display-lg-mobile": ["Frank Ruhl Libre", "serif"],
+            "display-lg": ["Frank Ruhl Libre", "serif"],
+            "label-md": ["Public Sans", "sans-serif"],
+            "headline-md": ["Frank Ruhl Libre", "serif"],
+            "headline-lg": ["Frank Ruhl Libre", "serif"]
+          },
+          "fontSize": {
+            "code-md": ["14px", {"lineHeight": "22px", "fontWeight": "400"}],
+            "body-reading": ["19px", {"lineHeight": "32px", "fontWeight": "400"}],
+            "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+            "headline-sm": ["22px", {"lineHeight": "30px", "fontWeight": "600"}],
+            "body-sm": ["15px", {"lineHeight": "24px", "fontWeight": "400"}],
+            "display-lg-mobile": ["32px", {"lineHeight": "42px", "fontWeight": "700"}],
+            "display-lg": ["44px", {"lineHeight": "56px", "fontWeight": "700"}],
+            "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+            "headline-md": ["26px", {"lineHeight": "36px", "fontWeight": "600"}],
+            "headline-lg": ["32px", {"lineHeight": "44px", "fontWeight": "600"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      background-color: #1C1513;
+      color: #F2E9DF;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .text-justify-custom {
+      text-align: justify;
+      text-justify: inter-word;
+    }
+    sup {
+      font-feature-settings: 'sups';
+      font-size: 0.75em;
+      line-height: 0;
+      position: relative;
+      vertical-align: baseline;
+      top: -0.5em;
+    }
+  </style>
+</head>
+<body class="bg-philosopher-ground text-text-main selection:bg-binding-red selection:text-text-main font-body-sm min-h-screen flex flex-col justify-between">
+<!-- TopNavBar (Shared Component) -->
+<header class="w-full bg-philosopher-ground border-b border-outline-variant/30 sticky top-0 z-40 backdrop-blur-md bg-opacity-95">
+<div class="w-full px-gutter-mobile md:px-margin max-w-7xl mx-auto flex items-center justify-between h-16">
+<!-- Brand & Left Actions -->
+<div class="flex items-center gap-space-lg">
+<a class="font-headline-md text-headline-md font-semibold text-text-main tracking-tight hover:text-gold-thread transition-colors duration-150" href="#">
+          יותם פרום
+        </a>
+<!-- Desktop Navigation Links -->
+<nav class="hidden md:flex items-center gap-space-lg">
+<a class="text-gold-thread font-bold border-b border-gold-thread pb-1 text-label-md font-label-md" href="#">
+            פילוסופיה
+          </a>
+<a class="text-text-muted hover:text-text-main transition-colors duration-200 text-label-md font-label-md" href="#toc">
+            תוכן העניינים
+          </a>
+<a class="text-text-muted hover:text-text-main transition-colors duration-200 text-label-md font-label-md" href="#">
+            ארכיון
+          </a>
+</nav>
+</div>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-space-md">
+<!-- Secondary / Agent Export Action -->
+<button class="inline-flex items-center gap-space-xs px-3 py-1.5 rounded-lg border border-gold-thread/40 bg-surface-container/50 hover:bg-gold-thread/10 text-gold-thread text-label-sm font-label-sm transition-all duration-150 active:opacity-80" type="button">
+<span class="material-symbols-outlined text-[16px]">terminal</span>
+<span>ייצוא / לסוכן</span>
+</button>
+<!-- Menu Action -->
+<button aria-label="תפריט" class="p-2 text-text-muted hover:text-primary transition-colors duration-150 active:opacity-80" type="button">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Article Canvas -->
+<main class="w-full flex-grow py-space-xl md:py-space-2xl px-gutter-mobile md:px-margin">
+<article class="w-full max-w-[65ch] mx-auto">
+<!-- Article Header -->
+<header class="mb-space-xl">
+<!-- Mode / Academic Indicator -->
+<div class="flex items-center gap-2 mb-space-md">
+<span class="w-1.5 h-1.5 rounded-full bg-philosopher-accent"></span>
+<span class="text-label-sm font-label-sm text-gold-thread tracking-wide">עיון ומסות · הגות</span>
+</div>
+<!-- Article Title -->
+<h1 class="text-display-lg-mobile md:text-display-lg font-display-lg text-text-main tracking-tight leading-tight mb-space-lg">
+          העובדה והמטען: היחס אל העובדה בשיח שלאחר טבח שמחת תורה
+        </h1>
+<!-- Companion Guide Chip -->
+<div class="flex items-center justify-between py-space-sm px-space-md rounded-lg bg-philosopher-surface border border-outline-variant/30 text-text-muted text-label-sm font-label-sm mb-space-lg">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-binding-red"></span>
+<span>קריאה מתונה בטור עיוני</span>
+</div>
+<span class="font-code-md text-code-md text-text-muted">מצב: הוגה</span>
+</div>
+<!-- Cover Image Slot -->
+<div class="relative w-full rounded-xl overflow-hidden border border-outline-variant/30 bg-philosopher-surface shadow-2xl mb-space-lg group">
+<div class="aspect-[16/9] w-full relative">
+<img class="w-full h-full object-cover opacity-85 group-hover:opacity-95 transition-opacity duration-300" data-alt="An atmospheric, solemn study desk rendered in deep rich mahogany and warm shadows, illuminated by soft amber candlelight. An ancient cloth-bound Hebrew book rests open beside dried ink and an antique parchment document. Soft tactile textures, warm rose and binding red accents, with subtle gold thread highlights reflecting off the aged paper. Quiet, contemplative, bookish intellectual depth with no human figures." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMOaYPMhYGwTxymiALgbBh7f5gjvUNRUoGlHz513kETsWfvFC1zwpWkKt3bVKSKFr4DIPOS3rWNnuqhyNFBEQfVH3qX-d1lrTZxARUxP3pRnI2XlBoT01q-rJN44VMlG8vJLdjtNXEmQw0Hrwcjmb2qHhcMnklEc_4IsHbyvNAmpHPC0xxzmK6SBmY5B0hkoovGg7EWbWERGFVIiPuX8h3FGq-ds151_jSFDjvjJs1c_Ri7ZLyeGO1fHRj1Dw6S8KmVBqcx9vjQg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-philosopher-ground via-philosopher-surface/30 to-transparent"></div>
+<div class="absolute bottom-3 right-4 left-4 flex justify-between items-center text-label-sm font-label-sm text-text-muted">
+<span class="bg-philosopher-ground/80 backdrop-blur px-2.5 py-1 rounded border border-outline-variant/30 text-gold-thread">תמונת שער (placeholder)</span>
+<span class="text-text-muted/70 text-xs font-label-sm">רישום הגותי</span>
+</div>
+</div>
+</div>
+<!-- Collapsed Compact Table of Contents -->
+<nav aria-label="תוכן עניינים" class="rounded-lg bg-surface-container/60 border border-outline-variant/30 p-space-md text-label-md font-label-md" id="toc">
+<details class="group cursor-pointer">
+<summary class="list-none flex items-center justify-between text-text-muted group-hover:text-text-main transition-colors">
+<span class="font-medium text-text-main">
+                תוכן עניינים: 1. מבוא · 2. אני-אתה, אני-לז · 3. שני צירים · 4. מעגלי קרבה · 5. סיכום · 6. ביבליוגרפיה
+              </span>
+<span class="material-symbols-outlined text-gold-thread transform group-open:rotate-180 transition-transform duration-200">
+                keyboard_arrow_down
+              </span>
+</summary>
+<ol class="mt-space-md pt-space-sm border-t border-outline-variant/20 grid grid-cols-1 md:grid-cols-2 gap-2 text-text-muted pr-space-sm">
+<li><a class="hover:text-gold-thread transition-colors" href="#ch1">1. מבוא</a></li>
+<li><a class="hover:text-gold-thread transition-colors" href="#ch2">2. אני-אתה, אני-לז והמטען הקודם לעובדה</a></li>
+<li><a class="hover:text-gold-thread transition-colors" href="#ch3">3. שני צירים: הבנה מול הסכמה</a></li>
+<li><a class="hover:text-gold-thread transition-colors" href="#ch4">4. מעגלי קרבה</a></li>
+<li><a class="hover:text-gold-thread transition-colors" href="#ch5">5. סיכום</a></li>
+<li><a class="hover:text-gold-thread transition-colors" href="#ch6">6. ביבליוגרפיה</a></li>
+</ol>
+</details>
+</nav>
+</header>
+<!-- Editorial Body Prose -->
+<div class="space-y-space-xl font-body-reading text-body-reading leading-[1.75] text-text-main">
+<!-- Chapter 1: מבוא -->
+<section class="scroll-mt-20" id="ch1">
+<div class="mb-space-md">
+<h2 class="text-headline-md font-headline-md text-text-main font-semibold tracking-tight pb-2 inline-block">
+              1. מבוא
+            </h2>
+<div class="w-full h-px bg-outline-variant/40 mt-1"></div>
+</div>
+<p class="text-justify-custom text-text-main mb-space-md">
+            במאמר זה אבחן את היחס שבין העובדה הממשית לבין המטען הנפשי והתרבותי שהאדם מביא עמו אליה<a class="text-gold-thread hover:text-primary font-code-md text-code-md px-0.5 inline-block font-semibold" href="#fn1"><sup>[1]</sup></a>, ואת האופן שבו מטען זה שבר את השפה שבינינו, בתוך העם היהודי, מאז טבח שמחת תורה.
+          </p>
+<p class="text-justify-custom text-text-main">
+            במאמר זה אבחן את היחס שבין העובדה הממשית לבין המטען הנפשי והתרבותי שהאדם מביא עמו אליה, ואת האופן שבו מטען זה שבר את השפה שבינינו, בתוך העם היהודי, מאז טבח שמחת תורה.
+          </p>
+</section>
+<!-- Chapter 2: אני-אתה, אני-לז -->
+<section class="scroll-mt-20" id="ch2">
+<div class="mb-space-md">
+<h2 class="text-headline-md font-headline-md text-text-main font-semibold tracking-tight pb-2 inline-block">
+              2. אני-אתה, אני-לז והמטען הקודם לעובדה
+            </h2>
+<div class="w-full h-px bg-outline-variant/40 mt-1"></div>
+</div>
+<p class="text-justify-custom text-text-main mb-space-md">
+            במאמר זה אבחן את היחס שבין העובדה הממשית לבין המטען הנפשי והתרבותי שהאדם מביא עמו אליה, ואת האופן שבו מטען זה שבר את השפה שבינינו, בתוך העם היהודי, מאז טבח שמחת תורה.
+          </p>
+<!-- Indented Block Quotation with Binding Red border -->
+<figure class="my-space-lg pr-space-lg pl-space-md border-r-2 border-binding-red bg-philosopher-surface/40 py-space-md rounded-l-lg">
+<blockquote class="text-gold-thread font-headline-sm text-headline-sm italic leading-relaxed text-justify-custom">
+              ״מי שמתו מוטל לפניו, פטור מקריאת שמע, מן התפלה ומן התפלין״
+            </blockquote>
+<figcaption class="mt-space-sm text-label-sm font-label-sm text-text-muted">
+              — (משנה ברכות ג, א)
+            </figcaption>
+</figure>
+<p class="text-justify-custom text-text-main">
+            במאמר זה אבחן את היחס שבין העובדה הממשית לבין המטען הנפשי והתרבותי שהאדם מביא עמו אליה<a class="text-gold-thread hover:text-primary font-code-md text-code-md px-0.5 inline-block font-semibold" href="#fn2"><sup>[2]</sup></a>, ואת האופן שבו מטען זה שבר את השפה שבינינו, בתוך העם היהודי, מאז טבח שמחת תורה.
+          </p>
+</section>
+<!-- Chapter 3: שני צירים -->
+<section class="scroll-mt-20" id="ch3">
+<div class="mb-space-md">
+<h2 class="text-headline-md font-headline-md text-text-main font-semibold tracking-tight pb-2 inline-block">
+              3. שני צירים: הבנה מול הסכמה
+            </h2>
+<div class="w-full h-px bg-outline-variant/40 mt-1"></div>
+</div>
+<p class="text-justify-custom text-text-main mb-space-md">
+            במאמר זה אבחן את היחס שבין העובדה הממשית לבין המטען הנפשי והתרבותי שהאדם מביא עמו אליה, ואת האופן שבו מטען זה שבר את השפה שבינינו, בתוך העם היהודי, מאז טבח שמחת תורה.
+          </p>
+<p class="text-justify-custom text-text-main">
+            במאמר זה אבחן את היחס שבין העובדה הממשית לבין המטען הנפשי והתרבותי שהאדם מביא עמו אליה, ואת האופן שבו מטען זה שבר את השפה שבינינו, בתוך העם היהודי, מאז טבח שמחת תורה.
+          </p>
+</section>
+<!-- Chapter 4: מעגלי קרבה -->
+<section class="scroll-mt-20" id="ch4">
+<div class="mb-space-md">
+<h2 class="text-headline-md font-headline-md text-text-main font-semibold tracking-tight pb-2 inline-block">
+              4. מעגלי קרבה
+            </h2>
+<div class="w-full h-px bg-outline-variant/40 mt-1"></div>
+</div>
+<p class="text-justify-custom text-text-main mb-space-md">
+            במאמר זה אבחן את היחס שבין העובדה הממשית לבין המטען הנפשי והתרבותי שהאדם מביא עמו אליה, ואת האופן שבו מטען זה שבר את השפה שבינינו, בתוך העם היהודי, מאז טבח שמחת תורה.
+          </p>
+<p class="text-justify-custom text-text-main">
+            במאמר זה אבחן את היחס שבין העובדה הממשית לבין המטען הנפשי והתרבותי שהאדם מביא עמו אליה, ואת האופן שבו מטען זה שבר את השפה שבינינו, בתוך העם היהודי, מאז טבח שמחת תורה.
+          </p>
+</section>
+<!-- Chapter 5: סיכום -->
+<section class="scroll-mt-20" id="ch5">
+<div class="mb-space-md">
+<h2 class="text-headline-md font-headline-md text-text-main font-semibold tracking-tight pb-2 inline-block">
+              5. סיכום
+            </h2>
+<div class="w-full h-px bg-outline-variant/40 mt-1"></div>
+</div>
+<p class="text-justify-custom text-text-main mb-space-md">
+            במאמר זה אבחן את היחס שבין העובדה הממשית לבין המטען הנפשי והתרבותי שהאדם מביא עמו אליה, ואת האופן שבו מטען זה שבר את השפה שבינינו, בתוך העם היהודי, מאז טבח שמחת תורה.
+          </p>
+<p class="text-justify-custom text-text-main">
+            במאמר זה אבחן את היחס שבין העובדה הממשית לבין המטען הנפשי והתרבותי שהאדם מביא עמו אליה, ואת האופן שבו מטען זה שבר את השפה שבינינו, בתוך העם היהודי, מאז טבח שמחת תורה.
+          </p>
+</section>
+<!-- Footnotes Section -->
+<section class="pt-space-xl mt-space-2xl border-t border-outline-variant/30 text-body-sm font-body-sm text-text-muted" id="footnotes">
+<div class="flex items-center gap-2 mb-space-md text-gold-thread font-semibold">
+<span class="material-symbols-outlined text-[18px]">notes</span>
+<span>הערות שוליים</span>
+</div>
+<ol class="space-y-space-sm pr-space-md list-decimal text-justify-custom">
+<li class="transition-colors hover:text-text-main" id="fn1">
+<span class="text-gold-thread font-bold mr-1">1.</span>
+              במאמר זה אבחן את היחס שבין העובדה הממשית לבין המטען הנפשי והתרבותי שהאדם מביא עמו אליה, ואת האופן שבו מטען זה שבר את השפה שבינינו, בתוך העם היהודי, מאז טבח שמחת תורה.
+              <a class="text-philosopher-accent text-xs font-label-sm mr-2 hover:underline" href="#ch1">↩ חזרה לטקסט</a>
+</li>
+<li class="transition-colors hover:text-text-main" id="fn2">
+<span class="text-gold-thread font-bold mr-1">2.</span>
+              במאמר זה אבחן את היחס שבין העובדה הממשית לבין המטען הנפשי והתרבותי שהאדם מביא עמו אליה, ואת האופן שבו מטען זה שבר את השפה שבינינו, בתוך העם היהודי, מאז טבח שמחת תורה.
+              <a class="text-philosopher-accent text-xs font-label-sm mr-2 hover:underline" href="#ch2">↩ חזרה לטקסט</a>
+</li>
+</ol>
+</section>
+<!-- Chapter 6: ביבליוגרפיה -->
+<section class="pt-space-lg scroll-mt-20" id="ch6">
+<div class="mb-space-md">
+<h2 class="text-headline-md font-headline-md text-text-main font-semibold tracking-tight pb-2 inline-block">
+              6. ביבליוגרפיה
+            </h2>
+<div class="w-full h-px bg-outline-variant/40 mt-1"></div>
+</div>
+<ul class="space-y-space-sm text-body-sm font-body-sm text-text-muted pr-space-md">
+<li class="flex items-start gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-gold-thread mt-2 shrink-0"></span>
+<span><strong>משנה ברכות ג, א</strong> — סדר זרעים, מסכת ברכות.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-gold-thread mt-2 shrink-0"></span>
+<span><strong>מרטין בובר</strong>, <em>אני ואתה</em>, מוסד ביאליק, ירושלים.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-gold-thread mt-2 shrink-0"></span>
+<span><strong>עמנואל לוינס</strong>, <em>כוליות ואינסוף</em>, מסה על החיצוניות, הוצאת מאגנס.</span>
+</li>
+</ul>
+</section>
+</div>
+<!-- Article End Mark / Sigil -->
+<div class="mt-space-2xl pt-space-lg flex justify-center items-center gap-space-sm text-outline-variant">
+<span class="w-8 h-px bg-outline-variant/50"></span>
+<span class="text-gold-thread font-headline-md text-sm">❦</span>
+<span class="w-8 h-px bg-outline-variant/50"></span>
+</div>
+</article>
+</main>
+<!-- Footer (Shared Component) -->
+<footer class="w-full bg-philosopher-surface border-t border-outline-variant/30 mt-space-2xl">
+<div class="w-full px-gutter-mobile md:px-margin py-8 max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+<!-- Copyright text exact from JSON -->
+<div class="text-body-sm font-body-sm text-text-muted">
+        © יותם פרום · כל הזכויות שמורות
+      </div>
+<!-- Footer Navigation Links exact from JSON -->
+<div class="flex flex-wrap items-center justify-center gap-space-md text-label-sm font-label-sm">
+<a class="text-text-muted hover:text-text-main transition-colors duration-200" href="#">
+          אודות
+        </a>
+<a class="text-text-muted hover:text-text-main transition-colors duration-200" href="#footnotes">
+          הערות שוליים
+        </a>
+<a class="text-gold-thread font-medium hover:text-primary transition-colors duration-150" href="#">
+          ייצוא לסוכן
+        </a>
+<a class="text-text-muted hover:text-text-main transition-colors duration-200" href="#">
+          מפתח מושגים
+        </a>
+</div>
+</div>
+</footer>
+</body></html>

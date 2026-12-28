@@ -1,0 +1,29 @@
+Waiting for the 60s timer before the next list_screens retry (attempt 2 of 15).
+
+Attempt 2 also came back empty. Waiting for the next retry (3 of 15).
+
+Attempt 3 was empty too. Waiting for attempt 4 of 15.
+
+Attempt 4 was empty. Waiting for attempt 5 of 15.
+
+Attempt 5 was empty. Waiting for attempt 6 of 15.
+
+Attempt 6 was empty. Waiting for attempt 7 of 15.
+
+Attempt 7 was empty. Waiting for attempt 8 of 15.
+
+Attempt 8 was empty. Waiting for attempt 9 of 15.
+
+Attempt 9 was empty. Waiting for attempt 10 of 15.
+
+Attempt 10 was empty. Waiting for attempt 11 of 15.
+
+Attempt 11 was empty. Waiting for attempt 12 of 15.
+
+Attempt 12 was empty. Waiting for attempt 13 of 15.
+
+Attempt 13 was empty. Waiting for attempt 14 of 15.
+
+Attempt 14 was empty. Waiting for the last retry, attempt 15 of 15.
+
+Fetch failed: project 7514333389707353621 has no screen, so there's no full-page PNG. `list_screens` came back empty on all 15 tries (about 15 min), and the project hasn't been updated since 2026-10-22 20:52Z. The only image is the project thumbnail, a 1376×768 landscape JPEG, so it's an image asset, not a page. I saved it as `wt/design/stitch/phil-a-dark-thumb.jpg` and overwrote an earlier `phil-a-dark.json` with `png:false, html:false` (the old file recorded the same result).

@@ -1,0 +1,48 @@
+/* The admin "AI" section (G24). Restrained (DESIGN.md admin scene), full width (G9), logical properties and tokens
+   only, no motion. Step states are text first; colour and border only repeat what the text says. */
+.ai-main { max-inline-size: none; padding-inline: var(--gutter); }
+.ai-main > h1 { margin-block: var(--sp-3); }
+.ai-card a:focus-visible { outline: var(--ring) solid var(--accent); outline-offset: var(--ring-offset); }
+
+.ai-intro { max-inline-size: var(--measure-wide); color: var(--muted); }
+.ai-grid { display: grid; gap: var(--sp-4); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 48rem) { .ai-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--measure)), 1fr)); } }
+.ai-card { min-inline-size: 0; padding: var(--sp-4); background-color: var(--surface); border: var(--hair) solid var(--line); border-radius: var(--radius); }
+.ai-card > h3, .ai-card > h2 { margin-block: var(--sp-0) var(--sp-2); font-size: var(--step-1); }
+.ai-meta { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--sp-1) var(--sp-3); margin: var(--sp-0); }
+.ai-meta dt { color: var(--muted); }
+.ai-meta dd { margin: var(--sp-0); min-inline-size: 0; }
+.ai-text { white-space: pre-wrap; overflow-wrap: anywhere; max-inline-size: 100%; margin: var(--sp-0); padding: var(--sp-3); background-color: var(--bg); border: var(--hair) solid var(--line); border-radius: var(--radius); font-family: var(--font-mono); font-size: var(--step--1); }
+.ai-columns { display: grid; gap: var(--sp-5); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 64rem) { .ai-columns { grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--measure)), 1fr)); } }
+
+/* The loop: seven steps in reading order (right to left), wrapping on narrow screens. */
+.ai-timeline { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--margin-w)), 1fr)); gap: var(--sp-2); padding: var(--sp-0); margin-block: var(--sp-2); counter-reset: ai-step; }
+@media (min-width: 64rem) { .ai-timeline { grid-template-columns: repeat(7, minmax(0, 1fr)); } }
+.ai-timeline > li { counter-increment: ai-step; display: grid; gap: var(--sp-0); min-inline-size: 0; padding: var(--sp-2); border: var(--hair) solid var(--line); border-block-start: var(--ring) solid var(--line); border-radius: var(--radius); background-color: var(--surface); }
+.ai-step-name { font-weight: var(--w-bold); }
+.ai-step-name::before { content: counter(ai-step) ". "; color: var(--muted); font-weight: var(--w-regular); }
+.ai-step-state { font-size: var(--step--1); color: var(--muted); }
+.ai-timeline > li[data-state="done"] { border-block-start-color: var(--ok); }
+.ai-timeline > li[data-state="active"] { border-block-start-color: var(--accent); background-color: var(--soft); }
+.ai-timeline > li[data-state="waiting"] { border-color: var(--accent); border-block-start-color: var(--accent); background-color: var(--sel); }
+.ai-timeline > li[data-state="waiting"] .ai-step-state, .ai-timeline > li[data-state="failed"] .ai-step-state { color: var(--text); font-weight: var(--w-bold); }
+.ai-timeline > li[data-state="warn"] { border-block-start-color: var(--thread); }
+.ai-timeline > li[data-state="failed"] { border-style: dashed; border-color: var(--text); border-block-start-style: solid; }
+.ai-timeline > li[data-state="stopped"], .ai-timeline > li[data-state="pending"] { opacity: var(--o-faint); }
+
+.ai-list { margin: var(--sp-0); padding-inline-start: var(--sp-4); }
+.ai-list > li + li { margin-block-start: var(--sp-1); }
+.ai-sources { list-style: none; display: grid; gap: var(--sp-2); padding: var(--sp-0); margin: var(--sp-0); }
+.ai-sources > li { padding-block: var(--sp-2); border-block-end: var(--hair) solid var(--line); }
+.ai-kind { display: inline-block; margin-inline-end: var(--sp-2); padding-inline: var(--sp-1); font-size: var(--step--1); border: var(--hair) solid var(--line); border-radius: var(--r-2); }
+.ai-poses { list-style: none; display: grid; gap: var(--sp-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--margin-w)), 1fr)); padding: var(--sp-0); margin: var(--sp-0); }
+.ai-poses img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 1; object-fit: contain; background-color: var(--bg); border-radius: var(--radius); }
+.ai-poses figure { margin: var(--sp-0); }
+.ai-poses figcaption { margin-block-start: var(--sp-1); }
+.ai-main details > summary { min-block-size: var(--tap); display: flex; align-items: center; cursor: pointer; }
+/* Read-only documents (voice profiles, style sheets): running text keeps its line length (G9's one width limit). */
+.ai-doc { max-inline-size: var(--measure-wide); text-align: start; }
+.ai-doc pre, .ai-doc code { font-family: var(--font-mono); font-size: var(--step--1); white-space: pre-wrap; overflow-wrap: anywhere; }
+.ai-doc table { border-collapse: collapse; display: block; overflow-x: auto; }
+.ai-doc th, .ai-doc td { padding: var(--sp-1) var(--sp-2); border: var(--hair) solid var(--line); text-align: start; }

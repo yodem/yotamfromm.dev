@@ -1,0 +1,31 @@
+{
+  "mode": "philosopher",
+  "type": "post",
+  "slug": "vayetze-gate-of-heaven",
+  "title": "שער השמים: יעקב מול הזיקורת",
+  "category": "bible-and-interpretation",
+  "tags": [
+    "פרשת ויצא",
+    "סולם יעקב",
+    "בבל",
+    "המזרח הקדום",
+    "זיקורת",
+    "בית אל"
+  ],
+  "publishedAt": "2026-11-20",
+  "run": "content-runs/vayetze-gate-of-heaven",
+  "channels": [
+    "facebook"
+  ],
+  "series": {
+    "slug": "parashat-hashavua",
+    "order": 4
+  },
+  "summary": "יעקב קורא למקום שבו חלם ״בית אלהים״ ו״שער השמים״. על רקע בבל, ששמה נדרש שער האל, ועל רקע הזיקורת שלה, דבריו הם קריאת תיגר ותפנית, כמו התפנית של אברהם.",
+  "image": {
+    "src": "/media/vayetze-gate-of-heaven/cover.webp",
+    "alt": "מדרגות לבנים מדורגות, כמו כבש של זיקורת, עולות מקרקע סלעית בלילה ונעלמות בשמים כהים עם כמה כוכבים, ולמרגלותיהן אבן גסה אחת",
+    "prompt": "Make one illustration for an article on a personal website.\n\nTHE PIECE\nTitle (for your understanding only; do not write it in the image): שער השמים: יעקב מול הזיקורת\nCentral idea: When Jacob calls the place of his dream 'the gate of heaven', he answers Babylon, whose name was read as 'gate of the god' and whose ziggurat was meant to join earth and heaven: the true gate is here, a challenge and a turn like Abraham's, not a wholesale rejection.\nShow this one concrete image from the text: a stepped stairway of sun-dried bricks, like the ramp of a ziggurat, rising from bare rocky ground at night until its top fades into a dark sky with a few stars, and at its foot a single rough stone lying on the ground\nWhy this image (the sentence or idea it illustrates): the sullam of Jacob's dream, compared by scholars to the stairway of a ziggurat, and the stone he slept on at Bethel\n\nSTYLE GUIDE (shared by every image on the site)\n## Family\nOne visual family for the whole site: quiet, material, made by hand. Every image shows one concrete thing taken from\nthe piece's own text (an object, a place, a gesture of materials), never a generic \"technology\" or \"spirituality\"\npicture. The image carries a fact about its post; it is not decoration.\n\n## Medium\nFlat-lit still life in a printmaking register: risograph or linocut texture, visible paper grain, two or three ink\nlayers with slight misregistration. Matte, no gloss, no 3D render look, no photo-realism, no lens effects.\n\n## Composition\n- Landscape 16:9 (the site crops to 1600 x 900).\n- One subject, placed off centre, with generous empty paper around it; a calm, legible silhouette at small sizes.\n- The right-hand third stays quieter than the left (the page is right-to-left and the title sits near it).\n- Seen straight on or from slightly above. Simple shapes, few objects, no clutter.\n\n## Palette family\nWarm paper grounds and deep, committed inks. Each mode below takes its own variant of this family; the variants share\nthe paper, the grain and the binding thread gold `#B08A3E`, so the three modes read as one site.\n\n## Never appears\n- No faces, no people, no figures or silhouettes of people, no hands, no body parts.\n- No likeness of Yotam or of any real person.\n- No text of any kind: no letters, words, numbers, Hebrew or Latin script, logos, signatures, watermarks, captions,\n  readable code or readable screens. Pages, scrolls and screens show only abstract lines standing in for text.\n- No brand marks, no product names, no app icons.\n- No gradients used as glow, no neon, no lens flare, no glossy 3D.\n\nMODE COLOURS (philosopher)\nThe study and the book.\nSepia `#2A211B` for the darkest marks.\nRed owns 30-60% of the image; it is not a cream image with a red dot.\nColours (flat ink layers on the paper; they set colour only, never extra objects): #FAF6EE, #F1E6D6, #C0545D, #7A1F2B, #B08A3E, #2A211B.\n\nSUBJECT RULE: draw only the concrete image above, recognisably. Do not add a terminal or screen panel, a gold or\nbinding thread, a stitch or seam, circles, discs or abstract shapes unless the concrete image itself names them.\n\nHARD RULES, AGAIN: no text, letters, numbers or script of any kind; no people, no faces, no hands, no likeness of\nanyone; landscape 16:9; one concrete subject on quiet paper.",
+    "provider": "gemini"
+  }
+}

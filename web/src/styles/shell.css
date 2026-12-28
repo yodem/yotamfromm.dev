@@ -1,0 +1,188 @@
+/* The shell (r2): header, mode toggle, theme toggle, phone menu, section nav, footer, epigraph (the home hero's). */
+
+/* ---------- header ---------- */
+/* r2: the controls are soft pills (--r-control, every scene), the mode
+   toggle shows only the current mode and the theme toggle is an icon. */
+.site-header {
+  color: var(--text);
+  font-family: var(--font-body); font-size: var(--step-0); line-height: var(--lh-body);
+}
+/* r8 G1: the header box is the whole viewport (no max-width, no side margin); the gutter is padding inside it, the
+   same as the page's, so the edges line up. --header-h is the row's height (the home hero subtracts it). */
+:root { --header-h: calc(var(--tap) + var(--sp-3) * 2 + var(--hair)); }
+.header-inner {
+  display: flex; align-items: center; gap: var(--sp-3);
+  inline-size: 100%; padding-block: var(--sp-3); padding-inline: max(var(--gutter), 2.5%);
+}
+
+/* r10: one header on every page: a small glass pill (a blur layer and a tint layer, pseudo-elements, so the blur does not
+   become the containing block of the phone drawer, which is fixed). On the home it floats over the full-screen hero and
+   scrolls away with it; on every other page it sits in the flow above the content, the same pill. */
+.site-header {
+  position: relative; z-index: 5; isolation: isolate; margin: var(--sp-3) max(var(--gutter), 2.5%) var(--sp-0);
+  border-block-end: 0; border-radius: var(--r-pill); background-color: transparent; box-shadow: var(--shadow-soft);
+}
+.site-header[data-mode="home"] { position: absolute; inset-block-start: var(--sp-3); inset-inline: max(var(--gutter), 2.5%); margin: var(--sp-0); }
+.site-header::before, .site-header::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; }
+.site-header::before { -webkit-backdrop-filter: blur(var(--blur-glass)) saturate(1.8); backdrop-filter: blur(var(--blur-glass)) saturate(1.8); }
+.site-header::after { background-color: var(--bg); opacity: 0.62; box-shadow: inset 0 0 0 var(--hair) var(--line); }
+.site-header .header-inner { padding-block: var(--sp-1); padding-inline: var(--sp-4); gap: var(--sp-2); }
+.site-header .brand { font-size: var(--step-1); }
+
+/* The name, top right in RTL: the display face, the one heavy thing in the bar. */
+.brand {
+  order: 1; display: inline-flex; align-items: center; min-block-size: var(--tap);
+  font-family: var(--font-display); font-weight: var(--w-bold); font-size: var(--step-2); line-height: var(--lh-head);
+  color: var(--text); text-decoration: none; white-space: nowrap;
+}
+.brand { gap: var(--sp-2); }
+.brand-mark { inline-size: var(--sp-5); block-size: var(--sp-5); flex: none; }
+.brand:hover { text-decoration: underline; text-decoration-thickness: var(--rule); }
+
+/* Below 64rem: one row = name … theme, menu; the sections and the mode switch live in the drawer (R-UX-21). */
+.theme-toggle { order: 3; margin-inline-start: auto; }
+.menu-button { order: 4; }
+.menu-panel { order: 5; flex-basis: 100%; }
+.menu-close { display: none; }
+.menu-overlay { display: none; }
+
+/* The round icon button: theme. */
+.theme-toggle {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  inline-size: var(--tap); block-size: var(--tap); padding: var(--sp-0);
+  border: var(--hair) solid var(--line); border-radius: var(--r-control); background-color: transparent; color: var(--text);
+  cursor: pointer;
+}
+.theme-toggle:hover { background-color: var(--soft); }
+
+.menu-button {
+  display: inline-flex; align-items: center; gap: var(--sp-2); min-block-size: var(--tap); padding-inline: var(--sp-4);
+  border: var(--hair) solid var(--line); border-radius: var(--r-control); background-color: transparent; color: var(--text);
+  font-family: var(--font-body); font-weight: var(--w-bold); cursor: pointer;
+}
+.menu-button[hidden] { display: none; }
+.menu-button[aria-expanded="true"] { background-color: var(--soft); }
+
+/* Section nav: you-are-here by two cues, weight and a thick underline (plus the accent colour). */
+.section-nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: var(--sp-0) var(--sp-4); margin: var(--sp-0); padding: var(--sp-0); }
+.section-nav a {
+  display: inline-flex; align-items: center; min-block-size: var(--tap); padding-inline: var(--sp-1);
+  color: var(--text); text-decoration: none;
+}
+.section-nav a:hover { text-decoration: underline; text-decoration-thickness: var(--hair); }
+.section-nav a[aria-current="page"] {
+  font-weight: var(--w-bold); color: var(--accent);
+  text-decoration: underline; text-decoration-thickness: var(--rule); text-underline-offset: var(--sp-2);
+}
+.section-nav a[aria-current="page"]:focus-visible { color: var(--on-accent); }
+
+/* ---------- mode toggle ----------
+   A pill track of three full names, each with its mode's dot; the current mode sits on the thumb (r8 G1). */
+.mode-toggle ul {
+  list-style: none; display: flex; margin: var(--sp-0); padding: var(--sp-0) var(--sp-1); gap: var(--sp-1);
+  border-radius: var(--r-control); background-color: transparent; box-shadow: inset 0 0 0 var(--hair) var(--line);
+}
+.mode-toggle li { display: flex; }
+.mode-toggle a {
+  position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2);
+  min-block-size: var(--tap); min-inline-size: calc(var(--tap) - var(--sp-2)); padding-inline: var(--sp-3);
+  border-radius: var(--r-control); color: var(--text); text-decoration: none; font-size: var(--step--1); line-height: var(--lh-body);
+  white-space: nowrap;
+}
+.mode-toggle a:hover .mode-name { text-decoration: underline; }
+.mode-thumb {
+  position: absolute; inset: var(--hair) var(--sp-0); z-index: -1; border-radius: var(--r-control); background-color: var(--accent);
+  opacity: 0; transition: opacity var(--dur-hover) var(--ease);
+}
+.mode-toggle a { transition: color var(--dur-hover) var(--ease); }
+.mode-toggle a[aria-current="true"] { color: var(--on-accent); font-weight: var(--w-bold); }
+.mode-toggle a[aria-current="true"] .mode-thumb { opacity: 1; }
+/* Pressed, before the next page arrives: the thumb moves to the pressed segment at once. */
+.mode-toggle ul[data-pending] a[aria-current="true"] { color: var(--text); font-weight: var(--w-regular); }
+.mode-toggle ul[data-pending] a[aria-current="true"] .mode-thumb { opacity: 0; }
+.mode-toggle a[data-pressed="true"] { color: var(--on-accent); font-weight: var(--w-bold); }
+.mode-toggle a[data-pressed="true"] .mode-thumb { opacity: 1; }
+.mode-toggle a:focus-visible .mode-thumb { opacity: 1; }
+.mode-dot {
+  inline-size: var(--dot); block-size: var(--dot); flex: none; border-radius: var(--r-pill);
+  background-color: var(--mark); outline: var(--hair) solid var(--bg);
+}
+
+/* ---------- theme toggle: an icon only; pressed = filled; the glyph shows the theme you would get ---------- */
+.theme-toggle[aria-pressed="true"] { background-color: var(--soft); }
+.theme-sun { display: none; }
+.theme-toggle[aria-pressed="true"] .theme-sun { display: block; }
+.theme-toggle[aria-pressed="true"] .theme-moon { display: none; }
+
+/* The drawer (JS only; without it the panel stays in the flow under the row). It slides from the inline-start side
+   (transform only) over an overlay, and closes with Esc, the overlay or the close button. */
+@media (max-width: 63.999rem) {
+  .header-inner { flex-wrap: wrap; }
+  /* Before hydration the drawer is closed and the row is one line (R-UX-21, stable at 375); the layout's <noscript>
+     rule puts the panel back in the flow when there is no script at all. */
+  .menu-panel:not([data-ready]) { display: none; }
+  .menu-panel[data-ready] {
+    position: fixed; inset-block: var(--sp-0); inset-inline-start: var(--sp-0); z-index: 20;
+    inline-size: 85%; max-inline-size: calc(var(--tap) * 7); flex-basis: auto; overflow-y: auto;
+    display: flex; flex-direction: column; gap: var(--sp-5); padding: var(--sp-5);
+    background-color: var(--bg); border-inline-end: var(--hair) solid var(--line);
+    translate: 0 0; visibility: visible;
+  }
+  .menu-panel[data-ready][data-collapsed="true"] { translate: 100% 0; visibility: hidden; }
+  .menu-panel[data-ready][data-collapsed="true"]:dir(ltr) { translate: -100% 0; }
+  .menu-panel[data-ready] .menu-close {
+    display: inline-flex; align-items: center; justify-content: center; align-self: flex-end;
+    inline-size: var(--tap); block-size: var(--tap); padding: var(--sp-0);
+    border: var(--hair) solid var(--muted); border-radius: var(--r-control); background-color: var(--surface); color: var(--text);
+    cursor: pointer;
+  }
+  .menu-overlay { display: block; position: fixed; inset: var(--sp-0); z-index: 19; background-color: var(--text); opacity: 0.4; }
+  .menu-panel[data-ready] .section-nav ul { flex-direction: column; gap: var(--sp-1); }
+  .menu-panel[data-ready] .section-nav a { inline-size: 100%; font-size: var(--step-1); }
+  /* r14 (reader): at 360-390px the panel is narrower than three padded names ("Phil…" was cut off). The row takes the
+     panel's width and its three segments share it, with tighter padding and gap, so nothing clips. */
+  .menu-panel[data-ready] .mode-toggle ul { inline-size: 100%; }
+  .menu-panel[data-ready] .mode-toggle li { flex: 1 1 auto; min-inline-size: 0; }
+  .menu-panel[data-ready] .mode-toggle a { flex: 1 1 auto; padding-inline: var(--sp-2); gap: var(--sp-1); min-inline-size: 0; }
+}
+@media (max-width: 63.999rem) and (prefers-reduced-motion: no-preference) {
+  .menu-panel[data-ready] { transition: translate var(--dur-enter) var(--ease); }
+  .menu-panel[data-ready][data-collapsed="true"] { transition: translate var(--dur-exit) var(--ease), visibility var(--dur-exit) var(--ease); }
+}
+
+/* From 64rem: one row across the viewport: name, the sections (taking the free space), the mode switch, the theme toggle. */
+@media (min-width: 64rem) {
+  .header-inner { flex-wrap: nowrap; }
+  .menu-button { display: none; }
+  .menu-panel, .menu-panel[data-collapsed="true"] {
+    order: 2; flex: 1 1 auto; min-inline-size: 0; display: flex; align-items: center; justify-content: space-between;
+    gap: var(--sp-4); visibility: visible;
+  }
+  .theme-toggle { order: 3; margin-inline-start: var(--sp-0); }
+  .section-nav ul { flex-wrap: nowrap; }
+  .section-nav a { white-space: nowrap; }
+}
+
+/* ---------- footer ---------- */
+.site-footer {
+  margin-block-start: var(--sp-8); padding-block: var(--sp-7) var(--sp-6);
+  background-color: var(--surface); color: var(--text); border-block-start: var(--hair) solid var(--line);
+  font-family: var(--font-body); font-size: var(--step--1); line-height: var(--lh-body);
+}
+.footer-inner { display: grid; gap: var(--sp-6); justify-items: center; text-align: center; }
+.footer-links { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-0) var(--sp-5); margin: var(--sp-0); padding: var(--sp-0); }
+.footer-links a { display: inline-flex; align-items: center; min-block-size: var(--tap); color: var(--text); }
+.footer-fine { display: grid; gap: var(--sp-1); color: var(--muted); }
+/* r6 G9: from 48rem the footer uses the page's width, the links at the inline start and the fine print at the end,
+   on the same edges as the header and the content (not a centred stack). */
+@media (min-width: 48rem) {
+  .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-4) var(--sp-7); text-align: start; }
+  .footer-links { justify-content: flex-start; }
+  .footer-fine { justify-items: end; text-align: end; }
+}
+
+/* ---------- epigraph ---------- */
+.epigraph { margin: var(--sp-0); max-inline-size: var(--measure); }
+.epigraph blockquote { border: 0; padding: var(--sp-0); margin: var(--sp-0); color: var(--text); font-family: var(--font-display); font-size: var(--step-1); line-height: var(--lh-verse); }
+.epigraph figcaption { color: var(--muted); font-size: var(--step--1); margin-block-start: var(--sp-2); font-family: var(--font-body); }
+.epigraph-lead blockquote { font-size: var(--verse); line-height: var(--lh-verse); }

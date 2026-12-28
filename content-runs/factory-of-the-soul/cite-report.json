@@ -1,0 +1,10 @@
+{
+  "mode": "together",
+  "quotes": {"entries": 17, "verified": 17, "sefaria": 9, "trove": 8},
+  "rewrites": ["paragraphs 0, 8, 13, 17: ASCII-quoted terms (מפעל תוכנה, המדינה, האתיקה הניקומאכית, עיר קטנה, טוב מאוד) read as quotes; quote marks removed", "fact-check: citation locators 'ב, 1' and Stephanus numbers rewritten as 'ספר ב, פרק א' and 'Republic IV'"],
+  "needsReview": [],
+  "caveat": "The Liebes Aristotle quotes were checked against the OCR text of the scan in Trove (pp. 38-39); they read clean, but compare them with the printed page.",
+  "thesis-check": "ok",
+  "fact-check": "no unverified numbers",
+  "prose-shape": {"pass": true, "headings": 4, "paragraphs": 29}
+}

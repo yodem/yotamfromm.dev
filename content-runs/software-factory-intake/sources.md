@@ -1,0 +1,6 @@
+# Sources: software-factory-intake
+1. Trove `cmwtqlsfo3luy0jqbrki78g8z` (his research): single entry point (p. 7); readiness = how it will be checked (pp. 42, 56); gap-analysis intake with three ranked answers (pp. 42, 58); intake options (p. 7); triage loop (p. 8). Notes: ../software-factory-foundations/research-notes.md §2.1-2.2.
+2. His Factory Builder artifact data (private): components 1 Intake, 2 Triage, 3 Spec, with approaches, pros, cons; his own current state "Friday audit and weekly mirror, with no continuous loop".
+3. Joe Paravisini, Building a Software Factory: https://joeparavisini.com/writing/building-a-software-factory/ (signal, triage agent, label checkpoint; fetched 2026-11-26).
+4. Augment: https://www.augmentcode.com/blog/beyond-ai-coding-agents-how-we-built-augments-software-factory (Linear, Slack feedback, PagerDuty; Requirements → Ticket; fetched 2026-11-26).
+5. His tools (repos.json): /ticket SKILL.md (Problem / Idea / Direction, no implementation, duplicate check, project routing, only intake); /drive planning.md Ask (rounds, recommended answer worded so yes accepts it; facts from the repo, never from him); task-gate.md (checks run when a task completes); mirror-apply (weekly mirror answers).

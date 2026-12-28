@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>יותם פרום — שלושה עולמות</title>
+  <!-- Google Fonts: Frank Ruhl Libre, Noto Serif Hebrew, Miriam Libre, Public Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;600;700;900&family=JetBrains+Mono:wght@400;500&family=Miriam+Libre:wght@400;700&family=Noto+Serif+Hebrew:wght@300;400;600&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            // Palette from DESIGN.md (r13)
+            groundHome: '#191210',
+            surfaceHome: '#251E1C',
+            textMain: '#F2E9DF',
+            textMuted: '#B9AA9C',
+            goldThread: '#D3AE62',
+            roseMark: '#C0545D',
+            bindingRed: '#7A1F2B',
+            philGround: '#1C1513',
+            philSurface: '#271D1A',
+            philAccent: '#E07A82',
+            tealAccent: '#3FB79B',
+            devGround: '#0F1419',
+            devSurface: '#1B2025',
+          },
+          fontFamily: {
+            display: ['"Frank Ruhl Libre"', 'serif'],
+            serifHebrew: ['"Noto Serif Hebrew"', 'serif'],
+            uiHebrew: ['"Miriam Libre"', 'sans-serif'],
+            english: ['"Public Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #191210;
+      color: #F2E9DF;
+      font-family: 'Noto Serif Hebrew', serif;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Seamless scrollytelling background blend */
+    .scrolly-background {
+      background: linear-gradient(180deg, 
+        #1C1513 0%, 
+        #211516 28%,
+        #1B181A 48%, 
+        #16191D 68%, 
+        #0F1419 100%
+      );
+    }
+
+    /* Subtle hairline border styling */
+    .hairline-border {
+      border-color: rgba(211, 174, 98, 0.16);
+    }
+
+    .hairline-rule {
+      background: linear-gradient(90deg, transparent, rgba(211, 174, 98, 0.28), transparent);
+      height: 1px;
+    }
+
+    /* Indicator spine line */
+    .spine-track {
+      background: rgba(185, 170, 156, 0.18);
+    }
+
+    /* Smooth chapter entry styling */
+    .chapter-section {
+      min-height: 92vh;
+      scroll-margin-top: 100px;
+    }
+
+    /* Transition ease for robot states */
+    .robot-view {
+      transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1), transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+  </style>
+</head>
+<body class="selection:bg-[#7A1F2B] selection:text-[#F2E9DF]">
+
+  <!-- Top Sticky Header -->
+  <header class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-[#191210]/85 border-b border-white/5 transition-all">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      
+      <!-- Right side in RTL: Site Name / Identity -->
+      <div class="flex items-center gap-4">
+        <a href="#top" class="group flex items-center gap-3 text-right">
+          <div class="w-8 h-8 rounded-full border border-[#D3AE62]/40 bg-[#251E1C] flex items-center justify-center text-xs font-serif font-bold text-[#D3AE62] shadow-sm">
+            י
+          </div>
+          <div>
+            <h1 class="font-display text-2xl font-bold tracking-tight text-[#F2E9DF] group-hover:text-[#D3AE62] transition-colors leading-none">
+              יותם פרום
+            </h1>
+            <span class="text-[12px] font-uiHebrew text-[#B9AA9C]/80 block mt-1">מחשבה יהודית · מערכות AI</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Left side in RTL: Navigation status badge + Menu Button -->
+      <div class="flex items-center gap-4">
+        <div class="hidden sm:inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#251E1C]/80 border border-white/10 text-xs font-uiHebrew text-[#B9AA9C]">
+          <span class="inline-block w-2 h-2 rounded-full bg-[#3FB79B] animate-pulse"></span>
+          <span>פרק נוכחי: <strong class="text-[#F2E9DF] font-semibold">יחד</strong></span>
+        </div>
+        
+        <!-- Menu Button -->
+        <button type="button" aria-label="תפריט" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#251E1C] border border-[#D3AE62]/20 hover:border-[#D3AE62]/50 text-[#F2E9DF] font-uiHebrew text-sm hover:bg-[#2b2320] transition-all">
+          <span>תפריט</span>
+          <svg class="w-4 h-4 text-[#D3AE62]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Main Scrollytelling Section -->
+  <main class="relative scrolly-background pt-28 pb-32">
+
+    <!-- Top Intro Bar & Framing -->
+    <div class="max-w-6xl mx-auto px-6 mb-12 text-center">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#251E1C]/60 border border-[#D3AE62]/20 text-xs font-uiHebrew text-[#D3AE62] mb-3">
+        <span>מסלול תנועה בין שני שולחנות כתיבה</span>
+      </div>
+      <p class="text-sm font-uiHebrew text-[#B9AA9C] max-w-md mx-auto">
+        גללו כדי לעבור בין העולמות — הדמות מלווה את הקריאה ומשנה תנוחה בכל שלב
+      </p>
+    </div>
+
+    <!-- Scrollytelling Grid Container:
+         - RTL: Start side is RIGHT (Sticky Robot Guide)
+         - Center/Main: Text Chapters that scroll normally
+         - End side is LEFT: Vertical spine with 3 indicator dots
+    -->
+    <div class="max-w-7xl mx-auto px-6 relative">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start relative">
+
+        <!-- 1. STICKY ROBOT GUIDE COLUMN (Start Side / Right in RTL) -->
+        <div class="lg:col-span-4 sticky top-28 z-20">
+          <div class="bg-[#251E1C]/90 backdrop-blur-md rounded-3xl p-6 border border-[#D3AE62]/20 shadow-2xl relative overflow-hidden">
+            
+            <!-- Atmospheric glow behind robot matching "יחד" mode (rose + teal blend) -->
+            <div id="robot-glow" class="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-gradient-to-br from-[#E07A82]/20 via-[#3FB79B]/20 to-transparent blur-3xl pointer-events-none transition-all duration-700"></div>
+
+            <div class="flex items-center justify-between border-b border-white/5 pb-3 mb-5">
+              <div class="flex items-center gap-2">
+                <span class="inline-block w-2.5 h-2.5 rounded-full bg-[#C0545D]"></span>
+                <span class="text-xs font-uiHebrew tracking-wider uppercase text-[#B9AA9C]">מדריך האתר</span>
+              </div>
+              <span id="robot-mode-tag" class="text-xs font-uiHebrew font-bold text-[#3FB79B] bg-[#3FB79B]/10 px-2.5 py-0.5 rounded-full border border-[#3FB79B]/20">
+                מצב פעיל: יחד
+              </span>
+            </div>
+
+            <!-- Interactive visual placeholder container for robot illustrations -->
+            <div class="relative w-full aspect-[4/5] rounded-2xl bg-[#191210] border border-white/5 overflow-hidden flex flex-col items-center justify-center p-4">
+              
+              <!-- Background blueprint / parchment texture simulation -->
+              <div class="absolute inset-0 opacity-15 pointer-events-none" style="background-image: radial-gradient(circle at 1px 1px, rgba(211, 174, 98, 0.4) 1px, transparent 0); background-size: 20px 20px;"></div>
+
+              <!-- Pose 1: Philosopher (hidden/faded in this "יחד" entering frame) -->
+              <div id="pose-philosopher" class="robot-view absolute inset-0 flex flex-col items-center justify-center p-6 text-center opacity-0 pointer-events-none translate-y-4">
+                <div class="w-36 h-36 rounded-2xl bg-[#271D1A] border border-[#E07A82]/30 flex flex-col items-center justify-center mb-4 relative shadow-inner">
+                  <!-- Red Scarf visual accent -->
+                  <div class="absolute top-8 w-14 h-3 bg-[#7A1F2B] rounded-full shadow-sm"></div>
+                  <!-- Robot head with book -->
+                  <svg class="w-16 h-16 text-[#E07A82]" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="20" y="16" width="24" height="20" rx="4" fill="#201715"/>
+                    <circle cx="28" cy="26" r="2.5" fill="#E07A82"/>
+                    <circle cx="36" cy="26" r="2.5" fill="#E07A82"/>
+                    <path d="M14 48c6-4 18-4 18 0v-16c-6-4-18-4-18 0z" fill="#2A1B18"/>
+                    <path d="M50 48c-6-4-18-4-18 0v-16c6-4 18-4 18 0z" fill="#2A1B18"/>
+                    <path d="M32 32v16"/>
+                  </svg>
+                </div>
+                <div class="text-xs font-mono text-[#D3AE62] bg-[#191210] px-3 py-1 rounded-md border border-[#D3AE62]/30">
+                  דמות: פילוסוף
+                </div>
+                <p class="text-xs text-[#B9AA9C] mt-2 font-serifHebrew">רובוט עם צעיף אדום שקוע בעיון בספרים עתיקים</p>
+              </div>
+
+              <!-- Pose 2: Together / יחד (ACTIVE FRAME — Entering scene) -->
+              <div id="pose-together" class="robot-view absolute inset-0 flex flex-col items-center justify-center p-6 text-center opacity-100 translate-y-0">
+                <!-- Illustrated SVG robot with scarf & dual elements (quill + logic wave) -->
+                <div class="w-40 h-40 rounded-2xl bg-gradient-to-b from-[#271D1A] to-[#1B2025] border-2 border-[#3FB79B]/50 flex flex-col items-center justify-center mb-4 relative shadow-xl">
+                  
+                  <!-- Soft dual halo -->
+                  <div class="absolute inset-0 rounded-2xl bg-gradient-to-tr from-[#E07A82]/15 via-transparent to-[#3FB79B]/20 pointer-events-none"></div>
+
+                  <!-- Robot Guide Vector Silhouette -->
+                  <svg class="w-24 h-24 relative z-10" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Head Antenna with golden beacon -->
+                    <line x1="50" y1="12" x2="50" y2="20" stroke="#D3AE62" stroke-width="2.5" stroke-linecap="round"/>
+                    <circle cx="50" cy="11" r="3" fill="#D3AE62"/>
+
+                    <!-- Head Box -->
+                    <rect x="32" y="20" width="36" height="26" rx="6" fill="#1E2328" stroke="#3FB79B" stroke-width="2"/>
+                    <!-- Eyes glowing (left teal, right rose) -->
+                    <circle cx="43" cy="33" r="3.5" fill="#3FB79B"/>
+                    <circle cx="57" cy="33" r="3.5" fill="#E07A82"/>
+                    <line x1="45" y1="41" x2="55" y2="41" stroke="#F2E9DF" stroke-width="1.5" stroke-linecap="round"/>
+
+                    <!-- Distinct Red Scarf (from r13 spec) -->
+                    <path d="M28 46 C34 44, 66 44, 72 46 C70 51, 60 52, 50 51 C40 52, 30 51, 28 46 Z" fill="#7A1F2B"/>
+                    <path d="M54 50 L58 68 C58 70, 52 71, 50 68 L48 51 Z" fill="#C0545D"/>
+
+                    <!-- Torso -->
+                    <rect x="34" y="52" width="32" height="30" rx="5" fill="#1C1819" stroke="rgba(211, 174, 98, 0.4)" stroke-width="1.5"/>
+                    
+                    <!-- Meeting symbols on chest: book & circuit junction -->
+                    <path d="M42 63 L46 66 L42 69" stroke="#E07A82" stroke-width="1.5" stroke-linecap="round"/>
+                    <circle cx="58" cy="66" r="2.5" fill="#3FB79B"/>
+                    <line x1="49" y1="66" x2="55" y2="66" stroke="#D3AE62" stroke-width="1.2" stroke-dasharray="2 1"/>
+
+                    <!-- Limbs -->
+                    <path d="M34 60 C26 64, 26 72, 32 76" stroke="#B9AA9C" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M66 60 C74 64, 74 72, 68 76" stroke="#B9AA9C" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </div>
+
+                <!-- Labelled Image Placeholder (Specified verbatim in prompt) -->
+                <div class="inline-flex items-center gap-2 text-xs font-mono text-[#F2E9DF] bg-[#191210] px-3.5 py-1.5 rounded-lg border border-[#3FB79B]/50 shadow-md">
+                  <span class="w-2 h-2 rounded-full bg-[#3FB79B] animate-ping"></span>
+                  <span>דמות: יחד</span>
+                </div>
+                <p class="text-xs text-[#B9AA9C] mt-2.5 font-serifHebrew max-w-[210px] leading-relaxed">
+                  הרובוט בצעיף אדום מחבר בין מדרש לבין חוט מחשבתי של קוד
+                </p>
+              </div>
+
+              <!-- Pose 3: Developer (hidden/faded in this "יחד" entering frame) -->
+              <div id="pose-developer" class="robot-view absolute inset-0 flex flex-col items-center justify-center p-6 text-center opacity-0 pointer-events-none translate-y-4">
+                <div class="w-36 h-36 rounded-2xl bg-[#1B2025] border border-[#3FB79B]/30 flex flex-col items-center justify-center mb-4 relative shadow-inner">
+                  <!-- Red Scarf visual accent -->
+                  <div class="absolute top-8 w-14 h-3 bg-[#7A1F2B] rounded-full shadow-sm"></div>
+                  <!-- Robot head at terminal -->
+                  <svg class="w-16 h-16 text-[#3FB79B]" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="20" y="16" width="24" height="20" rx="4" fill="#131920"/>
+                    <circle cx="28" cy="26" r="2.5" fill="#3FB79B"/>
+                    <circle cx="36" cy="26" r="2.5" fill="#3FB79B"/>
+                    <rect x="14" y="40" width="36" height="18" rx="2" fill="#0A0F14" stroke="#3FB79B" stroke-width="1.5"/>
+                    <path d="M18 46l3 3-3 3M24 52h6" stroke="#3FB79B" stroke-width="1.5"/>
+                  </svg>
+                </div>
+                <div class="text-xs font-mono text-[#3FB79B] bg-[#0F1419] px-3 py-1 rounded-md border border-[#3FB79B]/30">
+                  דמות: Developer
+                </div>
+                <p class="text-xs text-[#B9AA9C] mt-2 font-english">Robot at dark terminal console writing agent prompts</p>
+              </div>
+
+            </div>
+
+            <!-- Manual quick-switcher for interactive canvas preview -->
+            <div class="mt-4 pt-4 border-t border-white/5 flex items-center justify-between text-xs font-uiHebrew">
+              <span class="text-[#B9AA9C]/70">תצוגת הדמות:</span>
+              <div class="flex gap-1.5">
+                <button type="button" onclick="setMode('philosopher')" class="px-2 py-1 rounded hover:bg-white/5 text-[#B9AA9C] hover:text-[#E07A82] transition-colors">פילוסוף</button>
+                <button type="button" onclick="setMode('together')" class="px-2 py-1 rounded bg-[#3FB79B]/20 text-[#3FB79B] font-bold border border-[#3FB79B]/30">יחד</button>
+                <button type="button" onclick="setMode('developer')" class="px-2 py-1 rounded hover:bg-white/5 text-[#B9AA9C] hover:text-[#3FB79B] transition-colors">Developer</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+
+        <!-- 2. SCROLLING CHAPTERS COLUMN (Center/Main) -->
+        <div class="lg:col-span-7 space-y-28 lg:pr-4">
+
+          <!-- CHAPTER 1: פילוסוף (Passed by / Slightly dimmed) -->
+          <section id="chapter-philosopher" class="chapter-section flex flex-col justify-center transition-all duration-700 opacity-60">
+            <div class="bg-[#271D1A]/70 backdrop-blur-sm rounded-3xl p-8 lg:p-12 border border-[#E07A82]/15 shadow-xl relative overflow-hidden group">
+              
+              <!-- Subtle accent border line on the start side -->
+              <div class="absolute top-0 right-0 w-1.5 h-full bg-[#E07A82]/60 rounded-r-3xl"></div>
+
+              <!-- Header Tag -->
+              <div class="flex items-center gap-3 mb-6">
+                <span class="w-8 h-8 rounded-full bg-[#7A1F2B]/40 border border-[#E07A82]/30 flex items-center justify-center font-display text-sm text-[#E07A82]">
+                  א
+                </span>
+                <span class="text-xs font-uiHebrew tracking-wider text-[#E07A82] uppercase">
+                  פרק ראשון · בית המדרש והמחשבה
+                </span>
+              </div>
+
+              <!-- Mode Name as Large Heading -->
+              <h2 class="font-display text-4xl lg:text-5xl font-black text-[#F2E9DF] tracking-tight mb-3">
+                פילוסוף
+              </h2>
+
+              <!-- Subtitle (Exact verbatim copy) -->
+              <p class="font-serifHebrew text-xl lg:text-2xl text-[#E07A82] font-semibold mb-8 leading-snug">
+                מחשבת ישראל ופילוסופיה
+              </p>
+
+              <div class="hairline-rule mb-8"></div>
+
+              <!-- Paragraphs (Exact verbatim copy) -->
+              <div class="space-y-5 text-base lg:text-lg leading-relaxed text-[#F2E9DF]/90 font-serifHebrew">
+                <p>
+                  ליד השולחן הראשון אני לומד מחשבת ישראל ופילוסופיה בבר-אילן.
+                </p>
+                <p class="text-[#B9AA9C]">
+                  העיסוק במקורות איננו רק ארכיאולוגיה של רעיונות, אלא ניסיון להבין כיצד מושגים עמוקים של שפה, כוונה וברית ממשיכים לפעול בתוך שאלות קיומיות עכשוויות.
+                </p>
+              </div>
+
+              <!-- Mode footer link / citation anchor -->
+              <div class="mt-8 pt-6 border-t border-white/5 flex items-center justify-between">
+                <span class="text-xs font-uiHebrew text-[#B9AA9C]">טקסטים · מחקר · עיון</span>
+                <a href="#philosophy" class="inline-flex items-center gap-1.5 text-xs font-uiHebrew text-[#E07A82] hover:underline">
+                  <span>לקריאת מאמרים</span>
+                  <span class="font-mono text-xs">←</span>
+                </a>
+              </div>
+
+            </div>
+          </section>
+
+
+          <!-- CHAPTER 2: יחד (THE CURRENT ACTIVE FRAME — ENTERING IN FOCUS) -->
+          <section id="chapter-together" class="chapter-section flex flex-col justify-center transition-all duration-700 opacity-100 scale-[1.01]">
+            <div class="bg-gradient-to-b from-[#271D1A]/90 to-[#1B2025]/90 backdrop-blur-md rounded-3xl p-8 lg:p-12 border-2 border-[#3FB79B]/40 shadow-2xl relative overflow-hidden">
+              
+              <!-- Gradient side spine accent: rose to teal -->
+              <div class="absolute top-0 right-0 w-2 h-full bg-gradient-to-b from-[#E07A82] via-[#D3AE62] to-[#3FB79B] rounded-r-3xl"></div>
+
+              <!-- Soft ambient internal highlight -->
+              <div class="absolute -bottom-16 -left-16 w-56 h-56 rounded-full bg-[#3FB79B]/10 blur-3xl pointer-events-none"></div>
+
+              <!-- Header Tag with Both Accents -->
+              <div class="flex items-center justify-between mb-6">
+                <div class="flex items-center gap-3">
+                  <span class="w-8 h-8 rounded-full bg-[#251E1C] border border-[#3FB79B]/50 flex items-center justify-center font-display text-sm text-[#3FB79B] shadow-inner">
+                    ב
+                  </span>
+                  <div class="flex items-center gap-2">
+                    <span class="text-xs font-uiHebrew tracking-wider text-[#E07A82] font-semibold">חיבור</span>
+                    <span class="text-xs text-[#B9AA9C]">·</span>
+                    <span class="text-xs font-uiHebrew tracking-wider text-[#3FB79B] font-semibold">נקודת המפגש</span>
+                  </div>
+                </div>
+                
+                <span class="px-3 py-1 rounded-full bg-[#3FB79B]/15 text-[#3FB79B] border border-[#3FB79B]/30 text-xs font-uiHebrew font-semibold">
+                  נכנס כעת למסך
+                </span>
+              </div>
+
+              <!-- Mode Name as Large Heading -->
+              <h2 class="font-display text-5xl lg:text-6xl font-black text-[#F2E9DF] tracking-tight mb-3">
+                יחד
+              </h2>
+
+              <!-- Subtitle (Exact verbatim copy) -->
+              <p class="font-serifHebrew text-xl lg:text-2xl text-transparent bg-clip-text bg-gradient-to-l from-[#E07A82] via-[#D3AE62] to-[#3FB79B] font-bold mb-8 leading-snug">
+                טכנולוגיה ומחשבה יהודית נפגשות
+              </p>
+
+              <div class="hairline-rule mb-8"></div>
+
+              <!-- Paragraphs (Exact verbatim copy) -->
+              <div class="space-y-6 text-base lg:text-lg leading-relaxed text-[#F2E9DF] font-serifHebrew">
+                <p class="font-medium text-[#F2E9DF] text-lg lg:text-xl">
+                  הרבה מהכלים שאני בונה התחילו בשאלה מהשולחן הראשון.
+                </p>
+                <p class="text-[#B9AA9C] leading-relaxed">
+                  המפגש בין דיוק לוגי של קוד לבין עומק פרשני של בית המדרש יוצר פרספקטיבה אחרת: שפות בינה מלאכותית כצורות חדשות של דיאלוג, מודלים של ייצוג ידע, והבנה ביקורתית של מה נשמר ומה משתנה כשתבונה פוגשת אלגוריתם.
+                </p>
+              </div>
+
+              <!-- Interactive card highlight -->
+              <div class="mt-10 p-5 rounded-2xl bg-[#191210]/60 border border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                  <div class="w-2.5 h-2.5 rounded-full bg-[#D3AE62]"></div>
+                  <span class="text-sm font-uiHebrew text-[#F2E9DF]">החיבור הלוגי-הרמנויטי</span>
+                </div>
+                <div class="flex items-center gap-2 text-xs font-mono text-[#B9AA9C]">
+                  <span>AI Agent Architectures & Jewish Thought</span>
+                </div>
+              </div>
+
+            </div>
+          </section>
+
+
+          <!-- CHAPTER 3: Developer (Written in English letters, approaching) -->
+          <section id="chapter-developer" class="chapter-section flex flex-col justify-center transition-all duration-700 opacity-60">
+            <div class="bg-[#1B2025]/70 backdrop-blur-sm rounded-3xl p-8 lg:p-12 border border-[#3FB79B]/20 shadow-xl relative overflow-hidden group">
+              
+              <!-- Teal accent spine -->
+              <div class="absolute top-0 right-0 w-1.5 h-full bg-[#3FB79B]/60 rounded-r-3xl"></div>
+
+              <!-- Header Tag -->
+              <div class="flex items-center gap-3 mb-6">
+                <span class="w-8 h-8 rounded-full bg-[#0F1419] border border-[#3FB79B]/40 flex items-center justify-center font-display text-sm text-[#3FB79B]">
+                  ג
+                </span>
+                <span class="text-xs font-uiHebrew tracking-wider text-[#3FB79B] uppercase">
+                  פרק שלישי · השולחן הטכנולוגי
+                </span>
+              </div>
+
+              <!-- Mode Name as Large Heading (in English letters as specified) -->
+              <h2 class="font-english text-4xl lg:text-5xl font-black text-[#F2E9DF] tracking-tight mb-3">
+                Developer
+              </h2>
+
+              <!-- Subtitle (Exact verbatim copy) -->
+              <p class="font-serifHebrew text-xl lg:text-2xl text-[#3FB79B] font-semibold mb-8 leading-snug">
+                כלים לסוכני AI · באנגלית
+              </p>
+
+              <div class="hairline-rule mb-8"></div>
+
+              <!-- Paragraphs (Exact verbatim copy) -->
+              <div class="space-y-5 text-base lg:text-lg leading-relaxed text-[#F2E9DF]/90 font-serifHebrew">
+                <p>
+                  ליד השולחן השני אני בונה כלים לסוכני AI.
+                </p>
+                <p class="text-[#B9AA9C] font-english text-base leading-relaxed">
+                  Building developer tooling, multi-agent frameworks, context retrieval mechanisms, and deterministic execution layers with precision and pragmatic system architecture.
+                </p>
+              </div>
+
+              <!-- Terminal snippet card -->
+              <div class="mt-8 p-4 rounded-xl bg-[#0A0F14] border border-[#3FB79B]/30 font-mono text-xs text-[#3FB79B] flex items-center justify-between">
+                <span>$ agent-run --mode=autonomous --target=synthesis</span>
+                <span class="text-[#B9AA9C]/60">v0.9.4</span>
+              </div>
+
+            </div>
+          </section>
+
+        </div>
+
+
+        <!-- 3. VERTICAL SPINE INDICATOR (End Side / Left in RTL) -->
+        <div class="hidden lg:flex lg:col-span-1 justify-center sticky top-36 z-20">
+          <div class="flex flex-col items-center py-6 px-3 bg-[#251E1C]/80 backdrop-blur-md rounded-full border border-white/5 shadow-xl">
+            
+            <!-- Mode 1 Dot: פילוסוף -->
+            <a href="#chapter-philosopher" title="פרק 1: פילוסוף" class="group flex flex-col items-center my-2 focus:outline-none">
+              <span id="dot-philosopher" class="w-3.5 h-3.5 rounded-full border-2 border-[#E07A82] bg-transparent group-hover:bg-[#E07A82]/50 transition-all duration-300"></span>
+              <span class="text-[10px] font-uiHebrew text-[#B9AA9C] mt-1 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">פילוסוף</span>
+            </a>
+
+            <!-- Spine Line connecting 1 and 2 -->
+            <div class="w-0.5 h-16 spine-track relative my-1">
+              <!-- Active fill indicator between dots -->
+              <div id="spine-fill-1" class="absolute top-0 right-0 left-0 bg-gradient-to-b from-[#E07A82] to-[#3FB79B] h-full w-full"></div>
+            </div>
+
+            <!-- Mode 2 Dot: יחד (CURRENTLY ACTIVE) -->
+            <a href="#chapter-together" title="פרק 2: יחד" class="group flex flex-col items-center my-2 focus:outline-none relative">
+              <!-- Radiant ring indicating current active frame -->
+              <span class="absolute -inset-1.5 rounded-full bg-[#3FB79B]/25 animate-ping"></span>
+              <span id="dot-together" class="w-4 h-4 rounded-full border-2 border-[#3FB79B] bg-[#3FB79B] shadow-lg shadow-[#3FB79B]/50 transition-all duration-300 relative z-10"></span>
+              <span class="text-[10px] font-uiHebrew font-bold text-[#3FB79B] mt-1 whitespace-nowrap">יחד</span>
+            </a>
+
+            <!-- Spine Line connecting 2 and 3 -->
+            <div class="w-0.5 h-16 spine-track relative my-1">
+              <div id="spine-fill-2" class="absolute top-0 right-0 left-0 bg-[#3FB79B] h-0 w-full transition-all duration-300"></div>
+            </div>
+
+            <!-- Mode 3 Dot: Developer -->
+            <a href="#chapter-developer" title="פרק 3: Developer" class="group flex flex-col items-center my-2 focus:outline-none">
+              <span id="dot-developer" class="w-3.5 h-3.5 rounded-full border-2 border-[#B9AA9C]/40 bg-transparent group-hover:border-[#3FB79B] group-hover:bg-[#3FB79B]/30 transition-all duration-300"></span>
+              <span class="text-[10px] font-mono text-[#B9AA9C] mt-1 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Dev</span>
+            </a>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom Contextual Footer Line -->
+    <div class="max-w-4xl mx-auto mt-28 px-6 text-center border-t border-white/5 pt-8">
+      <div class="flex items-center justify-center gap-6 text-xs font-uiHebrew text-[#B9AA9C]">
+        <span>שפת ממשק: עברית (RTL)</span>
+        <span>·</span>
+        <span>טיפוגרפיה: Frank Ruhl Libre & Noto Serif Hebrew</span>
+        <span>·</span>
+        <span>מצב מוצג: פרק «יחד» נכנס לתצוגה</span>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    // Mode switcher logic for the sticky guide robot
+    function setMode(mode) {
+      const poses = {
+        philosopher: document.getElementById('pose-philosopher'),
+        together: document.getElementById('pose-together'),
+        developer: document.getElementById('pose-developer'),
+      };
+      const dots = {
+        philosopher: document.getElementById('dot-philosopher'),
+        together: document.getElementById('dot-together'),
+        developer: document.getElementById('dot-developer'),
+      };
+      const chapters = {
+        philosopher: document.getElementById('chapter-philosopher'),
+        together: document.getElementById('chapter-together'),
+        developer: document.getElementById('chapter-developer'),
+      };
+      const glow = document.getElementById('robot-glow');
+      const tag = document.getElementById('robot-mode-tag');
+
+      // Reset all poses
+      Object.keys(poses).forEach(key => {
+        poses[key].classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+        poses[key].classList.remove('opacity-100', 'translate-y-0');
+      });
+
+      // Reset chapters
+      Object.keys(chapters).forEach(key => {
+        chapters[key].classList.add('opacity-60');
+        chapters[key].classList.remove('opacity-100', 'scale-[1.01]');
+      });
+
+      // Reset dots
+      dots.philosopher.className = 'w-3.5 h-3.5 rounded-full border-2 border-[#E07A82] bg-transparent';
+      dots.together.className = 'w-3.5 h-3.5 rounded-full border-2 border-[#B9AA9C]/40 bg-transparent';
+      dots.developer.className = 'w-3.5 h-3.5 rounded-full border-2 border-[#B9AA9C]/40 bg-transparent';
+
+      if (mode === 'philosopher') {
+        poses.philosopher.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+        poses.philosopher.classList.add('opacity-100', 'translate-y-0');
+        chapters.philosopher.classList.remove('opacity-60');
+        chapters.philosopher.classList.add('opacity-100', 'scale-[1.01]');
+        dots.philosopher.className = 'w-4 h-4 rounded-full border-2 border-[#E07A82] bg-[#E07A82] shadow-lg shadow-[#E07A82]/50';
+        glow.className = 'absolute -top-12 -right-12 w-48 h-48 rounded-full bg-[#E07A82]/20 blur-3xl pointer-events-none transition-all duration-700';
+        tag.textContent = 'מצב פעיל: פילוסוף';
+        tag.className = 'text-xs font-uiHebrew font-bold text-[#E07A82] bg-[#E07A82]/10 px-2.5 py-0.5 rounded-full border border-[#E07A82]/20';
+      } else if (mode === 'together') {
+        poses.together.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+        poses.together.classList.add('opacity-100', 'translate-y-0');
+        chapters.together.classList.remove('opacity-60');
+        chapters.together.classList.add('opacity-100', 'scale-[1.01]');
+        dots.together.className = 'w-4 h-4 rounded-full border-2 border-[#3FB79B] bg-[#3FB79B] shadow-lg shadow-[#3FB79B]/50';
+        glow.className = 'absolute -top-12 -right-12 w-48 h-48 rounded-full bg-gradient-to-br from-[#E07A82]/20 via-[#3FB79B]/20 to-transparent blur-3xl pointer-events-none transition-all duration-700';
+        tag.textContent = 'מצב פעיל: יחד';
+        tag.className = 'text-xs font-uiHebrew font-bold text-[#3FB79B] bg-[#3FB79B]/10 px-2.5 py-0.5 rounded-full border border-[#3FB79B]/20';
+      } else if (mode === 'developer') {
+        poses.developer.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+        poses.developer.classList.add('opacity-100', 'translate-y-0');
+        chapters.developer.classList.remove('opacity-60');
+        chapters.developer.classList.add('opacity-100', 'scale-[1.01]');
+        dots.developer.className = 'w-4 h-4 rounded-full border-2 border-[#3FB79B] bg-[#3FB79B] shadow-lg shadow-[#3FB79B]/50';
+        glow.className = 'absolute -top-12 -right-12 w-48 h-48 rounded-full bg-[#3FB79B]/25 blur-3xl pointer-events-none transition-all duration-700';
+        tag.textContent = 'מצב פעיל: Developer';
+        tag.className = 'text-xs font-english font-bold text-[#3FB79B] bg-[#3FB79B]/10 px-2.5 py-0.5 rounded-full border border-[#3FB79B]/20';
+      }
+    }
+
+    // IntersectionObserver to auto-update sticky robot pose during actual scroll
+    document.addEventListener('DOMContentLoaded', () => {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.4) {
+            if (entry.target.id === 'chapter-philosopher') setMode('philosopher');
+            if (entry.target.id === 'chapter-together') setMode('together');
+            if (entry.target.id === 'chapter-developer') setMode('developer');
+          }
+        });
+      }, { threshold: [0.4, 0.7] });
+
+      const chap1 = document.getElementById('chapter-philosopher');
+      const chap2 = document.getElementById('chapter-together');
+      const chap3 = document.getElementById('chapter-developer');
+
+      if (chap1) observer.observe(chap1);
+      if (chap2) observer.observe(chap2);
+      if (chap3) observer.observe(chap3);
+    });
+  </script>
+</body>
+</html>

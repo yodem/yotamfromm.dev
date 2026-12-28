@@ -1,0 +1,59 @@
+/* r8 P4: the Sefaria Linker's anchors and popup, themed. Sefaria's script writes `all: unset`-style inline styles on
+   every anchor it creates, so the anchor rules need !important to win; its popup is a white card with fixed colours,
+   so it is repainted from the scene's tokens (readable in dark). Tokens only (scripts/check-tokens.mjs). */
+
+/* ---- the anchors: the scene's accent, a dotted underline (a regular link has a solid one), a focus ring ---- */
+a.sefaria-ref {
+  color: var(--accent) !important;
+  text-decoration-line: underline !important;
+  text-decoration-style: dotted !important;
+  text-decoration-thickness: var(--rule) !important;
+  text-decoration-color: currentColor !important;
+  text-underline-offset: var(--underline-offset) !important;
+  border-radius: var(--r-1) !important;
+}
+a.sefaria-ref:hover {
+  text-decoration-style: solid !important;
+}
+a.sefaria-ref:focus-visible {
+  outline: var(--rule) solid var(--accent) !important;
+  outline-offset: var(--ring-offset) !important;
+}
+
+/* ---- the popup (appended to <body>; ids give it the weight to beat the <style> the script injects) ---- */
+html #sefaria-popup {
+  background-color: var(--raised);
+  color: var(--text);
+  border-color: var(--line);
+  border-radius: 0 0 var(--r-2) var(--r-2);
+  box-shadow: var(--shadow-lift);
+}
+html #sefaria-popup #sefaria-linker-header {
+  background-color: var(--surface);
+  border-color: var(--line);
+  color: var(--text);
+}
+html #sefaria-popup #sefaria-title,
+html #sefaria-popup .sefaria-text,
+html #sefaria-popup .sefaria-text .he,
+html #sefaria-popup .sefaria-text .en {
+  color: var(--text);
+}
+html #sefaria-popup #sefaria-close { color: var(--muted); }
+html #sefaria-popup #sefaria-close:hover { color: var(--text); }
+html #sefaria-popup .sefaria-footer {
+  background-color: var(--surface);
+  border-color: var(--line);
+  color: var(--muted);
+}
+html #sefaria-popup .sefaria-read-more-button {
+  background-color: var(--raised);
+  border-color: var(--line);
+}
+html #sefaria-popup .sefaria-read-more-button a { color: var(--accent); text-decoration-line: underline; }
+html #sefaria-popup:focus-visible,
+html #sefaria-popup .sefaria-read-more-button a:focus-visible,
+html #sefaria-popup #sefaria-close:focus-visible {
+  outline: var(--rule) solid var(--accent);
+  outline-offset: var(--ring-offset);
+}

@@ -1,0 +1,58 @@
+/* The about page (r7 A1-A4). DESIGN.md tokens only, logical properties only; no motion. */
+.about { display: grid; gap: var(--sp-6); }
+.about-head {
+  display: grid; gap: var(--sp-5); align-items: center;
+  padding-block-end: var(--sp-5); border-block-end: var(--hair) solid var(--thread);
+}
+.about-head h1 { font-family: var(--font-display); font-size: var(--display); }
+.about-lead { font-size: var(--step-1); line-height: var(--lh-body); color: var(--muted); }
+.about-guide { inline-size: 40%; max-inline-size: calc(var(--sp-9) * 2); justify-self: start; }
+.about-grid { display: grid; gap: var(--sp-7); align-items: start; }
+.about-main { max-inline-size: none; }
+.about-main h2 { font-family: var(--font-display); font-size: var(--step-3); margin-block: var(--sp-7) var(--sp-3); }
+.about-main h2:first-child { margin-block-start: var(--sp-0); }
+.about-main > p { font-size: var(--step-1); line-height: var(--lh-body); max-inline-size: var(--container); }
+.about-side { display: grid; gap: var(--sp-5); }
+.about-portrait {
+  margin: var(--sp-0); inline-size: 60%; max-inline-size: calc(var(--sp-9) * 3.5); justify-self: start;
+  border-radius: var(--r-card); box-shadow: var(--glow-mark); overflow: hidden; background-color: var(--soft);
+}
+.about-portrait img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: var(--photo-ratio); object-fit: cover; }
+.about-card { padding: var(--sp-5); background-color: var(--surface); color: var(--text); border-radius: var(--r-card); }
+.about-card h2 { font-family: var(--font-display); font-size: var(--step-1); margin-block-end: var(--sp-3); }
+.about-card ul { list-style: none; margin: var(--sp-0); padding: var(--sp-0); display: grid; gap: var(--sp-2); }
+.about-card a { color: var(--accent); }
+.about-cv { font-weight: var(--w-bold); }
+.about-note { display: block; color: var(--muted); font-size: var(--step--1); }
+.about-foot { margin-block-start: var(--sp-6); padding-block-start: var(--sp-4); border-block-start: var(--hair) solid var(--line); }
+@media (min-width: 32rem) {
+  .about-main > p { text-align: justify; text-justify: inter-word; text-align-last: start; hyphens: none; }
+}
+@media (min-width: 48rem) {
+  .about-head { grid-template-columns: auto 1fr; }
+  /* r8 review: the together figure sits beside the title, not detached across the page. */
+  .about-guide { inline-size: calc(var(--sp-9) * 1.5); justify-self: start; order: -1; }
+  .about-portrait { inline-size: 100%; }
+}
+@media (min-width: 64rem) {
+  .about-grid { grid-template-columns: minmax(0, 1fr) calc(var(--sp-9) * 3.5); }
+  .about-side { position: sticky; inset-block-start: var(--sp-5); }
+}
+
+/* r8 A1: the two sides side by side, then the path. */
+.about-main { display: grid; gap: var(--sp-7); }
+.about-open > p { font-size: var(--step-1); line-height: var(--lh-body); max-inline-size: var(--container); }
+.about-sides h2, .about-path h2 { font-family: var(--font-display); font-size: var(--step-3); margin-block: var(--sp-0) var(--sp-4); }
+.about-sides-grid { display: grid; gap: var(--sp-4); }
+.about-side-card { padding: var(--sp-5); background-color: var(--surface); color: var(--text); border-radius: var(--r-card); display: grid; gap: var(--sp-3); align-content: start; }
+.about-side-card h3 { font-family: var(--font-display); font-size: var(--step-2); }
+.about-side-card p { margin: var(--sp-0); line-height: var(--lh-body); }
+.about-side-card a, .about-bridge a { color: var(--accent); font-weight: var(--w-bold); }
+.about-bridge { margin-block: var(--sp-4) var(--sp-0); color: var(--muted); }
+.about-path ol { list-style: none; margin: var(--sp-0); padding: var(--sp-0); display: grid; gap: var(--sp-3); }
+.about-path li { display: grid; gap: var(--sp-1); padding-block-end: var(--sp-3); border-block-end: var(--hair) solid var(--line); }
+.about-when { color: var(--muted); font-size: var(--step--1); font-weight: var(--w-bold); }
+@media (min-width: 48rem) {
+  .about-sides-grid { grid-template-columns: 1fr 1fr; }
+  .about-path li { grid-template-columns: calc(var(--sp-9) * 1.5) 1fr; align-items: baseline; }
+}

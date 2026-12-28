@@ -1,0 +1,19 @@
+Desktop home page of the DEVELOPER desk of Yotam Fromm's site. He does AI enablement: correct use of AI, from LLM wikis and knowledge bases to automations and agentic coding. Shown, not sold: no "hire me", no call-to-action in the hero.
+HERO: a large dark terminal window (title bar "~/developer", traffic-light dots) showing a REAL recorded agent run, monospace, left-to-right:
+$ claude "/academic-writer:draft --topic 'hope in modern Jewish thought'"
+● planning outline (6 claims)
+● sources: 14 passages from Sefaria, 3 from library
+● drafting in Hebrew, writer's voice profile loaded
+● citation check: 31/31 quotes match source word for word
+✓ draft ready for review
+with the teal ✓ line highlighted. Next to the terminal (right side in RTL) the heading "אני בונה כלים שעושים בינה מלאכותית אחראית יותר" and one line "מהנדס תוכנה בכיר בספריא. בונה תוספים ל-Claude Code לעולם המחקר."
+SECTION "על מה אני עובד עכשיו": THREE project STORIES as rows (not identical cards): each row = name, problem → what I built → what changed, plus a small visual: academic-writer ("תוסף ל-Claude Code שלוקח חוקר מנושא גולמי למאמר עם הערות שוליים, ובודק כל ציטוט מול המקור") with a small diff view; learn-toolkit ("/learn לכל נושא: טכנולוגיה, מושג פילוסופי או טקסט יהודי") with an agent routing graph where one node is a teal verified node; hebrew-book-producer ("מוביל כתב יד עברי דרך שלבי הפקת ספר") with a pipeline of stages.
+SECTION "כתיבה אחרונה": a time-ordered list with dates and mono tags: "Claude כותב, Codex סוקר" (דוגמה), "שערים דטרמיניסטיים במקום שיפוט של מודל" (דוגמה), "ניסוי עם בדיקות נסתרות" (דוגמה).
+SECTION "איך אני עובד": unnumbered short practices, each preceded by a prompt glyph "❯": "קוד דטרמיניסטי במקום שיפוט של מודל", "סוקר ממשפחת מודלים אחרת", "בדיקה לפני הצהרה".
+END: a quiet line "רוצים לדבר על זה? צרו קשר" as a plain link.
+LANGUAGE AND DIRECTION: The whole page is Hebrew, right-to-left (dir=rtl, lang=he). Layout mirrors for RTL: the first scan point is the TOP RIGHT. Latin text appears only inside code/terminal lines (left-to-right islands).
+HEADER (persistent, one row, full width): at the top RIGHT the name "יותם פרום" as the home link (wordmark, no logo icon). Then section links: "בית", "פרויקטים", "כתיבה", "איך אני עובד", "קורות חיים", "אודות". The current section "בית" is marked with BOTH bolder weight AND an underline. A visible search input with placeholder "חיפוש באתר" about 28 characters wide. A three-segment mode switch with all words visible: "מפתח" | "בזה וגם מזה" | "פילוסוף" (current: מפתח). A small sun/moon theme toggle button.
+BANNED: no small uppercase eyebrow/kicker labels above headings; no nested cards; no grid-paper background; no identical card grids; no 01/02/03 numbering; no gradient text; no glows; no photos of people (the portrait is a dashed placeholder box labelled "מקום לתמונה"); no stock photos.
+SAMPLE LABEL: items marked (דוגמה) show a small dashed tag "דוגמה".
+FONTS (Google Fonts): Miriam Libre for headings and body (Hebrew), JetBrains Mono for every command, code and log line.
+COLOURS: DARK THEME: background #0E1318, surface #151C24, text #E3EAF0, muted #9AA9B6, terminal #0A0F14, teal #46C9A8, amber #F0B45A, indigo #8E8EF5, rules #26313C. NOT near-black with a single neon pop: three accents used for meaning (teal = verified, amber = prompt, indigo = agent).

@@ -1,0 +1,123 @@
+/* The guide character (r6 G21): ModeFigure and GuideHint (Guide.tsx). DESIGN.md tokens only, logical properties only.
+   Motion: the idle bob runs only with prefers-reduced-motion: no-preference; otherwise every pose is static. */
+
+/* ---------- ModeFigure: the mode's pose in a soft glow of the mode's colours ---------- */
+.guide-figure {
+  position: relative; isolation: isolate; margin: var(--sp-0);
+  inline-size: 100%; aspect-ratio: var(--photo-ratio);
+}
+.guide-figure-glow {
+  position: absolute; z-index: 0; inset: 0; border-radius: var(--r-image); pointer-events: none;
+  background-color: var(--mark); opacity: 0.85;
+  box-shadow: 0 0 var(--sp-5) var(--sp-0) var(--mark), 0 0 var(--sp-9) var(--sp-4) var(--accent-2);
+}
+.guide-figure[data-mode="philosopher"] .guide-figure-glow {
+  background-color: var(--thread);
+  box-shadow: 0 0 var(--sp-5) var(--sp-0) var(--thread), 0 0 var(--sp-9) var(--sp-4) var(--mark);
+}
+.guide-figure-img {
+  position: relative; z-index: 1; display: block; inline-size: 100%; block-size: 100%; object-fit: cover;
+  border-radius: var(--r-image); background-color: var(--soft);
+}
+.guide-figure-empty { border: var(--rule) dashed var(--muted); background-color: var(--raised); }
+
+/* ---------- GuideHint: the small pose beside a speech bubble ---------- */
+.guide-hint-slot { display: block; }
+.guide-hint-slot:focus { outline: none; }
+.guide-hint-slot:empty { display: none; }
+.guide-hint {
+  display: flex; align-items: flex-end; gap: var(--sp-3);
+  margin-block: var(--sp-5); margin-inline: var(--sp-0);
+  max-inline-size: var(--measure-wide);
+}
+.guide-hint-slot[data-place="article-end"] .guide-hint { margin-block-start: var(--sp-7); }
+.guide-hint-face {
+  flex: none; display: block;
+  inline-size: calc(var(--sp-8) + var(--sp-2)); block-size: calc(var(--sp-8) + var(--sp-2));
+  border-radius: var(--r-pill); object-fit: cover; background-color: var(--soft);
+  border: var(--rule) solid var(--mark);
+}
+.guide-hint-bubble {
+  position: relative; flex: 1 1 auto; min-inline-size: 0;
+  padding-block: var(--sp-3); padding-inline: var(--sp-4);
+  border-radius: var(--r-2); background-color: var(--surface); color: var(--text);
+  box-shadow: var(--shadow-soft);
+}
+/* the tail points back at the character on the inline-start side */
+.guide-hint-bubble::before {
+  content: ""; position: absolute; inset-block-end: var(--sp-4); inset-inline-start: calc(var(--sp-2) * -1);
+  inline-size: var(--sp-4); block-size: var(--sp-4); background-color: var(--surface);
+  transform: rotate(45deg); border-radius: var(--r-0);
+}
+.guide-hint-text { position: relative; margin: var(--sp-0); font-size: var(--step-0); line-height: var(--lh-body); }
+.guide-hint-links {
+  position: relative; display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4);
+  margin-block: var(--sp-2) var(--sp-0); padding: var(--sp-0); list-style: none;
+}
+.guide-hint-links a { color: var(--accent); font-weight: var(--w-medium); }
+.guide-hint-close {
+  flex: none; align-self: flex-start; display: inline-grid; place-items: center;
+  inline-size: var(--tap); block-size: var(--tap); padding: var(--sp-0);
+  border: var(--hair) solid var(--line); border-radius: var(--r-button);
+  background-color: var(--bg); color: var(--muted); cursor: pointer;
+}
+.guide-hint-close:hover { color: var(--text); border-color: var(--muted); }
+.guide-hint-close svg {
+  inline-size: var(--sp-4); block-size: var(--sp-4);
+  fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round;
+}
+
+/* ---------- idle motion: a slow bob, only when motion is allowed ---------- */
+@keyframes guide-bob {
+  from { transform: translateY(var(--sp-0)); }
+  to { transform: translateY(calc(var(--sp-1) * -1)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .guide-hint-face { animation: guide-bob calc(var(--dur-step) * 4) var(--ease) infinite alternate; }
+  .guide-figure-img { animation: guide-bob calc(var(--dur-step) * 6) var(--ease) infinite alternate; }
+}
+
+/* ---------- GuideAvatar: the corner portrait that opens the "לסוכנים" menu (r8 B10) ----------
+   A compact round button (the tap-target size) in the inline-end bottom corner. The footer carries bottom padding for
+   it so the last content is never under it. The panel opens upward: the button is fixed to the bottom edge. */
+.guide-avatar {
+  /* bigger than a plain tap target so people notice it: about 56px on a phone, 64px on a desktop (2026-10-29) */
+  position: fixed; z-index: 40; inset-block-end: var(--sp-3); inset-inline-end: var(--sp-3);
+  display: block;
+}
+.guide-avatar-toggle {
+  display: grid; place-items: center; padding: var(--sp-0);
+  inline-size: var(--avatar); block-size: var(--avatar);
+  border: var(--rule) solid var(--accent); border-radius: 50%; overflow: hidden;
+  background-color: var(--raised); color: var(--text); box-shadow: var(--shadow-soft);
+  font: inherit; cursor: pointer;
+}
+.guide-avatar-toggle:hover, .guide-avatar-toggle[aria-expanded="true"] { border-color: var(--accent); }
+.guide-avatar-face {
+  inline-size: 100%; block-size: 100%; border-radius: 50%; object-fit: cover; background-color: var(--soft);
+}
+body:has(.guide-avatar) .site-footer { padding-block-end: calc(var(--sp-8) + var(--sp-6)); }
+/* the panel is placed against the viewport (r9b A3, F295), not its containing block: fixed, above the toggle, on the
+   toggle's inline-end edge, never taller or wider than the free viewport, scrolling inside when the screen is short */
+.guide-avatar .guide-avatar-panel {
+  position: fixed; inset-block-start: auto; inset-inline-start: auto;
+  inset-block-end: calc(var(--sp-3) + var(--avatar) + var(--sp-2)); inset-inline-end: var(--sp-3);
+  margin: var(--sp-0); box-sizing: border-box;
+  /* percentages of a fixed box resolve against the viewport (the dynamic one on phones), so no vh/dvh literal is needed */
+  inline-size: calc(var(--margin-w) * 1.4); max-inline-size: calc(100% - var(--sp-3) * 2);
+  max-block-size: calc(100% - var(--sp-3) - var(--avatar) - var(--sp-2) - var(--sp-3));
+  overflow-y: auto; overscroll-behavior: contain;
+}
+.guide-avatar .guide-avatar-panel[hidden] { display: none; }
+/* the reminder bubble: above the avatar, on its inline-end edge, one short paragraph and two equal buttons */
+.guide-avatar .guide-avatar-tip {
+  position: fixed; inset-block-end: calc(var(--sp-3) + var(--avatar) + var(--sp-2)); inset-inline-end: var(--sp-3);
+  box-sizing: border-box; inline-size: calc(var(--margin-w) * 1.4); max-inline-size: calc(100% - var(--sp-3) * 2);
+  display: grid; gap: var(--sp-3); padding: var(--sp-4);
+  max-block-size: calc(100% - var(--sp-3) - var(--avatar) - var(--sp-2) - var(--sp-3)); overflow-y: auto; overscroll-behavior: contain;
+  border-radius: var(--r-2); background-color: var(--surface); color: var(--text);
+  border: var(--hair) solid var(--accent); box-shadow: var(--shadow-soft);
+}
+.guide-avatar-tip-text { margin: var(--sp-0); font-size: var(--step-0); line-height: var(--lh-body); }
+.guide-avatar-tip-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+@media print { .guide-avatar { display: none; } }

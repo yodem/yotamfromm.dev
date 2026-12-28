@@ -1,0 +1,10 @@
+{
+  "note": "The contact topics (R-UX-31, R-TE-17). Add or remove an entry and the form and the API follow; the id is what the API accepts, the label is what the visitor reads.",
+  "topics": [
+    { "id": "work", "label": "עבודה ושיתוף פעולה" },
+    { "id": "project", "label": "פרויקט או כלי" },
+    { "id": "idea", "label": "מאמר או רעיון" },
+    { "id": "talk", "label": "הרצאה" },
+    { "id": "other", "label": "אחר" }
+  ]
+}

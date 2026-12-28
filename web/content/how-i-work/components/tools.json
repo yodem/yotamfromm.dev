@@ -1,0 +1,9 @@
+{
+  "slug": "tools",
+  "order": 6,
+  "kind": "tools",
+  "title": "The plugins and MCP servers I run",
+  "summary": "Every plugin and MCP server I install costs context in every session, and twice a config that looked complete loaded none of the servers it named, without a single error. This is what I keep, what I dropped, how to install them, and the checks that show what a session really loads.",
+  "practices": [],
+  "source": null
+}

@@ -1,0 +1,43 @@
+{
+  "slug": "software-factory-core-components",
+  "mode": "developer",
+  "date": "2026-12-03",
+  "checks": ["facts"],
+  "thesisCheck": "ok (verbatim, opening paragraph)",
+  "factCheck": {
+    "command": "node web/scripts/content/pipeline.mjs fact-check content-runs/software-factory-core-components/draft.md content-runs/software-factory-core-components/repos.json",
+    "exit": 0,
+    "verified": [
+      {"value": "25", "noun": "components", "by": "artifacts/factory/2026-12-03-factory-builder/index.html (How to use this)"},
+      {"value": "105", "noun": "decisions", "by": "artifacts/factory/2026-12-03-factory-builder/index.html (How to use this)"},
+      {"value": "500", "noun": "lines", "by": "trove:cmwtqlsfo3luy0jqbrki78g8z p.111 (Q11); code-review-x/SKILL.md (2026-12-03)"}
+    ],
+    "unverified": [],
+    "rewrittenOnce": ["'500 or more lines' -> '500 lines or more' so the count binds to its noun (same fact, code-review-x/SKILL.md)"]
+  },
+  "claimsByReading": [
+    {"claim": "Paravisini's triage agent labels each issue and picks a route; nothing proceeds until he applies a label", "verdict": "backed", "by": "evidence.json paravisini-triage, paravisini-checkpoint"},
+    {"claim": "Spotify: a PR that passes CI but is functionally incorrect is the most serious error", "verdict": "backed", "by": "evidence.json spotify-ci-wrong"},
+    {"claim": "The Software Factory guide by Ofir Makmal: ten plays, Lights Out simulator, factorymeter (read-only token, seven stations, agent vs human work, names the holding station, opens the simulator), install commands", "verdict": "backed", "by": "repos.json https://thesoftwarefactory.site/, /lights-out/, github.com/marshal-org/factorymeter"},
+    {"claim": "Decide up front, in batches: decision brief with multiple-choice questions and recommended answers", "verdict": "backed", "by": "repos.json https://thesoftwarefactory.site/playbook/decide-up-front/"},
+    {"claim": "Set a baseline. Keep measuring.: a baseline taken once goes stale, keep measuring, business terms", "verdict": "backed", "by": "repos.json https://thesoftwarefactory.site/playbook/set-a-baseline/"},
+    {"claim": "Three numbers: minutes per merged PR, revert rate two weeks later, dollars per merged PR", "verdict": "backed", "by": "trove p.60"},
+    {"claim": "Deploy is the least mature station in the research", "verdict": "backed (rewritten once from 'every source I read')", "by": "trove p.69"},
+    {"claim": "Builder: four steps, four tabs per decision, picks saved in browser, Export JSON, Hand to agent gives factory.yaml and a brief, one station at a time starting with baselines", "verdict": "backed", "by": "builder index.html (How to use this), data.json meta handoff_plan"},
+    {"claim": "His setup: dev server with herdr panes; GitHub Issues + one Project board (Todo, In Progress, Done); /ticket from one sentence", "verdict": "backed", "by": "trove p.13, p.114 ADR 0008, claude-skills/drive/ticket/SKILL.md"},
+    {"claim": "/drive kinds set planning and proof; decisions-first plans with measure and review date; two zero-context plan reviewers for feature, new-system, refactor", "verdict": "backed", "by": "claude-skills/drive/SKILL.md, trove p.111 Q7, claude-skills/drive/plan-review.md"},
+    {"claim": "Review: fresh same-family default; cross for auth, secrets, migration, deletion or 500+ lines; four-week side-by-side decides", "verdict": "backed", "by": "trove p.111 Q11, code-review-x/SKILL.md (2026-12-03)"},
+    {"claim": "Verify script per repo run by /drive, CI, pre-commit; holdout checks for new-system and refactor; guard on test edits", "verdict": "backed", "by": "trove p.111 Q12, Q13; p.114 repo kit"},
+    {"claim": "QA walkers per journey on the PR preview or a local copy, pass needs proof (features, new systems, refactors on web and CLI repos)", "verdict": "backed (rewritten once to add the scope)", "by": "claude-skills/drive/pr-qa.md"},
+    {"claim": "Every merge gated; auto-merge classes all disabled; merge equals deploy on two Vercel repos; watch is status-only; rollback printed never run; not rehearsed because rehearsing deploys", "verdict": "backed", "by": "trove p.112 Q15, Q28; merge-classes.json; drive/watch.md; trove p.69"},
+    {"claim": "Run journal and summary; retro proposes and never edits; decision records read weekly", "verdict": "backed", "by": "trove p.112 Q17, Q18; drive/retro.py"},
+    {"claim": "Baseline chosen (replay four weeks of history), not computed yet", "verdict": "backed", "by": "trove p.115"},
+    {"claim": "Points 7 (answer every rejection) and 11 (QA agent on the live site) are stated as recommendations, not as things he runs", "verdict": "per Yotam's call 3", "by": "yotam-core-points.md"}
+  ],
+  "needsReview": [],
+  "notes": [
+    "The builder link is a placeholder (https://claude.ai/artifact/BUILDER-LINK-PENDING) with an HTML comment; replace it when the builder is republished from the personal account.",
+    "The factorymeter install commands are the guide's own (R-DW-05/R-DW-14): labelled 'The guide gives the install as', not presented as something Yotam ran.",
+    "The clone-test prompt is labelled as written for this page (R-DW-14)."
+  ]
+}

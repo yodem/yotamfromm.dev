@@ -1,0 +1,209 @@
+{
+  "unverified": [],
+  "verified": [
+    {
+      "value": "22,000",
+      "context": "Haiku made about 22,000 calls between Thursday and Saturday, around the clock, most of them on the last two days.",
+      "kind": "count",
+      "noun": "calls",
+      "by": "repo:own run ledger and Claude Code session logs, 2026-11-26 to 2026-11-29 (private job, not published)"
+    },
+    {
+      "value": "158",
+      "context": "The job wrote short summaries, yet the session logs counted about 158M output tokens over two days, and about 143M of them were thinking.",
+      "kind": "count",
+      "noun": "m",
+      "by": "repo:own run ledger and Claude Code session logs, 2026-11-26 to 2026-11-29 (private job, not published)"
+    },
+    {
+      "value": "143",
+      "context": "The job wrote short summaries, yet the session logs counted about 158M output tokens over two days, and about 143M of them were thinking.",
+      "kind": "count",
+      "noun": "m",
+      "by": "repo:own run ledger and Claude Code session logs, 2026-11-26 to 2026-11-29 (private job, not published)"
+    },
+    {
+      "value": "105",
+      "context": "105k tokens of context per call.",
+      "kind": "count",
+      "noun": "k",
+      "by": "repo:own measurement script output, 2026-11-29 (private job, not published)"
+    },
+    {
+      "value": "13",
+      "context": "Haiku thinks adaptively, and on this task it spent about 13k thinking tokens per call to write about 600 tokens of summaries.",
+      "kind": "count",
+      "noun": "k",
+      "by": "repo:own measurement script output, 2026-11-29 (private job, not published)"
+    },
+    {
+      "value": "600",
+      "context": "Haiku thinks adaptively, and on this task it spent about 13k thinking tokens per call to write about 600 tokens of summaries.",
+      "kind": "count",
+      "noun": "tokens",
+      "by": "repo:own measurement script output, 2026-11-29 (private job, not published)"
+    },
+    {
+      "value": "48.6",
+      "context": "Context fell to 48.6k, and the cost Claude Code reports per call fell about 9×, from $0.124 per call to $0.0137 per call on the larger shard.",
+      "kind": "count",
+      "noun": "k",
+      "by": "repo:own measurement script output, 2026-11-29 (private job, not published)"
+    },
+    {
+      "value": "9",
+      "context": "Context fell to 48.6k, and the cost Claude Code reports per call fell about 9×, from $0.124 per call to $0.0137 per call on the larger shard.",
+      "kind": "multiplier",
+      "by": "repo:own measurement script output, 2026-11-29 (private job, not published)"
+    },
+    {
+      "value": "0.124",
+      "context": "Context fell to 48.6k, and the cost Claude Code reports per call fell about 9×, from $0.124 per call to $0.0137 per call on the larger shard.",
+      "kind": "count",
+      "noun": "per",
+      "by": "repo:own measurement script output, 2026-11-29 (private job, not published)"
+    },
+    {
+      "value": "0.0137",
+      "context": "Context fell to 48.6k, and the cost Claude Code reports per call fell about 9×, from $0.124 per call to $0.0137 per call on the larger shard.",
+      "kind": "count",
+      "noun": "per",
+      "by": "repo:own measurement script output, 2026-11-29 (private job, not published)"
+    },
+    {
+      "value": "15",
+      "context": "A cron entry ran every 15 minutes and restarted the run after a kill, at most 6 times a day.",
+      "kind": "count",
+      "noun": "minutes",
+      "by": "repo:own measurement script output, 2026-11-29 (private job, not published)"
+    },
+    {
+      "value": "6",
+      "context": "A cron entry ran every 15 minutes and restarted the run after a kill, at most 6 times a day.",
+      "kind": "multiplier",
+      "by": "repo:own measurement script output, 2026-11-29 (private job, not published)"
+    },
+    {
+      "value": "430",
+      "context": "430 tools and about 397k tokens before the first action, $1.59 per call.",
+      "kind": "count",
+      "noun": "tools",
+      "by": "repo:Trove: Personal · Way of Work & AI Practice, p. 36 (2026-11-05)"
+    },
+    {
+      "value": "397",
+      "context": "430 tools and about 397k tokens before the first action, $1.59 per call.",
+      "kind": "count",
+      "noun": "k",
+      "by": "repo:Trove: Personal · Way of Work & AI Practice, p. 36 (2026-11-05)"
+    },
+    {
+      "value": "1.59",
+      "context": "430 tools and about 397k tokens before the first action, $1.59 per call.",
+      "kind": "count",
+      "noun": "per",
+      "by": "repo:Trove: Personal · Way of Work & AI Practice, p. 36 (2026-11-05)"
+    },
+    {
+      "value": "0.05",
+      "context": "One flag,  , brought it to $0.05 per call.",
+      "kind": "count",
+      "noun": "per",
+      "by": "repo:Trove: Personal · Way of Work & AI Practice, p. 36 (2026-11-05)"
+    },
+    {
+      "value": "385",
+      "context": "- **The OCR run with no estimate (mid-November).** A paid OCR job over a 385-page book made about 700 calls, about 30% of them avoidable, and drained the API budget.",
+      "kind": "count",
+      "noun": "page",
+      "by": "repo:Trove: Personal · Way of Work & AI Practice, p. 34 (2026-11-15)"
+    },
+    {
+      "value": "700",
+      "context": "- **The OCR run with no estimate (mid-November).** A paid OCR job over a 385-page book made about 700 calls, about 30% of them avoidable, and drained the API budget.",
+      "kind": "count",
+      "noun": "calls",
+      "by": "repo:Trove: Personal · Way of Work & AI Practice, p. 34 (2026-11-15)"
+    },
+    {
+      "value": "30%",
+      "context": "- **The OCR run with no estimate (mid-November).** A paid OCR job over a 385-page book made about 700 calls, about 30% of them avoidable, and drained the API budget.",
+      "kind": "percent",
+      "by": "repo:Trove: Personal · Way of Work & AI Practice, p. 34 (2026-11-15)"
+    },
+    {
+      "value": "50",
+      "context": "before any paid run over about 50 pages or calls, state the call count and a cost estimate and ask  .",
+      "kind": "count",
+      "noun": "pages",
+      "by": "repo:Trove: Personal · Way of Work & AI Practice, p. 34 (2026-11-15)"
+    },
+    {
+      "value": "48",
+      "context": "- **The fan-out with no cap (late October).** One fully parallel workflow hit the monthly spend limit and 48 agents failed.",
+      "kind": "count",
+      "noun": "agents",
+      "by": "repo:Trove: Personal · Way of Work & AI Practice, p. 157 (2026-10-25)"
+    },
+    {
+      "value": "19.9",
+      "context": "- **The session that spawned everything.** In one week a single session sent 19.9M tokens to 182 Claude subagents, and the 5-hour limit cut builds in the middle of a step  .",
+      "kind": "count",
+      "noun": "m",
+      "by": "repo:Trove: Personal · Way of Work & AI Practice, p. 32 (2026-W47)"
+    },
+    {
+      "value": "182",
+      "context": "- **The session that spawned everything.** In one week a single session sent 19.9M tokens to 182 Claude subagents, and the 5-hour limit cut builds in the middle of a step  .",
+      "kind": "count",
+      "noun": "claude",
+      "by": "repo:Trove: Personal · Way of Work & AI Practice, p. 32 (2026-W47)"
+    },
+    {
+      "value": "5",
+      "context": "- **The session that spawned everything.** In one week a single session sent 19.9M tokens to 182 Claude subagents, and the 5-hour limit cut builds in the middle of a step  .",
+      "kind": "count",
+      "noun": "hour",
+      "by": "repo:Trove: Personal · Way of Work & AI Practice, p. 32 (2026-W47)"
+    },
+    {
+      "value": "227",
+      "context": "- **The health check that said healthy.** A service had restarted 227 times under systemd while its health check reported it healthy, because \"is it running\" cannot see a restart loop  .",
+      "kind": "multiplier",
+      "by": "repo:Trove: Personal · Way of Work & AI Practice, p. 36 (2026-11-09)"
+    },
+    {
+      "value": "1000",
+      "context": "The default is 1000 calls a day, and one environment variable changes it:",
+      "kind": "count",
+      "noun": "calls",
+      "by": "repo:own measurement script output, 2026-11-29 (private job, not published)"
+    },
+    {
+      "value": "4",
+      "context": "4 of 5 lean runs passed.",
+      "kind": "count",
+      "noun": "of",
+      "by": "repo:own measurement script output, 2026-11-29 (private job, not published)"
+    },
+    {
+      "value": "5",
+      "context": "4 of 5 lean runs passed.",
+      "kind": "count",
+      "noun": "lean",
+      "by": "repo:own measurement script output, 2026-11-29 (private job, not published)"
+    },
+    {
+      "value": "15%",
+      "context": "The one failure is within the old rate, since about 15% of shards failed a gate before the change too.",
+      "kind": "percent",
+      "by": "repo:own measurement script output, 2026-11-29 (private job, not published)"
+    },
+    {
+      "value": "20%",
+      "context": "trims it about 20%, and that is all I got.",
+      "kind": "percent",
+      "by": "repo:own measurement script output, 2026-11-29 (private job, not published)"
+    }
+  ]
+}

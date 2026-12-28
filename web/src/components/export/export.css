@@ -1,0 +1,120 @@
+/* The export panel (r6 G27): a quiet pill in the page head; the panel opens under it at the start edge. DESIGN.md
+   tokens only, logical properties only, the same in every scene (each scene's own roles colour it). */
+.export, .share { position: relative; display: inline-block; max-inline-size: 100%; }
+
+.export-toggle, .share-toggle {
+  display: inline-flex; align-items: center; gap: var(--sp-2);
+  min-block-size: var(--tap); padding-block: var(--sp-1); padding-inline: var(--sp-4);
+  border: var(--hair) solid var(--line); border-radius: var(--r-button);
+  background-color: var(--surface); color: var(--text);
+  font: inherit; font-size: var(--step--1); cursor: pointer;
+  transition: background-color var(--dur-hover) var(--ease), border-color var(--dur-hover) var(--ease);
+}
+.export-toggle:hover, .share-toggle:hover { border-color: var(--muted); background-color: var(--raised); }
+.export-toggle[aria-expanded="true"], .share-toggle[aria-expanded="true"] { border-color: var(--accent); }
+.export-icon, .share-icon { inline-size: var(--sp-4); block-size: var(--sp-4); flex: none; }
+
+/* The panel's own look; where it sits is below (the page-head control is a sheet or a popover, the avatar menu places
+   itself in guide.css). */
+.export-panel, .share-panel {
+  position: static; margin-block-start: var(--sp-2);
+  display: grid; gap: var(--sp-4);
+  inline-size: 100%;
+  padding: var(--sp-4);
+  border: var(--hair) solid var(--line); border-radius: var(--r-2);
+  background-color: var(--raised); color: var(--text); box-shadow: var(--shadow-soft);
+  font-size: var(--step--1); line-height: var(--lh-body);
+}
+.export-panel[hidden], .share-panel[hidden] { display: none; }
+
+/* The page-head control. Phones (under 48rem): a bottom sheet over a backdrop: fixed to the bottom edge, rounded top,
+   at most 80% of the height (a percentage of a fixed box is the viewport's), scrolls. From 48rem: a popover under the
+   button. */
+.export-backdrop, .share-backdrop { position: fixed; inset: var(--sp-0); z-index: 40; background-color: var(--text); opacity: 0.45; }
+.item-export .export-panel, .item-share .share-panel {
+  position: fixed; inset-block-end: var(--sp-0); inset-inline: var(--sp-0); z-index: 41; margin: var(--sp-0);
+  align-content: start; box-sizing: border-box; max-block-size: 80%; overflow-y: auto; overscroll-behavior: contain;
+  padding-block-end: var(--sp-6);
+  border-start-start-radius: var(--r-card); border-start-end-radius: var(--r-card);
+  border-end-start-radius: var(--r-0); border-end-end-radius: var(--r-0);
+  box-shadow: var(--shadow-lift);
+  animation: export-sheet-in var(--dur-enter) var(--ease);
+}
+@keyframes export-sheet-in { from { transform: translateY(100%); } to { transform: translateY(0); } }
+
+.export-group { display: grid; gap: var(--sp-2); }
+.export-head { margin: var(--sp-0); font-weight: var(--w-bold); color: var(--text); }
+.export-hint { margin: var(--sp-0); color: var(--muted); }
+
+.export-action, .share-action {
+  display: inline-flex; align-items: center; justify-content: flex-start;
+  min-block-size: var(--tap); padding-block: var(--sp-1); padding-inline: var(--sp-4);
+  border: var(--hair) solid var(--line); border-radius: var(--r-button);
+  background-color: var(--surface); color: var(--text);
+  font: inherit; text-align: start; text-decoration: none; cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.export-action:hover, .share-action:hover { border-color: var(--accent); }
+.export-primary, .share-primary { border-color: var(--accent); background-color: var(--accent); color: var(--on-accent); }
+.export-primary:hover, .share-primary:hover { background-color: var(--accent); color: var(--on-accent); }
+
+.export-urls { display: grid; gap: var(--sp-1); margin: var(--sp-0); }
+.export-urls dt { color: var(--muted); }
+.export-urls dd { margin: var(--sp-0); }
+.export-urls a { color: var(--accent); overflow-wrap: anywhere; font-family: var(--font-mono); unicode-bidi: isolate; }
+
+.export-status, .share-status { margin: var(--sp-0); min-block-size: var(--sp-5); color: var(--text); }
+.export-status:empty { min-block-size: var(--sp-0); }
+
+.export-close {
+  justify-self: start; min-block-size: var(--tap); padding-inline: var(--sp-4);
+  border: var(--sp-0); border-radius: var(--r-button); background: none; color: var(--muted);
+  font: inherit; text-decoration: underline; text-underline-offset: var(--underline-offset); cursor: pointer;
+}
+
+@media (min-width: 48rem) {
+  .export-backdrop, .share-backdrop { display: none; }
+  .export-panel, .share-panel {
+    position: absolute; inset-block-start: 100%; inset-inline-start: var(--sp-0); z-index: 20;
+    inline-size: calc(var(--margin-w) * 1.8);
+  }
+  .item-export .export-panel, .item-share .share-panel {
+    position: absolute; z-index: 20; inline-size: calc(var(--margin-w) * 1.8);
+    inset-block-end: auto; inset-inline: auto; inset-inline-start: var(--sp-0); margin-block-start: var(--sp-2);
+    max-block-size: none; overflow-y: visible; padding-block-end: var(--sp-4);
+    border-radius: var(--r-2); box-shadow: var(--shadow-soft); animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .export-toggle, .share-toggle { transition: none; }
+  .item-export .export-panel, .item-share .share-panel { animation: none; }
+}
+
+/* The share menu (2026-11-03) reuses the export panel; its list is two columns of plain links. */
+.share-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); margin: var(--sp-0); padding: var(--sp-0); list-style: none; }
+.share-list .share-action { inline-size: 100%; }
+.read-share-end { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); }
+.read-share-end p { margin: var(--sp-0); color: var(--muted); font-size: var(--step--1); }
+.share-list .share-action { gap: var(--sp-2); }
+.share-net-icon { inline-size: var(--sp-4); block-size: var(--sp-4); flex: none; }
+/* The share button is the last control in its row (the far end), so its popover opens back toward the row's start
+   instead of past the page edge (2026-11-03). */
+@media (min-width: 48rem) {
+  .item-share .share-panel { inset-inline-start: auto; inset-inline-end: var(--sp-0); }
+}
+
+/* 2026-11-03 (Yotam): names never wrap; where the menu itself is narrow (the developer side card, a small screen)
+   the networks become one row of round icon buttons. A container query, so it follows the menu, not the screen. */
+.share-panel { container-type: inline-size; }
+.share-net-label { white-space: nowrap; }
+@container (max-width: 20rem) {
+  .share-list { grid-template-columns: repeat(3, minmax(0, 1fr)); justify-items: center; gap: var(--sp-2); }
+  /* a true circle: one fixed tap-size square, fully rounded (the base min-block-size no longer stretches it) */
+  .share-list .share-action {
+    inline-size: var(--tap); block-size: var(--tap); min-block-size: var(--tap);
+    justify-content: center; padding: var(--sp-0); border-radius: var(--r-pill);
+  }
+  .share-net-label { display: none; } /* the link keeps its aria-label and title */
+  .share-net-icon { inline-size: var(--sp-5); block-size: var(--sp-5); }
+}

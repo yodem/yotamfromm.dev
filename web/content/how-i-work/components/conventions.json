@@ -1,0 +1,69 @@
+{
+  "slug": "conventions",
+  "order": 1,
+  "kind": "practices",
+  "title": "Working conventions, and the hooks that hold them",
+  "summary": "An audit found 12 of 15 auto-update manuscripts frozen across 42 sessions, although the instruction to update them was loaded in every one. These are the rules I work by, the failure behind each, and which ones a hook or script enforces and which still rest on prose.",
+  "practices": [
+    {
+      "id": "three-layers",
+      "title": "Instructions in three layers, each rule written once",
+      "why": "I have two Claude accounts. Rules copied by hand between accounts drift apart, so the portable core is loaded by each environment instead of being copied into it.",
+      "examples": [
+        "Portable core: the discipline shared by the personal account and the work account.",
+        "Personal layer: executors, the research library and limits on knowledge.",
+        "Machine file: facts about the specific computer, and only about it."
+      ]
+    },
+    {
+      "id": "line-budget",
+      "title": "A hard line budget for the instruction files",
+      "why": "These files are injected into every session, and they are advisory context that competes for attention with everything else in the window. A stack that is too long degrades, so there is a hard budget that a script checks, not a soft threshold.",
+      "examples": [
+        "The budget is 123 lines for the whole stack, and the check reported 123 of 123 on 2 October 2026 and 120 of 123 on 18 November 2026."
+      ]
+    },
+    {
+      "id": "rule-to-code",
+      "title": "A rule that must hold every time becomes a hook or a script",
+      "why": "A rule to write notes back was a sentence in the instructions and did not hold, so it moved to a Stop hook. The separation between the two knowledge collections also went into a hook, which I retired on 3 November 2026 and now check by hand. Choosing a task's executor moved into a script, exec-pick, that picks the engine, model and effort.",
+      "examples": [
+        "Every addition to the instructions file has two options: it replaces an existing line, or it becomes a hook.",
+        "Hooks running today: a Stop hook that nudges a manuscript update, a Stop hook that reminds me to close a session, and a completion gate from /drive that runs each step's checks."
+      ]
+    },
+    {
+      "id": "deterministic",
+      "title": "Deterministic before model",
+      "why": "A rule in prose or a model-based judge costs money on every run, and a deterministic failure announces its own reason, while a probabilistic failure only reports that the output degraded. Caps, gates and routing belong on the code side.",
+      "examples": []
+    },
+    {
+      "id": "verify-before-done",
+      "title": "Say we are done only after checking against evidence",
+      "why": "An agent's quiet state is not proof of completion, because a prompt the agent does not recognize looks like an agent that is waiting. Completion is checked against the acceptance criteria: the output, the diff and the tests.",
+      "examples": [
+        "The weekly review of 25 September 2026 found an executor run that ended in a waiting state, with unmerged commits and a dirty file.",
+        "Since 12 November 2026 a completion hook from /drive runs each step's checks from the committed plan and refuses completion when one fails."
+      ]
+    },
+    {
+      "id": "one-change-a-week",
+      "title": "One deliberate change a week, with a criterion set in advance",
+      "why": "Every change to the way of working gets a criterion for keeping or removing it before it starts, and a verdict at the weekly review. This replaced the tool freeze that came before.",
+      "examples": [
+        "The switch was made on 19 September 2026."
+      ]
+    }
+  ],
+  "source": {
+    "book": "cmv2pma4n0kqi0jl9opqfqys7",
+    "bookTitle": "Personal · Way of Work & AI Practice",
+    "pages": [
+      {
+        "page": 12,
+        "title": "How I Work — Conventions"
+      }
+    ]
+  }
+}

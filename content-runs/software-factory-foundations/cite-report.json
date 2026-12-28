@@ -1,0 +1,18 @@
+{
+  "mode": "developer",
+  "checks": {
+    "fact-check": {"exit": 0, "unverified": [], "rewritten": ["1968 -> 'more than half a century'", "level 3/5 -> level three/five"]},
+    "commands-trace": {"exit": 0, "lines": 4, "sources": ["claude-skills/ticket/SKILL.md", "claude-skills/drive/SKILL.md", "claude-skills/drive/watch.md", "yotam-site/.claude/skills/verify/SKILL.md"]},
+    "thesis-check": {"exit": 0},
+    "prose-shape": {"pass": true, "headings": 10, "paragraphs": 35, "proseWords": 2154}
+  },
+  "claims-read-against-source": [
+    "Paravisini: 1968 via Dex Horthy, merge deploys and post-deploy rollback, compound 'turned out to be the most important stage' (page fetched 2026-11-26)",
+    "Shapiro: level 3 'almost everyone tops out here', level 5 'a black box that turns specs into software' (fetched)",
+    "Augment: the bottleneck moves; not in lifecycle order (fetched)",
+    "Spotify: passes CI but functionally incorrect is the most serious error (fetched)",
+    "Faros: 5X median review time, 3X incidents per PR (fetched)",
+    "His tools: ticket, drive size table, plan-review, red-first, code-review-x, rules_from_findings, pr-qa, verify, watch (repos.json)"
+  ],
+  "needsReview": []
+}

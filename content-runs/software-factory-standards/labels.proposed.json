@@ -1,0 +1,5 @@
+{"mode":{"value":"developer","reason":"a practice post on AI software delivery, English, the software factory series"},
+"type":{"value":"article","reason":"about 2,900 prose words, sourced, with a diagram"},
+"category":{"value":"ai-workflow","reason":"same as the three software factory overview posts"},
+"series":{"value":null,"reason":"the series 'software-factory' is still not registered in labels.json (open item in the series plan); the post links the opener and the core post instead"},
+"tags":{"value":["software-factory","workflow","planning","code-review","knowledge-management"],"reason":"all in tags.json under developer: the series tag, plus the three standards the post works through (plan, review, docs)"}}

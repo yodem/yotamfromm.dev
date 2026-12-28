@@ -1,0 +1,50 @@
+{
+ "items": [
+  {
+   "id": "cmsample0work0book0000000",
+   "title": "Sefaria Work Guidebook",
+   "description": null,
+   "author": null,
+   "pageCount": 18,
+   "status": "READY",
+   "updatedAt": "2026-10-19T16:05:07.573Z",
+   "shelves": []
+  },
+  {
+   "id": "cmv9ba1600eji0jlv4fk5j9ko",
+   "title": "Field Research — LLM Wikis",
+   "description": "Field research on LLM wikis (Karpathy LLM Wiki pattern): implementations, tradeoffs and recommendations. Started by learn-toolkit on 2026-10-15.",
+   "author": null,
+   "pageCount": 1,
+   "status": "READY",
+   "updatedAt": "2026-10-15T09:03:46.255Z",
+   "shelves": []
+  },
+  {
+   "id": "cmv96ploo0cgq0jlvcss88mib",
+   "title": "תנ״ך (Tanach with Nikkud, Sefaria)",
+   "description": "The Hebrew Bible (Tanakh) with niqqud, 39 books and 929 chapters, from Sefaria's public-domain export (Tanach with Nikkud); qere readings only. Trove page = PDF page; Latin chapter headings such as 2 Kings 25.",
+   "author": "Sefaria (Tanach with Nikkud, public domain)",
+   "pageCount": 316,
+   "status": "READY",
+   "updatedAt": "2026-10-15T07:01:02.574Z",
+   "shelves": []
+  },
+  {
+   "id": "cmv2pmm3d0kyb0jl95737rxlv",
+   "title": "Personal · Projects & Journals",
+   "description": null,
+   "author": null,
+   "pageCount": 288,
+   "status": "READY",
+   "updatedAt": "2026-10-23T05:11:20.906Z",
+   "shelves": [
+    {
+     "id": "cmt8h6vnh053opc0jnmchn10w",
+     "slug": "personal-wiki",
+     "name": "Personal Wiki"
+    }
+   ]
+  }
+ ]
+}

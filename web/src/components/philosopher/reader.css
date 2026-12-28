@@ -1,0 +1,125 @@
+/* r8 P1-P3: the philosopher Reader's layout, scoped to .read-ph so the shared reading.css (the together post uses it
+   too) is untouched. Tokens only (scripts/check-tokens.mjs), logical properties only. */
+
+/* ---- P1: the end of reading is one full-width column: comments, then the newsletter. Never a side column. ---- */
+.read-ph .read-end { grid-template-columns: minmax(0, 1fr); }
+.read-ph .read-end > *,
+.read-ph .read-end > .slot-subscribe:not(:only-child) { grid-column: 1; grid-row: auto; }
+.read-ph .read-end > .slot-subscribe { inline-size: 100%; max-inline-size: none; }
+
+/* ---- P2: next reading under the chapter list, in the chapters column ---- */
+.read-ph .read-layout:has(> .ph-contents-col) { grid-template-areas: "contents" "main" "next" "aside"; }
+.read-ph .read-layout:has(> .ph-contents-col) > .read-main { grid-area: main; }
+.read-ph .read-layout:has(> .ph-contents-col) > .read-aside { grid-area: aside; }
+.read-ph .ph-contents-col { display: contents; }
+.read-ph .ph-contents-col > .read-contents { grid-area: contents; }
+.read-ph .ph-contents-col > .ph-next { grid-area: next; }
+.ph-next { align-content: start; }
+.ph-next-list { list-style: none; margin: var(--sp-0); padding: var(--sp-0); display: grid; gap: var(--sp-3); }
+.ph-next-list li { display: grid; gap: var(--sp-1); }
+.read-ph .ph-next h2 { font-family: var(--font-body); font-size: var(--step--1); }
+.ph-next-list .ph-chapter-time { font-family: var(--font-body); font-size: var(--step--1); }
+.ph-next-list a { font-family: var(--font-display); font-size: var(--step-0); line-height: var(--lh-head); }
+
+@media (min-width: 64rem) {
+  /* the chapters column holds the contents and, under main, the next reading; the aside spans all rows */
+  .read-ph .read-layout:has(> .ph-contents-col) { grid-template-areas: "contents aside" "main aside" "next aside"; }
+}
+@media (min-width: 80rem) {
+  .read-ph .read-layout:has(> .ph-contents-col) {
+    grid-template-columns:
+      minmax(calc(var(--margin-w) - var(--sp-7)), 1fr)
+      minmax(0, calc(var(--measure) + 4 * var(--sp-7)))
+      minmax(calc(var(--margin-w) - var(--sp-7)), 1fr);
+    grid-template-areas: "contents main aside";
+  }
+  /* one sticky block: the chapter list and the next reading travel together */
+  .read-ph .ph-contents-col {
+    display: grid; gap: var(--sp-6); align-content: start; grid-area: contents;
+    position: sticky; inset-block-start: var(--sp-9);
+  }
+  .read-ph .ph-contents-col > .read-contents { position: static; grid-area: auto; }
+  .read-ph .ph-contents-col > .ph-next { grid-area: auto; }
+}
+
+/* the trail and the export button share one row (r8 P3: the first body line has to reach the first viewport) */
+.read-ph .read-subhead {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-5);
+  border-block-end: var(--hair) solid var(--line); padding-block-end: var(--sp-2);
+}
+.read-ph .read-subhead .read-trail { border-block-end: 0; padding-block-end: var(--sp-0); }
+
+/* the cover on wide screens is the opener's left column (styles/reading.css .read-opener) */
+
+/* ---- step 6: a philosopher ARTICLE reads like a tidy printed essay (typography only). Scoped to .read-article, so
+   posts, together and developer pages are untouched. Justification itself comes from reading.css (H4-12: Hebrew
+   paragraphs from 32rem; Hebrew has no browser hyphenation dictionary, so hyphens stay off). ---- */
+.read-ph.read-article .read-body {
+  line-height: calc(var(--lh-long) + 0.1);
+  max-inline-size: calc(var(--measure) * 0.9);
+}
+/* beside the footnotes (64rem+), the narrower column sits at its track's inline-end, against the footnotes column,
+   so a note is read right next to its line; the spare width goes to the outer side, by the contents */
+@media (min-width: 64rem) {
+  .read-ph.read-article .read-main { justify-self: end; inline-size: 100%; max-inline-size: calc(var(--measure) * 0.9); }
+}
+/* three columns (80rem+): the middle track is exactly the article's column and the side tracks have a fixed width, and
+   the three are centred together, so the contents and the footnotes both sit close to the text, never across a gap */
+@media (min-width: 80rem) {
+  .read-ph.read-article .read-layout:has(> .ph-contents-col) {
+    grid-template-columns:
+      minmax(0, calc(var(--margin-w) + var(--sp-7)))
+      minmax(0, calc(var(--measure) * 0.9))
+      minmax(0, calc(var(--margin-w) + var(--sp-7)));
+    justify-content: center;
+  }
+}
+/* one even rhythm: every block in the body is followed by the same space */
+.read-ph.read-article .read-body > p,
+.read-ph.read-article .read-body > ul,
+.read-ph.read-article .read-body > ol,
+.read-ph.read-article .read-body > blockquote { margin-block: var(--sp-0) var(--sp-4); }
+.read-ph.read-article .read-body ul,
+.read-ph.read-article .read-body ol,
+.read-ph.read-article .read-body li { text-align: start; }
+
+/* chapters: the display face, a hairline under each, steady space above and below */
+.read-ph.read-article .read-body h2 {
+  font-family: var(--font-display); text-align: start;
+  padding-block-end: var(--sp-2); border-block-end: var(--hair) solid var(--line);
+  margin-block: var(--sp-7) var(--sp-4);
+}
+.read-ph.read-article .read-body h2:first-child { margin-block-start: var(--sp-0); }
+.read-ph.read-article .read-body h3 { text-align: start; margin-block: var(--sp-5) var(--sp-3); }
+
+/* quotations: indented, a thin rule on the inline-start side (no panel) */
+.read-ph.read-article .read-body blockquote {
+  background-color: transparent; padding-block: var(--sp-1); padding-inline: var(--sp-4) var(--sp-0);
+  margin-inline-start: var(--sp-4); border-inline-start: var(--rule) solid var(--mark); text-align: start;
+}
+.read-ph.read-article .read-body blockquote > p + p { margin-block-start: var(--sp-3); }
+
+/* ---- the folded contents (a native <details>, ChapterNav `fold`): one line under 64rem, open as before from 64rem ---- */
+.ph-fold-details > summary { list-style: none; cursor: pointer; }
+.ph-fold-details > summary::-webkit-details-marker { display: none; }
+.ph-fold-summary { display: flex; align-items: baseline; gap: var(--sp-3); }
+.ph-fold-summary .read-margin-title { margin-block-end: var(--sp-0); }
+.ph-fold-count { font-family: var(--font-body); font-size: var(--step--1); color: var(--muted); }
+.ph-fold-summary::after { content: "+"; margin-inline-start: auto; font-family: var(--font-body); color: var(--muted); }
+.ph-fold-details[open] > .ph-fold-summary::after { content: "\2212"; }
+.ph-fold-details[open] > .ph-fold-summary { margin-block-end: var(--sp-2); }
+.ph-fold-summary:focus-visible { outline: var(--ring) solid var(--accent); outline-offset: var(--ring-offset); }
+@media (min-width: 64rem) {
+  /* expanded as before: the summary is only the heading, and the list shows even before the script opens the details */
+  .ph-fold-details > summary { margin-block-end: var(--sp-2); }
+  .ph-fold-summary::after, .ph-fold-count { display: none; }
+  .ph-fold-details::details-content { content-visibility: visible; }
+}
+/* the summary stops toggling only where the list is really forced open; a browser without ::details-content keeps the native toggle */
+@supports selector(::details-content) {
+  @media (min-width: 64rem) {
+    .ph-fold-details > summary { cursor: default; pointer-events: none; }
+  }
+}
+
+/* an article's paragraphs justify at every width: reading.css H4-12 now covers every Hebrew post and article */

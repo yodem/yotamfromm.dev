@@ -1,0 +1,7 @@
+{
+  "mode": {"value": "developer", "reason": "the components of an agentic development workflow, with his own tools"},
+  "type": {"value": "article", "reason": "a series opener of about 2,150 prose words"},
+  "category": {"value": "ai-workflow", "reason": "the category of the planning and orchestration articles it builds on"},
+  "series": {"value": {"slug": "software-factory", "order": 1}, "reason": "he called it the opening of a series; needs a new entry in web/content/labels.json (mode developer), so it is left out of meta.json until he accepts it"},
+  "tags": {"value": ["workflow", "multi-agent", "planning", "code-review", "testing", "claude-code"], "reason": "all six are in tags.json under developer; they name the stations the post walks through"}
+}
