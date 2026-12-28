@@ -1,5 +1,5 @@
 // The admin topics screen's one fetch helper (trailing slashes: trailingSlash is on).
-export type SaveState = "idle" | "busy" | "done" | "error" | "conflict";
+export type SaveState = "idle" | "busy" | "done" | "error" | "conflict" | "safety";
 
 export async function sendTopic(
   csrf: string,
@@ -14,7 +14,7 @@ export async function sendTopic(
       body: JSON.stringify(body),
     });
     if (res.ok) return "done";
-    return res.status === 409 ? "conflict" : "error";
+    return res.status === 409 ? "conflict" : res.status === 422 ? "safety" : "error";
   } catch {
     return "error";
   }

@@ -261,7 +261,7 @@ describe("the legacy item route runs the public-safety gate", () => {
     expect(fs.existsSync(itemFile("leaky"))).toBe(false);
   });
 
-  it("the same text saved as a draft is allowed (the gate is for what goes live)", async () => {
+  it("the same text saved as a draft is refused too (the content repo is public)", async () => {
     const { POST } = await import("@/app/api/admin/items/route");
     const res = await POST(
       new Request("http://localhost/api/admin/items/", {
@@ -273,7 +273,7 @@ describe("the legacy item route runs the public-safety gate", () => {
         }).toString(),
       }),
     );
-    expect(res.headers.get("location")).toContain("saved=1");
-    expect(fs.existsSync(itemFile("leaky"))).toBe(true);
+    expect(res.headers.get("location")).toContain("error=safety");
+    expect(fs.existsSync(itemFile("leaky"))).toBe(false);
   });
 });

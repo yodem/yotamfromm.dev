@@ -12,8 +12,9 @@ to the repo, so it redeploys on that commit and the change is live in about 1-2 
 4. If the build fails, Vercel keeps serving the last good deployment. The build checks message keys and design tokens
    (`prebuild`), types, and loads every content item through the `ContentItem` schema while prerendering, so a
    malformed content file fails it. Fix or revert the commit on `main`.
-   The build does NOT run the public-safety scan (`scripts/safety-patterns.txt`): the admin runs it before a publish
-   (an editor save with status published, a bulk publish). A draft is not scanned until it is published.
+   The build does NOT run the public-safety scan (`scripts/safety-patterns.txt`): the admin runs it before every
+   save of typed text (items, drafts included, topics, upload names) and before a bulk publish, because the content repo
+   is public: a saved draft can be read at once.
 
 The editor turns on in production only when both variables below are set. Without them the live admin stays read-only,
 as before.
@@ -28,7 +29,7 @@ force push and deleting the branch.
 |---|---|---|---|
 | Merge of a pull request by the factory | CI on the pull request; the factory's merge gate looks at `gate` | `scripts/live-check.sh` | the check before exists |
 | Merge or push to `main` by hand | nothing stops it (a red pull request can still be merged) | CI on `main`, `scripts/live-check.sh` | stays off |
-| Save in the admin | no CI; only the admin's safety scan on a publish, and a failed Vercel build keeps the previous version | CI on `main`, `scripts/live-check.sh` | stays off |
+| Save in the admin | no CI; only the admin's safety scan, and a failed Vercel build keeps the previous version | CI on `main`, `scripts/live-check.sh` | stays off |
 | Promotion by hand (`rollback.sh --to`, `vercel --prod`, the Vercel dashboard) | nothing | `scripts/live-check.sh <commit>` | stays off |
 
 `scripts/live-check.sh [commit]` reads the live pages and the header `x-site-commit` of the home page (the commit Vercel

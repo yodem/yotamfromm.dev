@@ -29,7 +29,7 @@ Draft. Facts come from README.md, web/package.json, web/vercel.json and the tree
 5. Newsletter digest renders table-based inline-style HTML (ADR 0003) and sends through Resend.
 
 ## Constraints
-- `prebuild` runs message and token checks; the build does not run the public-safety scan, the admin runs it before publish (docs/setup/publishing.md).
+- `prebuild` runs message and token checks; the build does not run the public-safety scan, the admin runs it before every save and publish (docs/setup/publishing.md).
 - `.githooks/pre-push` runs prebuild plus label, message and token tests.
 - Hosting region fra1 (`web/vercel.json`).
 - Secrets live in git-ignored `.env*`; see docs/setup/keys.md. Never committed.

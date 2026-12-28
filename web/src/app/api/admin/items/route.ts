@@ -4,9 +4,9 @@ import { appSecret } from "@/lib/config";
 import { sameOrigin, verifyCsrfToken } from "@/lib/csrf";
 import { flushStore } from "@/lib/cms/editor/flush";
 import { checkVersion } from "@/lib/cms/editor/version";
-import { checkSafety, loadPatterns } from "@/lib/cms/safety";
+import { changedText, checkSafety, loadPatterns } from "@/lib/cms/safety";
 import { createBufferedStore, getContentStore } from "@/lib/content-store";
-import { isEditorEnabled, itemForm, saveItem, syncCover } from "@/lib/editor";
+import { isEditorEnabled, itemForm, readItemFrom, saveItem, syncCover } from "@/lib/editor";
 import { json, notConfigured } from "@/lib/http";
 import { MODES } from "@/lib/schema";
 
@@ -16,7 +16,7 @@ const back = (qs: string) =>
   new Response(null, { status: 303, headers: { location: `/admin/content/item/?${qs}`, "cache-control": "no-store" } });
 
 /**
- * Save one v3 content item (HTML form post). authorize → csrf → validate (field allowlist) → safety gate (publish) →
+ * Save one v3 content item (HTML form post). authorize → csrf → validate (field allowlist) → safety gate →
  * version (stale form) → ContentItem → write.
  */
 export async function POST(req: Request) {
@@ -60,14 +60,18 @@ export async function POST(req: Request) {
   }
   const f = parsed.data;
   const here = `mode=${f.mode}${f.intent === "edit" ? `&slug=${f.slug}` : ""}`;
-  if (f.status === "published") {
-    // The same gate as the CMS editor and bulk publish, before anything is written (fails closed without patterns).
-    const live = [f.title, f.summary, f.abstract, f.category, f.tags, f.body].join("\n");
-    if (!checkSafety(live, loadPatterns()).ok) return back(`${here}&error=safety`);
-  }
+  // The same gate as the CMS editor, before anything is written (fails closed without patterns). Drafts too: the
+  // content repo is public, so a saved draft can be read at once. A draft is scanned for what it changes, so an item
+  // with a match already in the repo can still be taken down.
+  const store = createBufferedStore(getContentStore()); // one admin save = one commit
+  const old = f.status === "draft" && f.intent === "edit" ? await readItemFrom(store, f.mode, f.slug).catch(() => undefined) : undefined;
+  const written = changedText([
+    [f.title, old?.title], [f.summary, old?.summary], [f.abstract, old?.abstract], [f.category, old?.category],
+    [f.tags, old?.tags.join(", ")], [f.body, old?.body],
+  ]);
+  if (!checkSafety(written, loadPatterns()).ok) return back(`${here}&error=safety`);
   // Unpublish: the public cover comes down FIRST. If that fails, nothing is saved, so the item never ends up a draft
   // with its cover still public. (Publish promotes after the save: a failure there only leaves the cover missing.)
-  const store = createBufferedStore(getContentStore()); // one admin save = one commit
   const v = await checkVersion(store, f.mode, f.slug, form.get("version"));
   // A new-item form carries "absent", so a slug that is already taken fails this check: say "exists", not "conflict".
   if (v !== "ok") return back(`${here}&error=${v === "conflict" && f.intent === "create" ? "exists" : v}`);

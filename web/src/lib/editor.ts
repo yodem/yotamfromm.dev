@@ -172,7 +172,7 @@ export async function syncCover(
   const bytes = await store.read(published);
   if (!bytes) return "none";
   const changes: Change[] = [];
-  if (!(await store.exists(staged))) changes.push({ path: staged, content: bytes }); // keep the only copy, privately
+  if (!(await store.exists(staged))) changes.push({ path: staged, content: bytes }); // keep the only copy, off the site
   changes.push({ path: published, content: null });
   await store.commit(changes, `content(admin): withdraw cover ${item.slug}`);
   return "withdrawn";

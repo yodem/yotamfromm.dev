@@ -17,6 +17,11 @@ describe("next.config.ts", () => {
       expect(src).toMatch(new RegExp(`"${route.replace(/\//g, "\\/")}":\\s*\\["\\./content/items/\\*\\*"[,\\]]`));
     },
   );
+  it.each(["/api/admin/items", "/api/admin/entries", "/api/admin/topics", "/api/admin/topics/[id]", "/api/admin/media"])("traces the safety patterns for %s (without them every save is refused)", (route) => {
+    const at = src.indexOf(`"${route}": [`);
+    expect(at).toBeGreaterThan(-1);
+    expect(src.slice(at, src.indexOf("]", at + route.length + 3))).toContain("./scripts/safety-patterns.txt");
+  });
   it("traces ./content/how-i-work.json for /api/cron/indexing (loadHowIWork reads it)", () => {
     expect(src).toMatch(/"\/api\/cron\/indexing":\s*\[[^\]]*"\.\/content\/how-i-work\.json"[,\]]/);
   });

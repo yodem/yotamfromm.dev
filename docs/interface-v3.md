@@ -81,7 +81,7 @@ Owns `.claude/skills/content/**`, `voice/**`, `content/image-style.md`, `web/scr
 `web/tests/unit/{images,pipeline}*.test.ts`.
 - **Staging rule:** covers are generated into `web/scripts/images/proposed/<slug>/cover.webp` with
   `cover.prompt.txt`, never under `public/`. A cover reaches `public/media/<slug>/` only when its item is
-  published (`regenerate.mjs promote <mode> <slug>`, or the editor's publish). Prompts never go public.
+  published (`regenerate.mjs promote <mode> <slug>`, or the editor's publish). Prompts are never shown on the site, but they are in the public repo.
 - `regenerate.mjs <mode> <slug> | all [--force] | promote <mode> <slug>`; `IMAGE_PROVIDER=codex|gemini|placeholder`.
 
 ## Environment
