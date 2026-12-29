@@ -30,7 +30,7 @@ export default async function Page({ params }: P) {
   return (
     <div className="ph-list">
       <ListHead title={t("categoryTitle", { name: names.category(slug) })} lead={CATEGORY_LEAD} />
-      <ItemGrid items={items} look="philosopher" headingLevel={2} priority />
+      <ItemGrid items={items} look="philosopher" headingLevel={2} priority moreId="category-list" />
     </div>
   );
 }

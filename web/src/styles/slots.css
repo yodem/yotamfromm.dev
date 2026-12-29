@@ -7,18 +7,22 @@
 /* Comments: end of reading, after the body, a thread rule above it. */
 .slot-comments { padding: var(--sp-5); background-color: var(--surface); border-radius: var(--r-card); box-shadow: var(--shadow-soft); }
 
-/* Subscribe: the one newsletter. An endpaper panel, the softest block on the site (r4 H4-10): large rounded corners
-   and a rose glow instead of the hard rose edge; form one column, at most --measure. */
+/* Subscribe: the one newsletter, a compact block at most --measure wide (R-UX-71): the heading and one line on what it is,
+   then the field and its button on one row, which wraps by itself where the block is narrow (a phone, half a row). */
 .slot-subscribe {
-  padding: var(--sp-6) var(--sp-5); background-color: var(--surface); color: var(--text);
-  border-radius: var(--r-block); box-shadow: var(--glow-mark);
+  box-sizing: border-box; inline-size: 100%; padding: var(--sp-5); background-color: var(--surface); color: var(--text);
+  border-radius: var(--r-card); box-shadow: var(--shadow-soft);
 }
-@media (min-width: 48rem) { .slot-subscribe { padding: var(--sp-7) var(--sp-6); } }
+@media (min-width: 48rem) { .slot-subscribe { padding: var(--sp-6); } }
+.slot-subscribe .subscribe-heading { margin: var(--sp-0) var(--sp-0) var(--sp-2); }
 .slot-subscribe form { display: grid; gap: var(--sp-4); }
-.slot-subscribe .subscribe-field { display: grid; gap: var(--sp-2); }
-.slot-subscribe .subscribe-label { margin-block-end: var(--sp-0); }
 .slot-subscribe .subscribe-hint { margin: var(--sp-0); }
-.slot-subscribe .btn, .slot-subscribe button[type="submit"] { justify-self: start; }
+.slot-subscribe .subscribe-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--sp-3); min-inline-size: 0; }
+.slot-subscribe .subscribe-field { flex: 1 1 var(--margin-w); display: grid; gap: var(--sp-1); min-inline-size: 0; }
+.slot-subscribe .subscribe-label { margin-block-end: var(--sp-0); }
+.slot-subscribe .btn, .slot-subscribe button[type="submit"] { flex: none; }
+/* at the end of a philosopher article (reader.css lets the slots there fill the row) it stays compact */
+.read-ph .read-end > .slot.slot-subscribe { max-inline-size: var(--measure); }
 /* The no-JavaScript post returns with #subscribe-<outcome>; only the matching note shows. */
 .slot-subscribe .subscribe-outcome { display: none; }
 .slot-subscribe .subscribe-outcome:target {

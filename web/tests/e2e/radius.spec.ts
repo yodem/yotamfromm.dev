@@ -8,7 +8,7 @@ import { E2E_PUBLISHED } from "./published";
 // publishes the fixtures), light and dark. tests/unit/radius.test.ts checks the same selectors in the CSS source.
 const PIECE = itemPath(E2E_PUBLISHED.find((x) => x.mode === "philosopher" && x.type === "post")!);
 const PAGES: Record<string, string[]> = {
-  "/developer/": [".dev-hero", ".proj-item", ".proj-badge"],
+  "/developer/": [".scene", ".proj-item", ".proj-badge"],
   "/together/": [".card", ".card-body"],
   "/together/posts/": [".card", ".card-body"],
   [PIECE]: [".read-meta", ".slot-comments", ".read-next"],

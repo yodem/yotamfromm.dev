@@ -1,5 +1,3 @@
-import { GuideHint } from "@/components/guide/Guide";
-import { GUIDE_COPY } from "@/components/guide/copy";
 import AppLink from "@/components/AppLink";
 import { labelNames } from "@/components/labels";
 import ListHead from "@/components/philosopher/ListHead";
@@ -26,10 +24,9 @@ export default async function Blog() {
   return (
     <div className="ph-list ph-blog wide-index">
       <ListHead title={BLOG_TITLE} lead={BLOG_LEAD} />
-      <GuideHint id="philosopher-blog" place="index" text={GUIDE_COPY.hints.philosopherBlog} />
 
       {series.length ? (
-        <section className="ph-blog-series" aria-labelledby="ph-blog-series-h">
+        <section className="ph-blog-series cards-wide" aria-labelledby="ph-blog-series-h">
           <h2 className="ph-section-title" id="ph-blog-series-h">
             {BLOG_SERIES}
           </h2>
@@ -57,7 +54,7 @@ export default async function Blog() {
         <h2 className="ph-section-title" id="ph-blog-posts-h">
           {BLOG_POSTS}
         </h2>
-        <ItemGrid items={posts} look="philosopher" />
+        <ItemGrid items={posts} look="philosopher" moreId="posts-list" />
       </section>
     </div>
   );

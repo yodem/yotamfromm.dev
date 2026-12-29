@@ -1,15 +1,15 @@
-/* The analytics consent banner (spec P7): fixed at the bottom, never covering more than a short strip, two equal
-   buttons. Tokens only (scripts/check-tokens.mjs). */
+/* The analytics consent banner (spec P7): a small card at the bottom, two equal buttons. From 48rem it sits in the inline-start
+   corner, opposite the guide avatar, so it never lies across the middle of the page. On the home it waits until the hero
+   is scrolled past (AnalyticsClient.tsx). Tokens only (scripts/check-tokens.mjs). */
 .banner {
   position: fixed;
   z-index: 50; /* above the corner avatar (40) and its reminder: the choice is never covered */
-  inset-block-end: var(--sp-4);
-  inset-inline: var(--gutter);
-  max-inline-size: var(--measure);
-  margin-inline: auto;
+  inset-block-end: var(--sp-3);
+  inset-inline: var(--sp-3);
+  box-sizing: border-box;
   display: grid;
   gap: var(--sp-3);
-  padding: var(--sp-4);
+  padding: var(--sp-3) var(--sp-4);
   background-color: var(--raised);
   color: var(--text);
   border: var(--hair) solid var(--line);
@@ -19,6 +19,9 @@
   line-height: var(--lh-body);
 }
 .text { margin: var(--sp-0); }
-.actions { display: flex; flex-wrap: wrap; gap: var(--sp-3); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
 /* Equal weight: same class, same size, neither one primary. */
 .actions > button { flex: 1 1 0; min-block-size: var(--tap); }
+@media (min-width: 48rem) {
+  .banner { inset-block-end: var(--sp-4); inset-inline: var(--sp-4) auto; inline-size: calc(var(--measure) * 0.6); }
+}

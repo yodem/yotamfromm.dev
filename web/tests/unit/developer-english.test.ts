@@ -81,7 +81,7 @@ describe("messages/en.json covers the developer section", () => {
     ...["Header", "Footer", "Breadcrumbs", "ItemPage", "ItemList", "ModeTagPage", "LabelPage", "NotFoundView", "Employer", "labels"].map((f) => `src/components/${f}`),
     "src/components/ui/ItemGrid.tsx",
     "src/components/ui/ItemRow.tsx",
-    "src/components/home/ModeHero.tsx",
+    "src/components/scene/SceneLead.tsx",
     "src/components/slots/SubscribeSlot.tsx",
     "src/components/RootShell.tsx",
   ];

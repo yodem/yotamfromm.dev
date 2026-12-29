@@ -1,5 +1,3 @@
-import { GuideHint } from "@/components/guide/Guide";
-import { GUIDE_COPY } from "@/components/guide/copy";
 import { getTranslations } from "next-intl/server";
 import AppLink from "@/components/AppLink";
 import Interests from "@/components/philosopher/Interests";
@@ -19,11 +17,11 @@ export async function generateMetadata() {
   return pageMetadata("/philosopher/", t("metaTitle"), t("metaDescription"));
 }
 
-// Philosopher home (Yotam: recents first, then general interests). Committed rose: the masthead band carries the
-// lead piece, the newest real piece of Jewish philosophy (R2 P2: the Talmud piece never leads; order.ts). Then
-// (R6, round 3) three sections, each only its newest three as paper cards (R2) and a link to its full index: the
-// blog, the articles, the series. The masthead's piece is not repeated below it. Then the categories as entry
-// points (P8; the series have their own section now), then the one newsletter.
+// Philosopher home (Yotam: recents first, then general interests). The opener, the philosopher's seat on the rose cloth,
+// carries the lead piece, the newest real piece of Jewish philosophy (R2 P2: the Talmud piece never leads; order.ts).
+// Then (R6, round 3) three sections, each only its newest three as cards (R2) and a link to its full index: the blog,
+// the articles, the series. The opener's piece is not repeated below it. Last, one row: the categories as entry points
+// (P8) beside the one newsletter.
 export default async function PhilosopherHome() {
   const t = await getTranslations({ locale: LOCALE, namespace: "philosopher" });
   const a = await getTranslations({ locale: LOCALE, namespace: "articles" });
@@ -32,7 +30,6 @@ export default async function PhilosopherHome() {
   return (
     <div className="ph-home">
       <Masthead lead={lead} />
-      <GuideHint id="philosopher-home" place="mode-home" text={GUIDE_COPY.hints.philosopherHome} />
       {s.posts.shown.length ? (
         <section className="cards-section ph-home-posts" aria-labelledby="ph-posts-h">
           <div className="cards-section-head">
@@ -60,7 +57,7 @@ export default async function PhilosopherHome() {
         </section>
       ) : null}
       {s.series.shown.length ? (
-        <section className="cards-section ph-home-series" aria-labelledby="ph-series-h">
+        <section className="cards-section cards-wide ph-home-series" aria-labelledby="ph-series-h">
           <div className="cards-section-head">
             <h2 className="ph-section-title" id="ph-series-h">
               {t("seriesTitle")}
@@ -72,8 +69,8 @@ export default async function PhilosopherHome() {
           <SeriesGrid mode="philosopher" slugs={s.series.shown} look="philosopher" />
         </section>
       ) : null}
-      <Interests series={false} />
-      <div className="ph-subscribe">
+      <div className="pair ph-close">
+        <Interests series={false} />
         <SubscribeSlot place="mode-home" returnTo="/philosopher/" />
       </div>
     </div>

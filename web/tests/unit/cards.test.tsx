@@ -46,9 +46,13 @@ async function resolve(node: ReactNode): Promise<ReactNode> {
   if (typeof type === "function" && type.constructor.name === "AsyncFunction") {
     return resolve(await (type as (p: unknown) => Promise<ReactNode>)(props));
   }
-  if (props.children === undefined) return node;
+  // elements passed in other props (the opener's `extra` and `lead`) are resolved like children
+  const slots = Object.fromEntries(
+    await Promise.all(Object.entries(props).filter(([k, v]) => k !== "children" && isValidElement(v)).map(async ([k, v]) => [k, await resolve(v as ReactNode)] as const)),
+  );
+  if (props.children === undefined) return Object.keys(slots).length ? cloneElement(node, slots) : node;
   const children = await resolve(props.children);
-  return Array.isArray(children) ? cloneElement(node, undefined, ...children) : cloneElement(node, undefined, children);
+  return Array.isArray(children) ? cloneElement(node, slots, ...children) : cloneElement(node, slots, children);
 }
 const render = async (el: ReactNode) => renderToStaticMarkup(<>{await resolve(el)}</>);
 const count = (html: string, re: RegExp) => (html.match(re) ?? []).length;
@@ -59,6 +63,11 @@ const sectionOf = (html: string, headingId: string) => {
   const rest = html.slice(at);
   const end = rest.search(/<section|<div class="cards-section/);
   return end > 0 ? rest.slice(0, end) : rest;
+};
+/** The HTML of the page's opener (SceneHead), up to the first section after it. */
+const openerOf = (html: string) => {
+  expect(count(html, /<section class="scene/g)).toBe(1);
+  return html.slice(html.indexOf('<section class="scene')).split("</section>")[0];
 };
 /** next/link drops the trailing slash outside a Next build (the site sets trailingSlash), so accept both. */
 const linksTo = (html: string, to: string) => new RegExp(`href="${to.replace(/\/$/, "")}/?"`).test(html);
@@ -84,6 +93,7 @@ describe("R6 section rule (pure)", () => {
     const t = togetherSections({ posts: five, series: ["s1", "s2", "s3", "s4"] });
     expect(t.posts.shown.map((i) => i.slug)).toEqual(["d", "e", "b"]);
     expect(t.series).toEqual({ shown: ["s1", "s2", "s3"], total: 4 });
+    expect(togetherSections({ posts: five, series: [] }, { slug: "d" }).posts.shown.map((i) => i.slug)).toEqual(["e", "b", "c"]); // the opener's lead
   });
 
   it("philosopher: the masthead's lead is left out before taking three", () => {
@@ -169,6 +179,7 @@ describe("R6 mode homes and R2 indexes (real content, local draft preview)", () 
     const writing = shownPosts();
     expect(projects.length).toBeGreaterThan(HOME_LIMIT);
     expect(writing.length).toBeGreaterThan(HOME_LIMIT); // the content has more, so the cap is really tested
+    const [lead, ...rest] = newestFirst(writing);
     const html = await render(<DeveloperHome />);
     // r8 D2: no explorer and no tabs; the projects are a plain list of title cards, one click each
     expect(html).not.toMatch(/role="tab"|wb-explorer|wb-tabstrip/);
@@ -177,15 +188,20 @@ describe("R6 mode homes and R2 indexes (real content, local draft preview)", () 
     for (const p of projects) expect(pr, p.slug).toContain(p.title);
     expect(linksTo(pr, "/developer/projects/"), "/developer/projects/").toBe(true);
     // r8 D1/D3: the hero (home's developer figure + description) holds the one contact button
-    expect(html).toContain('class="dev-hero"');
+    expect(html).toMatch(/<section class="scene dev-hero" data-seat="developer" data-size="home"/);
     expect(html).toContain(he.home.explain.developer);
     expect(count(html, /href="\/contact\/?\?mode=developer"/g)).toBe(1);
     expect(html).not.toMatch(/רוצים לדבר על זה/); // no contact strip
     // r8 D6: the section and its way in
     expect(sectionOf(html, "how-h")).toContain("/developer/how-i-work");
     const w = sectionOf(html, "writing-h");
-    expect(cards(w)).toBe(want(writing.length));
-    expect(count(w, /data-views-of=/g)).toBe(want(writing.length));
+    expect(cards(w)).toBe(want(rest.length));
+    expect(count(w, /data-views-of=/g)).toBe(want(rest.length));
+    // the opener carries the newest post, and the cards go on from the next one
+    expect(linksTo(openerOf(html), `/developer/blog/${lead.slug}/`)).toBe(true);
+    expect(linksTo(w, `/developer/blog/${lead.slug}/`)).toBe(false);
+    expect(linksTo(w, `/developer/blog/${rest[0].slug}/`)).toBe(true);
+    expect(html).not.toContain("guide-hint-slot"); // the opener already shows the character
     expect(linksTo(w, "/developer/blog/"), "/developer/blog/").toBe(true);
     expect(w).toContain('data-look="developer"');
   });
@@ -237,6 +253,9 @@ describe("R6 mode homes and R2 indexes (real content, local draft preview)", () 
     expect(cards(p)).toBe(want(posts.length));
     expect(linksTo(p, "/philosopher/blog/"), "/philosopher/blog/").toBe(true);
     expect(p).not.toContain(`/${lead!.slug}`);
+    expect(openerOf(html)).toContain(`/${lead!.slug}`);
+    expect(openerOf(html)).toContain('data-seat="philosopher"');
+    expect(html).not.toContain("guide-hint-slot");
     if (articles.length) {
       const a = sectionOf(html, "ph-articles-h");
       expect(cards(a)).toBe(want(articles.length));
@@ -253,13 +272,17 @@ describe("R6 mode homes and R2 indexes (real content, local draft preview)", () 
 
   it("together home: three posts and three series as cards, each with its index link", async () => {
     const { default: TogetherHome } = await import("@/app/(together)/together/page");
-    const posts = togetherPosts();
+    const [lead, ...posts] = newestFirst(togetherPosts());
     expect(posts.length).toBeGreaterThan(HOME_LIMIT);
     const html = await render(<TogetherHome />);
     const p = sectionOf(html, "posts-h");
     expect(cards(p)).toBe(want(posts.length));
     expect(count(p, /data-views-of=/g)).toBe(want(posts.length));
     expect(linksTo(p, "/together/posts/"), "/together/posts/").toBe(true);
+    expect(openerOf(html)).toContain('data-seat="together"');
+    expect(linksTo(openerOf(html), `/together/posts/${lead.slug}/`)).toBe(true);
+    expect(linksTo(p, `/together/posts/${lead.slug}/`)).toBe(false);
+    expect(html).not.toContain("guide-hint-slot");
     const series = seriesOf("together");
     if (series.length) {
       const s = sectionOf(html, "series-h");

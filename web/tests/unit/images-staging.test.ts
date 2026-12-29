@@ -84,10 +84,12 @@ describe("proposed covers are staged outside public/", () => {
     // public/media/library/ holds images uploaded in the admin editor (src/lib/cms/editor/media.ts): site media, not
     // item covers. No item may take the slug "library" either.
     expect(getItems({ includeDrafts: true }).some((i) => i.slug === "library")).toBe(false);
+    // public/media/seats/ holds the openers' pictures (scripts/images/seats.mjs), crops of the character's: the same rule.
+    expect(getItems({ includeDrafts: true }).some((i) => i.slug === "seats")).toBe(false);
     for (const f of media) {
       const [slug, file] = f.split(path.sep);
       // public/media/character/ holds the guide character's poses (G21): site assets too, never item covers.
-      if (slug === "hero" || slug === "character" || slug === "me" || slug === "library") {
+      if (slug === "hero" || slug === "character" || slug === "me" || slug === "library" || slug === "seats") {
         expect(file, f).toMatch(/^[a-z0-9-]+\.webp$/);
         continue;
       }

@@ -1,13 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { SAMPLE_SIZE, newestItems } from "../../src/components/home/sample";
+import { RECENT_PER_MODE } from "../../src/components/home/config";
+import { newestItems } from "../../src/components/home/sample";
 import type { Item } from "../../src/lib/schema";
 
-// r6 G2, G3: each stage panel shows its mode's three newest real items.
+// r6 G2, G3: each mode's section shows its three newest real items.
 
 const item = (p: Partial<Item> & { slug: string }): Item =>
   ({ mode: "together", type: "post", category: "", sample: false, status: "published", publishedAt: "2026-01-01", title: p.slug, ...p }) as Item;
 
-describe("the stage's sample of a mode", () => {
+describe("a mode's newest items on the home", () => {
   it("is the three newest real items, order kept, samples left out", () => {
     const items = [
       item({ slug: "a", publishedAt: "2026-05-01" }),
@@ -16,7 +17,7 @@ describe("the stage's sample of a mode", () => {
       item({ slug: "c", publishedAt: "2026-03-01" }),
       item({ slug: "d", publishedAt: "2026-02-01" }),
     ];
-    expect(SAMPLE_SIZE).toBe(3);
+    expect(RECENT_PER_MODE).toBe(3);
     expect(newestItems("together", items).map((i) => i.slug)).toEqual(["a", "b", "c"]);
   });
 

@@ -1,7 +1,5 @@
-import { GuideHint } from "@/components/guide/Guide";
-import { guideCopy } from "@/components/guide/copy";
 import { getTranslations } from "next-intl/server";
-import PageHead from "@/components/PageHead";
+import SceneHead from "@/components/scene/SceneHead";
 import ItemGrid from "@/components/ui/ItemGrid";
 import { newestFirst } from "@/components/ui/ItemGridSections";
 import { projects } from "@/components/developer/data";
@@ -20,9 +18,8 @@ export default async function Projects() {
   const t = await getTranslations({ locale: "en", namespace: "developer" });
   return (
     <div className="dev dev-index wide-index">
-      <PageHead title={t("projectsIndex.title")} lead={t("projectsIndex.lead")} />
-      <GuideHint id="developer-projects" place="index" text={guideCopy("en").hints.developerProjects} locale="en" />
-      <ItemGrid items={newestFirst(projects())} look="developer" headingLevel={2} priority />
+      <SceneHead mode="developer" title={t("projectsIndex.title")} intro={t("projectsIndex.lead")} />
+      <ItemGrid items={newestFirst(projects())} look="developer" headingLevel={2} priority moreId="projects-list" />
     </div>
   );
 }

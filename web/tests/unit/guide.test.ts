@@ -75,8 +75,8 @@ describe("ModeFigure", () => {
 
 describe("GuideHint", () => {
   it("on the server the slot is empty (the hint appears after hydration, only if not closed)", () => {
-    const html = renderToStaticMarkup(createElement(GuideHint, { id: "developer-home", place: "mode-home", text: "שלום" }));
-    expect(html).toMatch(/^<div class="guide-hint-slot" data-place="mode-home" tabindex="-1"><\/div>$/i);
+    const html = renderToStaticMarkup(createElement(GuideHint, { id: "about", place: "about", text: "שלום" }));
+    expect(html).toMatch(/^<div class="guide-hint-slot" data-place="about" tabindex="-1"><\/div>$/i);
   });
   it("a shown hint is a named note with the text, a decorative face, links and a named close button", () => {
     const html = renderToStaticMarkup(

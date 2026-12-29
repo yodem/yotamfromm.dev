@@ -28,30 +28,36 @@ export default async function HowIWorkSection({ full = false, tools = false, hea
           </AppLink>
         </div>
       )}
-      {body ? null : <p className="how-lead">{t("how.lead")}</p>}
-      {body ? null : <p className="how-deep">{t("how.deepDive")}</p>}
       {full && !tools && data.principles.length ? (
         <h2 className="how-group-title" id="how-principles-h">
           {t("how.principlesTitle")}
         </h2>
       ) : null}
       {!tools && data.principles.length ? (
-        <ol className="how-principles" aria-labelledby={full ? "how-principles-h" : undefined}>
-          {data.principles.map((p) => (
-            <li key={p.id} className="how-principle">
-              <Sub className="how-principle-title" dir="auto">{p.title}</Sub>
-              <p dir="auto">{p.text}</p>
-              {!body && PRINCIPLE_DEEP_DIVE[p.id] ? (
-                <p className="how-principle-cta">
-                  <AppLink href={`/developer/how-i-work/${PRINCIPLE_DEEP_DIVE[p.id]}/`} className="btn">
-                    {t("how.digDeeper")}
-                    <span className="visually-hidden">: {p.title}</span>
-                  </AppLink>
-                </p>
-              ) : null}
-            </li>
-          ))}
-        </ol>
+        <div className={body ? undefined : "how-board"}>
+          {body ? null : (
+            <div className="how-intro">
+              <p className="how-lead">{t("how.lead")}</p>
+              <p className="how-deep">{t("how.deepDive")}</p>
+            </div>
+          )}
+          <ol className="how-principles" aria-labelledby={full ? "how-principles-h" : undefined}>
+            {data.principles.map((p) => (
+              <li key={p.id} className="how-principle">
+                <Sub className="how-principle-title" dir="auto">{p.title}</Sub>
+                <p dir="auto">{p.text}</p>
+                {!body && PRINCIPLE_DEEP_DIVE[p.id] ? (
+                  <p className="how-principle-cta">
+                    <AppLink href={`/developer/how-i-work/${PRINCIPLE_DEEP_DIVE[p.id]}/`} className="btn">
+                      {t("how.digDeeper")}
+                      <span className="visually-hidden">: {p.title}</span>
+                    </AppLink>
+                  </p>
+                ) : null}
+              </li>
+            ))}
+          </ol>
+        </div>
       ) : null}
       {tools
         ? data.groups.map((g) => (

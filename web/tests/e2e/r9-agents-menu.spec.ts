@@ -76,12 +76,12 @@ test.describe("short screen", () => {
   });
 });
 
-// r9b review, r9c S2: with the home story on screen, a wheel over the open agents panel scrolls the panel (nothing on
+// r9b review, r9c S2: with the home's sections on screen, a wheel over the open agents panel scrolls the panel (nothing on
 // the page cancels a wheel, so the panel's own scroll just works).
 test("a wheel over the open panel scrolls the panel", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 300 });
   await page.goto("/");
-  await page.evaluate(() => document.querySelector("#home-story")!.scrollIntoView());
+  await page.evaluate(() => document.querySelector("#home-modes")!.scrollIntoView());
   await page.locator(".guide-avatar-toggle").click();
   const panel = page.locator(".guide-avatar-panel");
   await expect(panel).toBeVisible();

@@ -103,6 +103,17 @@ for (const size of [
   });
 }
 
+for (const width of [360, 390]) {
+  test(`the English phone header is one row at ${width}`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 780 });
+    await page.goto("/developer/");
+    const mid = (sel: string) => page.locator(sel).first().boundingBox().then((b) => b!.y + b!.height / 2);
+    const brand = await mid(".site-header .brand");
+    for (const sel of [".site-header .theme-toggle", ".site-header .menu-button"]) expect(Math.abs((await mid(sel)) - brand), sel).toBeLessThanOrEqual(2);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  });
+}
+
 test("S5: the footer has no quote", async ({ page }) => {
   await page.goto("/developer/");
   await expect(page.locator(".site-footer blockquote, .site-footer figure")).toHaveCount(0);

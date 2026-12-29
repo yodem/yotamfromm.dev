@@ -27,7 +27,7 @@ test("R6: each philosopher home section holds at most three cards and links to i
     await expect(s.locator(".cards-more")).toHaveText(/^לכל ה/);
   }
   // the masthead's piece is not repeated in the sections
-  const lead = await page.locator(".ph-newest a.ph-cta").getAttribute("href");
+  const lead = await page.locator(".scene-lead a.scene-cta").getAttribute("href");
   await expect(page.locator(`.cards-section .card a[href="${lead}"]`)).toHaveCount(0);
 });
 

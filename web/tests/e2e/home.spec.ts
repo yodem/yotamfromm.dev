@@ -4,12 +4,11 @@ import { HOME_MODES } from "../../src/components/home/config";
 import { EPIGRAPH, EPIGRAPH_REF } from "../../src/lib/site";
 import { watchConsole } from "./helpers";
 
-// Home (r8 H1-H3; the story 2026-10-28): the hero, the three modes as chapters (home-story.spec.ts holds the
-// chapters' order, pose, motion, no-JS and per-chapter axe checks), recent per mode, then the one newsletter. Runs once
+// Home (r8 H1-H3; 2026-12-23): the hero, one section per mode (home-modes.spec.ts holds their content, order, layout and
+// no-JS checks), then the one newsletter. Runs once
 // per viewport (the phone and desktop projects).
 
 const MODES = HOME_MODES;
-const FIRST = MODES[0];
 
 async function open(page: Page, theme?: "light" | "dark") {
   if (theme) await page.addInitScript((t) => localStorage.setItem("theme", t), theme);
@@ -39,26 +38,24 @@ test("G19: no AI image of Yotam on the home (no me-*.webp, no hero photo)", asyn
   await expect(page.locator('main img[src*="/media/hero/me-"], main .home-hero-photo, main .home-hero-placeholder')).toHaveCount(0);
 });
 
-test("the story: one chapter per mode in order, each with its link into the mode; the first mode's recent cards link into it", async ({ page }) => {
+test("one section per mode in order, each with its link into the mode and its newest pieces", async ({ page }) => {
   await open(page);
-  const chapters = page.locator("#home-story > article.home-chapter");
-  await expect(chapters).toHaveCount(3);
+  const modes = page.locator("#home-modes > article.home-mode");
+  await expect(modes).toHaveCount(3);
   for (const [i, m] of MODES.entries()) {
-    await expect(chapters.nth(i)).toHaveAttribute("data-chapter", m);
-    await expect(chapters.nth(i).locator(".home-chapter-link")).toHaveAttribute("href", `/${m}/`);
+    await expect(modes.nth(i)).toHaveAttribute("data-mode", m);
+    await expect(modes.nth(i).locator(".home-mode-link")).toHaveAttribute("href", `/${m}/`);
+    const cards = modes.nth(i).locator(`[data-recent="${m}"] .card-title a`);
+    await expect(cards).toHaveCount(3);
+    for (const href of await cards.evaluateAll((els) => els.map((e) => e.getAttribute("href") ?? ""))) expect(href).toMatch(new RegExp(`^/${m}/`));
   }
-  await expect(page.locator("#home-story")).toHaveAttribute("data-active", FIRST);
-  const cards = page.locator(`.home-recent-mode[data-recent="${FIRST}"] .home-recent-link`);
-  expect(await cards.count()).toBeGreaterThan(0);
-  expect(await cards.count()).toBeLessThanOrEqual(3);
-  for (const href of await cards.evaluateAll((els) => els.map((e) => e.getAttribute("href") ?? ""))) expect(href).toMatch(new RegExp(`^/${FIRST}/`));
 });
 
-test("G5: no text is cut in the chapters or the recent cards; no horizontal scroll", async ({ page }) => {
+test("G5: no text is cut in the sections or their cards; no horizontal scroll", async ({ page }) => {
   await open(page);
   const cut = await page.evaluate(() =>
-    [...document.querySelectorAll<HTMLElement>(".home-chapter-body :is(h2, p, a), .home-recent-link, .home-recent-title-line")]
-      .filter((e) => e.scrollWidth > e.clientWidth + 1)
+    [...document.querySelectorAll<HTMLElement>(".home-mode :is(h2, h3, p, a, time)")]
+      .filter((e) => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== "inline")
       .map((e) => `${e.className}: ${e.scrollWidth} > ${e.clientWidth}`),
   );
   expect(cut).toEqual([]);
@@ -66,15 +63,15 @@ test("G5: no text is cut in the chapters or the recent cards; no horizontal scro
   expect(sw).toBeLessThanOrEqual(iw);
 });
 
-test("one newsletter block, after the story, called ניוזלטר", async ({ page }) => {
+test("one newsletter block, after the modes, called ניוזלטר", async ({ page }) => {
   await open(page);
   const main = page.locator("main");
   await expect(main.locator(".slot-subscribe")).toHaveCount(1);
-  const story = (await page.locator("#home-story").boundingBox())!;
+  const modes = (await page.locator("#home-modes").boundingBox())!;
   const sub = (await main.locator(".slot-subscribe").boundingBox())!;
-  expect(sub.y).toBeGreaterThanOrEqual(story.y + story.height - 1);
+  expect(sub.y).toBeGreaterThanOrEqual(modes.y + modes.height - 1);
   await expect(main.locator(".slot-subscribe")).toContainText("ניוזלטר");
-  // the block is never called "מכתב" (the word may appear in a piece's title, in the story's fan or the recent cards)
+  // the block is never called "מכתב" (the word may appear in a piece's title)
   await expect(main.locator(".slot-subscribe")).not.toContainText("מכתב");
 });
 

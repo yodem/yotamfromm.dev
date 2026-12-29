@@ -34,7 +34,7 @@ test("P2: the masthead lead is the order.ts lead, never the Talmud piece when an
   test.skip(!all.length, "nothing published on the philosopher side");
   const lead = leadPiece(all)!;
   await page.goto("/philosopher/");
-  await expect(page.locator(".ph-newest a.ph-cta")).toHaveAttribute("href", itemPath(lead));
+  await expect(page.locator(".scene-lead a.scene-cta")).toHaveAttribute("href", itemPath(lead));
   if (all.some((i) => i.category !== "talmud")) expect(lead.category).not.toBe("talmud");
 });
 
@@ -48,10 +48,10 @@ test("P3: /philosopher/blog/ lists the posts with their covers, and the series a
   await expect(page.locator('.section-nav a[href="/philosopher/blog/"]').first()).toHaveAttribute("aria-current", "page");
 });
 
-test("H4-10: the philosopher body is rounded (band, images, buttons, inputs); buttons are pills", async ({ page }) => {
+test("H4-10: the philosopher body is rounded (opener, cards, buttons, inputs); buttons are pills", async ({ page }) => {
   await page.goto("/philosopher/");
   const radii = await page.evaluate(() =>
-    [...document.querySelectorAll("main .ph-band, main .image-slot, main .btn, main input")].map((e) => ({
+    [...document.querySelectorAll("main .scene, main .card, main .btn, main input")].map((e) => ({
       cls: (e as HTMLElement).className,
       r: getComputedStyle(e).borderRadius,
     })),

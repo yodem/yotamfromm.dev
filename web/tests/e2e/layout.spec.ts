@@ -25,7 +25,7 @@ test.describe("together at 375", () => {
     });
     const { sw, iw } = await noSideScroll(page);
     expect(sw, "horizontal scroll on /together/").toBeLessThanOrEqual(iw);
-    for (const sel of [".bt-hero", ".bt-title", ".bt-lead"]) { // r9 T4: the seam is gone
+    for (const sel of [".scene", ".scene-title", ".scene-intro"]) { // r9 T4: the seam is gone
       // wait for the element to be laid out: on a loaded server a measurement taken mid-render came back null
       await expect(page.locator(sel).first()).toBeVisible();
       const box = (await page.locator(sel).first().boundingBox())!;
@@ -51,7 +51,7 @@ for (const vw of [1440, 1920, 2560]) {
             return { start: r.left + parseFloat(cs.paddingLeft), end: r.right - parseFloat(cs.paddingRight) };
           });
         const header = await box(".site-header"); // r10: the glass pill's own edges (its content is inset inside it)
-        const main = await box(path === "/" ? ".home-recent" : "main#main"); // the home hero is full-bleed; its other sections keep the gutter
+        const main = await box(path === "/" ? ".home-mode" : "main#main"); // the home hero is full-bleed; its other sections keep the gutter
         const footer = await box(".site-footer .footer-inner");
         for (const other of [header, footer]) {
           expect(Math.abs(other.start - main.start)).toBeLessThanOrEqual(1);

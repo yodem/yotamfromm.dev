@@ -83,46 +83,48 @@ export function SubscribeForm({ returnTo = "/", locale = "he", heading }: Subscr
       </h2>
       <form className="subscribe-form" method="post" action="/api/newsletter/subscribe/" noValidate onSubmit={onSubmit}>
         <input type="hidden" name="return" value={returnTo} />
-        <div className="subscribe-field">
-          <label htmlFor={ids.email} className="subscribe-label">
-            {C.email}
-          </label>
-          <input
-            id={ids.email}
-            className="subscribe-input"
-            name="email"
-            type="email"
-            inputMode="email"
-            autoComplete="email"
-            dir="ltr"
-            required
-            maxLength={200}
-            value={value}
-            onChange={(e) => {
-              setValue(e.target.value);
-              if (fieldError) setFieldError(emailFieldError(e.target.value, locale));
-            }}
-            onBlur={() => setFieldError(emailFieldError(value, locale))}
-            aria-invalid={fieldError ? true : undefined}
-            aria-describedby={describedBy}
-          />
-          <p id={ids.hint} className="subscribe-hint">
-            {C.hint}
-          </p>
-          {fieldError ? (
-            <p id={ids.error} className="subscribe-error" role="alert">
-              {fieldError}
-            </p>
-          ) : null}
+        <p id={ids.hint} className="subscribe-hint">
+          {C.hint}
+        </p>
+        <div className="subscribe-row">
+          <div className="subscribe-field">
+            <label htmlFor={ids.email} className="subscribe-label">
+              {C.email}
+            </label>
+            <input
+              id={ids.email}
+              className="subscribe-input"
+              name="email"
+              type="email"
+              inputMode="email"
+              autoComplete="email"
+              dir="ltr"
+              required
+              maxLength={200}
+              value={value}
+              onChange={(e) => {
+                setValue(e.target.value);
+                if (fieldError) setFieldError(emailFieldError(e.target.value, locale));
+              }}
+              onBlur={() => setFieldError(emailFieldError(value, locale))}
+              aria-invalid={fieldError ? true : undefined}
+              aria-describedby={describedBy}
+            />
+          </div>
+          <button type="submit" className="subscribe-submit btn btn-primary" disabled={state.kind === "sending"} aria-disabled={state.kind === "sending" || undefined}>
+            {state.kind === "sending" ? C.sending : C.submit}
+          </button>
         </div>
+        {fieldError ? (
+          <p id={ids.error} className="subscribe-error" role="alert">
+            {fieldError}
+          </p>
+        ) : null}
         {/* Honeypot: hidden from people and assistive tech; bots that fill it are dropped. */}
         <div className="subscribe-hp" hidden aria-hidden="true">
           <label htmlFor={`${uid}-website`}>{C.site}</label>
           <input id={`${uid}-website`} name="website" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
         </div>
-        <button type="submit" className="subscribe-submit btn btn-primary" disabled={state.kind === "sending"} aria-disabled={state.kind === "sending" || undefined}>
-          {state.kind === "sending" ? C.sending : C.submit}
-        </button>
         <p id={ids.status} className="subscribe-status" role="status" aria-live="polite">
           {state.kind === "sent" ? (locale === "en" ? SUBSCRIBE_SENT_MESSAGE_EN : SUBSCRIBE_SENT_MESSAGE) : state.kind === "error" ? state.message : ""}
         </p>

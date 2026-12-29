@@ -14,6 +14,26 @@ opens with it byte for byte. Change a value here first, then copy the block to b
 Yotam holds code and old texts. Each makes the other more careful. The site is the evidence, not a claim about it.
 **Memory test:** a visitor remembers "a verse in the middle, and an agent checking its source in the margin".
 
+## One desk, three seats (2026-12-23)
+The home hero shows the two characters at one desk. Every mode opens at its own seat at that desk, cut from the same
+drawing, and hands over at once to what was written there. This section overrides the older picks below where they differ.
+- **The opener (`components/scene/SceneHead.tsx`, `scene.css`)** is one component for the three mode homes and, short, for
+  their index, series, category and tag pages. The picture is a crop of existing art (`scripts/images/seats.mjs`), never a
+  new image. Its wall dissolves into the band's ground with a mask, so no picture edge shows; no glow, no frame.
+- **Three compositions.** Philosopher: the lamp's seat at the inline end on the rose cloth (`--band`). יחד: both characters
+  in the middle, the lamp's side (`--seat-lamp`) with the title at the start, the night's side (`--seat-night`) with the
+  newest post at the end. Developer: the night seat at the inline end on `--seat-night`, with the one contact button.
+- **The opener carries the newest piece**, and the page does not repeat it below. No page with an opener or a
+  short head shows an inline guide hint: the head already shows the character.
+- **Size:** at least `--seat-h` on a home (about two thirds of a laptop screen, so the next section shows), `--seat-h-index`
+  on an index. Under 64rem the picture stands above the words (`--seat-pic`, `--seat-pic-index`).
+- **The home:** the hero, then one section per mode (its character, its name, one line, one description, the way in and its
+  three newest pieces), then the newsletter. Each mode is told once.
+- **One card recipe**, uniform inside a grid: the cover, type and date, title, two lines. No coloured stripe on any edge.
+- **No half-empty row.** A short block shares its row: topics or series beside the newsletter, one or two series as wide
+  cards, the newsletter in the last row of the project board, the reason for "How I work" as the first cell of its board.
+- **Long indexes** open with 12 cards and a "show more" button; without script every card shows.
+
 ## Picks per surface (v1)
 The lead picked these while Yotam was away (he asked for the whole site built overnight). He may swap any of them.
 
@@ -93,10 +113,7 @@ Every pair above was measured (WCAG relative luminance) before the block was fro
   amber = prompt (on terminals). Never near-black with a lone acid-green pop.
 - **יחד, the meeting:** Developer-like structure (blog + series). Warm paper with dark terminal islands
   (`--band-deep` is the terminal); rose (`--accent`) and teal (`--accent-2`) used together; binding thread as the seam.
-- **Home (r4):** sepia on paper, binding red links. The verse first, then Yotam's two images (philosopher at the start,
-  developer at the end), bigger, each in a soft glow of its mode's colour; joined directly under them, one rounded door
-  rectangle with the three modes side by side (philosopher at the start, יחד in the middle, developer at the end)
-  joined by a gradient between the mode colours. No spine door.
+- **Home:** sepia on paper, binding red links; each mode's section on that mode's own ground.
 - **Admin, Restrained:** neutral plus one blue.
 - **One newsletter** for all content: one subscribe form everywhere.
 
@@ -145,26 +162,9 @@ and `--verse` (fluid).
 
 ## Motion
 - One signature moment per surface: the Developer agent run types once; the article's image reveals once.
-- **The home stage (r4 H4-2, H4-5..H4-7, H4-13), replacing every earlier home motion:** slow ambient motion around
-  each hero image (gold motes drifting by the philosopher; agent dots orbiting and a rare lightning flicker by the
-  developer) and a soft static glow, in transforms, opacity and filters only, paused off-screen. A door under the
-  pointer or with focus takes the stage: its image grows, the other image hides, and its explanation appears on the
-  free side (יחד: both images meet in the centre). The active door is sticky (only entering another door's own box
-  switches it); leaving the rectangle returns to rest after ~300ms. One ease and about `--dur-enter` x 1.5 for width,
-  image scale and text; the rectangle's height is fixed, so nothing below reflows. Touch: first tap expands, second
-  opens; 375px: stacked, no hover dependency. Reduced motion: an instant state change, static glow, no ambient motion.
-- **The home story (2026-10-28), replacing the pinned stage below the hero:** the three modes are chapters that
-  scroll normally (nothing pinned, no scroll hijack). The guide character is sticky beside them (inline start from
-  64rem; a small pill with a thin three-step bar at the top below that) and cross-fades to the pose of the chapter in
-  the middle of the screen; three dots at the inline end mark the position. Each chapter's ground is its scene's
-  `--soft` (the developer's `--band-deep`, ink `--on-band`) and fades in over the bottom padding of the one before; the
-  developer's band fades in over a doubled padding and out again into the page's ground before "recent". Text
-  fades and rises (`--rise`) in with CSS scroll-driven animations (`animation-timeline: view()`) inside `@supports`
-  and `prefers-reduced-motion: no-preference`; elsewhere, and without script, everything is simply shown. The description
-  and paragraphs are justified (inter-word, last line at the start, no hyphenation). From 80rem the composition
-  (character | text | fan) is centred and each chapter's end side holds a fan: the mode's five newest published pieces as
-  linked cards (cover, type, title) under a real count of what the mode holds; the deck opens with the scroll (a
-  registered `--fan` number, scroll-driven, same guards) and rests open otherwise; a card lifts a little on hover or focus.
+- **The home below the hero (2026-12-23)** scrolls normally: nothing pinned, no scroll-driven story, everything shown without
+  script. It replaces the r4 stage and the 2026-10-28 scroll story.
+- **The openers** have one movement: the picture settles in once (`settle`), never with reduced motion.
 - Entering the developer side from a Hebrew page (r13): skeleton bars hold `--dur-entry-hold` 350ms, then the content
   rises in over `--dur-entry-rise` 400ms; never on reload, back/forward or reduced motion.
 - UI transitions `--dur-hover` 180ms, `--dur-enter` 250ms, `--dur-exit` 150ms; list stagger `--stagger` 50ms per
@@ -174,10 +174,8 @@ and `--verse` (fluid).
 - **View Transitions** between pages: CSS `@view-transition { navigation: auto }` for document navigations (every
   mode switch is one, because each mode is its own root layout) and `document.startViewTransition` for in-app
   navigations where supported. Old page out `--dur-vt-old`, new page in `--dur-vt-new`, over the new mode's colour.
-- **The guide (r6 G21, G44):** the character's per-mode pose has a soft glow in its mode's colours (static with reduced
-  motion). A hint (`role=note`) fades in over `--dur-enter`; the idle bob and blink run only when motion is allowed
-  and never when `prefers-reduced-motion: reduce`. The accordion on the home stage widens the active pose and
-  shrinks the others (width and scale, transforms only, instant with reduced motion).
+- **The guide (r6 G21, G44):** A hint (`role=note`) fades in over `--dur-enter`; the idle bob and blink run only when motion is allowed
+  and never when `prefers-reduced-motion: reduce`.
 - Typing: `--type-char` per character, `--type-line` per line, total capped at `--type-max`; full text is in the DOM
   and visible without JS.
 - Content is visible by default; `prefers-reduced-motion: reduce` removes motion and keeps every state readable.
@@ -185,8 +183,7 @@ and `--verse` (fluid).
 ## Bans (UX book Ch.15/16)
 No eyebrow/kicker labels above headings. No nested cards. No decorative grid-paper backgrounds. No identical card grids (r3 R2 overrides this for listings: Yotam asked for cards, each mode in its own look).
 No 01/02/03 numbering without a real sequence. No gradient text or blinking decorative cursors. No glow halos or
-images moving on hover anywhere except the home stage, where r4 (H4-2, H4-5, H4-13) asks for exactly that: a soft
-glow around each hero image and the doors growing and hiding the images. **r6 (G19-G21) overrides every earlier picture rule:** the guide character (`content/character.md`, `public/media/character/*.webp`) is the only illustrated figure, and it is not Yotam and has no likeness to him. No AI-generated image of Yotam anywhere. Yotam appears in exactly one image, his ORIGINAL photo (resized, cropped and compressed only), on the about page and as a small "who" portrait where the site introduces him (alt "יותם פרום"). No text inside generated images.
+images moving on hover anywhere. **r6 (G19-G21) overrides every earlier picture rule:** the guide character (`content/character.md`, `public/media/character/*.webp`) is the only illustrated figure, and it is not Yotam and has no likeness to him. No AI-generated image of Yotam anywhere. Yotam appears in exactly one image, his ORIGINAL photo (resized, cropped and compressed only), on the about page and as a small "who" portrait where the site introduces him (alt "יותם פרום"). No text inside generated images.
 
 ## Labels
 Anything not from Yotam's own material carries **"דוגמה — יותם כותב את הגרסה האמיתית"** (short form **דוגמה**, the
@@ -248,6 +245,9 @@ long form kept for assistive tech).
   --sp-9: 6rem;
   --gutter: clamp(1rem, 0.5rem + 2.5vw, 3rem);
   --tap: 2.75rem;
+  --avatar: clamp(3.5rem, 3rem + 2vw, 4rem);
+  --cover-cap: 44svh; /* a post cover stays under 45% of the viewport height, with room for the settle-in scale (r8 P3) */
+  --screen-h: 100svh; /* one full screen, steady while a phone toolbar moves (r9c: the home stage pins at this height) */
   --hair: 1px;
   --rule: 2px;
   --ring: 3px;
@@ -293,6 +293,14 @@ long form kept for assistive tech).
   --shadow-lift: 0 2px 6px #2A211B14, 0 14px 36px #2A211B1F;
   --glow-mark: 0 0 0 3px #C0545D33, 0 10px 30px #C0545D29;
 
+  /* the seats (2026-12-23): the section openers' grounds, sampled from the walls of the home picture, and their sizes */
+  --seat-night: #22384A; --seat-night-text: #EEF3F7; --seat-night-muted: #C3D0DB; --seat-night-accent: #7EE2C0;
+  --seat-lamp: #EBCB9F; --seat-lamp-text: #2A211B; --seat-lamp-muted: #54402F;
+  --seat-h: 36rem;
+  --seat-h-index: 15rem;
+  --seat-pic: 15rem;
+  --seat-pic-index: 11.5rem;
+
   /* motion: transforms and opacity only; nothing rests invisible */
   --dur-hover: 180ms;
   --dur-enter: 250ms;
@@ -302,6 +310,16 @@ long form kept for assistive tech).
   --dur-step: 600ms;
   --dur-entry-hold: 350ms;
   --dur-entry-rise: 400ms;
+  --dur-ambient: 40s;
+  --dur-loop-tap: 3s;
+  --dur-loop-wave: 12s;
+  --dur-loop-nod: 22s;
+  --dur-loop-page: 32s;
+  --dur-loop-flicker: 14s;
+  --dur-loop-mote: 60s;
+  --dur-loop-blink: 5s;
+  --display-xl: clamp(2.6rem, 1.3rem + 5.2vw, 5.25rem);
+  --blur-glass: 22px;
   --stagger: 50ms;
   --stagger-max: 400ms;
   --type-char: 18ms;
@@ -321,6 +339,7 @@ long form kept for assistive tech).
   --shadow-lift: 0 0 0 1px #FFFFFF14, 0 16px 40px #00000073;
   --glow-mark: 0 0 0 3px #E07B8340, 0 10px 32px #E07B8333;
   --term-bg: #0A0F14; --term-bar: #121920;
+  --seat-night: #152736; --seat-lamp: #3A291C; --seat-lamp-text: #EFE5D6; --seat-lamp-muted: #CDBBA5;
   --diff-add-bg: #0F2A22; --diff-add-ink: #7EE2C0; --diff-del-bg: #3A1519; --diff-del-ink: #F2A0A6;
   --lh-body: var(--lh-body-dark); --lh-long: var(--lh-long-dark); --track-body: var(--track-dark);
 }
@@ -405,6 +424,7 @@ html[data-mode="developer"] { --font-body: var(--font-body-en); }
   --shadow-lift: 0 0 0 1px #FFFFFF14, 0 16px 40px #00000073;
   --glow-mark: 0 0 0 3px #E07B8340, 0 10px 32px #E07B8333;
   --term-bg: #0A0F14; --term-bar: #121920;
+  --seat-night: #152736; --seat-lamp: #3A291C; --seat-lamp-text: #EFE5D6; --seat-lamp-muted: #CDBBA5;
   --diff-add-bg: #0F2A22; --diff-add-ink: #7EE2C0; --diff-del-bg: #3A1519; --diff-del-ink: #F2A0A6;
   --lh-body: var(--lh-body-dark); --lh-long: var(--lh-long-dark); --track-body: var(--track-dark);
 }

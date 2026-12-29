@@ -1,5 +1,3 @@
-import { GuideHint } from "@/components/guide/Guide";
-import { GUIDE_COPY } from "@/components/guide/copy";
 import { getTranslations } from "next-intl/server";
 import ListHead from "@/components/philosopher/ListHead";
 import ItemGrid from "@/components/ui/ItemGrid";
@@ -20,8 +18,7 @@ export default async function Articles() {
   return (
     <div className="ph-list wide-index">
       <ListHead title={t("title")} lead={t("intro")} />
-      <GuideHint id="philosopher-articles" place="index" text={GUIDE_COPY.hints.philosopherArticles} />
-      <ItemGrid items={philosopherArticles()} look="philosopher" headingLevel={2} priority />
+      <ItemGrid items={philosopherArticles()} look="philosopher" headingLevel={2} priority moreId="articles-list" />
     </div>
   );
 }

@@ -1,7 +1,5 @@
-import { GuideHint } from "@/components/guide/Guide";
-import { GUIDE_COPY } from "@/components/guide/copy";
 import { getTranslations } from "next-intl/server";
-import PageHead from "@/components/PageHead";
+import SceneHead from "@/components/scene/SceneHead";
 import { SeriesGrid } from "@/components/ui/ItemGrid";
 import { LOCALE } from "@/i18n/routing";
 import { seriesOf } from "@/lib/content";
@@ -19,9 +17,8 @@ export async function generateMetadata() {
 export default async function SeriesIndex() {
   const t = await getTranslations({ locale: LOCALE, namespace: "together" });
   return (
-    <div className="bt-home bt-index wide-index">
-      <PageHead title={t("seriesTitle")} lead={t("seriesIndexLead")} />
-      <GuideHint id="together-series" place="index" text={GUIDE_COPY.hints.series} />
+    <div className="bt-home bt-index wide-index cards-wide">
+      <SceneHead mode="together" title={t("seriesTitle")} intro={t("seriesIndexLead")} />
       <SeriesGrid mode="together" slugs={seriesOf("together")} look="together" headingLevel={2} />
     </div>
   );

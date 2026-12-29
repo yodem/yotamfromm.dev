@@ -238,11 +238,11 @@ const admin = await browser.newContext({ baseURL: BASE });
   const reduced = await browser.newContext({ baseURL: BASE, reducedMotion: "reduce" });
   const p = await reduced.newPage();
   await p.goto("/");
-  // the story (2026-10-28): one chapter per mode, each with its link, and one guide pose per mode
-  const chapters = await p.locator(".home-chapter").count();
-  const links = await p.locator(".home-chapter-link").count();
+  // one section per mode (2026-12-23), each with its link and its guide picture
+  const modes = await p.locator(".home-mode").count();
+  const links = await p.locator(".home-mode-link").count();
   const verse = await p.locator(".home-hero-verse").first().innerText().catch(() => "");
-  check("reduced motion: the home shows the verse, three chapters and three links", chapters === 3 && links === 3 && verse.length > 0, `${chapters} chapters, ${links} links`);
+  check("reduced motion: the home shows the verse, three modes and three links", modes === 3 && links === 3 && verse.length > 0, `${modes} modes, ${links} links`);
   const hidden = await p.evaluate(() =>
     [...document.querySelectorAll("main h1, main h2, main h3, main p, main a")].filter((e) => {
       const s = getComputedStyle(e);
@@ -260,18 +260,13 @@ const admin = await browser.newContext({ baseURL: BASE });
   const ctx = await browser.newContext({ baseURL: BASE, reducedMotion: "no-preference" });
   const page = await ctx.newPage();
   await page.goto("/");
-  const figs = page.locator(".home-story-pose img");
+  const figs = page.locator(".home-mode-figure img");
   const nFigs = await figs.count();
-  await page.evaluate(() => document.getElementById("home-story")?.scrollIntoView());
+  await page.evaluate(() => document.getElementById("home-modes")?.scrollIntoView());
+  for (let i = 0; i < nFigs; i++) await figs.nth(i).scrollIntoViewIfNeeded();
+  await page.waitForTimeout(300);
   const loaded = nFigs === 3 && (await figs.evaluateAll((imgs) => imgs.every((i) => i.complete && i.naturalWidth > 0)));
   check("home: each mode has its guide image and every image loads", loaded, `${nFigs} images`);
-  await page.evaluate(() => {
-    const r = document.querySelector(".home-chapter:last-of-type")?.getBoundingClientRect();
-    if (r) scrollTo(0, scrollY + r.top + r.height / 2 - innerHeight / 2);
-  });
-  await page.waitForTimeout(300);
-  const active = await page.evaluate(() => document.getElementById("home-story")?.dataset.active);
-  check("home: scrolling to the last chapter shows its pose", active === "developer", `${active}`);
   const vt = await page.evaluate(() => [...document.styleSheets].some((s) => { try { return [...s.cssRules].some((r) => r.cssText.includes("view-transition")); } catch { return false; } }));
   check("View Transitions are declared (cross-document)", vt);
   await page.goto("/developer/");

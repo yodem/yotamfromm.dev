@@ -42,8 +42,8 @@ export function philosopherSections<T extends Dated>(s: { posts: readonly T[]; a
   return { posts: section(s.posts.filter(notLead)), articles: section(s.articles.filter(notLead)), series: slugs(s.series) };
 }
 
-/** Together home: the newest posts, then the most recently active series. */
-export const togetherSections = <T extends Dated>(s: { posts: readonly T[]; series: readonly string[] }) => ({
-  posts: section(s.posts),
+/** Together home: the newest posts (without the one the opener carries), then the most recently active series. */
+export const togetherSections = <T extends Dated>(s: { posts: readonly T[]; series: readonly string[] }, lead?: Pick<T, "slug">) => ({
+  posts: section(s.posts.filter((i) => !lead || i.slug !== lead.slug)),
   series: slugs(s.series),
 });

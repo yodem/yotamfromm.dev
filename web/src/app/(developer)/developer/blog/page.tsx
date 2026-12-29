@@ -1,7 +1,5 @@
-import { GuideHint } from "@/components/guide/Guide";
-import { guideCopy } from "@/components/guide/copy";
 import { getTranslations } from "next-intl/server";
-import PageHead from "@/components/PageHead";
+import SceneHead from "@/components/scene/SceneHead";
 import ItemGrid from "@/components/ui/ItemGrid";
 import { newestFirst } from "@/components/ui/ItemGridSections";
 import { posts } from "@/components/developer/data";
@@ -20,10 +18,9 @@ export default async function Writing() {
   const t = await getTranslations({ locale: "en", namespace: "writing" });
   return (
     <div className="dev dev-index wide-index">
-      <PageHead title={t("title")} lead={t("intro")} />
-      <GuideHint id="developer-writing" place="index" text={guideCopy("en").hints.developerWriting} locale="en" />
+      <SceneHead mode="developer" title={t("title")} intro={t("intro")} />
       <SeriesStrip />
-      <ItemGrid items={newestFirst(posts())} look="developer" headingLevel={2} priority />
+      <ItemGrid items={newestFirst(posts())} look="developer" headingLevel={2} priority moreId="posts-list" />
     </div>
   );
 }

@@ -36,6 +36,7 @@ vi.mock("@/components/Employer", () => ({ default: () => <p className="employer"
 import matter from "gray-matter";
 import os from "node:os";
 import { isHidden, outcomeOf, projects as shownProjects, visible } from "@/components/developer/data";
+import { SEATS } from "@/components/scene/seats";
 import type { Item } from "@/lib/schema";
 
 const item = (slug: string, extra: Record<string, unknown> = {}) =>
@@ -135,23 +136,24 @@ describe("r14 (reader): project cards show a title and a cover, no file names", 
 });
 
 describe("D1/D3: the hero", () => {
-  it("is the home's developer figure and description, with exactly one contact button to /contact?mode=developer", async () => {
+  it("is the developer's seat at the desk with the home's description, with exactly one contact button to /contact?mode=developer", async () => {
     const { default: DevHero } = await import("@/components/developer/DevHero");
     const html = await render(<DevHero />);
-    expect(html).toContain('data-guide-pose="developer"');
+    expect(html).toContain('data-seat="developer"');
+    expect(html).toContain(SEATS.developer.src);
     expect(html).toContain(he.home.explain.developer);
     expect(html.match(/href="\/contact\/?\?mode=developer"/g)).toHaveLength(1);
     expect(html).toContain(he.developer.hero.contact);
     expect(html.match(/href="[^"]*\/contact/g)).toHaveLength(1); // no other call to action in the hero
-    expect(html).toContain("home-panel-title"); // the shared ModeHero, h1
     expect(html).toMatch(/<h1 [^>]*id="dev-hero-title"/);
   });
 
-  it("the contact button is capped far below a full-width strip (R-AP-29: <= 360px, never >= 90% of its container)", () => {
+  it("the contact button is capped far below a full-width strip (R-AP-29: <= 360px, on one line)", () => {
     const css = fs.readFileSync(path.join(process.cwd(), "src", "components", "developer", "developer-ui.css"), "utf8");
     const rule = css.match(/\.dev-hero-contact\s*\{([^}]*)\}/)?.[1] ?? "";
-    // 40rem * 0.5 = 20rem = 320px, and never more than 80% of its row, so a phone gets a button and not a bar
-    expect(rule).toMatch(/max-inline-size:\s*min\(calc\(var\(--measure\)\s*\*\s*0\.5\),\s*80%\)/);
+    // 40rem * 0.5 = 20rem = 320px, as wide as its short text. (A share of its row wrapped the text: the row shrank to it.)
+    expect(rule).toMatch(/max-inline-size:\s*calc\(var\(--measure\)\s*\*\s*0\.5\)/);
+    expect(rule).toMatch(/white-space:\s*nowrap/);
     expect(rule).not.toMatch(/inline-size:\s*100%/);
   });
 
