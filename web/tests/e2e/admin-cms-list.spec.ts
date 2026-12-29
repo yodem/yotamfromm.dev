@@ -34,6 +34,8 @@ test.describe("Content Manager list views", () => {
     for (const chip of await page.locator("tbody .cms-chip[data-status]:not([data-status=sample])").all()) {
       await expect(chip).toHaveText("טיוטה");
     }
+    // The committed content may hold no draft, and an empty list has no table to sort: sort the unfiltered list.
+    await page.goto("/admin/content/philosopher-posts/");
     await page.getByRole("link", { name: "מיון לפי כותרת" }).click();
     await expect(page).toHaveURL(/sort=title/);
     await expect(page.locator("th[aria-sort]")).toHaveCount(1);

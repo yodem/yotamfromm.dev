@@ -93,6 +93,10 @@ describe("threads", () => {
     expect(html).not.toContain("null");
   });
 
+  it("the reply button's accessible name starts with its visible text and names the comment's author", () => {
+    expect(html).toMatch(/aria-label="להשיב לתגובה של דנה"><span aria-hidden="true">↩ <\/span>להשיב<\/button>/);
+  });
+
   it("the reply form has the opt-in checkbox only once an email is typed (hidden at first render)", () => {
     const form = renderToStaticMarkup(<CommentForm mode="philosopher" slug="x" replyTo={1} onPosted={() => {}} onCancel={() => {}} />);
     expect(form).toContain("comment-reply-form");
