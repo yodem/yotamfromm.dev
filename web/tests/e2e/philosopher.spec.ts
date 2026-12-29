@@ -4,7 +4,7 @@ import { leadPiece } from "../../src/components/philosopher/order";
 import { modeReading, philosopherArticles, philosopherPosts } from "../../src/lib/content";
 import { PHILOSOPHER_NAV } from "../../src/lib/modes";
 import { itemPath } from "../../src/lib/routes";
-import { watchConsole } from "./helpers";
+import { stubSefaria, watchConsole } from "./helpers";
 
 // R2 philosopher side (P1-P4, P8, A1; P1's square surfaces are replaced by r4 H4-10, rounded): the lead is never the Talmud piece, the nav has no category
 // links, a real blog index, articles in chapters with a working chapter contents, covers in every listing.
@@ -102,6 +102,7 @@ for (const theme of THEMES) {
     test(`A2: axe 0 serious and no phone overflow on ${path} (${theme})`, async ({ browser, baseURL }) => {
       const ctx = await browser.newContext({ baseURL, viewport: { width: 375, height: 812 } });
       await ctx.addInitScript((t) => localStorage.setItem("theme", t), theme);
+      await stubSefaria(ctx); // the real linker is sefaria.spec.ts's job; Sefaria may refuse a CI machine
       const page = await ctx.newPage();
       const errors = watchConsole(page);
       expect((await page.goto(path))?.status()).toBe(200);

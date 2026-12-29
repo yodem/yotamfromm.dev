@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 import { itemPath } from "../../src/lib/routes";
 import { JEWISH_PHILOSOPHY, NEVER_LEADS } from "../../src/components/philosopher/order";
 import { modeReading } from "../../src/lib/content";
-import { watchConsole } from "./helpers";
+import { stubSefaria, watchConsole } from "./helpers";
 import { E2E_PUBLISHED } from "./published";
 
 // P4 and P6 on the stub server, which publishes two of Yotam's real philosopher pieces in its scratch content
@@ -109,6 +109,7 @@ for (const theme of ["light", "dark"] as const) {
     test(`A2: axe 0 serious and no overflow at 375 on ${path} (${theme})`, async ({ browser, baseURL }) => {
       const ctx = await browser.newContext({ baseURL, viewport: { width: 375, height: 812 } });
       await ctx.addInitScript((t) => localStorage.setItem("theme", t), theme);
+      await stubSefaria(ctx); // the real linker is sefaria.spec.ts's job; Sefaria may refuse a CI machine
       const page = await ctx.newPage();
       const errors = watchConsole(page);
       expect((await page.goto(path))?.status()).toBe(200);
