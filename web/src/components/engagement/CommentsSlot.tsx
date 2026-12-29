@@ -113,7 +113,8 @@ function CommentItem({ node, names, reply }: { node: ThreadNode; names: Map<numb
             {reply ? (
               <span className="comment-actions">
                 <button type="button" onClick={() => setReplying((v) => !v)} aria-expanded={replying} aria-label={COPY.replyTo(c.authorName ?? "")}>
-                  ↩ {COPY.reply}
+                  <span aria-hidden="true">↩ </span>
+                  {COPY.reply}
                 </button>
                 {node.children.length > 0 ? (
                   <button type="button" onClick={() => setCollapsed((v) => !v)} aria-expanded={!collapsed}>

@@ -17,5 +17,5 @@ export const COPY = {
   notify: "שלחו לי מייל כשמישהו עונה לי",
   notifyHint: "קודם יישלח מייל אישור, ורק אחריו יגיעו מיילים. בכל מייל יש קישור להפסקה.",
   threadOf: (name: string) => `תגובה מאת ${name}`,
-  replyTo: (name: string) => `השבה לתגובה של ${name}`,
+  replyTo: (name: string) => `להשיב לתגובה של ${name}`,
 } as const;
