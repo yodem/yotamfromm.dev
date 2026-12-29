@@ -276,4 +276,20 @@ describe("the legacy item route runs the public-safety gate", () => {
     expect(res.headers.get("location")).toContain("error=safety");
     expect(fs.existsSync(itemFile("leaky"))).toBe(false);
   });
+
+  it.each([{ slug: "sc-12345" }, { seriesSlug: "sc-12345", seriesOrder: "1" }])("a blocked slug or series slug is refused: %o", async (names) => {
+    const { POST } = await import("@/app/api/admin/items/route");
+    const res = await POST(
+      new Request("http://localhost/api/admin/items/", {
+        method: "POST",
+        headers: { host: "localhost", origin: "http://localhost", "content-type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({
+          csrf: CSRF, intent: "create", version: "absent", mode: "philosopher", slug: "clean", type: "post", title: "כותרת", summary: "", category: "פילוסופיה",
+          seriesSlug: "", seriesOrder: "", tags: "", status: "draft", publishedAt: "2026-09-01", abstract: "", body: "גוף", ...names,
+        }).toString(),
+      }),
+    );
+    expect(res.headers.get("location")).toContain("error=safety");
+    expect(fs.existsSync(itemFile(names.slug ?? "clean"))).toBe(false);
+  });
 });

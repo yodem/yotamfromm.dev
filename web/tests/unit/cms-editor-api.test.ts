@@ -211,6 +211,29 @@ describe("POST /api/admin/entries/", () => {
     expect((await save({ status: "draft", body: "גוף נקי" })).status).toBe(200); // the old prompt does not lock the item
   });
 
+  it("the slug and the series slug are scanned too, in a draft and when publishing", async () => {
+    const POST = await entries();
+    const save = (intent: string, draft: object) =>
+      POST(jsonReq("/api/admin/entries/", { csrf: CSRF, intent, collection: "philosopher-posts", draft: { ...baseDraft, ...draft } }));
+    for (const status of ["draft", "published"]) {
+      const slug = await save("create", { slug: "sc-12345", status });
+      expect(slug.status).toBe(422);
+      expect(await slug.json()).toMatchObject({ ok: false, error: "safety" });
+      const series = await save("edit", { seriesSlug: "sc-12345", seriesOrder: "1", status });
+      expect(series.status).toBe(422);
+      expect(await series.json()).toMatchObject({ ok: false, error: "safety" });
+    }
+    expect(fs.existsSync(path.join(dir, "content", "items", "philosopher", "sc-12345.md"))).toBe(false);
+    expect(readItemFile("al-hazman").data.series).toBeUndefined();
+  });
+
+  it("a slug with an ordinary word that ends in sk is not taken for a key", async () => {
+    const POST = await entries();
+    const draft = { ...baseDraft, slug: "task-lists-for-a-long-day", seriesSlug: "desk-notes-from-the-library", seriesOrder: "1" };
+    const res = await POST(jsonReq("/api/admin/entries/", { csrf: CSRF, intent: "create", collection: "philosopher-posts", draft }));
+    expect(res.status).toBe(200);
+  });
+
   it("without the patterns file every save is refused", async () => {
     vi.stubEnv("SAFETY_PATTERNS_FILE", path.join(dir, "missing.txt"));
     const POST = await entries();
@@ -322,6 +345,15 @@ describe("Media Library", () => {
     const res = await POST(upload(new Blob([new Uint8Array(await png())], { type: "image/png" }), { name: "sk-abcdefghij1234567890" }));
     expect(res.status).toBe(400);
     expect(await res.json()).toMatchObject({ ok: false, error: "name" });
+  });
+
+  it("the final upload name is scanned, not only the typed one", async () => {
+    const { POST } = await import("../../src/app/api/admin/media/route");
+    const send = async (name: string) => POST(upload(new Blob([new Uint8Array(await png())], { type: "image/png" }), { name }));
+    const res = await send("sc 12345"); // passes as typed; slugified it is sc-12345
+    expect(res.status).toBe(400);
+    expect(await res.json()).toMatchObject({ ok: false, error: "name" });
+    expect((await send("desk picture for the home page")).status).toBe(201);
   });
 
   it("a hostile upload name stays inside public/media/library", async () => {
