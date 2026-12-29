@@ -172,6 +172,14 @@ describe("POST /api/admin/cms/bulk: actions", () => {
     expect(revalidated.n).toBe(1);
   });
 
+  it("publish: a blocked slug or series slug holds the item too", async () => {
+    write("philosopher", "sc-12345", { status: "draft" });
+    write("philosopher", "in-series", { status: "draft", series: { slug: "sc-12345", order: 1 } });
+    const res = await bulk({ collection: "philosopher-posts", action: "publish", id: ["philosopher/sc-12345", "philosopher/in-series"] });
+    expect(loc(res).searchParams.get("res")).toContain("blocked-safety:2");
+    for (const slug of ["sc-12345", "in-series"]) expect(read("philosopher", slug).data.status).toBe("draft");
+  });
+
   it("unpublish withdraws the public cover and keeps a private copy", async () => {
     fs.mkdirSync(path.join(pub, "live"), { recursive: true });
     fs.writeFileSync(path.join(pub, "live", "cover.webp"), "only");

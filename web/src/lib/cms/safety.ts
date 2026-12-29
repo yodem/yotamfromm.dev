@@ -70,6 +70,12 @@ const plain = (s: string) => s.replace(/\r\n?/g, "\n").trim();
 export const changedText = (fields: Written[]): string =>
   fields.filter(([next, stored]) => plain(next) !== plain(stored ?? "")).map(([next]) => next).join("\n");
 
+/**
+ * A slug or file name as the gate reads it. Words such as "desk-" and "task-" end in "sk-", which the key pattern takes
+ * for the start of a key, so that hyphen is read as a space; a name or a part of it that starts with "sk-" is kept.
+ */
+export const nameText = (name: string): string => name.replace(/([a-z0-9])sk-/gi, "$1sk ");
+
 export function loadPatterns(): RegExp[] | null {
   try {
     return compilePatterns(fs.readFileSync(safetyPatternsFile(), "utf8"));

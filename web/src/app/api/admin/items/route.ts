@@ -4,7 +4,7 @@ import { appSecret } from "@/lib/config";
 import { sameOrigin, verifyCsrfToken } from "@/lib/csrf";
 import { flushStore } from "@/lib/cms/editor/flush";
 import { checkVersion } from "@/lib/cms/editor/version";
-import { changedText, checkSafety, loadPatterns } from "@/lib/cms/safety";
+import { changedText, checkSafety, loadPatterns, nameText } from "@/lib/cms/safety";
 import { createBufferedStore, getContentStore } from "@/lib/content-store";
 import { isEditorEnabled, itemForm, readItemFrom, saveItem, syncCover } from "@/lib/editor";
 import { json, notConfigured } from "@/lib/http";
@@ -65,7 +65,9 @@ export async function POST(req: Request) {
   // with a match already in the repo can still be taken down.
   const store = createBufferedStore(getContentStore()); // one admin save = one commit
   const old = f.status === "draft" && f.intent === "edit" ? await readItemFrom(store, f.mode, f.slug).catch(() => undefined) : undefined;
+  // The slug is a public path and part of the commit message; the series slug is a public path too.
   const written = changedText([
+    [nameText(f.slug), old && nameText(old.slug)], [nameText(f.seriesSlug), old?.series && nameText(old.series.slug)],
     [f.title, old?.title], [f.summary, old?.summary], [f.abstract, old?.abstract], [f.category, old?.category],
     [f.tags, old?.tags.join(", ")], [f.body, old?.body],
   ]);

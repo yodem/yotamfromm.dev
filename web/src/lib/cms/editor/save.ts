@@ -15,7 +15,7 @@ import { ContentItem, type Item } from "@/lib/schema";
 import { COVER_PROVIDERS, ENTRY_MODES, ENTRY_TYPES, SLUG_RE, validateDraft, type EntryDraft, type FieldErrors } from "./fields";
 import { EDITOR_COPY } from "./copy";
 import type { EntryCollection } from "./registry";
-import { changedText, checkSafety, loadPatterns } from "../safety";
+import { changedText, checkSafety, loadPatterns, nameText } from "../safety";
 
 /** An item as the form edits it. */
 export function draftFromItem(i: Item): EntryDraft {
@@ -194,12 +194,14 @@ export async function saveEntry(
   // a published one in full, except an unchanged cover prompt (never shown on the site).
   const stored = intent === "edit" ? await readItemFrom(deps.store ?? getContentStore(), d.mode, d.slug).catch(() => undefined) : undefined;
   const prompt = changedText([[d.coverPrompt, stored?.image?.prompt]]);
+  // The slug is a public path and part of the commit message; the series slug is a public path too.
   const text =
     f.status === "published"
-      ? [d.title, d.summary, d.abstract, d.category, ...d.tags, d.coverSrc, d.coverAlt, prompt, d.sourceNote, d.body].join("\n")
+      ? [nameText(f.slug), nameText(f.seriesSlug), d.title, d.summary, d.abstract, d.category, ...d.tags, nameText(d.coverSrc), d.coverAlt, prompt, d.sourceNote, d.body].join("\n")
       : changedText([
+          [nameText(f.slug), stored && nameText(stored.slug)], [nameText(f.seriesSlug), stored?.series && nameText(stored.series.slug)],
           [d.title, stored?.title], [d.summary, stored?.summary], [d.abstract, stored?.abstract], [d.category, stored?.category],
-          [d.tags.join("\n"), stored?.tags.join("\n")], [d.coverSrc, stored?.image?.src], [d.coverAlt, stored?.image?.alt],
+          [d.tags.join("\n"), stored?.tags.join("\n")], [nameText(d.coverSrc), stored?.image && nameText(stored.image.src)], [d.coverAlt, stored?.image?.alt],
           [d.coverPrompt, stored?.image?.prompt], [d.sourceNote, stored?.source?.note], [d.body, stored?.body],
         ]);
   const verdict = checkSafety(text, deps.patterns === undefined ? loadPatterns() : deps.patterns);
