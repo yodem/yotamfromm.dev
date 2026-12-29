@@ -197,11 +197,11 @@ export async function saveEntry(
   // The slug is a public path and part of the commit message; the series slug is a public path too.
   const text =
     f.status === "published"
-      ? [nameText(f.slug), nameText(f.seriesSlug), d.title, d.summary, d.abstract, d.category, ...d.tags, d.coverSrc, d.coverAlt, prompt, d.sourceNote, d.body].join("\n")
+      ? [nameText(f.slug), nameText(f.seriesSlug), d.title, d.summary, d.abstract, d.category, ...d.tags, nameText(d.coverSrc), d.coverAlt, prompt, d.sourceNote, d.body].join("\n")
       : changedText([
           [nameText(f.slug), stored && nameText(stored.slug)], [nameText(f.seriesSlug), stored?.series && nameText(stored.series.slug)],
           [d.title, stored?.title], [d.summary, stored?.summary], [d.abstract, stored?.abstract], [d.category, stored?.category],
-          [d.tags.join("\n"), stored?.tags.join("\n")], [d.coverSrc, stored?.image?.src], [d.coverAlt, stored?.image?.alt],
+          [d.tags.join("\n"), stored?.tags.join("\n")], [nameText(d.coverSrc), stored?.image && nameText(stored.image.src)], [d.coverAlt, stored?.image?.alt],
           [d.coverPrompt, stored?.image?.prompt], [d.sourceNote, stored?.source?.note], [d.body, stored?.body],
         ]);
   const verdict = checkSafety(text, deps.patterns === undefined ? loadPatterns() : deps.patterns);

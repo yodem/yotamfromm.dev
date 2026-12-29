@@ -42,7 +42,7 @@ export async function POST(req: Request) {
   const original = "name" in file && typeof file.name === "string" ? file.name : "";
   const given = String(form.get("name") ?? "");
   // The name becomes a path and a commit message in the public content repo.
-  if (!checkSafety(`${given}\n${original}`, loadPatterns()).ok) return json({ ok: false, error: "name" }, 400);
+  if (!checkSafety(nameText(`${given}\n${original}`), loadPatterns()).ok) return json({ ok: false, error: "name" }, 400);
   const bytes = new Uint8Array(await file.arrayBuffer());
   // Slugifying can form a match the typed name did not have (a space becomes a hyphen), so the final name is scanned
   // too, without its content hash. No final name: saveUpload refuses it below.

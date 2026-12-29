@@ -229,7 +229,7 @@ describe("POST /api/admin/entries/", () => {
 
   it("a slug with an ordinary word that ends in sk is not taken for a key", async () => {
     const POST = await entries();
-    const draft = { ...baseDraft, slug: "task-lists-for-a-long-day", seriesSlug: "desk-notes-from-the-library", seriesOrder: "1" };
+    const draft = { ...baseDraft, slug: "task-lists-for-a-long-day", seriesSlug: "desk-notes-from-the-library", seriesOrder: "1", coverSrc: "/media/library/desk-picture-for-the-home-page-0a1b2c3d.webp", coverAlt: "x" };
     const res = await POST(jsonReq("/api/admin/entries/", { csrf: CSRF, intent: "create", collection: "philosopher-posts", draft }));
     expect(res.status).toBe(200);
   });
@@ -353,7 +353,7 @@ describe("Media Library", () => {
     const res = await send("sc 12345"); // passes as typed; slugified it is sc-12345
     expect(res.status).toBe(400);
     expect(await res.json()).toMatchObject({ ok: false, error: "name" });
-    expect((await send("desk picture for the home page")).status).toBe(201);
+    for (const ok of ["desk picture for the home page", "desk-picture-for-the-home-page.png"]) expect((await send(ok)).status).toBe(201);
   });
 
   it("a hostile upload name stays inside public/media/library", async () => {

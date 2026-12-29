@@ -21,7 +21,7 @@ import { syncCover, type CoverDirs } from "@/lib/editor";
 import { ContentItem, MODES, type Mode } from "@/lib/schema";
 import { BULK_ACTIONS, getCollection, inCollection, isCollectionKey, type BulkAction, type Collection } from "./collections";
 import { readLabels } from "./rows";
-import { checkSafety, loadPatterns } from "./safety";
+import { checkSafety, loadPatterns, nameText } from "./safety";
 import { cvFactHeld } from "./schemas";
 
 const SLUG = /^[a-z0-9][a-z0-9-]{0,80}$/;
@@ -200,7 +200,8 @@ async function bulkItems(c: Collection, req: BulkInput, ids: string[], deps: Bul
           results.push({ id: l.id, outcome: "unchanged" });
           continue;
         }
-        const live = [next.title, next.summary, next.abstract, next.category, ...(Array.isArray(next.tags) ? next.tags : []), l.body].join("\n");
+        const series = (next.series as { slug?: unknown } | undefined)?.slug;
+        const live = [nameText(l.slug), typeof series === "string" ? nameText(series) : "", next.title, next.summary, next.abstract, next.category, ...(Array.isArray(next.tags) ? next.tags : []), l.body].join("\n");
         const verdict = checkSafety(live, patterns);
         if (!verdict.ok) {
           results.push({ id: l.id, outcome: "blocked-safety", detail: verdict.pattern });
