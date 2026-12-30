@@ -1,8 +1,7 @@
 #!/usr/bin/env node
 // Dry run of the weekly pipeline against a RUNNING preview site (E1, F308). The run rows are real rows in that site's run
 // table, so they show in /admin/ai/runs; nothing else is real: the steps are the stub runner (no model, no network, no
-// cost), write-draft runs with --dry-run into a temp folder (never web/content/items), and nothing goes to Trove
-// (recordInTrove in weekly.mjs is not used here).
+// cost), write-draft runs with --dry-run into a temp folder (never web/content/items).
 //
 //   node web/scripts/content/weekly/dry-run-preview.mjs [--mode developer|together|philosopher] [--init]
 //

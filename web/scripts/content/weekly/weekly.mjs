@@ -146,36 +146,6 @@ async function withLock(what, fn) {
   }
 }
 
-/**
- * G24: one dated record per run in Yotam's personal Trove (trove-record.mjs, --no-session). Called by the parent after a
- * real stage, never from a model step. A failed record only logs; it never fails the run (Trove is a record, not a gate).
- */
-async function recordInTrove(stage, outcomes) {
-  if (process.env.TROVE_RECORD === "off") return;
-  let site = "";
-  try {
-    site = new URL(process.env.PIPELINE_WEBHOOK_URL || "").origin;
-  } catch {
-    /* no site URL: the record goes without a link */
-  }
-  for (const o of outcomes) {
-    if (!o.runId || !o.slug) continue;
-    const outcome = o.result === "done" ? (stage === 1 ? "awaiting-approval" : "draft-ready") : o.result;
-    const args = [abs("web/scripts/content/weekly/trove-record.mjs"), o.slug, "--run", String(o.runId), "--mode", o.mode, "--stage", String(stage), "--outcome", outcome];
-    if (site) args.push("--link", `${site}/admin/ai/runs/${o.runId}/`);
-    await new Promise((resolve) => {
-      const child = spawn(process.execPath, args, { cwd: ROOT, stdio: ["ignore", "ignore", "pipe"], env: { PATH: process.env.PATH, HOME: process.env.HOME, LANG: process.env.LANG } });
-      let err = "";
-      child.stderr.on("data", (b) => (err += b));
-      child.on("error", (e) => { console.error(`[weekly] trove record for run ${o.runId} failed: ${e.message}`); resolve(); });
-      child.on("close", (code) => {
-        if (code !== 0) console.error(`[weekly] trove record for run ${o.runId} exited ${code}: ${err.slice(0, 300)}`);
-        resolve();
-      });
-    });
-  }
-}
-
 const failed = (outcomes) => outcomes.some((o) => o.result === "failed" || o.result === "over-budget");
 
 switch (cmd) {
@@ -198,7 +168,6 @@ switch (cmd) {
       }
       const d = baseDeps(now, { api, runStep: realRunner(now.toISOString().slice(0, 10)), trigger, dryRun: false, gather, integrity: integrityGuard(ROOT) });
       const outcomes = await runStage(stage, m === "all" ? PIPELINE_MODES : [m], d);
-      await recordInTrove(stage, outcomes).catch((e) => console.error(`[weekly] trove record failed: ${e.message}`));
       if (failed(outcomes)) process.exitCode = 1;
     });
     break;
