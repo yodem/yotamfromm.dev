@@ -16,6 +16,16 @@ and copies back only `$PULL` paths and `shots/`. Examples:
 
 The server is shared and often loaded: always pass `--no-file-parallelism` to vitest there.
 
+## Gotchas
+
+- A server started over ssh needs `setsid nohup`. Free its port by killing the holder's PID: `pkill` on the npm wrapper
+  leaves stale servers.
+- `pkill -f "npm ci"` inside an ssh command also kills the ssh session's own shell.
+- An `npm ci` under a running `next dev` breaks it: restart it after installs.
+- `rsync --delete` removes marker files that exist only on the server unless they are excluded.
+- Tailscale Funnel from the Mac cannot point at another machine (it timed out): run Funnel on the dev server. Exposing a
+  server publicly is your step; the auto-mode guard blocks an agent from doing it.
+
 ## Secrets on the dev server
 
 Keep every dev-server value in one env file that only you can read. Never put it in a repo folder.

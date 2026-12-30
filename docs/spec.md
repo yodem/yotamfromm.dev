@@ -159,6 +159,9 @@ The toggle (§5) maps each page to its twin: `dev` ↔ `phil`, `dev/blog` ↔ `p
 5. Visual regression baselines from the approved screens: under 0.1% pixel diff for cosmetic changes, under 1% for
    layout changes (Stitch p.13).
 
+**Stitch output gate:** Stitch often returns an illustration instead of a page. Accept a screen only if it is at least
+2000 px wide and taller than it is wide.
+
 **Stitch access:** Yotam said "Just use the existing key" (2026-10-21). He adds Stitch to this project himself (one command, §13).
 
 ### 4.2 One layout, two scenes (A3, A11)
