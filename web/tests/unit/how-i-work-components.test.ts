@@ -44,7 +44,8 @@ describe("the committed component files", () => {
       expect(new Set(c.practices.map((p) => p.id)).size, c.slug).toBe(c.practices.length);
       for (const p of c.practices) expect(p.why.length, `${c.slug}/${p.id}`).toBeGreaterThan(30);
       expect(c.source, c.slug).not.toBeNull();
-      expect(c.source!.book).toBe("cmv2pma4n0kqi0jl9opqfqys7");
+      // harness also cites a journal page that the 2026-12 repack split, so it keeps the archived book
+      expect(c.source!.book, c.slug).toBe(c.slug === "harness" ? "cmv2pma4n0kqi0jl9opqfqys7" : "cmxso6aem2d6f0lmz36xdq8w7");
       expect(c.source!.pages.length).toBeGreaterThan(0);
       expect(c.title, c.slug).not.toMatch(/[֐-׿]/);
     }
