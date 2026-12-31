@@ -124,7 +124,7 @@ A check can pass, fail, or be invalid when the check itself couldn't run. Invali
 
 The whole-diff rule came from a build where every part passed its own review and the assembled result was still wrong. And findings repeated word for word mean nothing was reviewed. That's the rule the importer taught me: the same two stale findings, run after run, had passed for a review.
 
-**Close, and gate two.** I confirm the result matches what I meant, which is a separate check from whether it's correct. Any push, deploy or message waits for my go-ahead each time. In a repo with a remote the branch then goes up as a pull request, a draft only when the plan says so, whose body must have Testing, Risk and How to revert filled in. The lead removes the worktrees it created and ends with Done and Next.
+**Close, and gate two.** I confirm the result matches what I meant, which is a separate check from whether it's correct. A deploy or a message waits for my go-ahead each time, and so does a push, except in my own repos, where a `/drive` run may push its own branch, open its pull request and merge it when the merge gate allows. In a repo with a remote the branch then goes up as a pull request, a draft only when the plan says so, whose body must have Testing, Risk and How to revert filled in. The lead removes the worktrees it created and ends with Done and Next.
 
 ## One real run, start to finish
 

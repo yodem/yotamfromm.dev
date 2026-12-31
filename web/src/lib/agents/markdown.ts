@@ -222,7 +222,7 @@ function howComponentDoc(p: string, x: HowComponent): PageDoc {
           const ex = pr.examples.length ? `\n\n${pr.examples.map((e) => `- ${oneLine(e)}`).join("\n")}` : "";
           return `## ${oneLine(pr.title)}\n\n${oneLine(pr.why)}${ex}`;
         });
-  const source = x.source ? [`${msg("howIWork", "sourceNote", "en").replace("{date}", x.source.date)}`] : [];
+  const source = x.source ? [`${msg("howIWork", "sourceNote", "en").replace("{date}", () => x.source!.date)}`] : [];
   // the page's Markdown body (content/how-i-work/<slug>.md) comes first, in full, then the practices and the source
   return listPage(p, x.title, x.summary, null, [...(x.body ? [x.body.trim()] : []), ...sections, ...source]);
 }

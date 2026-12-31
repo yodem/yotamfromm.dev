@@ -40,6 +40,7 @@ export interface HowComponent {
 const isStr = (v: unknown): v is string => typeof v === "string" && v.trim() !== "";
 const rec = (v: unknown): Record<string, unknown> | null => (v && typeof v === "object" && !Array.isArray(v) ? (v as Record<string, unknown>) : null);
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 export function parseComponent(raw: unknown, body: string | null = null): HowComponent | null {
   const r = rec(raw);
@@ -53,7 +54,7 @@ export function parseComponent(raw: unknown, body: string | null = null): HowCom
   }
   let source: HowSource | null = null;
   const s = rec(r.source);
-  if (s && isStr(s.date)) source = { date: s.date };
+  if (s && isStr(s.date) && DATE.test(s.date)) source = { date: s.date };
   const text = body && body.trim() ? body : null;
   if (kind === "practices" && !practices.length && !text) return null; // a component with nothing to say is not a page
   return { slug: r.slug, order: r.order, kind, title: r.title, summary: r.summary, practices, source, body: text };

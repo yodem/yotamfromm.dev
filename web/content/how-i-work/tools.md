@@ -98,7 +98,7 @@ For exa and notebooklm-mcp I did not keep the lines I typed. The registry in `~/
 "notebooklm-mcp": { "type": "stdio", "command": "notebooklm-mcp", "args": [] }
 ```
 
-Today `claude mcp list` shows all three Connected, along with learn-toolkit's two Exa servers and Playwright's. learn-toolkit's Tavily server still fails with HTTP 401. That failure is my own unfinished step. learn-toolkit reads its keys from the plugin's config, kept in the system keychain, and I never entered the Tavily key there. Without it, `/learn` falls back to `tvly`, the Tavily command-line tool.
+Today `claude mcp list` shows all three Connected, along with learn-toolkit's two Exa servers. learn-toolkit's Tavily server still fails with HTTP 401. That failure is my own unfinished step. learn-toolkit reads its keys from the plugin's config, kept in the system keychain, and I never entered the Tavily key there. Without it, `/learn` falls back to `tvly`, the Tavily command-line tool.
 
 ## The plugins on in every session
 
@@ -141,9 +141,9 @@ Most of the rest come from Anthropic's official marketplace with one pattern, wh
 /plugin install {plugin-name}@claude-plugins-official
 ```
 
-**Playwright** gives the agent a browser. The plugin ships its own MCP definition, a single `npx @playwright/mcp@latest` call, so installing the plugin is the whole job. It was already on when I later re-checked browser tools, and I have not re-evaluated it since.
+**Playwright** gives the agent a browser. The plugin ships its own MCP definition, a single `npx @playwright/mcp@latest` call, so installing the plugin is the whole job. I have since switched it off on my Mac.
 
-**security-guidance** and the Pyright and TypeScript language servers are on in every session, with no record of use. They are unmeasured and next to audit. **hookify**, which turns a plain sentence into a hook rule file, and **Vercel** I have since switched off. My notes on Vercel are about its command-line tool, not the plugin.
+**security-guidance** and the Pyright language server are on in every session, with no record of use. They are unmeasured and next to audit. The TypeScript language server I have since switched off. **hookify**, which turns a plain sentence into a hook rule file, and **Vercel** I have since switched off. My notes on Vercel are about its command-line tool, not the plugin.
 
 **typesafe** brings Jev, a model that returns typed judgments. In my setup I asked it to judge tasks: how risky a task is, how much effort it needs, and where to route it.
 

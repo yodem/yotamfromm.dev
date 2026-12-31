@@ -123,6 +123,12 @@ describe("the loader", () => {
     expect(parseComponent(null)).toBeNull();
   });
 
+  it("drops a source whose date is not a YYYY-MM-DD string", () => {
+    for (const date of ["$&", "2 January 2026", "2026-1-2", 20260102, null]) {
+      expect(parseComponent({ ...good, source: { date } })!.source, String(date)).toBeNull();
+    }
+  });
+
   it("a missing folder, a broken file and a duplicate slug are tolerated", () => {
     expect(loadHowComponents(tmp())).toEqual([]);
     const d = tmp();

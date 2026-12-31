@@ -69,7 +69,7 @@
           "id": "playwright",
           "kind": "plugin",
           "title": "playwright",
-          "how": "Opens a real browser and checks that the site really works, not only that the tests pass.",
+          "how": "Opens a real browser and checks that the site really works, not only that the tests pass. The plugin is switched off on my Mac now.",
           "source": "playwright",
           "count": 1,
           "description": "Browser automation and end-to-end testing MCP server by Microsoft."
