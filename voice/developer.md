@@ -2,6 +2,7 @@
 
 > A copy of the voice book in Trove. Do not edit it here: change the book through the `trove:book-writer` agent, then run
 > `node web/scripts/content/pipeline.mjs voice-pull`. Where a later part differs from "Shared ground", the later part wins.
+> Digest: 680c43cdb63dc8d6
 
 ## Shared ground
 
@@ -40,7 +41,7 @@ A rule stands here only when at least two kinds of writing show it.
 - **Explain a term the first time:** "a plugin (an add-on)".
 - **Limit each claim.** A number only when it was measured, with what was measured. No invented titles, clients or results.
 - **Say plainly what did not work and what was dropped.**
-- **Do not sell.** No "hire me".
+- **Do not sell.** No "hire me". Sefaria is where Yotam works, never a client.
 - **Declare an interest:** "Sahar Carmel, co-founder and CTO of Trove (where I keep this research, so weigh that)".
 - About 1,500 words.
 

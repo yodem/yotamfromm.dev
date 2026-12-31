@@ -2,6 +2,7 @@
 // `pipeline.mjs voice-pull` builds each file from the pages that its kind of piece needs, the shared ground first. The files stay in
 // the repo because the admin page shows them, the weekly job reads them and CI has no Trove.
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 
 export const VOICE_BOOK = "cmueh5b770twep80i9ivuhuh9";
 const PREFIX = "Voice · ";
@@ -14,6 +15,8 @@ export const KIND_PAGES = {
 export type VoiceMode = keyof typeof KIND_PAGES;
 export const VOICE_MODES = Object.keys(KIND_PAGES) as VoiceMode[];
 export const COPY_NOTE = "A copy of the voice book in Trove. Do not edit it here";
+
+const digest = (text: string): string => createHash("sha256").update(text).digest("hex").slice(0, 16);
 
 /** The pages of the book by title, without their title and load line. */
 export function voicePages(book: string): Map<string, string> {
@@ -34,17 +37,18 @@ export function voiceFile(mode: VoiceMode, book: string): string {
     if (!body) throw new Error(`the voice book has no page "${PREFIX}${title}"`);
     return `## ${title}\n\n${body.replace(/^(#{2,5}) /gm, "#$1 ")}`;
   };
+  const parts = [GROUND, ...KIND_PAGES[mode]].map(part).join("\n\n") + "\n";
   return [
     `# Voice: ${mode}`,
-    `> ${COPY_NOTE}: change the book through the \`trove:book-writer\` agent, then run\n> \`node web/scripts/content/pipeline.mjs voice-pull\`. Where a later part differs from "${GROUND}", the later part wins.`,
-    ...[GROUND, ...KIND_PAGES[mode]].map(part),
-  ].join("\n\n") + "\n";
+    `> ${COPY_NOTE}: change the book through the \`trove:book-writer\` agent, then run\n> \`node web/scripts/content/pipeline.mjs voice-pull\`. Where a later part differs from "${GROUND}", the later part wins.\n> Digest: ${digest(parts)}`,
+    parts,
+  ].join("\n\n");
 }
 
 /** Is voice/<mode>.md a full copy of the voice book? /content draft refuses to draft in a mode without one. */
 export interface VoiceCheck {
   populated: boolean;
-  reasons: Array<"missing" | "not_a_copy_of_the_voice_book" | "missing_part">;
+  reasons: Array<"missing" | "not_a_copy_of_the_voice_book" | "missing_part" | "changed_by_hand">;
 }
 
 export function checkVoiceProfile(mode: VoiceMode, md: string | undefined): VoiceCheck {
@@ -52,11 +56,13 @@ export function checkVoiceProfile(mode: VoiceMode, md: string | undefined): Voic
   const reasons: VoiceCheck["reasons"] = [];
   if (!md.includes(COPY_NOTE)) reasons.push("not_a_copy_of_the_voice_book");
   if (["Shared ground", ...KIND_PAGES[mode]].some((title) => !new RegExp(`^## ${title}\\n+\\S`, "m").test(md))) reasons.push("missing_part");
+  const [, said, parts] = /^> Digest: ([0-9a-f]{16})\n\n([\s\S]*)$/m.exec(md) ?? [];
+  if (!reasons.length && (!said || said !== digest(parts))) reasons.push("changed_by_hand");
   return { populated: reasons.length === 0, reasons };
 }
 
 type Run = (args: string[]) => string;
-type Read = { items?: Array<{ pageCount?: number; next?: unknown; pages?: Array<{ pageNum: number; content: string; parts?: number }> }> };
+type Read = { items?: Array<{ pageCount?: number; next?: unknown; pages?: Array<{ pageNum: number; content: string; part?: number; parts?: number }> }> };
 const trove: Run = (args) => execFileSync("trove", args, { encoding: "utf8", timeout: 60_000 });
 
 /** The whole book as text. A long page comes in parts, and the parts follow each other under `next`. */
@@ -71,7 +77,9 @@ export function readVoiceBook(run: Run = trove): string {
       if (!item || !got || typeof item.pageCount !== "number") throw new Error(`page ${page} of the voice book could not be read`);
       count = item.pageCount;
       texts.set(page, (texts.get(page) ?? "") + got.content);
-      part = item.next && Number(got.parts ?? 1) > part ? part + 1 : undefined;
+      const parts = got.parts ?? 1;
+      if ((got.part ?? 1) !== part || part > parts) throw new Error(`page ${page} of the voice book came in the wrong part`);
+      part = part < parts ? part + 1 : undefined;
     }
   }
   return [...texts.values()].join("\n");

@@ -18,6 +18,7 @@ Run: `content-runs/$ARGUMENTS/`. Use this after Yotam has edited the draft item 
    When a proposal contradicts a rule that is there, show both and ask.
 4. **Apply only what Yotam approves.**
    - Give the approved text to the `trove:book-writer` agent, with the book, the page title and the section.
-   - Then run `node web/scripts/content/pipeline.mjs voice-pull` and `voice-check <mode>`, and commit the copies.
+   - Then run `node web/scripts/content/pipeline.mjs voice-pull` and `voice-check <mode>`, read `git diff voice/`
+     (this repo is public: nothing private may enter a copy), and commit the copies.
 
 The voice book is reviewed, not accreted. A new rule replaces an old one where they overlap, and there is no changelog.

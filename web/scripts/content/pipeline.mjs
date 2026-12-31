@@ -128,10 +128,15 @@ switch (cmd) {
     const book = readVoiceBook();
     const files = VOICE_MODES.map((mode) => [path.join(ROOT, "voice", `${mode}.md`), voiceFile(mode, book)]); // all built before one is written
     for (const [p, text] of files) {
+      if (!checkVoiceProfile(path.basename(p, ".md"), text).populated) throw new Error(`${rel(p)} would not be a full copy; nothing was written`);
+      fs.writeFileSync(`${p}.new`, text); // every copy is on the disk before the first one is replaced
+    }
+    for (const [p, text] of files) {
       const changed = !fs.existsSync(p) || fs.readFileSync(p, "utf8") !== text;
-      if (changed) fs.writeFileSync(p, text);
+      fs.renameSync(`${p}.new`, p);
       out(`${rel(p)}: ${changed ? "updated" : "unchanged"}`);
     }
+    out("This repo is public: read `git diff voice/` before you commit.");
     break;
   }
   case "extract-quotes": {

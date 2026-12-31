@@ -2,6 +2,7 @@
 
 > A copy of the voice book in Trove. Do not edit it here: change the book through the `trove:book-writer` agent, then run
 > `node web/scripts/content/pipeline.mjs voice-pull`. Where a later part differs from "Shared ground", the later part wins.
+> Digest: 16fa0a30f6765c80
 
 ## Shared ground
 
@@ -65,7 +66,7 @@ A post is a "פוסט", or a "מאמר" when it is one; never a "רשימה" (Yo
 - Quotations in ״…״, with the place in brackets and commas: (במדבר, כד, טז). Vowel points stay in Bible and Mishnah quotations only.
 - The divine name is ה׳. The adjective is אלוהי.
 - A quotation from English goes in as short Hebrew, with author, title and address in a footnote (2026-11-03). Every outside source gets such a footnote, and the piece ends with "מקורות".
-- In the text, name a collection in general words; the edition belongs to the citation (2026-11-05).
+- In the text, name a collection in general words; the edition belongs to the citation (2026-11-05). The Guide of the Perplexed is cited by the page of the printed edition: (בן מימון, מורה נבוכים, עמ' 184).
 
 ### Judaism and technology
 

@@ -307,6 +307,7 @@ describe("the voice files are copies of the voice book", () => {
     expect(checkVoiceProfile("together", undefined).reasons).toEqual(["missing"]);
     expect(checkVoiceProfile("together", "# Voice profile: x\n").reasons).toEqual(["not_a_copy_of_the_voice_book", "missing_part"]);
     expect(checkVoiceProfile("together", voiceFile("developer", book)).reasons).toEqual(["missing_part"]);
+    expect(checkVoiceProfile("together", voiceFile("together", book).replace("- rule", "- another rule")).reasons).toEqual(["changed_by_hand"]);
   });
   it("reads every page, and every part of a long one", () => {
     const calls: string[] = [];
@@ -320,6 +321,7 @@ describe("the voice files are copies of the voice book", () => {
     });
     expect(text).toBe("1.1 \n2.1 2.2 ");
     expect(calls).toEqual(["--pages 1", "--pages 2", "--pages 2 --part 2"]);
+    expect(() => readVoiceBook(() => JSON.stringify({ items: [{ pageCount: 1, pages: [{ pageNum: 1, content: "x", part: 1, parts: 2 }], next: null }] }))).toThrow("wrong part");
   });
   it("the committed copies are full copies", () => {
     for (const mode of VOICE_MODES) {
