@@ -2,7 +2,7 @@
 
 > A copy of the voice book in Trove. Do not edit it here: change the book through the `trove:book-writer` agent, then run
 > `node web/scripts/content/pipeline.mjs voice-pull`. Where a later part differs from "Shared ground", the later part wins.
-> Digest: 680c43cdb63dc8d6
+> Digest: 47c9a81d674b8efe
 
 ## Shared ground
 
@@ -45,7 +45,7 @@ A rule stands here only when at least two kinds of writing show it.
 - **Declare an interest:** "Sahar Carmel, co-founder and CTO of Trove (where I keep this research, so weigh that)".
 - About 1,500 words.
 
-The rules on form and commands are on the page "Web · Developer writing: posts, project pages and How I work" of "Yotam's Website Rules". In questions of voice this page wins.
+The rules on form and commands are on the page "Web · Developer writing: posts, project pages and How I work" of "Yotam's Website Rules". In questions of voice, the voice book wins.
 
 ## Facebook and LinkedIn
 
