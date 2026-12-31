@@ -18,7 +18,7 @@ import { buildDraftItem } from "./draft-item.ts";
 import { publishCheck } from "./publish-check.ts";
 import { itemPathOf, unpublishedLinks } from "./internal-links.ts";
 import { diffParagraphs } from "./revise.ts";
-import { checkVoiceProfile } from "./voice-check.ts";
+import { VOICE_MODES, checkVoiceProfile, readVoiceBook, voiceFile } from "./voice-book.ts";
 import { ContentItem, MODES, TagRegistry } from "../../src/lib/schema.ts";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
@@ -35,8 +35,8 @@ function usage(msg) {
   console.error(`usage: node web/scripts/content/pipeline.mjs <command>
   run-dir <slug>                         print (and create) content-runs/<slug>/
   provider                               which drafting provider is active (claude; gemini is off)
-  voice-check <mode>                     is voice/<mode>.md a real profile (exit 1 if a stub)
-  verify-exemplars <voice.md> <dir>      every exemplar in a voice file appears verbatim in a corpus file
+  voice-check <mode>                     is voice/<mode>.md a full copy of the voice book (exit 1 if not)
+  voice-pull                             copy Yotam's voice book from Trove into voice/<mode>.md
   extract-quotes <draft.md>              list the quotes in a draft, with paragraph and citation
   verify-quotes <evidence.json> [out]    check every evidence entry word for word (Sefaria API, read only)
   cite-pass <draft.md> <results.json> <attempt> [--write]
@@ -120,25 +120,19 @@ switch (cmd) {
     const mode = pos[0];
     if (!MODES.includes(mode)) usage(`mode must be one of ${MODES.join(", ")}`);
     const p = path.join(ROOT, "voice", `${mode}.md`);
-    const r = checkVoiceProfile(fs.existsSync(p) ? fs.readFileSync(p, "utf8") : undefined);
+    const r = checkVoiceProfile(mode, fs.existsSync(p) ? fs.readFileSync(p, "utf8") : undefined);
     out(r);
     process.exit(r.populated ? 0 : 1);
   }
-  case "verify-exemplars": {
-    if (pos.length < 2) usage("voice file and corpus dir required");
-    const corpus = fs
-      .readdirSync(abs(pos[1]))
-      .filter((f) => /\.(txt|md)$/.test(f))
-      .map((f) => ({ f, t: normalizeHebrew(fs.readFileSync(path.join(abs(pos[1]), f), "utf8")) }));
-    const lines = read(pos[0]).match(/^- [“"״](.+?)[”"״] \(source: [^)]+\)\s*$/gm) ?? [];
-    const results = lines.map((l) => {
-      const q = l.replace(/^- [“"״]/, "").replace(/[”"״] \(source: [^)]+\)\s*$/, "");
-      const n = normalizeHebrew(q);
-      const hit = corpus.find((c) => ` ${c.t} `.includes(` ${n} `));
-      return { quote: q.slice(0, 60), found: hit?.f ?? null };
-    });
-    out(results);
-    process.exit(results.length && results.every((r) => r.found) ? 0 : 1);
+  case "voice-pull": {
+    const book = readVoiceBook();
+    const files = VOICE_MODES.map((mode) => [path.join(ROOT, "voice", `${mode}.md`), voiceFile(mode, book)]); // all built before one is written
+    for (const [p, text] of files) {
+      const changed = !fs.existsSync(p) || fs.readFileSync(p, "utf8") !== text;
+      if (changed) fs.writeFileSync(p, text);
+      out(`${rel(p)}: ${changed ? "updated" : "unchanged"}`);
+    }
+    break;
   }
   case "extract-quotes": {
     if (!pos[0]) usage("draft file required");

@@ -13,7 +13,10 @@ This skill is a router. Pick one phase, read its file, and follow it. Never load
 ## Hard rules (every phase)
 - **Developer content follows the page "Web · Developer writing: posts, project pages and How I work"** of the Trove
   book "Yotam's Website Rules" (`cmvne838b05wr0jujsbpxgmzy`; Yotam, 2026-10-27). Every draft and review loads it first.
-  Where the two disagree, `voice/developer.md` wins in questions of style, and the book in everything else.
+  Where the two disagree, `voice/developer.md` wins in questions of voice, and the book in everything else.
+- **Yotam has one voice for all writing: the Trove book "Voice Store — yotam-fromm"** (`cmueh5b770twep80i9ivuhuh9`; Yotam,
+  2026-12-31). `voice/<mode>.md` is a copy of its pages. Never edit the copy: the `trove:book-writer` agent changes the
+  book, then `node web/scripts/content/pipeline.mjs voice-pull` brings the copies up to date.
 - **The pipeline never writes `status: published`.** There is no flag for it.
 - **The thesis is his:** the model asks for it and never invents one. His thesis, typed or dictated, may be edited
   from his own claims into one paragraph, which counts only after he approves it (`/content thesis` step 3).

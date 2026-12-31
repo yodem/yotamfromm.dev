@@ -365,7 +365,7 @@ async function draftGates(mode: PipelineMode, d: JobDeps): Promise<void> {
   const p = await gate(d, ["provider"]);
   if (p.code !== 0 || p.stdout.trim() !== "claude") throw new Error(`provider gate: ${(p.stderr || p.stdout).trim().slice(0, 200)}`);
   const v = await gate(d, ["voice-check", mode]);
-  if (v.code !== 0) throw new Error(`voice-check ${mode}: the voice profile is a stub`);
+  if (v.code !== 0) throw new Error(`voice-check ${mode}: the voice file is no full copy of the voice book; run pipeline.mjs voice-pull`);
 }
 
 /** The checks the cite-check step works from: cite-pass attempt 0 and fact-check, written by the parent. */

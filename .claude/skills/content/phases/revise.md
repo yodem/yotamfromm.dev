@@ -8,13 +8,16 @@ Run: `content-runs/$ARGUMENTS/`. Use this after Yotam has edited the draft item 
    long sentence at the semicolon", "he replaced 'פלאגין' with 'תוסף'". Base each one on the before/after pair.
    - Ignore pure fact or typo fixes.
    - A fact fix is a sign that the fact check missed something. Note it for the run report.
-3. **Propose changes to `voice/<mode>.md`** as a list:
-   - a rule to add, sharpen or remove;
-   - a terminology swap;
-   - a new exemplar.
-   A new exemplar must be his sentence, word for word, from the published item, with `(source: …)`.
+3. **Propose changes to the voice book** (the Trove book "Voice Store — yotam-fromm", `cmueh5b770twep80i9ivuhuh9`) as a list,
+   each with the page it belongs to and the exact text:
+   - a rule to add, sharpen or remove, on the page of this kind of writing. It goes to "Voice · Shared ground" only when
+     another kind of writing shows it too;
+   - a word, on "Voice · Words", in one of the line forms of that page;
+   - one of his edits, on "Voice · Corrections", with a Before and an After line;
+   - a passage, word for word from the published item, on "Voice · Passages: posts and books".
+   When a proposal contradicts a rule that is there, show both and ask.
 4. **Apply only what Yotam approves.**
-   - Add a changelog line with the date and the slug.
-   - Re-run `pipeline.mjs voice-check <mode>`.
+   - Give the approved text to the `trove:book-writer` agent, with the book, the page title and the section.
+   - Then run `node web/scripts/content/pipeline.mjs voice-pull` and `voice-check <mode>`, and commit the copies.
 
-The voice file is reviewed, not accreted. A new rule replaces an old one where they overlap.
+The voice book is reviewed, not accreted. A new rule replaces an old one where they overlap, and there is no changelog.

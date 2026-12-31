@@ -20,18 +20,13 @@ Run: `content-runs/$ARGUMENTS/`.
   test, and commands (a post explains in prose with at most one real prompt; "How I work" pages and project pages
   carry the commands to copy).
   If Trove is unreachable, stop and say so.
-- **Philosopher and together pages:** before writing, also read two Trove books (`trove --no-session items toc <id>`,
-  then the pages you need with `trove --no-session items read <id> --pages <N>`):
-  - "כתיבה אקדמית בעברית — Hebrew Academic Writing Conventions" (`cmvoeigbq0ygw0jujv3eorvxy`): Hebrew usage,
-    collocations and agreement;
-  - "Voice Store — yotam-fromm" (`cmueh5b770twep80i9ivuhuh9`): his academic voice from academic-writer. For a
-    `post` (not an `article` or `study`), its "Posts-specific" section overrides the academic rules: "פוסט" not
-    "רשימה", "ארצה להציג" not "ברשימה זו אציג", casual phrasing, a summary ending and never a "return to the
-    question" ring (Yotam, 2026-10-30).
-  `voice/<mode>.md` stays the binding profile (it is the one `voice-check` gates and `/content revise` updates).
-  The Voice Store is written for academic papers: take its register and phrase bank where they fit a blog, and
-  where it conflicts with `voice/<mode>.md`, the voice file wins. If Trove is unreachable, say so and draft from
-  the voice file alone (Yotam, 2026-10-28).
+- **Philosopher and together pages:** `voice/<mode>.md` is the binding profile. Also read the Trove book "כתיבה אקדמית
+  בעברית — Hebrew Academic Writing Conventions" (`cmvoeigbq0ygw0jujv3eorvxy`): `trove --no-session items toc <id>`, then the
+  pages you need with `trove --no-session items read <id> --pages <N>`, for Hebrew usage, collocations and agreement.
+- **Passages and corrections:** before the first sentence read "Voice · Passages: posts and books" and "Voice · Corrections" of
+  the voice book: find their numbers with `trove --no-session items toc cmueh5b770twep80i9ivuhuh9`. For an `article` or a `study`
+  in the philosopher mode read "Voice · Academic prose" too; it wins over the page on posts. If Trove is unreachable, say so
+  and draft from the voice file alone (Yotam, 2026-10-28).
 
 ## Draft
 - **Write `content-runs/<slug>/draft.md`:** Hebrew for philosopher and together (`lang: he`, right to left),

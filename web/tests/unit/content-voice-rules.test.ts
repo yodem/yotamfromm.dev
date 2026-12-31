@@ -17,7 +17,7 @@ describe("/content instructions per kind of piece", () => {
   it("developer: English, left to right, facts check, commands on How I work pages", () => {
     const text = assembled("developer");
     expect(text).toContain("English for developer (`lang: en`, left to right)");
-    expect(text).toContain("The LinkedIn post that points to one is in > Hebrew.");
+    expect(text).toContain("LinkedIn posts that point to an English developer post are in Hebrew");
     expect(text).toContain('"How I work" pages and project pages carry the commands to copy');
     expect(text).not.toContain("## Hebrew register");
     expect(text).not.toContain("R-DW-13");
@@ -25,22 +25,22 @@ describe("/content instructions per kind of piece", () => {
   });
   it("Hebrew article: claim phrases allowed, citations checked", () => {
     expect(assembled("philosopher")).toContain("Hebrew for philosopher and together (`lang: he`, right to left)");
-    expect(philosopher).toContain("אבקש לטעון, לטענתי and ארצה לעמוד עליה are for articles only");
+    expect(philosopher).toContain("In an article on the site these are allowed.");
     expect(checksFor("philosopher")).toEqual({ citations: true, facts: false });
   });
   it("Hebrew post: claim stated plainly", () => {
-    expect(philosopher).toContain("**In a post** the claim is stated plainly, with לדעתי where needed");
+    expect(philosopher).toContain("not \"אבקש לטעון\"");
   });
   it("parasha post: no claim words", () => {
-    expect(philosopher).toContain("**Not in a parasha post:**");
-    expect(philosopher).toContain("no claim words");
+    expect(philosopher).toContain("**A post on the weekly portion is a דבר תורה:**");
+    expect(philosopher).toContain("no claim words at all");
   });
   it("no mode asks for a ring ending", () => {
     for (const mode of ["philosopher", "together", "developer"]) {
       expect(assembled(mode)).not.toContain("a ring ending");
       expect(assembled(mode)).not.toContain("כאן נסגר המעגל שנפתח");
     }
-    expect(flat(file("voice/together.md"))).toContain("a summary of the whole move, never a return to the opening question");
+    expect(flat(file("voice/together.md"))).toContain("**A summary under \"סיכום\":**");
     expect(checksFor("together")).toEqual({ citations: true, facts: true });
   });
   it("names no connector tool that is not there, and gives a fallback", () => {

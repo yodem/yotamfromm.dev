@@ -18,7 +18,7 @@ Draft. Facts come from README.md, web/package.json, web/vercel.json and the tree
 - `web/src/app/`: route groups `(home)`, `(developer)`, `(together)`, `(philosopher)`, plus `admin`, `api/*` (admin, auth, comments, contact, cron, cv, export, linker-gate, md, newsletter, pipeline, views), `rss`, `sitemap.ts`, `robots.ts`, `manifest.webmanifest`, `llms.txt`, `llms-full.txt`, `indexnow-key`, `preview-media`.
 - `web/src/lib/`: content loading (`content.ts`, `content-store`, `items.ts`, `markdown.ts`), `cms` and `editor.ts` (admin), `newsletter`, `mail`, `comments`, `analytics`, `agents`, `graph.ts` (relations built at build time), `search`, `seo`, `topics`, `pipeline-runs`, `research`.
 - `web/content/`: published Markdown items (`items/<mode>/<slug>.md`), `labels.json`, `tags.json`, `nav.json`, `cv-facts.json`, `topics.yaml`.
-- `content/`, `voice/`, `.claude/skills/content/`: house style, per-mode voice and the `/content` pipeline (ideate, outline, draft, revise).
+- `content/`, `voice/`, `.claude/skills/content/`: house style, per-mode voice (copies of Yotam's voice book in Trove, `pipeline.mjs voice-pull`) and the `/content` pipeline (ideate, outline, draft, revise).
 - `DESIGN.md` (root) is the token source; `web/DESIGN.md` is its copy, gated by `web/scripts/check-tokens.mjs`.
 
 ## Data flow

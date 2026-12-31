@@ -22,7 +22,7 @@ If the arguments start with `--propose`, skip to **Proposing topics** below; oth
    `["facebook", "linkedin"]`, a developer post → `["linkedin"]`, an article, study or project → `[]`. Say it in
    the proposal; once publish-check passes, `/content social <slug>` runs for any non-empty list.
 5. **Check the voice profile:** run `node web/scripts/content/pipeline.mjs voice-check <mode>`. If it exits 1, say
-   so: drafting in that mode will be refused until `voice/<mode>.md` is real.
+   so: drafting in that mode will be refused until `pipeline.mjs voice-pull` has copied the voice book.
 6. **Ask Yotam to confirm the mode and the type.** Stop there. A long philosopher article may instead go to
    academic-writer (`/academic-writer:write`); its output is imported later as a draft.
 
