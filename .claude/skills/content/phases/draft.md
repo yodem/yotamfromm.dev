@@ -12,12 +12,13 @@ Run: `content-runs/$ARGUMENTS/`.
 4. **Thesis:** `thesis.md` exists with his text between the markers.
 
 ## Read the standard first
-- **Developer pages:** load the Trove Website Guidebook chapter "Content: developer writing" before writing:
-  `trove --no-session items toc cmvne838b05wr0jujsbpxgmzy`, then read that chapter's page with
-  `trove --no-session items read cmvne838b05wr0jujsbpxgmzy --pages <N>`. All R-DW rules bind the draft:
-  English and LTR, a story not a template, what is behind a change, the steps, a
-  balanced verdict, the agent test. Commands and prompts follow `voice/developer.md`: a post explains in prose with
-  at most one real prompt; "How I work" pages and project pages carry the commands to copy.
+- **Developer pages:** load the page "Web · Developer writing: posts, project pages and How I work" of the Trove book
+  "Yotam's Website Rules" before writing: find its number with `trove --no-session items toc cmvne838b05wr0jujsbpxgmzy`,
+  then read it with `trove --no-session items read cmvne838b05wr0jujsbpxgmzy --pages <N>`. If the title is not in the
+  list, stop and say so. Read `voice/developer.md` too; which of the two wins is the first hard rule of `SKILL.md`.
+  Look for: English and LTR, a story not a template, what is behind a change, the steps, a balanced verdict, the agent
+  test, and commands (a post explains in prose with at most one real prompt; "How I work" pages and project pages
+  carry the commands to copy).
   If Trove is unreachable, stop and say so.
 - **Philosopher and together pages:** before writing, also read two Trove books (`trove --no-session items toc <id>`,
   then the pages you need with `trove --no-session items read <id> --pages <N>`):
