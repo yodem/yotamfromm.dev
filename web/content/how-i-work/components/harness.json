@@ -2,8 +2,8 @@
   "slug": "harness",
   "order": 2,
   "kind": "practices",
-  "title": "My harness: Claude Code, herdr and the dev server",
-  "summary": "I lead with Claude Code and hand steps to Claude subagents (since 1 December 2026 no other engine builds), in herdr panes, mostly on an always-on dev server, because my laptop is too small for heavy jobs and stops when the lid closes. Most pieces came from a failure, and one from someone else's review data; the worst failure, a pane reporting done while an agent waited on a permission prompt, still shapes how I accept work.",
+  "title": "My harness: Claude Code, hc and the dev server",
+  "summary": "I lead with Claude Code and hand steps to subagents and to Codex or Antigravity (Cursor only reviews), in terminals managed by hc, mostly on an always-on dev server, because my laptop is too small for heavy jobs and stops when the lid closes. Most pieces came from a failure, and one from someone else's review data; the worst failure, a pane reporting done while an agent waited on a permission prompt, still shapes how I accept work.",
   "practices": [
     {
       "id": "task-gate",
@@ -12,16 +12,16 @@
       "examples": [
         "The checks come from the plan I approved and committed. A check that is not in the committed plan is refused, so the lead cannot swap in an easier one while building.",
         "It has a known gap: a lead that writes a task with no plan line, or commits a weaker check into the plan, passes the gate. The list of plan commits after approval, the scope check and the review are what catch that.",
-        "The three rules the old guard enforced (no task-tracker IDs in work code, separation of the personal and work collections, protected settings files) are now checked by me, and my instructions file says so."
+        "Narrower guards replaced part of the old one: one asks before an edit to a settings file, one refuses a write from my personal account into my work repos, and one refuses a commit that adds a work task number to work code. Plugin caches are unguarded."
       ]
     },
     {
       "id": "inject-context",
-      "title": "Context injected at session start, and a handoff after the second compaction",
-      "why": "At the start of a session a hook injects a pointer to my seven personal Trove books. It reads and writes nothing itself, and it stays silent in work directories. Context that a hook injects does not survive compaction, so a second hook counts the compactions: the first is allowed, and on the second the session is told to write a handoff file and stop.",
+      "title": "Context injected at session start, and no forced handoff",
+      "why": "At the start of a session a hook injects a pointer to my six personal Trove books. It reads and writes nothing itself, and it stays silent in work directories. Context that a hook injects does not survive compaction. A second hook used to tell the session to write a handoff file and stop after the second compaction; I removed it, and now a compacted session just goes on.",
       "examples": [
         "The pointer names the books and tells the agent to read a book's first page, its chapter index, before anything else.",
-        "The handoff file has six parts: the goal, what is done and seen working, what is written but not seen working, the decisions, the next step, and what needs me. Then I clear the session and start a fresh one from the file."
+        "A handoff file is still how I pass work to a fresh session: the goal, what is settled, the files, the next command, the checks and what waits for whom."
       ]
     },
     {
@@ -38,8 +38,9 @@
       "title": "Caps in the environment settings against a split that gets out of hand",
       "why": "The number of parallel sub-agents and the depth of splitting are limited in the settings, regardless of how any instruction is worded. The cap is a safety net, and the live values do not appear on the page because facts like that go stale on a hand-written page.",
       "examples": [
-        "A PreToolUse hook refuses a Workflow script unless it declares a limit of at most 60 agents and launches every agent through one counted wrapper.",
-        "Caps, gates and routing belong in code, not in prose, is one of my working rules."
+        "On the Mac, a PreToolUse hook refuses a Workflow script unless it declares a limit of at most 60 agents and launches every agent through one counted wrapper.",
+        "Caps, gates and routing belong in code, not in prose, is one of my working rules.",
+        "Many-agent workflows run on my personal account on the dev server."
       ]
     },
     {
@@ -53,7 +54,7 @@
     {
       "id": "weekly-review",
       "title": "A weekly review that runs by itself, and a check that it really ran",
-      "why": "Every Friday at 9 a scheduled job runs a weekly mirror without me: it gathers the week's facts from both of my accounts, an Opus pass analyzes them, and Codex verifies the findings (the one step still on Codex; the build executors moved to Claude on 1 December 2026) and one revision round answers what Codex dropped, a gate checks the result, and a Sonnet pass publishes it. It proposes changes to how I work and edits no instruction file itself. Applying the changes I accept is a separate step that I run. The very first weekly review I built did not run at all: a command-line option swallowed the prompt, and the last command in the script always returned success, so the scheduler recorded success.",
+      "why": "Every Friday at 9 a scheduled job runs a weekly mirror without me: it gathers the week's facts from both of my accounts, an Opus pass analyzes them, a Sonnet pass verifies the findings and one revision round answers what it dropped, a gate checks the result, and a Sonnet pass publishes it. It proposes changes to how I work and edits no instruction file itself. Applying the changes I accept is a separate step that I run. The very first weekly review I built did not run at all: a command-line option swallowed the prompt, and the last command in the script always returned success, so the scheduler recorded success.",
       "examples": [
         "The fix for that first one: the prompt now goes through standard input.",
         "The mirror's rule against a silent failure: every failure writes a failed status with the step and the reason and sends a notice, and the pointer to the latest report moves only on success.",
@@ -62,33 +63,6 @@
     }
   ],
   "source": {
-    "book": "cmxso6aem2d6f0lmz36xdq8w7",
-    "bookTitle": "Personal · Way of Work & AI Practice",
-    "pages": [
-      {
-        "page": 22,
-        "title": "How I Work: Harness"
-      },
-      {
-        "page": 28,
-        "title": "How I Work: Working Modes"
-      },
-      {
-        "page": 39,
-        "title": "Journal (2026-11-13 to 2026-11-16)"
-      },
-      {
-        "page": 41,
-        "title": "Journal (2026-11, continued)"
-      },
-      {
-        "page": 547,
-        "title": "Journal: dated way of work entries, newest first (archive, 2026-12-03 to 2026-W49)"
-      },
-      {
-        "page": 36,
-        "title": "Journal (2026-11-24 to 2026-11-30)"
-      }
-    ]
+    "date": "2026-12-31"
   }
 }

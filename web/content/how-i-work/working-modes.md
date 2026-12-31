@@ -116,15 +116,15 @@ A check can pass, fail, or be invalid when the check itself couldn't run. Invali
 
 **Checklist.** At approval the lead records the commit it started from, the base sha, as the first item. The review diffs from it. Then it creates one task per plan step, carrying the plan's path and the step's check lines copied word for word. When the lead marks a task completed, a hook runs those checks and refuses the completion if one fails.
 
-**Build.** (Since 1 December 2026 the engines named here are retired: builders are Claude subagents only, Sonnet and Haiku. The text below is the design as of 18 November.) The lead writes no product code. A step marked `executor: auto` goes through one command, `exec-run`. It asks a picker, weighted in one config file, for an engine (Cursor with a Grok model, Antigravity with Gemini, or Codex), starts it in a herdr pane, sends the spec, runs the step's checks and closes the pane. One call runs one engine and never falls back by itself: if it fails, the lead re-runs it with another engine or hands the step to a Sonnet subagent. Read-only steps go to a subagent. Every agent call names its model: Haiku for mechanical edits, Sonnet for implementation and judgment, Opus for planning and hard calls. Steps that write the same files run one at a time, and two agents never share a worktree. I removed the run budgets and the limit of three parallel agents. What stayed: two fix rounds, two review rounds, a cap of 60 agents on any Workflow script, and the task gate.
+**Build.** (The text below is the design as of 18 November. Today Codex, Antigravity or Claude builds on my personal account, Cursor only reviews, the work account builds on Claude, and the terminals are hc terminals, not herdr panes.) The lead writes no product code. A step marked `executor: auto` goes through one command, `exec-run`. It asks a picker, weighted in one config file, for an engine (Cursor with a Grok model, Antigravity with Gemini, or Codex), starts it in a herdr pane, sends the spec, runs the step's checks and closes the pane. One call runs one engine and never falls back by itself: if it fails, the lead re-runs it with another engine or hands the step to a Sonnet subagent. Read-only steps go to a subagent. Every agent call names its model: Haiku for mechanical edits, Sonnet for implementation and judgment, Opus for planning and hard calls. Steps that write the same files run one at a time, and two agents never share a worktree. I removed the run budgets and the limit of three parallel agents. What stayed: two fix rounds, two review rounds, a cap of 60 agents on any Workflow script, and the task gate.
 
 **Verify.** A subagent once reported 35 replacements, a clean build and 25 files changed, and had changed nothing. So the lead re-runs the checks and reads `git status` and `git diff --stat` itself, and `exec-run` exiting 0 is not evidence either. A done claim also quotes one read-back of what the step produced; an exit code alone never counts. For a feature, a new system or a refactor, a scope check compares the files the plan named with the files that changed, and an unplanned file is reverted or justified in the plan where I can see it.
 
-**Review.** (Since 1 December 2026 Codex and Antigravity are no longer used, so the other-family reviewer described here is retired.) One review of the whole diff from the base sha, by the other model family. Only CRITICAL and HIGH findings get fixed, in at most two rounds. The cap came from two pull requests that took 7 and 10 review rounds. If a round after the first finds a new CRITICAL or HIGH, the verdict is `REDESIGN`: the lead stops patching and goes back to Plan for that component. A reviewer in the writer's own model family is refused, and when the usual reviewer is out of quota the review script takes another family as the reviewer.
+**Review.** (Today the default reviewer of a diff Claude wrote is Codex, with Cursor and Antigravity as fallbacks.) One review of the whole diff from the base sha, by the other model family. Only CRITICAL and HIGH findings get fixed, in at most two rounds. The cap came from two pull requests that took 7 and 10 review rounds. If a round after the first finds a new CRITICAL or HIGH, the verdict is `REDESIGN`: the lead stops patching and goes back to Plan for that component. A reviewer in the writer's own model family is refused, and when the usual reviewer is out of quota the review script takes another family as the reviewer.
 
 The whole-diff rule came from a build where every part passed its own review and the assembled result was still wrong. And findings repeated word for word mean nothing was reviewed. That's the rule the importer taught me: the same two stale findings, run after run, had passed for a review.
 
-**Close, and gate two.** I confirm the result matches what I meant, which is a separate check from whether it's correct. Any push, deploy or message waits for my go-ahead each time. In a repo with a remote the branch then goes up as a draft pull request, whose body must have Testing, Risk and How to revert filled in. The lead removes the worktrees it created and ends with Done and Next.
+**Close, and gate two.** I confirm the result matches what I meant, which is a separate check from whether it's correct. A deploy or a message waits for my go-ahead each time, and so does a push, except in my own repos, where a `/drive` run may push its own branch, open its pull request and merge it when the merge gate allows. In a repo with a remote the branch then goes up as a pull request, a draft only when the plan says so, whose body must have Testing, Risk and How to revert filled in. The lead removes the worktrees it created and ends with Done and Next.
 
 ## One real run, start to finish
 
@@ -226,11 +226,11 @@ I counted the `/drive` commands in my Mac transcripts on 18 November 2026: it wa
 
 What I don't have is a measured benefit for `/drive` itself: no time or cost for its runs against the trial numbers. I keep it for the trial behind its parts, and because in the run above it caught an invalid review I might have read as a pass.
 
-Since 17 November its planning part has a trial of its own: my six moves against the superpowers brainstorm and plan. It is scored on how often the plan changes after approval, CRITICAL and HIGH findings in the first review round, questions I am asked, and tokens spent before approval. The native arm has 3 of its 3 runs and the superpowers arm 0 of 2, so there is no verdict yet; the review date is 31 December 2026.
+Since 17 November its planning part has a trial of its own: my six moves against the superpowers brainstorm and plan. It is scored on how often the plan changes after approval, CRITICAL and HIGH findings in the first review round, questions I am asked, and tokens spent before approval. The native arm had 3 of its 3 runs and the superpowers arm 0 of 2. On 19 November 2026 I decided that `/drive` never loads superpowers, so the comparison ended without a verdict.
 
 ## How to use it
 
-`/drive` is one Markdown file, a skill, and the idea is what travels. Around it you need Claude Code and a coding agent from another model family for the review; before 1 December 2026 I used the Codex CLI. The superpowers plugin is optional now: `/drive` plans with its own moves, and only the comparison arm of my trial calls superpowers. If you want that arm, install the plugin inside Claude Code:
+`/drive` is one Markdown file, a skill, and the idea is what travels. Around it you need Claude Code and a coding agent from another model family for the review; I use the Codex CLI. The superpowers plugin is not needed: `/drive` plans with its own moves, and I have switched the plugin off. Only my unfinished comparison called it; to run one like it, install the plugin inside Claude Code:
 
 ```prompt
 /plugin install superpowers@claude-plugins-official
@@ -419,7 +419,7 @@ defines severity (CRITICAL, HIGH, MEDIUM, LOW); summarise the findings for Yotam
 
 Review calls my `/code-review-x` skill. Its script pulls review rules from my Trove library, so I don't publish it. The part of its skill file that says who reviews what, copied as it is:
 
-The skill text below is as of 18 November 2026; Codex, Cursor and Antigravity have not been used since 1 December 2026.
+The skill text below is as of 18 November 2026; the default models have changed since.
 
 ```markdown
 # Cross-harness code review
@@ -497,7 +497,7 @@ After that, give it real goals:
 /drive <goal>
 ```
 
-**Running it in a herdr pane** (an aside). herdr runs my agents in terminal panes. To start `/drive` in another pane I type the line from outside with `herdr pane send-text`, then `send-keys Enter`, with no Escape first: two Escapes made the pane drop the text.
+**Running it in a herdr pane** (an aside, from before I moved to hc on 14 December 2026). herdr ran my agents in terminal panes. To start `/drive` in another pane I typed the line from outside with `herdr pane send-text`, then `send-keys Enter`, with no Escape first: two Escapes made the pane drop the text.
 
 A settled pane is not proof it's done: herdr once reported "done" while Claude sat at a permission prompt.
 

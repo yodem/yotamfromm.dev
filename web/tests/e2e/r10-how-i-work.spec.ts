@@ -1,5 +1,5 @@
 // r10 H8 (R-SS-28): "How I work" as components. The index shows one card per component file (N from the data), every
-// card's page answers 200 with its Trove source named, the next link walks the order, and axe is clean in both themes.
+// card's page answers 200 with its source named, the next link walks the order, and axe is clean in both themes.
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { loadHowComponents } from "../../src/components/developer/how-i-work/components";
@@ -32,8 +32,7 @@ for (const c of all) {
     await expect(page.locator("h1")).toHaveText(c.title);
     if (c.kind === "practices") {
       await expect(page.locator(".hiw-practice")).toHaveCount(c.practices.length);
-      await expect(page.locator(".hiw-source")).toContainText("Personal · Way of Work & AI Practice");
-      for (const p of c.source!.pages) await expect(page.locator(".hiw-source")).toContainText(`page ${p.page}`);
+      await expect(page.locator(".hiw-source")).toContainText(c.source!.date);
     } else {
       await expect(page.locator(".how-tool").first()).toBeVisible();
     }

@@ -1,5 +1,5 @@
 // The components of "How I work" (r10 H8): one JSON file each under content/how-i-work/components/, written from his
-// own Trove pages (the Way of Work book). The index cards, the component pages and the next-component links are all
+// private notes. The index cards, the component pages and the next-component links are all
 // generated from these files; nothing is listed in a component. A file that does not parse is dropped, never rendered.
 import fs from "node:fs";
 import path from "node:path";
@@ -20,14 +20,9 @@ export interface HowPractice {
   why: string;
   examples: string[];
 }
-export interface HowSourcePage {
-  page: number;
-  title: string;
-}
 export interface HowSource {
-  book: string;
-  bookTitle: string;
-  pages: HowSourcePage[];
+  /** The date of the private notes the component was last written from, YYYY-MM-DD. */
+  date: string;
 }
 export interface HowComponent {
   slug: string;
@@ -45,6 +40,7 @@ export interface HowComponent {
 const isStr = (v: unknown): v is string => typeof v === "string" && v.trim() !== "";
 const rec = (v: unknown): Record<string, unknown> | null => (v && typeof v === "object" && !Array.isArray(v) ? (v as Record<string, unknown>) : null);
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 export function parseComponent(raw: unknown, body: string | null = null): HowComponent | null {
   const r = rec(raw);
@@ -58,13 +54,7 @@ export function parseComponent(raw: unknown, body: string | null = null): HowCom
   }
   let source: HowSource | null = null;
   const s = rec(r.source);
-  if (s && isStr(s.book) && isStr(s.bookTitle)) {
-    const pages = (Array.isArray(s.pages) ? s.pages : []).flatMap((x) => {
-      const xx = rec(x);
-      return xx && typeof xx.page === "number" && isStr(xx.title) ? [{ page: xx.page, title: xx.title }] : [];
-    });
-    if (pages.length) source = { book: s.book, bookTitle: s.bookTitle, pages };
-  }
+  if (s && isStr(s.date) && DATE.test(s.date)) source = { date: s.date };
   const text = body && body.trim() ? body : null;
   if (kind === "practices" && !practices.length && !text) return null; // a component with nothing to say is not a page
   return { slug: r.slug, order: r.order, kind, title: r.title, summary: r.summary, practices, source, body: text };

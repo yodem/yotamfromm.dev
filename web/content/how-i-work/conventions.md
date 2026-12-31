@@ -12,7 +12,7 @@ Below are the conventions I work by, the failure behind each, and the code that 
 
 I have two Claude accounts, a personal one and a work one. At first I copied rules between them by hand, and the copies drifted.
 
-So the rules now live in three files. A portable core holds the discipline both accounts share. A personal layer covers Trove, my hooks and my executors. An executor is an agent session my planner starts to do one task, in its own pane of herdr, a terminal multiplexer for agents. A host file holds facts about one machine.
+So the rules now live in three files. A portable core holds the discipline both accounts share. A personal layer covers Trove, my hooks and my executors. An executor is an agent my planner starts to do one task; when it needs a terminal of its own, it gets one in hc, the program that keeps and lists my agent terminals on both machines and that replaced my herdr panes on 14 December 2026. A host file holds facts about one machine.
 
 The host file imports the personal layer, and the personal layer imports the core, each with an `@` line. This is the line in the personal layer:
 
@@ -107,20 +107,16 @@ python3 "$MACHINE/scripts/claude_md_check.py" --host "$CLAUDE_DIR/CLAUDE.md"
 
 A second rule comes with the budget: a new rule pushes an old one out, or it becomes a hook.
 
-This is the core's "Hard rules" section, as it stands today. I cut the end of one line, a clause that names a work rule:
+This is the core's "Hard rules" section, as it stands today:
 
 ```markdown
 ## Hard rules
-
-- Worktree by default when `main` is dirty or in use by another session.
-- Credentials are mine to type: a login is `! <command>`; a secret value never goes through `!` (it lands in the chat):
+- Worktree by default when `main` is dirty or in use by another session, at `<repo>/.claude/worktrees/<name>` (`drive-wt`).
+- Credentials are mine to type: a login runs in my own terminal tab (`!` has no TTY); a secret never goes through `!` (it lands in the chat):
   give me a hidden-input script (`read -s`) that writes a mode-600 env file outside repos. Secrets stay out of repos, memory and chat.
-- A settled agent state is never proof of completion (an unrecognised prompt looks `idle`). Judge against
-  the acceptance criteria: the output, the diff, the tests.
-- Irreversible or outward-facing actions get my go-ahead each time — except a plan I approved that has a
-  `## Publish` section, which authorizes that section and nothing beyond it: no other push, deploy or message.
-- Harmless recommendations (reversible, local, no outward action): do them, then report. At planning, ask once per
-  project whether deploy and merge are allowed for this goal.
+- Irreversible or outward-facing actions get my go-ahead each time, asked in one plain-text line, never through the
+  AskUserQuestion dialog — except a plan I approved with a `## Publish` section (that section only) and what `drive/grants.md` allows in a personal repo.
+- Harmless recommendations (reversible, local, no outward action): do them, then report.
 - When a hook blocks you, ask me. Do not route around it.
 ```
 
@@ -152,28 +148,29 @@ except Exception:
     sys.exit(0)
 
 used = re.search(r"\b(?:ck|trove) (items (read|toc)|marketplace|shelf)\b", t)
-wrote = re.search(r"\b(?:ck|trove) (ms |items (append|put|create))", t)
+wrote = re.search(r"\b(?:ck|trove) (ms |items (append|put|create|edit))|"
+                  r'"subagent_type"\s*:\s*"trove:book-writer"', t)
 if used and not wrote:
     print(json.dumps({
         "decision": "block",
         "reason": (
             "The library (trove, formerly ck) was read this session but no manuscript was "
-            "updated. If the task produced a durable insight, run `trove ms list` -> "
-            "`trove ms show <id>` -> `trove items append <book-id>` with a Changelog line, "
-            "then post a one-line notice. "
+            "updated. If the task produced a durable insight, read the book's guide (`trove ms list` -> "
+            "`trove ms show <id>`), start the Agent tool with subagent_type trove:book-writer and give it the book, the "
+            "section and the exact text (no dated entry; never write to Trove yourself), then post a one-line notice. "
             "If nothing durable came out of it, say so in one line and stop."
         ),
     }))
 sys.exit(0)
 ```
 
-It reads the session transcript at `transcript_path` as plain text. If the session read the library but wrote no manuscript, it prints a block decision, and Claude carries on with the reason as its next instruction. It blocks only once: on the second try `stop_hook_active` is true. Any error exits 0, so a broken hook never traps a session.
+It reads the session transcript at `transcript_path` as plain text. If the session read the library but wrote nothing back, it prints a block decision, and Claude carries on with the reason as its next instruction. It blocks only once: on the second try `stop_hook_active` is true. Any error exits 0, so a broken hook never traps a session.
 
 A second Stop hook, `close-reminder.py`, follows the same pattern for closing a session. It blocks once per session, and only when the session did real work, has no row in my close ledger, and my last message reads as a wrap-up.
 
 The second rule kept my work notes and my personal ones apart. My notes say only that the prose rule "wasn't reliable"; I did not record which note landed in the wrong place, and I have no count of what the guard has caught since. So I wrote `guard-writes.py`, a PreToolUse hook that ran before every file edit and shell command.
 
-I retired that guard on 3 November 2026. I did not write down why. Today my personal layer says in plain words that no hook enforces the separation between work and personal notes, or edits to my settings file and plugin caches, so I check those myself.
+I retired that guard on 3 November 2026. I did not write down why. Narrower guards do part of its job today: one asks me before an edit to my settings files, one refuses a write from my personal account into my work repos, one refuses a commit that adds a work task number to work code, and one lets text into Trove only through a single writer agent. Plugin caches are still unguarded, and so are settings changed through a shell command.
 
 The manuscript hook lives in `~/.claude/hooks/` and the close reminder in my machine tooling folder. Both are registered under `Stop` in `~/.claude/settings.json`. Each runs through `python3`, so the files need no executable bit. In this excerpt my home folder is written as `~`, and I left out every other hook:
 
@@ -200,7 +197,7 @@ Plain Opus passed the same hidden tests as both. Across the two trials, `/work` 
 
 In the first trial, plain Opus fixed four bugs in 7 minutes for $2.46; `/work` took 53 minutes and $8.92 on the runs that counted. The dollars are notional, computed from tokens. The full trial is on [its own page](/developer/blog/hidden-tests-trial/).
 
-So I retired both. My core's delegation section now starts with plain Opus; its "2-3×" rounds the trial ranges. The excerpt is the core as of 18 November 2026; its executor line (Antigravity, Cursor and Codex panes) was retired on 1 December 2026, when executors became Claude only:
+So I retired both. My core's delegation section now starts with plain Opus; its "2-3×" rounds the trial ranges. The excerpt is the core as of 18 November 2026; its executor line has changed since: today, on my personal account, Codex, Antigravity or Claude builds and Cursor only reviews:
 
 ```markdown
 - Default is plain Opus. A question, a one-line diff or a one-sentence goal is answered inline.
@@ -224,9 +221,9 @@ A goal starts with one skill. `<goal>` is the goal in one sentence:
 /drive <goal>
 ```
 
-`/drive` runs as a lead: the orchestrating session that plans the work and hands parts of it to subagents. A subagent without a `model` inherits the lead's model, so naming one keeps mechanical work off the most expensive model. Before 1 December 2026 the cross-harness review worked like this: Codex reviewed a diff Claude wrote, read-only, Claude Opus reviewed one Codex wrote, a `--reviewer` flag could name a Cursor or Antigravity model instead, and a reviewer from the writer's own model family was refused. Since 1 December 2026 Codex, Antigravity and Cursor are no longer used, and builds run on Claude subagents.
+`/drive` runs as a lead: the orchestrating session that plans the work and hands parts of it to subagents. A subagent without a `model` inherits the lead's model, so naming one keeps mechanical work off the most expensive model. Before 1 December 2026 the cross-harness review worked like this: Codex reviewed a diff Claude wrote, read-only, Claude Opus reviewed one Codex wrote, a `--reviewer` flag could name a Cursor or Antigravity model instead, and a reviewer from the writer's own model family was refused. Today the default reviewer of a diff Claude wrote is Codex, with Cursor and Antigravity as fallbacks.
 
-Update, 1 December 2026: executors are Claude only again; Codex, Antigravity and Cursor no longer build. Before 1 December, executors were no longer only Claude and Codex. Cursor and Antigravity agents ran in herdr panes too, and a script, `exec-pick`, chose the engine, the model and the effort from a roster in `executors.json`, so no model decided it and I never picked one by hand. The roster held a Grok model and a small Composer model (only for tiny jobs) on Cursor, a Gemini model on Antigravity, Codex, and Claude on Sonnet, or Opus for the largest jobs. If the first choice could not run, a fallback chain tried the next engine.
+Update: for about a week from 1 December 2026 executors were Claude only; since 9 December my personal account builds with Codex, Antigravity or Claude again, Cursor only reviews, and my work account builds on Claude with Codex reviewing. Before 1 December, Cursor and Antigravity agents ran in herdr panes too, and a script, `exec-pick`, chose the engine, the model and the effort from a roster in `executors.json`, so no model decided it and I never picked one by hand. The roster held a Grok model and a small Composer model (only for tiny jobs) on Cursor, a Gemini model on Antigravity, Codex, and Claude on Sonnet, or Opus for the largest jobs. If the first choice could not run, a fallback chain tried the next engine.
 
 Prose cannot stop a runaway fan-out, so the backstop is two caps in the `env` section of the same settings file:
 
@@ -239,7 +236,7 @@ No incident lies behind 8 and 2; I set them, I did not measure them.
 
 ## Worktree by default
 
-I run my agents in herdr, one pane per agent. Its sidebar gained a live alert column, and within an hour it was firing again and again.
+I used to run my agents in herdr, one pane per agent. Its sidebar gained a live alert column, and within an hour it was firing again and again.
 
 The collisions it caught were two of my own interactive Claude Code sessions writing to what was then my vault repo at the same time. Two agents on one checkout race the git index, stage each other's half-finished edits, and land rebases on a tree that moved underneath them.
 
@@ -253,19 +250,15 @@ herdr worktree create --cwd "$PWD" --branch <name> \
 scripts/herdr-exec.py start <name> --cwd <new-checkout>
 ```
 
-Outside herdr, the fallback is the superpowers plugin's worktree skill, which sets one up before feature work. I have no count showing the collisions dropped.
+Since the move to hc I make the worktree with my own script, `drive-wt <repo> <name>`, and `herdr worktree create` above is the older way. I have no count showing the collisions dropped.
 
 ## Credentials are mine to type
 
 During one audit, a subagent I had sent to check for secrets printed secret values into its transcript twice: its masking missed commented-out lines, and once it piped a value into `python3 -c`.
 
-The rule in my core: credentials are mine to type. A login is a step I run myself with Claude Code's `!` prefix, which runs a shell command from the prompt. `<command>` is the step that needs a credential:
+The rule in my core: credentials are mine to type. A login is a step I run myself in my own terminal tab. Claude Code's `!` prefix, which runs a shell command from the prompt, gives a login no terminal to type into, so I don't use it for one.
 
-```prompt
-! <command>
-```
-
-Since 11 November 2026 the rule also says that a secret value never goes through `!`, because it lands in the chat. Claude gives me a hidden-input script that reads the value with `read -s` and writes a mode-600 file outside any repo.
+The rule also says that a secret value never goes through `!`, because it lands in the chat. Claude gives me a hidden-input script that reads the value with `read -s` and writes a mode-600 file outside any repo.
 
 What enforces this is thin. My settings deny Claude reads of `~/.aws/credentials`, `~/.ssh/`, `~/.gnupg/`, `~/.netrc` and `~/.npmrc`. There is no hook that stops a secret from being written to a file. The rule plus that deny list is what I have.
 
@@ -277,13 +270,13 @@ An executor waiting on a prompt it does not recognise looks like one that has fi
 
 ```markdown
 ## If you are finished
-
-Before you say a task is done:
+For work that changed files or ran a job (a question just gets its answer):
 1. Re-check each acceptance criterion against evidence produced this turn; report failures with output.
 2. Close what you opened: accepted executor panes (`herdr-exec.py close <name> --accepted`), background
    processes, and worktrees you created: `wt-sweep --apply --idle-hours 0 --only <path>` (removes only if every guard passes).
 3. No final answer while a recommendation is open: do every one I'd say yes to first (gated ones: ask, as a
-   question, not a recommendation). End with `Done:` / `Next:`, where `Next:` holds only work for later sessions (Yotam, 2026-11-13).
+   question, not a recommendation). End with `Done:` / `Next:`, where `Next:` holds only work for later sessions.
+   If that work needs nothing from me, open the session through hc with a self-contained prompt, name it, then close this one.
 ```
 
 I once drafted a 50-line stack that dropped this rule, on the theory that Claude already does it. First I searched 69 sessions from 21 days for times I had enforced a dropped rule by hand, and found 5, across 3 rules. In two of them I still had to type "what test did you run?", so the next draft put the rule back. I have applied neither draft.
@@ -292,13 +285,13 @@ Since 12 November 2026 a hook enforces part of it. `/drive` registers a TaskComp
 
 Weekly reviews also caught a quieter failure that nothing guards against: plugin telemetry had stopped writing for 9 to 45 days, and the review itself had once failed silently for five Fridays. Nothing alerted me then. I have since added a launchd heartbeat that alerts me after three missed checks of the dev server.
 
-The closing step does have a check. My `/close` skill saves durable work to the matching personal manuscripts (my work account saves to its own wiki instead), then proves it. `<START>` is the time the session began:
+The closing step does have a check. My `/close` skill puts durable work into the right section of a current page in the matching personal book, through a single writer agent, with no journal or dated entry (my work account saves to its own wiki instead), then proves it:
 
 ```bash
-close-session verify --since <START> --cwd "$PWD"
+close-session verify --replay
 ```
 
-It exits 0 when a personal book was updated since then with a dated entry, and 1 with `NOT SAVED` when none was.
+It re-runs the close's last check: it exits 0 only when each page holds the text the session meant to write, and 1 when something was not saved.
 
 ## Letting code judge, and keeping things reversible
 
@@ -312,17 +305,17 @@ Reversibility I enforce least. "Read before overwriting" rests on Claude Code's 
 
 I did once enforce it for my settings file, where one bad edit can break every session. The guard blocked edits to `~/.claude/settings.json` and to plugin caches unless a flag file was fresher than 30 minutes.
 
-That guard once worked against me. Claude Code's auto mode refused to let Claude touch the flag or add a permission rule for it, calling it self-modification, so an approved edit stalled until I ran the step myself. I retired the guard on 3 November 2026. Nothing enforces this now: I check edits to my settings and plugin caches myself.
+That guard once worked against me. Claude Code's auto mode refused to let Claude touch the flag or add a permission rule for it, calling it self-modification, so an approved edit stalled until I ran the step myself. I retired the guard on 3 November 2026. A smaller one is back: it asks me before an edit to a settings file and no longer needs a flag. Plugin caches I still check myself.
 
 ## One task, one context
 
 Building `/task` ran about 7 hours. Inside it sat a small convenience gate, a check that read shell commands, and every review round found another shell-syntax trick that slipped past it. My notes say nothing more about the gate: it was a minor part, and it ate the day.
 
-The rule that came out of it: one review round on a convenience component, then write down its limits, and report elapsed time once a task passes about 2 hours. The core puts it as: hand off with a written summary instead of running unattended for hours.
+The rule that came out of it: one review round on a convenience component, then write down its limits, and report elapsed time once a task passes about 2 hours. My rule now is to hand work over with a written summary, and after a context compaction to just go on, with no forced handoff.
 
 ## What worked, and what did not
 
-Moving rules into code mostly worked. Today the checker, the manuscript hook and the close reminder have 58 tests between them, and they pass. The stack stands at 120 of 123 lines. One piece did not last: I retired the write guard.
+Moving rules into code mostly worked. Today the checker, the manuscript hook and the close reminder have 58 tests between them, and they pass. The stack stands at 120 of 123 lines. One piece did not last: I retired the old write guard, and narrower ones replaced part of it.
 
 The credential audit cost the most. I delegated it to protect secrets, and it printed them, so the values had to be treated as exposed. Masking had missed commented-out lines; the lesson is a scanner that prints fingerprints only.
 
@@ -330,7 +323,7 @@ Did the hook fix the frozen manuscripts? For this page I counted again, with `tr
 
 The hook is not the only writer, since `/close` writes there too. So the count shows the rule now holds, not which part holds it.
 
-I still use most of it: the core loads in every session, the manuscript hook and the close reminder run on every stop, and the checker runs on every sync. Gone are `/work` and `/task`, replaced by `/drive`, and the write guard.
+I still use most of it: the core loads in every session, the manuscript hook and the close reminder run on every stop, and the checker runs on every sync. Gone are `/work` and `/task`, replaced by `/drive`, and the old write guard.
 
 ## Doing this in your own setup
 
@@ -369,6 +362,6 @@ def run_hook(tmp_path, transcript_text, stop_hook_active=False):
 
 **Step 5: budget the files** with a script like the checker above, which exits 1 when they grow past the limit.
 
-From what I found, model choice, typing your own credentials, verify before claiming and one task per context can start as one-line CLAUDE.md rules, backed by a skill or a review. Writing notes back needs a hook. Keeping two stores apart and protecting the settings file I first put in a hook and later retired it, so today I check both by hand. A budget or a cap needs a script or a setting.
+From what I found, model choice, typing your own credentials, verify before claiming and one task per context can start as one-line CLAUDE.md rules, backed by a skill or a review. Writing notes back needs a hook. Keeping two stores apart and protecting the settings file I first put in a hook, later retired it, and now cover again with narrower guards. A budget or a cap needs a script or a setting.
 
 I started from 12 frozen manuscripts out of 15 and an instruction that sat unused in every session. Today six of the seven were written in the past three days. Start with the audit: pick one rule, count how often it held, and let that number tell you whether it needs a hook.

@@ -18,7 +18,7 @@ Trove (formerly CandleKeep) is a hosted document library that coding agents read
 
 **The librarian and the readers** do the reading. The librarian picks books from my library and the marketplace without reading their pages (it opens at most three tables of contents) and returns a reading list; one reader per angle then reads the pages and cites them.
 
-For a while my notes also lived in an Obsidian wiki beside Trove. On 2026-10-10 the personal notes moved into Trove's domain books, and on 2026-11-04 I retired the vault itself: its hooks, scripts and settings moved into a shared skills repo, and my personal wiki is Trove only. Work notes live in a separate store. A hook used to block a write into the wrong one; it was retired on 2026-11-03, so now I check that split myself.
+For a while my notes also lived in an Obsidian wiki beside Trove. On 2026-10-10 the personal notes moved into Trove's domain books, and on 2026-11-04 I retired the vault itself: its hooks, scripts and settings moved into a shared skills repo, and my personal wiki is Trove only. Work notes live in a separate store. The first hook that blocked a write into the wrong one was retired on 2026-11-03; today a narrower guard refuses a write from my personal account into my work repos, and the rest of the split I check myself.
 
 ## Measuring before trusting a feature
 
@@ -57,13 +57,13 @@ I wrote it into my register, a list of lessons I keep as rules, as entry RET-11:
 
 ```prompt
 - **Manuscripts marked `[auto-update]` are maintained at task completion without asking.** For a durable
-  insight: `trove ms list` → `trove ms show <id>` (read its instructions) → append the entry with its changelog
-  line → post a one-line notice.
+  insight: `trove ms list` → `trove ms show <id>` (read its instructions) → give the `trove:book-writer` agent
+  the section and its exact text, nothing dated → post a one-line notice.
 ```
 
-The notice is one line in the agent's reply, in the form my `/close` skill uses: `Updated <title>: <entry>`. A manuscript and its book have different ids; `trove ms show <id> --json --no-session` prints the book's id as `itemId`, which the append takes.
+The notice is one line in the agent's reply. A manuscript and its book have different ids; `trove ms show <id> --json --no-session` prints the book's id as `itemId`, which the writer agent needs.
 
-**Second, a Stop hook.** If a session read the library but wrote no manuscript, the hook blocks the end of the session once and tells Claude why. This is the whole file below its docstring, from my skills repo at `~/.claude/skills/machine/config/hooks/manuscript-nudge.py`:
+**Second, a Stop hook.** If a session read the library but wrote nothing back, the hook blocks the end of the session once and tells Claude why. This is the whole file below its docstring, from my skills repo at `~/.claude/skills/machine/config/hooks/manuscript-nudge.py`:
 
 ```python
 import json
@@ -87,15 +87,16 @@ except Exception:
     sys.exit(0)
 
 used = re.search(r"\b(?:ck|trove) (items (read|toc)|marketplace|shelf)\b", t)
-wrote = re.search(r"\b(?:ck|trove) (ms |items (append|put|create))", t)
+wrote = re.search(r"\b(?:ck|trove) (ms |items (append|put|create|edit))|"
+                  r'"subagent_type"\s*:\s*"trove:book-writer"', t)
 if used and not wrote:
     print(json.dumps({
         "decision": "block",
         "reason": (
             "The library (trove, formerly ck) was read this session but no manuscript was "
-            "updated. If the task produced a durable insight, run `trove ms list` -> "
-            "`trove ms show <id>` -> `trove items append <book-id>` with a Changelog line, "
-            "then post a one-line notice. "
+            "updated. If the task produced a durable insight, read the book's guide (`trove ms list` -> "
+            "`trove ms show <id>`), start the Agent tool with subagent_type trove:book-writer and give it the book, the "
+            "section and the exact text (no dated entry; never write to Trove yourself), then post a one-line notice. "
             "If nothing durable came out of it, say so in one line and stop."
         ),
     }))
@@ -127,36 +128,35 @@ This is its registration in `~/.claude/settings.json`, where `~/.claude/hooks/ma
 This is the message Claude receives when it fires:
 
 ```prompt
-The library (trove, formerly ck) was read this session but no manuscript was updated. If the task produced a durable insight, run `trove ms list` -> `trove ms show <id>` -> `trove items append <book-id>` with a Changelog line, then post a one-line notice. If nothing durable came out of it, say so in one line and stop.
+The library (trove, formerly ck) was read this session but no manuscript was updated. If the task produced a durable insight, read the book's guide (`trove ms list` -> `trove ms show <id>`), start the Agent tool with subagent_type trove:book-writer and give it the book, the section and the exact text (no dated entry; never write to Trove yourself), then post a one-line notice. If nothing durable came out of it, say so in one line and stop.
 ```
 
 A hook that forced a write every time would fill the books with noise. This one accepts "nothing durable" as an answer.
 
 ## Closing a task into the right book
 
-Later I gave the end of a task its own skill, `/close`. It gets a plan, records the session as one row in a work ledger, lists every turn where I corrected it or gave a rule so each is filed or skipped with a reason, decides whether anything durable happened, updates each manuscript the session touched with one dated entry and a changelog line, posts the notice, and verifies. In a work-profile session the same skill saves to the team's wiki instead of Trove, so these manuscripts hold personal work only.
+Later I gave the end of a task its own skill, `/close`. It collects every turn where I corrected it or gave a rule so each is filed or skipped with a reason, decides whether anything durable happened, sets the right section of a current page to what is true now, through a single writer agent and with no journal, dated entry or changelog, records the session as one row in a work ledger, updates the issues the session worked on, and verifies. My work account closes with its own skill, `/sefaria-close`, into the team's wiki, so these manuscripts hold personal work only.
 
-The check exits non-zero when nothing was saved, and a TaskCompleted hook refuses to let the session's `close: verify` task finish unless the last verify passed. `close-session` and `/close` are my own and cannot be installed; this is a record. `<START>` is the timestamp the first line prints:
+The check exits non-zero when nothing was saved, and a TaskCompleted hook refuses to let the session's `close: verify` task finish unless the last verify passed. `close-session` and `/close` are my own and cannot be installed; this is a record. `<finish_file>` is the file the first command names:
 
 ```bash
-date -u +%Y-%m-%dT%H:%M:%SZ
-close-session plan --cwd "$PWD" --json
-close-session verify --since <START> --cwd "$PWD"
+close-session start --skill close --json
+close-session finish <finish_file>
+close-session verify --replay
 ```
 
-The personal part of the skill's verify step:
+The personal part of the script's own description of verify:
 
 ```text
-Personal: run `close-session verify --since <START> --cwd "$PWD"` (no `--page`).
-Exit 0: a personal domain book was updated since `START` and one of those books has a
-dated entry heading (`### YYYY-MM-DD`, date >= the START date; another session's entry on
-the same day can also satisfy it). Exit 1: `NOT SAVED` (no personal book updated) or
-`WEAK: book updated but no dated entry found`.
+Every write of the
+session left a route in the save manifest: book, page title and the text the page must hold. Verify finds that
+page by its title in the book's table of contents, reads only it, and checks place and format. 1 not saved or
+WEAK (nothing was written)
 ```
 
 There was also a budget problem. My plan allows one active manuscript per book, and each owns a book that counts toward the 200-item cap. Per-project manuscripts were eating it.
 
-So I consolidated into seven domain books, from Plugins to Engineering Practice, each with one manuscript that files dated entries on the matching chapter's Journal or Changelog page. On 2026-10-12 that took the account from 181 items to 114. By 2026-10-27 it was back at 200 of 200; on 2026-11-18 `trove auth whoami` reports 157 of 200, so the cap is a limit I have reached, not a quiet one.
+So I consolidated into seven domain books, from Plugins to Engineering Practice, each with one manuscript. Today there are six, edited in place with no Journal or Changelog pages, and recordings, raw sources and removed books are files on my dev server, not Trove pages. On 2026-10-12 that took the account from 181 items to 114. By 2026-10-27 it was back at 200 of 200; on 2026-11-18 `trove auth whoami` reports 157 of 200, so the cap is a limit I have reached, not a quiet one.
 
 To let agents write to a manuscript without asking, where `<id>` is the manuscript's id:
 
@@ -195,7 +195,7 @@ Research enters through two intakes. `ai-radar` is my own unpublished skill, so 
 
 **`ai-radar` for recommendations.** Each claim from those communities is weighed by a tier, from T0 (my own test) to T5 (marketing), by the number of independent sources, and by a ring, as on a technology radar: adopt, trial, assess, hold. It only proposes changes; when it once applied them itself, single unverified opinions became enforced config. It also files knowledge, such as docs and guides, as full pages in the matching book and chapter, and a script keeps each register page under Trove's 20,000-byte page limit before a row is written.
 
-**`/learn` for subjects.** The plugin researches a subject with one subagent per backend, one of them reading my Trove library, and offers to file the findings into a Trove field-research book. My own rule adds two more exits for a subject worth keeping, so it lands in three places: an agent-readable Trove book, a chapter page in the matching personal domain book, and the raw capture as an Archives page. One-off curiosity stops in a local research folder.
+**`/learn` for subjects.** The plugin researches a subject with one subagent per backend, one of them reading my Trove library, and offers to file the findings into a Trove field-research book. My own rule adds two more exits for a subject worth keeping, so it lands in three places: an agent-readable Trove book, a chapter page in the matching personal domain book, and the raw capture as a file on my dev server. One-off curiosity stops in a local research folder.
 
 Research flows back through the project shelf at session start, and through a nightly capture job I built on 2026-10-21. It wrote pages from my session transcripts, calendar and live setup, titled with "(auto)": a current-state page per project, monthly journals, a "start here" index and a restore runbook.
 
@@ -221,7 +221,7 @@ python3 -m trovelife.capture --dry-run --limit 5
 
 The redactor was the weak part. I built the job in one session with six review rounds. In the first five, the critical findings went 2, 5, 2, 3 and 0: through the first four, each patch to the regex redactor opened the next hole, so I changed the approach. The new redactor removes shell commands, config lines and code before a message is summarised. The sixth round found 0 critical, 0 high, 7 medium and 8 low findings.
 
-I paused the Mac writer on 2026-10-21 until a review comes back clean. My notes do not say whether the 7 medium findings must be closed first, and no later review is recorded. On 2026-11-18 the job's launchd file is still the paused copy and no capture job is loaded on the Mac, so the writer stays off and there is no keep-or-drop verdict yet.
+I paused the Mac writer on 2026-10-21 until a review comes back clean. My notes do not say whether the 7 medium findings must be closed first, and no later review is recorded. On 2026-11-18 the job's launchd file is still the paused copy and no capture job is loaded on the Mac, so the writer stayed off; I ended the job on 22 December 2026, and my books keep no journals now.
 
 ## Which model reads the pages
 
@@ -312,12 +312,11 @@ trove ms create "How we ship" --item-id <itemId> --auto-update --description "Ho
 
 On the Personal plan, `ms create` can refuse the auto-update part. The book is still created, and keeping it up to date on its own needs the Professional plan.
 
-These are the write commands the hook names. `<id>` is a manuscript's id and `<book-id>` the book it owns, the `itemId` from `ms show`:
+These are the read commands the hook names. `<id>` is a manuscript's id; the text itself goes to the `trove:book-writer` agent:
 
 ```bash
 trove ms list --json
 trove ms show <id>
-trove items append <book-id>
 ```
 
 In order, with an agent doing the typing:

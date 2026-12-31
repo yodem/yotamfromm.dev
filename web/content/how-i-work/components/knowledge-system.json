@@ -8,7 +8,7 @@
     {
       "id": "two-stores",
       "title": "Two knowledge collections that never mix",
-      "why": "A personal collection for every project that is not work, and a separate collection for work, with no links between them. The write guard that used to block a write into the wrong tree at the level of the tool call was retired on 3 November 2026, so I now check the split myself.",
+      "why": "A personal collection for every project that is not work, and a separate collection for work, with no links between them. The first write guard was retired on 3 November 2026; today a narrower one refuses a write from the personal account into the work repos, and the rest of the split I check myself.",
       "examples": []
     },
     {
@@ -25,7 +25,7 @@
       "why": "This is where a session's knowledge accumulates in the library instead of evaporating. The problem found in the audit of 25 August 2026 was in the mechanism, not in topic coverage: 12 of 15 manuscripts were frozen across 42 sessions.",
       "examples": [
         "The fix is a stop hook that blocks once and requires an explicit decision instead of a silent skip.",
-        "The end of a session has its own skill, /close, which writes one dated entry per touched manuscript and then verifies that a book changed."
+        "The end of a session has its own skill, /close, which sets the right section of a current page through a single writer agent, with no journals, and then verifies that the page holds the text."
       ]
     },
     {
@@ -44,13 +44,6 @@
     }
   ],
   "source": {
-    "book": "cmxso6aem2d6f0lmz36xdq8w7",
-    "bookTitle": "Personal · Way of Work & AI Practice",
-    "pages": [
-      {
-        "page": 24,
-        "title": "How I Work — Knowledge System"
-      }
-    ]
+    "date": "2026-12-31"
   }
 }

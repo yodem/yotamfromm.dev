@@ -19,7 +19,7 @@
       "why": "Claude Code's Workflow tool is a JavaScript script that orchestrates sub-agents deterministically, instead of asking a model to remember to split the work. The gain is wall-clock time, and each agent's tool output stays out of the main context.",
       "examples": [
         "In /drive it is a standing opt-in for a stage with four or more independent units, such as research questions, a migration's batches or review lenses.",
-        "Every script must declare a cap of at most 60 agents and launch each agent through one counted wrapper; a hook refuses the script otherwise."
+        "Every script must declare a cap of at most 60 agents and launch each agent through one counted wrapper; on the Mac a hook refuses the script otherwise."
       ]
     },
     {
@@ -35,7 +35,7 @@
     {
       "id": "process-skills",
       "title": "Process before implementation",
-      "why": "The superpowers kit enforces one rule: process skills before implementation skills. The chain is brainstorming, a written plan, execution, tests first and verification before finishing. The kit is still installed, but inside /drive the planning is now my own six moves (Read, Scope, Ask, Challenge, Write, Attack), and its brainstorming and plan-writing run only as the comparison arm of a trial.",
+      "why": "One rule: the process comes before the implementation. The chain is brainstorming, a written plan, execution, tests first and verification before finishing. I learned it from the superpowers kit, which I have since switched off; inside /drive the planning is my own six moves (Read, Scope, Ask, Challenge, Write, Attack).",
       "examples": [
         "No production code without a test that failed first.",
         "No claim of completion without fresh evidence run in the same message."
@@ -47,7 +47,7 @@
       "why": "The planner judges the result, and the executor's claim of success is not evidence. The handoff is a path to a file plus two to five boolean acceptance criteria, not pasted prose.",
       "examples": [
         "Since 17 November 2026 the /drive lead writes no product code on any model: it sizes, asks, plans, briefs, verifies, reviews and closes, and another agent builds.",
-        "A step that writes files goes through one command that runs the checks itself and allows one writer per worktree. Since 1 December 2026 the builders are Claude subagents only, Sonnet and Haiku; Codex, Antigravity and Cursor no longer build.",
+        "A step that writes files goes through one command that runs the checks itself and allows one writer per worktree. On my personal account Codex, Antigravity or Claude builds and Cursor only reviews; the work account builds on Claude.",
         "It fits when the work needs its own context budget, or a session I can attach to by hand.",
         "For a short, bounded reading task, a sub-agent inside the same process is better."
       ]
@@ -59,18 +59,11 @@
       "examples": [
         "One trial ended with the verdict \"try\", with the traps that were found.",
         "Another review of a code read overturned a security classification that had not been verified.",
-        "My own planning moves inside /drive are on trial against the superpowers ones, scored on plan edits after approval, review findings, questions asked and tokens before approval. There is no verdict yet."
+        "My own planning moves inside /drive went on trial against the superpowers ones; I dropped superpowers before the second arm ran, so that comparison has no verdict."
       ]
     }
   ],
   "source": {
-    "book": "cmxso6aem2d6f0lmz36xdq8w7",
-    "bookTitle": "Personal · Way of Work & AI Practice",
-    "pages": [
-      {
-        "page": 28,
-        "title": "How I Work: Working Modes"
-      }
-    ]
+    "date": "2026-12-31"
   }
 }

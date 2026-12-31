@@ -1,8 +1,8 @@
-I was driving a build on the dev server from a Claude Code session on my Mac. I sent the next task to a pane, a terminal window that holds one agent, and my pane script came back with "done".
+I was driving a build on the dev server from a Claude Code session on my Mac. I sent the next task to a pane, a terminal window that holds one agent (I ran them in herdr then), and my pane script came back with "done".
 
 It was not done. The Claude Code agent in that pane was sitting on a permission prompt, waiting for a key. The same reply carried a warning my own script had printed, `evidence: INSUFFICIENT`, and I had read straight past it.
 
-Since then I don't accept a pane's "done" until I have read the diff and the tests myself. This page is the setup around that moment. A harness is the agent program I type into (Claude Code; before 1 December 2026 also Codex). I lead with one, hand steps to Claude subagents, watch their agents in herdr panes, and send heavy work to a dev server.
+Since then I don't accept a pane's "done" until I have read the diff and the tests myself. This page is the setup around that moment. A harness is the agent program I type into (Claude Code; before 1 December 2026 also Codex). I lead with one, hand steps to subagents and other coding agents, watch them in terminals managed by hc, and send heavy work to a dev server.
 
 ## Why the work left the laptop
 
@@ -26,9 +26,9 @@ The second was quota. On my heaviest workflows, writing the code spent about 700
 
 Someone else measured the review result. I never measured whether Codex writes better code; I made the execution choice for quota.
 
-Update, 1 December 2026: I decided that executors are Claude only, so Codex, Antigravity and Cursor no longer build for me. What follows is the setup as it stood before 1 December, kept because the reasoning still applies. Today Claude Code leads and Opus plans, and builds run on Claude subagents, Sonnet and Haiku.
+Update: on 1 December 2026 I made executors Claude only, and about a week later I took that back. Today Claude Code leads and Opus plans; on my personal account Codex, Antigravity or Claude builds and Cursor only reviews, and on my work account Claude builds and Codex reviews. What follows is the setup as it stood before 1 December, kept because the reasoning still applies.
 
-Until then the split was in my config, and it had more than two engines. Claude Code led, and Opus planned. A step that wrote files went through `exec-run`, which picked an executor from a roster in one config file: Cursor with a Grok model, Antigravity with Gemini, Codex (`gpt-6-luna`), or Claude (Sonnet, and Opus for the largest steps). Claude Haiku did mechanical edits and checked single assumptions. Review came from the other family: Codex (`gpt-6.1-sol`) reviewed what Claude wrote, and Claude Opus reviewed what Codex wrote. Use your own model ids; what matters is that the reviewer comes from the other family.
+Before that day the split was in my config, and it had more than two engines. Claude Code led, and Opus planned. A step that wrote files went through `exec-run`, which picked an executor from a roster in one config file: Cursor with a Grok model, Antigravity with Gemini, Codex (`gpt-6-luna`), or Claude (Sonnet, and Opus for the largest steps). Claude Haiku did mechanical edits and checked single assumptions. Review came from the other family: Codex (`gpt-6.1-sol`) reviewed what Claude wrote, and Claude Opus reviewed what Codex wrote. Use your own model ids; what matters is that the reviewer comes from the other family.
 
 Quota was a real limit. Antigravity had a weekly quota and Codex billed my personal OpenAI credits, so `exec-run` could drop an engine for one call. In the week of 6 November, Codex or Antigravity ran out in several review rounds.
 
@@ -60,9 +60,9 @@ network_access = true
 hooks = true
 ```
 
-`approval_policy = "never"` means Codex does not stop to ask. For a while the guard was a hook instead: `guard-writes.py` ran as a PreToolUse hook in both harnesses, a hook that runs before every tool call and can refuse it, and blocked edits to protected files. I retired it on 3 November 2026, in the overnight build that moved my hooks and scripts out of my old notes vault into one shared skills repo, and my Codex hooks file no longer registers it. Nothing blocks those writes now, and my instructions file says to check them myself.
+`approval_policy = "never"` means Codex does not stop to ask. For a while the guard was a hook instead: `guard-writes.py` ran as a PreToolUse hook in both harnesses, a hook that runs before every tool call and can refuse it, and blocked edits to protected files. I retired it on 3 November 2026, in the overnight build that moved my hooks and scripts out of my old notes vault into one shared skills repo, and my Codex hooks file no longer registers it. Narrower guards have since come back in Claude Code: one asks before an edit to a settings file, and one refuses a write from my personal account into my work repos.
 
-Two hooks still enforce something. A PreToolUse hook refuses any Workflow script that does not cap its agents at 60 or fewer. A TaskCompleted hook runs a task's checks and refuses to complete it if one fails. One trap cost me a run: `codex exec` silently skips untrusted hooks, so after a hooks change I re-trust them in Codex with `/hooks`. Only one hook is left in Codex now, the one that reports state to herdr.
+Two more hooks enforce something. On the Mac, a PreToolUse hook refuses any Workflow script that does not cap its agents at 60 or fewer; my many-agent workflows run on the personal account on the dev server. A TaskCompleted hook runs a task's checks and refuses to complete it if one fails. One trap cost me a run: `codex exec` silently skips untrusted hooks, so after a hooks change I re-trust them in Codex with `/hooks`. Only one hook is left in Codex now, the one that reports state to herdr.
 
 ## The review from the other side
 
@@ -122,6 +122,8 @@ Each finding has to come back in one shape, with the rule it breaks cited by cha
 A finding about a library or API is kept only if it cites official docs, Context7 (current library docs for agents) or a Trove page.
 
 ## Panes that survive a closed lid
+
+Since 14 December 2026 I open and manage every session and agent terminal with `hc`, on either machine; the herdr setup below is the one I ran before that.
 
 Before herdr I used cmux, a tmux-style terminal manager with a GUI. It kept a Claude Code process running but could not tell me whether the agent was working, waiting or stuck.
 
@@ -212,7 +214,7 @@ The `INSUFFICIENT` in that first reply came from this check. The header adds tha
 
 `herdr-exec.py` is private and not for download. Your equivalent is the five raw calls above, plus reading the pane, the diff and the tests by hand.
 
-Every executor pane went through this lifecycle, from my skill file (the `--kind codex` example is from before executors became Claude only). `<name>` is the agent, `<worktree>` its checkout and `<path>` the task's spec file:
+Every executor pane went through this lifecycle, from my skill file (the same script now starts hc terminals). `<name>` is the agent, `<worktree>` its checkout and `<path>` the task's spec file:
 
 ```bash
 herdr-exec.py start <name> --kind codex --cwd <worktree>   # named, own checkout
@@ -241,7 +243,7 @@ The script copies the spec file under `repo_root` with `scp` before prompting th
 
 Then the default flipped: "Panes run on the dev server by default; keep a pane on the Mac only when the task needs the Mac." It had a later exception for long unattended work, two sections down, which I have since dropped.
 
-There is a ceiling. Each machine runs its own herdr server, and an agent cannot drive agents on another one. I can watch both fleets in one window, but a planner orchestrates only its own server's fleet.
+Under herdr there was a ceiling: each machine ran its own server, and an agent could not drive agents on another one. hc lifts it: `hc run --on` starts a terminal on the other machine.
 
 ## Why long work left the panes
 
@@ -251,9 +253,9 @@ At the time, my cheap executor was Pi, a third agent harness, with OpenRouter mo
 
 Claude Code and Codex do not. herdr calls their integrations "session-identity only": it infers their state from the screen, where an unrecognised prompt reads as `idle`.
 
-When I retired Pi, the pane rule was replaced: unattended executor work, or anything over 10 minutes, ran headless with `codex exec`, and panes were for attended work. That did not last. On 12 November the rule became `exec-run --host dev-server`, and on 17 November it became: unattended or over 10 minutes runs in a herdr pane on the dev server, with Codex or Claude there, and `exec-run` handled the handoffs on the Mac. Since 1 December only Claude runs there. The `codex-exec` wrapper my old rule named is gone from my rules, and the one `codex exec` line on this page is the old reviewer's, in `run.sh` above.
+When I retired Pi, the pane rule was replaced: unattended executor work, or anything over 10 minutes, ran headless with `codex exec`, and panes were for attended work. That did not last. On 12 November the rule became `exec-run --host dev-server`, and on 17 November it became: unattended or over 10 minutes runs in a herdr pane on the dev server, with Codex or Claude there, and `exec-run` handled the handoffs on the Mac. Today those terminals are hc terminals, and Codex, Antigravity or Claude may run in them. The `codex-exec` wrapper my old rule named is gone from my rules, and the one `codex exec` line on this page is the old reviewer's, in `run.sh` above.
 
-On the Mac, `exec-run` is the one command per handoff. Its usage, copied from my skill's reference file, with its placeholders. It is private, like `herdr-exec.py`:
+`exec-run` is the one command per handoff, on either machine. Its usage, copied from my skill's reference file, with its placeholders. It is private, like `herdr-exec.py`:
 
 ```bash
 exec-run --name <step-name> --cwd <worktree> --spec <spec.md> --kind <code|refactor|test|debug|docs|review|research> \
@@ -261,7 +263,7 @@ exec-run --name <step-name> --cwd <worktree> --spec <spec.md> --kind <code|refac
   [--timeout <ms>] [--exclude <engine id> ...] [--trust] [--dry-run]
 ```
 
-One call runs one engine and never falls back by itself. It asks `exec-pick` for the engine, starts it in a herdr pane, sends the spec, runs every `--check` in the worktree and closes the pane. A lock on the worktree allows one writer at a time. `exec-run` is Mac-only for now: given another host it exits 4 and the step goes to a subagent, so on the server I still use `herdr-exec.py --host dev-server`.
+Given no role, one call runs one engine and never falls back by itself. It asks `exec-pick` for the engine, starts it in an hc terminal, sends the spec, runs every `--check` in the worktree and closes the pane. A lock on the worktree allows one writer at a time. `exec-run` runs on the host it is on: asked for a remote one it exits 4 and the step goes to a subagent, so from the Mac I reach the server with `herdr-exec.py --host dev-server`.
 
 ## Moving work between the machines
 
@@ -275,7 +277,7 @@ To start a goal in a pane, I use the command I would type myself. `/drive` is my
 /drive <goal>
 ```
 
-To start a goal in a pane that is already open, I send the line in from outside. These two lines are quoted from herdr's help, which writes placeholders in capitals: `<PANE_ID>` is the pane, `<TEXT>` the `/drive` line, and the `<KEY>` is `Enter`:
+Under herdr, to start a goal in a pane that was already open, I sent the line in from outside; today `hc keys` types it. These two lines are quoted from herdr's help, which writes placeholders in capitals: `<PANE_ID>` is the pane, `<TEXT>` the `/drive` line, and the `<KEY>` is `Enter`:
 
 ```bash
 herdr pane send-text <PANE_ID> <TEXT>
@@ -310,7 +312,7 @@ herdr agent wait reviewer --until blocked --timeout 120000
 
 ## What I still use, and how to set up yours
 
-I use this every day: the Mac for interactive work, the dev server for heavy or long work, panes for agents I watch, and Claude Code to lead, with Claude subagents (Sonnet and Haiku) executing. Before 1 December Cursor, Antigravity and Codex executed and the other model family reviewed; since 1 December executors are Claude only.
+I use this every day: the Mac for interactive work, the dev server for heavy or long work, hc terminals for agents I watch, and Claude Code to lead, with Codex, Antigravity or Claude building and another model family reviewing.
 
 I removed what cost more than it returned. Pi and OpenRouter are gone, and so is the write guard. Two fleet-monitor scripts are disabled: their 10-minute check was too slow for someone answering live, and a cross-harness review of the ~300-line monitor found 12 high-severity problems over 4 rounds. I stopped at my limit on review-and-fix rounds with 2 still open.
 
@@ -322,7 +324,7 @@ If you want the same shape, these are the steps:
 
 **Measure the laptop.** Write down what it cannot do, with numbers, and send that work to a machine that stays on.
 
-**Install herdr on both machines.** Keep the server's herdr running through a user unit you write, with lingering on and `OOMPolicy=continue`, and attach from the laptop with `herdr --remote <ssh-target>`.
+**Install a terminal manager on both machines.** With herdr, as I did at first, keep the server's herdr running through a user unit you write, with lingering on and `OOMPolicy=continue`, and attach from the laptop with `herdr --remote <ssh-target>`.
 
 **Add a second harness** and install its herdr integration, then check `herdr integration status`.
 

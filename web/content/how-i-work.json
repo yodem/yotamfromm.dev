@@ -42,15 +42,6 @@
           "description": "Drive one goal from brainstorm to a reviewed, checked result: size it, ground it in the knowledge store, plan with success checks, build through subagents, verify, review once, cl…"
         },
         {
-          "id": "superpowers",
-          "kind": "plugin",
-          "title": "superpowers",
-          "how": "A kit of working habits: brainstorming before building, a written plan, tests before code and code review.",
-          "source": "superpowers",
-          "count": 1,
-          "description": "Core skills library for Claude Code: TDD, debugging, collaboration patterns, and proven techniques"
-        },
-        {
           "id": "feature-dev",
           "kind": "plugin",
           "title": "feature-dev",
@@ -78,7 +69,7 @@
           "id": "playwright",
           "kind": "plugin",
           "title": "playwright",
-          "how": "Opens a real browser and checks that the site really works, not only that the tests pass.",
+          "how": "Opens a real browser and checks that the site really works, not only that the tests pass. The plugin is switched off on my Mac now.",
           "source": "playwright",
           "count": 1,
           "description": "Browser automation and end-to-end testing MCP server by Microsoft."

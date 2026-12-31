@@ -37,15 +37,14 @@ describe("the committed component files", () => {
     expect([...orders].sort((a, b) => a - b)).toEqual(orders);
   });
 
-  it("each practices component has 3-6 practices, each with a why, and names its Trove source", () => {
+  it("each practices component has 3-6 practices, each with a why, and names its dated source", () => {
     for (const c of all.filter((x) => x.kind === "practices")) {
       expect(c.practices.length, c.slug).toBeGreaterThanOrEqual(3);
       expect(c.practices.length, c.slug).toBeLessThanOrEqual(6);
       expect(new Set(c.practices.map((p) => p.id)).size, c.slug).toBe(c.practices.length);
       for (const p of c.practices) expect(p.why.length, `${c.slug}/${p.id}`).toBeGreaterThan(30);
       expect(c.source, c.slug).not.toBeNull();
-      expect(c.source!.book, c.slug).toBe("cmxso6aem2d6f0lmz36xdq8w7");
-      expect(c.source!.pages.length).toBeGreaterThan(0);
+      expect(c.source!.date, c.slug).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       expect(c.title, c.slug).not.toMatch(/[֐-׿]/);
     }
   });
@@ -112,16 +111,22 @@ describe("the optional Markdown body", () => {
 });
 
 describe("the loader", () => {
-  const good = { slug: "a-b", order: 1, title: "כותרת", summary: "שורה", practices: [{ id: "p", title: "שיטה", why: "כי", examples: ["x", 3] }], source: { book: "b", bookTitle: "ספר", pages: [{ page: 2, title: "t" }, { page: "x" }] } };
+  const good = { slug: "a-b", order: 1, title: "כותרת", summary: "שורה", practices: [{ id: "p", title: "שיטה", why: "כי", examples: ["x", 3] }], source: { date: "2026-01-02" } };
 
   it("parseComponent keeps good fields and drops malformed ones", () => {
     const c = parseComponent(good)!;
     expect(c.practices[0].examples).toEqual(["x"]);
-    expect(c.source!.pages).toEqual([{ page: 2, title: "t" }]);
+    expect(c.source).toEqual({ date: "2026-01-02" });
     expect(parseComponent({ ...good, slug: "Bad Slug" })).toBeNull();
     expect(parseComponent({ ...good, practices: [{ id: 1 }] })).toBeNull(); // nothing to say: not a page
     expect(parseComponent({ ...good, order: "1" })).toBeNull();
     expect(parseComponent(null)).toBeNull();
+  });
+
+  it("drops a source whose date is not a YYYY-MM-DD string", () => {
+    for (const date of ["$&", "2 January 2026", "2026-1-2", 20260102, null]) {
+      expect(parseComponent({ ...good, source: { date } })!.source, String(date)).toBeNull();
+    }
   });
 
   it("a missing folder, a broken file and a duplicate slug are tolerated", () => {
