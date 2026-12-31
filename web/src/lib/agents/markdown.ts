@@ -212,7 +212,7 @@ const MODES_ORDER: Mode[] = ["developer", "together", "philosopher"];
 const seriesTitle = (m: Mode, slug: string): string =>
   m === "developer" ? msg("agents", "devSeries.pageTitle", "en").replace("{name}", seriesName(slug, "en")) || seriesName(slug, "en") : seriesName(slug);
 
-/** One "How I work" component: its practices (the practice, why, examples) and the Trove pages it comes from. The tools
+/** One "How I work" component: its practices (the practice, why, examples) and the date of the notes it comes from. The tools
  * component lists the generated tools instead. */
 function howComponentDoc(p: string, x: HowComponent): PageDoc {
   const sections =
@@ -222,7 +222,7 @@ function howComponentDoc(p: string, x: HowComponent): PageDoc {
           const ex = pr.examples.length ? `\n\n${pr.examples.map((e) => `- ${oneLine(e)}`).join("\n")}` : "";
           return `## ${oneLine(pr.title)}\n\n${oneLine(pr.why)}${ex}`;
         });
-  const source = x.source ? [`${oneLine(x.source.bookTitle)}: ${x.source.pages.map((pg) => `${oneLine(pg.title)} (${pg.page})`).join(", ")}`] : [];
+  const source = x.source ? [`${msg("howIWork", "sourceNote", "en").replace("{date}", x.source.date)}`] : [];
   // the page's Markdown body (content/how-i-work/<slug>.md) comes first, in full, then the practices and the source
   return listPage(p, x.title, x.summary, null, [...(x.body ? [x.body.trim()] : []), ...sections, ...source]);
 }

@@ -66,7 +66,7 @@ describe("areas.json", () => {
   });
 
   it("trove sources name a personal book and a page; github sources are github.com URLs", () => {
-    const books = ["cmv2pmm3d0kyb0jl95737rxlv", "cmv2pma4n0kqi0jl9opqfqys7", "cmv3g7g8o0q2e0jl9l1uv0ite", "cmv2pkm0r0ki20jl9ww8w7gfl"];
+    const books = ["cmv2pmm3d0kyb0jl95737rxlv", "cmv3g7g8o0q2e0jl9l1uv0ite", "cmv2pkm0r0ki20jl9ww8w7gfl"];
     for (const [id, s] of Object.entries(file.sources)) {
       if (s.kind === "trove") {
         expect(books, id).toContain(s.book);

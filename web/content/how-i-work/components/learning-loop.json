@@ -39,26 +39,20 @@
       "why": "Each candidate change is checked against the live settings and goes onto a task list with exact steps, a grade and a source count. I decide, and nothing is applied automatically.",
       "examples": [
         "The verdict on each item is one of three: already exists, propose, or not for me.",
-        "A script keeps at most 20 proposals open."
+        "There is no cap on the backlog: every proposal reaches me."
       ]
     },
     {
       "id": "two-intakes",
       "title": "Two intake pipelines, by the subject of the item",
-      "why": "The recommendation radar is for things people say work, and it also files docs and guides as full pages in the matching book. A subject that deserves depth goes through /learn, my public research plugin, and a subject worth keeping is filed in three places: a book, a chapter page and an archive page. What concerns a tool or a model goes through the research, and the reusable recommendations from it go to the radar.",
+      "why": "The recommendation radar is for things people say work, and it also files docs and guides as full pages in the matching book. A subject that deserves depth goes through /learn, my public research plugin, and a subject worth keeping is filed in three places: a book, a chapter page and a raw file on my dev server. What concerns a tool or a model goes through the research, and the reusable recommendations from it go to the radar.",
       "examples": [
         "The first case was the launch threads of the Jev judgment model on 19 September 2026: the model became a book and an adoption page."
       ]
     }
   ],
   "source": {
-    "book": "cmv2pma4n0kqi0jl9opqfqys7",
-    "bookTitle": "Personal · Way of Work & AI Practice",
-    "pages": [
-      {
-        "page": 16,
-        "title": "How I Work — Learning Loop"
-      }
-    ]
+    "note": "Private notes",
+    "date": "2026-12-31"
   }
 }

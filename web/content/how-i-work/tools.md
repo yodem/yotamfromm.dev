@@ -102,7 +102,7 @@ Today `claude mcp list` shows all three Connected, along with learn-toolkit's tw
 
 ## The plugins on in every session
 
-**superpowers** is a kit of working habits: brainstorm before building, write a plan, write tests before code. Its SessionStart text is one of the bigger context costs. I keep it, unmeasured, and it is next to audit. Install it from the official marketplace:
+**superpowers** is a kit of working habits: brainstorm before building, write a plan, write tests before code. Its SessionStart text is one of the bigger context costs. I have since switched it off, and `/drive` never loads it. If you want it, install it from the official marketplace:
 
 ```prompt
 /plugin install superpowers@claude-plugins-official
@@ -239,4 +239,4 @@ Back to "Exa unavailable". The key and the plugin were right; the session did no
 
 **Give each item a home.** Off, one folder, or everywhere, and turn connectors on per session. Then check your user settings do not switch the folder-only ones back on.
 
-The plugins next in line for that check are superpowers, security-guidance, the language servers and academic-writer. Run the `init` check on your own setup before you install the next plugin; it takes one line, and it shows the session you actually have.
+The plugins next in line for that check are security-guidance, the language servers and academic-writer. Run the `init` check on your own setup before you install the next plugin; it takes one line, and it shows the session you actually have.

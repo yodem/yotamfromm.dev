@@ -16,7 +16,7 @@ When I correct an agent, the correction lives in the conversation. The conversat
 
 So the core file carries this line:
 
-> A correction becomes a rule before the session ends: a CLAUDE.md line, a skill note or a backlog item, never only context that compaction will erase.
+> A correction is filed at `/close` with `drive/corrections.py add`, never only in context that compaction erases.
 
 The idea came from an infographic of someone's public CLAUDE.md rules. I kept it because it matched my own sessions; below I show how little my data says about it.
 
@@ -159,7 +159,7 @@ The frozen manuscripts became a Stop hook: a script Claude Code runs when the ag
 ]
 ```
 
-This is `manuscript-nudge.py` after its imports. It reads the transcript, looks for a library read and a manuscript write, and blocks the stop once:
+This is `manuscript-nudge.py` after its imports. It reads the transcript, looks for a library read and a write back, and blocks the stop once:
 
 ```python
 try:
@@ -179,15 +179,16 @@ except Exception:
     sys.exit(0)
 
 used = re.search(r"\b(?:ck|trove) (items (read|toc)|marketplace|shelf)\b", t)
-wrote = re.search(r"\b(?:ck|trove) (ms |items (append|put|create))", t)
+wrote = re.search(r"\b(?:ck|trove) (ms |items (append|put|create|edit))|"
+                  r'"subagent_type"\s*:\s*"trove:book-writer"', t)
 if used and not wrote:
     print(json.dumps({
         "decision": "block",
         "reason": (
             "The library (trove, formerly ck) was read this session but no manuscript was "
-            "updated. If the task produced a durable insight, run `trove ms list` -> "
-            "`trove ms show <id>` -> `trove items append <book-id>` with a Changelog line, "
-            "then post a one-line notice. "
+            "updated. If the task produced a durable insight, read the book's guide (`trove ms list` -> "
+            "`trove ms show <id>`), start the Agent tool with subagent_type trove:book-writer and give it the book, the "
+            "section and the exact text (no dated entry; never write to Trove yourself), then post a one-line notice. "
             "If nothing durable came out of it, say so in one line and stop."
         ),
     }))
@@ -200,7 +201,7 @@ Without Trove, point the first pattern at a read of your notes folder in the tra
 
 **Step 4: prove the check can fail.** A check that already passes before the work proves nothing. My `/drive` skill, which runs one goal from sizing to review and which you do not need here, has a hook for this, `red-first.py`: when a plan's task is created, it runs each `check:` line once and refuses the task if one already passes. It is a trial from 2026-11-12 and is not registered in my settings, so it runs only when I turn it on by hand.
 
-When a cross-harness review (a different model family reviewing Claude's diff: Codex by default, Cursor or Antigravity as overrides, until I stopped using Codex and Antigravity on 1 December 2026) finds the same thing twice, it becomes a regression test before the next round.
+When a cross-harness review (a different model family reviewing Claude's diff: Codex by default, Cursor or Antigravity as fallbacks) finds the same thing twice, it becomes a regression test before the next round.
 
 **Step 5: record what got in the way.** `/close` writes one JSON line per session to `~/.claude/analytics/work-ledger.jsonl`, a quick question included. `<name>` is the project; the rest are the options:
 
@@ -220,56 +221,31 @@ Its `week` subcommand lists friction that repeats, the same text twice or on two
 
 The end of a session was where durable work evaporated. `/close` is a skill that splits the job: a script decides where things go, the model decides what is worth keeping.
 
-First the skill notes the start time and asks `close-session` for a plan:
+First the skill asks `close-session` what there is to close:
 
 ```bash
-date -u +%Y-%m-%dT%H:%M:%SZ
-close-session plan --cwd "$PWD" --json
+close-session start --skill close --json
 ```
 
-This is the plan's output in this site's repo, cut to one of six manuscripts, ids replaced, three keys that are empty on my profile removed:
+It prints the books, the turns where I corrected the agent or gave a rule, the ticket references and the path of a `finish_file`. The skill says to file every flagged turn somewhere in that file, or to say in the report why it is skipped.
 
-```json
-{
-  "profile": "personal",
-  "identity": "ok",
-  "manuscripts": [
-    {
-      "id": "<id>",
-      "title": "Personal · Way of Work & AI Practice",
-      "updatedAt": "2026-10-12T08:53:45.703Z",
-      "itemId": "<book-id>"
-    }
-  ],
-  "ck": "ok"
-}
-```
+Then the model decides what is durable and writes the finish file. A quick question or a lookup needs only the result and its kind; a session worth keeping adds entries, each naming the book, the page and the section that should now say what is true. There are no journal or changelog entries: Trove keeps the history. In a work-profile session I run `/sefaria-close` instead, which saves to my employer's team wiki.
 
-Next the skill records the session: the ledger row from step 5 above, always, so every exit comes after it. Then `close-notes.py` prints every turn where I corrected the agent or gave a rule, and each one is filed (a CLAUDE.md line, a skill note, a manuscript entry or a backlog item) or skipped with a one-line reason. The skill says: "The list over-flags on purpose; a skip with a reason is fine, a silent drop is not."
-
-Then the model decides whether anything durable happened: "If the session was a quick question or a lookup, say 'Nothing durable to save' and stop here", but only when every listed turn has a reason. In a work-profile session this skill saves to my employer's team wiki instead of Trove.
-
-Otherwise it reads each touched manuscript's instructions first. `<id>` is a manuscript id from the plan:
+It reads each touched book's instructions first. `<id>` is a manuscript id:
 
 ```bash
 trove ms show <id>
 ```
 
-It appends one dated entry, newest first, then checks its own work. `<START>` is the time from the first step:
+Then one command does the rest: the ledger row from step 5 above, the corrections, the issue updates and the check. `close-session` never writes to Trove itself; when a page needs new text it hands a brief to a single writer agent and runs again:
 
 ```bash
-close-session verify --since <START> --cwd "$PWD"
+close-session finish <finish_file>
 ```
 
-Verify passes when a book was updated since the start and holds an entry heading dated that day or later:
+Verify passes only when each page, found by its title, holds the text the session meant to write, in the right place. Exit 0 means saved; anything else means partial, refused or not saved. Where the session has a task list, the skill also creates a `close: verify` task, and a TaskCompleted hook refuses to mark it done unless `close-session verify --replay` passes, so "done" cannot be claimed over a close that saved nothing.
 
-```python
-ENTRY_HEADING_RE = re.compile(r"^#{3}\s+(\d{4}-\d{2}-\d{2})\b", re.MULTILINE)
-```
-
-So an entry starts with `### YYYY-MM-DD`. Exit 0 means saved; anything else means not saved, the wrong account or Trove unreachable. Where the session has a task list, the skill also creates a `close: verify` task, and a TaskCompleted hook refuses to mark it done unless `close-session verify --replay` passes, so "done" cannot be claimed over a close that saved nothing.
-
-Without Trove, the plan becomes the list of notes files a project writes to, and verify checks that one changed since the start and has a `###` heading with today's date.
+Without Trove, the plan becomes the list of notes files a project writes to, and verify checks that each file holds the text the session meant to write.
 
 Two more hooks catch a session that skips the close. A Stop hook, `close-reminder.py`, blocks the stop once, only when the session did real work, has no ledger row, and my last message reads as a wrap-up, such as "ok close" or "thanks, bye". A SessionEnd hook, `close-session-end.py`, sends one notice when a session ends with real work and no ledger row. The close script also has a nudge mode for a session with three or more file edits and no verify; I never registered it, so it is built but not running. The tests of `close-session`, the two close hooks, the stack checker and the manuscript hook, 148 in all, passed when I ran them for this page.
 
@@ -306,18 +282,18 @@ The mirror is a launchd job on my Mac that runs on Fridays at 09:00, unattended,
 </plist>
 ```
 
-The script's header comment names the pipeline: facts, an Opus analysis, a Codex verify (the one step still on Codex; the build executors moved to Claude on 1 December 2026), one Opus revision round for the findings Codex dropped (re-verified by Codex), a gate, a Sonnet publish and a Work log entry. Code does the counting and the checking, and the models read in between. These lines are from it, with the options of the Codex call cut; `$HERE` is the script's folder, `$RUN` the folder of this week's attempt and `$REPO` the mirror's repo:
+The script's header comment names the pipeline: facts, an Opus analysis, a Sonnet verify (Codex did this step until 3 December 2026), one Opus revision round for the findings it dropped (verified again by Sonnet), a gate, a Sonnet publish and a Work log entry. Code does the counting and the checking, and the models read in between. These lines are from it, with the options of the Codex call cut; `$HERE` is the script's folder, `$RUN` the folder of this week's attempt and `$REPO` the mirror's repo:
 
 ```bash
 step facts python3 "$HERE/facts.py" --end "$END" --run-dir "$RUN" --remote "$MIRROR_HOME/remote"
 step context python3 "$HERE/context.py" "$RUN"
 launch analyse claude-opus-5-5 "$REPO/config/job-analyse.settings.json" "$RUN/prompt-analyse.md"
-steps fence --file "$RUN/inputs/verify.json" >>"$LOG" 2>&1 || fail "verify" "codex output is not JSON"
+steps fence --file "$RUN/inputs/verify.json" >>"$LOG" 2>&1 || fail "verify" "verify output is not JSON"
 state finalize --run-dir "$RUN" --transcript "$ANALYSE_TRANSCRIPT" >>"$LOG" 2>&1 || fail "finalize" "the gate refused the drafts"
 launch publish claude-sonnet-5-5 "$REPO/config/job-publish.settings.json" "$RUN/prompt-publish.md" "$ARTIFACT_URL"
 ```
 
-`facts.py` counts the week's sessions, corrections, tokens, tool calls, denials and compactions, the ledger rows and the unused skills; `context.py` gathers my CLAUDE.md stack, the last 30 days of the Way of Work journal and last week's answers. The analysis prompt opens like this, and says where the weight goes:
+`facts.py` counts the week's sessions, corrections, tokens, tool calls, denials and compactions, the ledger rows and the unused skills; `context.py` gathers my CLAUDE.md stack, the Way of Work book's decision pages and last week's answers. The analysis prompt opens like this, and says where the weight goes:
 
 ```prompt
 You are the critic in Yotam's weekly mirror. Once a week this unattended session reads how he worked across both
@@ -378,7 +354,7 @@ The `/work` pipeline's ledger had no budget field for five reviews running. Noth
 
 A hook suggests a skill for each prompt and waits for my verdict; in those reviews unreviewed suggestions grew from 91 to 127. A bullet headed "Weekly way-of-work iteration, 2026-09-19 → 2026-09-26" stayed in my shared file, flagged two weeks running. It is no longer there; I checked on 2026-11-18.
 
-My radar had 149 open backlog items, so a script, `backlog_cap.py`, now keeps at most 20 open.
+My radar had 149 open backlog items, so for a while a script, `backlog_cap.py`, kept at most 20 open. I removed the cap on 22 November 2026: every radar item now reaches me.
 
 ## What I learned
 

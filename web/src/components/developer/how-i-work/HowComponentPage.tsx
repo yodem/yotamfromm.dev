@@ -5,7 +5,7 @@ import HowIWorkSection from "../HowIWorkSection";
 import { nextComponent, loadHowComponents, type HowComponent } from "./components";
 import "./how-i-work.css";
 
-// The full page of one component (r10 H8): its practices as sections (the practice, why, examples), the Trove source
+// The full page of one component (r10 H8): its practices as sections (the practice, why, examples), the source
 // named at the end, then the way to the next component. The tools component shows the generated list instead.
 export default async function HowComponentPage({ component }: { component: HowComponent }) {
   const t = await getTranslations({ locale: "en", namespace: "howIWork" });
@@ -41,12 +41,7 @@ export default async function HowComponentPage({ component }: { component: HowCo
       {component.source ? (
         <section className="hiw-source" aria-labelledby="hiw-source-h">
           <h2 id="hiw-source-h">{t("sourceTitle")}</h2>
-          <p>{t("sourceBook", { book: component.source.bookTitle })}</p>
-          <ul dir="auto">
-            {component.source.pages.map((p) => (
-              <li key={p.page}>{t("sourcePage", { title: p.title, page: p.page })}</li>
-            ))}
-          </ul>
+          <p dir="auto">{t("sourceNote", { date: component.source.date })}</p>
         </section>
       ) : null}
       <nav className="hiw-nav" aria-label={t("cardsTitle")}>

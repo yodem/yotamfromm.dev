@@ -26,7 +26,7 @@
     {
       "id": "rule-to-code",
       "title": "A rule that must hold every time becomes a hook or a script",
-      "why": "A rule to write notes back was a sentence in the instructions and did not hold, so it moved to a Stop hook. The separation between the two knowledge collections also went into a hook, which I retired on 3 November 2026 and now check by hand. Choosing a task's executor moved into a script, exec-pick, that picks the engine, model and effort.",
+      "why": "A rule to write notes back was a sentence in the instructions and did not hold, so it moved to a Stop hook. The separation between the two knowledge collections also went into a hook, which I retired on 3 November 2026; narrower guards cover part of it again. Choosing a task's executor moved into a script, exec-pick, that picks the engine, model and effort.",
       "examples": [
         "Every addition to the instructions file has two options: it replaces an existing line, or it becomes a hook.",
         "Hooks running today: a Stop hook that nudges a manuscript update, a Stop hook that reminds me to close a session, and a completion gate from /drive that runs each step's checks."
@@ -48,22 +48,16 @@
       ]
     },
     {
-      "id": "one-change-a-week",
-      "title": "One deliberate change a week, with a criterion set in advance",
-      "why": "Every change to the way of working gets a criterion for keeping or removing it before it starts, and a verdict at the weekly review. This replaced the tool freeze that came before.",
+      "id": "criterion-first",
+      "title": "A keep-or-remove criterion, set in advance",
+      "why": "Before I try a change to the way of working, I write down what would make me keep it and when I will look. This replaced the tool freeze that came before.",
       "examples": [
-        "The switch was made on 19 September 2026."
+        "The freeze was lifted on 19 September 2026."
       ]
     }
   ],
   "source": {
-    "book": "cmv2pma4n0kqi0jl9opqfqys7",
-    "bookTitle": "Personal · Way of Work & AI Practice",
-    "pages": [
-      {
-        "page": 12,
-        "title": "How I Work — Conventions"
-      }
-    ]
+    "note": "Private notes",
+    "date": "2026-12-31"
   }
 }
