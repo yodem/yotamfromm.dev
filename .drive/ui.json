@@ -1,6 +1,6 @@
 {
-  "preview_cmd": "cd web && npm run dev -- --port 4317",
-  "url": "http://localhost:4317",
+  "preview_cmd": "cd web && npm run dev -- --port 4427",
+  "url": "http://localhost:4427",
   "screens": [
     {
       "name": "home",
