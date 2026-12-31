@@ -11,8 +11,9 @@ metadata: {author: "Yotam Fromm", version: "1.0.0"}
 This skill is a router. Pick one phase, read its file, and follow it. Never load more than one phase file per run.
 
 ## Hard rules (every phase)
-- **Developer content follows the Guidebook chapter "Content: developer writing"** (Trove
-  `cmvne838b05wr0jujsbpxgmzy`, all R-DW rules; Yotam, 2026-10-27). Every draft and review loads it first.
+- **Developer content follows the page "Web · Developer writing: posts, project pages and How I work"** of the Trove
+  book "Yotam's Website Rules" (`cmvne838b05wr0jujsbpxgmzy`; Yotam, 2026-10-27). Every draft and review loads it first.
+  `voice/developer.md` wins in questions of style.
 - **The pipeline never writes `status: published`.** There is no flag for it.
 - **The thesis is his:** the model asks for it and never invents one. His thesis, typed or dictated, may be edited
   from his own claims into one paragraph, which counts only after he approves it (`/content thesis` step 3).
