@@ -13,3 +13,9 @@ Q4: A: חלון טרמינל כהה עם הפריט הראשי בתוכו (A)
 ```
 
 Before the round he rejected the first sectioned build: "it still looks similar to raw HTML".
+
+## 2027-01-01 · Sort control above list pages, review round 1
+
+Round: `~/dev/artifacts/design/2027-01-01-order-and-sort-r1/` (options A segmented row, B the sentence is the control,
+C select menu, D writing line by month).
+Option A was chosen. The lead decided it in an end-to-end run; it is not Yotam's own pick, and he may swap it.

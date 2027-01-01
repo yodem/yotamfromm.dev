@@ -42,9 +42,15 @@ describe("admin save", () => {
   };
 
   it("a new item gets today, and a form value never sets it", async () => {
-    await saveItem({ ...form({ intent: "create" }), createdAt: "2000-01-01" } as ReturnType<typeof form>, store);
+    await saveItem({ ...form({ intent: "create", publishedAt: "2999-01-01" }), createdAt: "2000-01-01" } as ReturnType<typeof form>, store);
     expect(data().createdAt).toBe(today());
     expect(Object.values(files)[0]).toMatch(/^createdAt: '\d{4}-\d{2}-\d{2}'$/m); // quoted in YAML
+  });
+
+  it("a new item with an earlier publication date was created then", async () => {
+    const own: Record<string, string> = {};
+    await saveItem(form({ intent: "create", publishedAt: "2024-03-03" }), memoryStore(own));
+    expect(matter(Object.values(own)[0], {}).data.createdAt).toBe("2024-03-03");
   });
 
   it("an edit keeps createdAt and createdApprox, even when publishedAt changes", async () => {
@@ -64,9 +70,13 @@ describe("pipeline draft", () => {
   const input = { mode: "developer" as const, type: "post" as const, slug: "first", title: "T", category: "c", body: "B", publishedAt: "2026-10-26", run: "content-runs/first" };
 
   it("a new draft gets today; a given day and the estimate mark are kept", () => {
-    expect(buildDraftItem(input, ContentItem).item.createdAt).toBe(today());
+    expect(buildDraftItem({ ...input, publishedAt: "2999-01-01" }, ContentItem).item.createdAt).toBe(today());
     const { item } = buildDraftItem({ ...input, createdAt: "2025-02-02", createdApprox: true }, ContentItem);
     expect(item).toMatchObject({ createdAt: "2025-02-02", createdApprox: true });
+  });
+
+  it("a draft with an earlier publication date and no creation day takes that date", () => {
+    expect(buildDraftItem({ ...input, publishedAt: "2024-03-03" }, ContentItem).item.createdAt).toBe("2024-03-03");
   });
 
   describe("write-draft --overwrite (the real CLI on a throwaway copy)", () => {
@@ -120,6 +130,13 @@ describe("importer re-import", () => {
       expect(md).toContain('createdAt: "2025-04-04"');
       expect(matter(md).data).toMatchObject({ createdAt: "2025-04-04", createdApprox: true });
     }
+  });
+
+  it("with an estimated date, keeps the file's source note and not the manifest's", () => {
+    const head = '---\ncreatedApprox: true\nsource: {"kind":"drive","ref":"r","note":"date estimated from the text"}';
+    const stale = { ...fm, source: { kind: "drive" as const, ref: "r", note: "last-modified date (date-from-drive-modified)" } };
+    expect(matter(renderItem(stale, "body", undefined, keptFields(head))).data.source.note).toBe("date estimated from the text");
+    expect(matter(renderItem(stale, "body", undefined, keptFields("---\nstatus: draft"))).data.source.note).toBe(stale.source.note);
   });
 
   it("adds neither field to an item that has none", () => {

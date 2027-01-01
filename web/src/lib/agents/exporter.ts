@@ -4,7 +4,7 @@ import { localeOfMode } from "@/i18n/routing";
 import { siteName } from "../site";
 import { agentsCopy } from "./copy";
 import { DOCX_TYPE, markdownToDocx } from "./docx";
-import { absolute, resolvePage, type PageDoc } from "./markdown";
+import { absolute, printedDate, resolvePage, type PageDoc } from "./markdown";
 import { PDF_TYPE, markdownToPdf } from "./pdf";
 import { MARKDOWN_TYPE } from "./respond";
 import type { ExportFormat } from "./twin";
@@ -32,7 +32,7 @@ export function metaLines(doc: PageDoc): string[] {
   const C = agentsCopy(docLocale(doc)).meta;
   const lines: string[] = [];
   if (doc.item) {
-    lines.push(`${C.author} · ${C.published} ${doc.item.publishedAt}${doc.item.updatedAt ? ` · ${C.updated} ${doc.item.updatedAt}` : ""}`);
+    lines.push(`${C.author} · ${C.published} ${printedDate(doc.item)}${doc.item.updatedAt ? ` · ${C.updated} ${doc.item.updatedAt}` : ""}`);
   }
   lines.push(absolute(doc.path));
   return lines;

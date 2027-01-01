@@ -267,6 +267,8 @@ export interface Kept {
   publishedAt?: string;
   createdAt?: string;
   createdApprox?: boolean;
+  /** The source note of an item with an estimated date: it says how the date was estimated. */
+  note?: string;
 }
 
 export function keptFields(head: string): Kept {
@@ -280,11 +282,15 @@ export function keptFields(head: string): Kept {
   const day = (raw: unknown) =>
     raw instanceof Date ? raw.toISOString().slice(0, 10) : typeof raw === "string" && /^\d{4}-\d{2}-\d{2}$/.test(raw) ? raw : undefined;
   const createdApprox = typeof data.createdApprox === "boolean" ? data.createdApprox : undefined;
-  return { status, publishedAt: day(data.publishedAt), createdAt: day(data.createdAt), createdApprox };
+  const source = data.source as { note?: unknown } | undefined;
+  const note = createdApprox && typeof source?.note === "string" ? source.note : undefined;
+  return { status, publishedAt: day(data.publishedAt), createdAt: day(data.createdAt), createdApprox, note };
 }
 
-/** `keep`: an existing item's status and dates (G12 published the content; a re-import must not undo it). */
+/** `keep`: an existing item's status and dates (G12 published the content; a re-import must not undo it), and with an
+ * estimated date its source note, so the import never puts back a note about a date the file no longer carries. */
 export function renderItem(fm: Frontmatter, body: string, imageLine?: string, keep?: Kept): string {
+  const source = keep?.note ? { ...fm.source, note: keep.note } : fm.source;
   const ordered: [string, unknown][] = [
     ["mode", fm.mode],
     ["type", fm.type],
@@ -298,7 +304,7 @@ export function renderItem(fm: Frontmatter, body: string, imageLine?: string, ke
     ["publishedAt", keep?.publishedAt ?? fm.publishedAt],
     ...(keep?.createdAt ? ([["createdAt", keep.createdAt]] as [string, unknown][]) : []),
     ...(keep?.createdApprox === undefined ? [] : ([["createdApprox", keep.createdApprox]] as [string, unknown][])),
-    ["source", fm.source.note ? fm.source : { kind: fm.source.kind, ref: fm.source.ref }],
+    ["source", source.note ? source : { kind: source.kind, ref: source.ref }],
     ...(fm.abstract ? ([["abstract", fm.abstract]] as [string, unknown][]) : []),
     ["sample", false],
   ];

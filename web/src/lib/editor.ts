@@ -70,6 +70,12 @@ export async function readItemFrom(store: ContentStore, mode: Mode, slug: string
   return { ...parsed.data, slug, body: content };
 }
 
+/** A new item's creation day: today, or the publication date given when that is earlier. */
+function createdOnCreate(publishedAt: string): string {
+  const today = new Date().toISOString().slice(0, 10);
+  return publishedAt < today ? publishedAt : today;
+}
+
 /** `tags` is set when the save was refused for tags the mode's registry (content/tags.json) does not list. */
 export type SaveItemResult = { ok: true } | { ok: false; error: "exists" | "missing" | "invalid"; tags?: string[] };
 
@@ -98,8 +104,9 @@ export async function saveItem(f: ItemForm, store: ContentStore = getContentStor
     publishedAt: f.publishedAt,
     updatedAt: new Date().toISOString().slice(0, 10),
     comments: f.comments,
-    // Set once: a new item today; an edit keeps it, else pins the old publication date, so a new date never moves a piece.
-    createdAt: exists ? (old.createdAt ?? old.publishedAt) : new Date().toISOString().slice(0, 10),
+    // Set once: a new item the earlier of today and its publication date (an old text added today was not made today);
+    // an edit keeps it, else pins the old publication date, so a new date never moves a piece.
+    createdAt: exists ? (old.createdAt ?? old.publishedAt) : createdOnCreate(f.publishedAt),
   };
   if (f.seriesSlug) data.series = { slug: f.seriesSlug, order: Number(f.seriesOrder) };
   else delete data.series;

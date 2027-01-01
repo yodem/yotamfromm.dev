@@ -11,7 +11,7 @@ import type { Item } from "@/lib/schema";
 import Card, { itemCard, type CardLook } from "./Card";
 import DraftTag from "./DraftTag";
 import { INDEX_STEP } from "./index-step";
-import MoreItems from "./MoreItems";
+import SortedList from "./SortedList";
 
 // R2: a listing of items as a grid of cards (one column on phones, two from 48rem, three from 64rem). Newest
 // first is the caller's order. `parts` makes it an ordered series (an <ol>, each card with its part mark).
@@ -32,7 +32,8 @@ export default async function ItemGrid({
   parts?: (item: Item, index: number) => ReactNode;
   /** The first card's cover loads eagerly (an index page whose grid is the first thing on it). */
   priority?: boolean;
-  /** A long index: the list's id. Past the first step the cards fold behind a "show more" button (MoreItems.tsx). */
+  /** A section's index: the list's id. With more than one item it gets the sort control, and past the first step the
+   * cards fold behind a "show more" button (SortedList.tsx). */
   moreId?: string;
 }) {
   // A mode's own list speaks the mode's language; a list that mixes the modes (the tag pages) speaks the page's (Hebrew).
@@ -40,30 +41,38 @@ export default async function ItemGrid({
   const c = await getTranslations({ locale, namespace: "content" });
   const m = await getTranslations({ locale, namespace: "modes" });
   if (!items.length) return <p className="hint">{c("empty")}</p>;
-  const folds = Boolean(moreId) && items.length > INDEX_STEP;
-  const list = (
-    <Stagger as={parts ? "ol" : "ul"} className="card-grid" data-look={look} id={moreId} data-step={folds ? "" : undefined}>
-      {items.map((i, n) => (
-        <li key={`${i.mode}/${i.slug}`}>
-          <Card
-            {...itemCard(i, showMode ? i.mode : look, showMode ? `${c(`type.${i.type}`)} · ${m(i.mode)}` : c(`type.${i.type}`), locale)}
-            headingLevel={headingLevel}
-            mark={parts?.(i, n)}
-            priority={priority && n === 0}
-          />
-        </li>
-      ))}
-    </Stagger>
+  const card = (i: Item, n: number) => (
+    <Card
+      {...itemCard(i, showMode ? i.mode : look, showMode ? `${c(`type.${i.type}`)} · ${m(i.mode)}` : c(`type.${i.type}`), locale)}
+      headingLevel={headingLevel}
+      mark={parts?.(i, n)}
+      priority={priority && n === 0}
+    />
   );
-  if (!folds) return list;
-  // the button's words are made here (the client part has no messages): a full step, and the last, shorter one
+  if (!moreId || items.length < 2) {
+    return (
+      <Stagger as={parts ? "ol" : "ul"} className="card-grid" data-look={look} id={moreId}>
+        {items.map((i, n) => (
+          <li key={`${i.mode}/${i.slug}`}>{card(i, n)}</li>
+        ))}
+      </Stagger>
+    );
+  }
+  // the control's and the button's words are made here (the client part has no messages): a full step, and the last, shorter one
   const rest = items.length % INDEX_STEP || INDEX_STEP;
-  const labels = Object.fromEntries([INDEX_STEP, rest].map((n) => [n, c("more", { count: n })]));
+  const options = { newest: c("sort.newest"), oldest: c("sort.oldest"), read: c("sort.read") };
   return (
-    <>
-      {list}
-      <MoreItems listId={moreId!} total={items.length} labels={labels} />
-    </>
+    <SortedList
+      listId={moreId}
+      look={look}
+      cards={items.map((i, n) => ({ id: `${i.mode}/${i.slug}`, card: card(i, n) }))}
+      labels={{
+        legend: c("sort.legend"),
+        options,
+        now: { newest: c("sort.now", { order: options.newest }), oldest: c("sort.now", { order: options.oldest }), read: c("sort.now", { order: options.read }) },
+      }}
+      more={Object.fromEntries([INDEX_STEP, rest].map((n) => [n, c("more", { count: n })]))}
+    />
   );
 }
 

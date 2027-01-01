@@ -14,6 +14,7 @@ Yotam answered the bootstrap questions on 2026-11-25. Lines still marked `inferr
 Yotam Fromm's personal site, https://yotamfromm.dev (source: README.md). Hebrew-first (RTL default) with English for the
 developer section. Three modes: developer (`/developer`), together (`/together`), philosopher (`/philosopher`), plus one
 newsletter, comments, an admin editor, a CV and agent-readable outputs (`llms.txt`, `/api/md`).
+Lists show pieces by the day they were created, and a reader can sort a section by newest, oldest or most read.
 
 ## For whom
 - Main audience: humanities students and academics who want to learn to use AI well. Widened to anyone who wants to use AI correctly; academic life stays the focus (Yotam, 2026-11-25).
