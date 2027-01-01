@@ -17,7 +17,7 @@ tags:
   - רוזנצווייג
   - תולדות הפרשנות
 lang: he
-status: draft
+status: published
 publishedAt: '2027-01-01'
 image:
   src: /media/shemot-ehyeh-asmachta/cover.webp
