@@ -40,6 +40,9 @@ Decider: Yotam
 - scope-ok: web/src/lib/search/paths.ts one place that says where search lives, for the header and the proxy
 - scope-ok: web/src/lib/search/address.ts keeps the words out of the address
 - The words live in history.state and not after #q=, and GA4 is off on search pages; cause: new fact (two reviews found ways round a guard on requests).
+- scope-ok: web/src/components/ui/SortedList.tsx a small leftover of the sorting review, fixed here
+- scope-ok: web/src/lib/created.ts a small leftover of the sorting review, fixed here
+- scope-ok: web/tests/unit/created-display.test.ts a small leftover of the sorting review, fixed here
 
 ## Insights
 - The header of the developer side already overflowed between 1024 and 1100 on the live site; the search link could only go in once that was fixed.
