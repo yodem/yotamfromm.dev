@@ -1020,6 +1020,16 @@
       "why": "Moses sits at the end of the rows in Rabbi Akiva’s study house and does not understand what is said",
       "anchor": "ויושב בסוף השורות בבית מדרשו",
       "alt": "שורות של ספסלי לימוד ריקים מעץ מול עמוד קריאה, מקל רועים נשען על הספסל האחרון, ומבעד לחלון הר מדברי חשוף"
+    },
+    "shemot-ehyeh-asmachta": {
+      "mode": "philosopher",
+      "source": "content/items/philosopher/shemot-ehyeh-asmachta.md",
+      "title": "אהיה אשר אהיה: הפסוק שכולם תלו בו",
+      "centralIdea": "Thinkers learned their idea of God elsewhere and rested it on the verse at the burning bush, as the Talmud rests a ruling on a verse.",
+      "concreteImage": "a low thorny desert bush on bare ground with several closed books of different sizes, all with blank covers, resting in its branches",
+      "why": "the verse from the bush is the place on which each thinker hangs an idea brought from elsewhere",
+      "anchor": "והפסוק הוא המקום שבו תולים אותו",
+      "alt": "שיח קוצים מדברי נמוך, ועל ענפיו מונחים כמה ספרים סגורים בגדלים שונים, בלי כיתוב"
     }
   }
 }
