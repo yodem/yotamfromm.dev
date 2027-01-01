@@ -34,10 +34,57 @@ Decider: Yotam
 - Challenge: gives items their own creation date and adds a sort control Alternatives: only fix the dates of ten projects; sorting was asked for as well Consequences: wrong if readers never sort; then the control goes and the date rule stays
 
 ## Changes
-- none yet
+- scope-ok: web/content/items/developer/academic-writer.md creation date from the table in this plan (Step 3 names the folder)
+- scope-ok: web/content/items/developer/agentic-label-engineering.md creation date from the table in this plan (Step 3 names the folder)
+- scope-ok: web/content/items/developer/anki.md creation date from the table in this plan (Step 3 names the folder)
+- scope-ok: web/content/items/developer/jewish-philosophy.md creation date from the table in this plan (Step 3 names the folder)
+- scope-ok: web/content/items/developer/learn-toolkit.md creation date from the table in this plan (Step 3 names the folder)
+- scope-ok: web/content/items/developer/maagarim-reader.md creation date from the table in this plan (Step 3 names the folder)
+- scope-ok: web/content/items/developer/nli-newspapers-mcp.md creation date from the table in this plan (Step 3 names the folder)
+- scope-ok: web/content/items/developer/orchestration.md creation date from the table in this plan (Step 3 names the folder)
+- scope-ok: web/content/items/developer/video-studio.md creation date from the table in this plan (Step 3 names the folder)
+- scope-ok: web/content/items/developer/yotamfromm-dev.md creation date from the table in this plan (Step 3 names the folder)
+- scope-ok: web/content/items/philosopher/abraham-hegel-kierkegaard.md creation date from the table in this plan (Step 3 names the folder)
+- scope-ok: web/content/items/philosopher/fact-and-baggage-after-simchat-torah-massacre.md creation date from the table in this plan (Step 3 names the folder)
+- scope-ok: web/content/items/philosopher/from-another-place-esther-4-14.md creation date from the table in this plan (Step 3 names the folder)
+- scope-ok: web/content/items/philosopher/nietzsche-between-man-and-his-fellow.md creation date from the table in this plan (Step 3 names the folder)
+- scope-ok: web/content/items/philosopher/qumran-halakha-and-philosophy.md creation date from the table in this plan (Step 3 names the folder)
+- scope-ok: web/content/items/philosopher/religious-progress-kant-hermann-cohen.md creation date from the table in this plan (Step 3 names the folder)
+- scope-ok: web/content/items/philosopher/shadal-on-genesis-1.md creation date from the table in this plan (Step 3 names the folder)
+- scope-ok: web/content/items/philosopher/shomer-emunim-analysis.md creation date from the table in this plan (Step 3 names the folder)
+- scope-ok: web/content/items/philosopher/vayeshev-philo-joseph-statesman.md creation date from the table in this plan (Step 3 names the folder)
+- scope-ok: web/content/items/together/yahadutechnologia-10.md creation date from the table in this plan (Step 3 names the folder)
+- scope-ok: web/content/items/together/yahadutechnologia-11.md creation date from the table in this plan (Step 3 names the folder)
+- scope-ok: web/content/items/together/yahadutechnologia-12.md creation date from the table in this plan (Step 3 names the folder)
+- scope-ok: web/content/items/together/yahadutechnologia-13.md creation date from the table in this plan (Step 3 names the folder)
+- scope-ok: web/content/items/together/yahadutechnologia-14.md creation date from the table in this plan (Step 3 names the folder)
+- scope-ok: web/content/items/together/yahadutechnologia-15.md creation date from the table in this plan (Step 3 names the folder)
+- scope-ok: web/content/items/together/yahadutechnologia-16.md creation date from the table in this plan (Step 3 names the folder)
+- scope-ok: web/content/items/together/yahadutechnologia-17.md creation date from the table in this plan (Step 3 names the folder)
+- scope-ok: web/content/items/together/yahadutechnologia-18.md creation date from the table in this plan (Step 3 names the folder)
+- scope-ok: web/content/items/together/yahadutechnologia-19.md creation date from the table in this plan (Step 3 names the folder)
+- scope-ok: web/content/items/together/yahadutechnologia-20.md creation date from the table in this plan (Step 3 names the folder)
+- scope-ok: web/content/items/together/yahadutechnologia-21.md creation date from the table in this plan (Step 3 names the folder)
+- scope-ok: web/content/items/together/yahadutechnologia-22.md creation date from the table in this plan (Step 3 names the folder)
+- scope-ok: web/content/items/together/yahadutechnologia-23.md creation date from the table in this plan (Step 3 names the folder)
+- scope-ok: web/content/items/together/yahadutechnologia-24.md creation date from the table in this plan (Step 3 names the folder)
+- scope-ok: web/content/items/together/yahadutechnologia-25.md creation date from the table in this plan (Step 3 names the folder)
+- scope-ok: web/content/items/together/yahadutechnologia-26.md creation date from the table in this plan (Step 3 names the folder)
+- scope-ok: web/content/items/together/yahadutechnologia-27.md creation date from the table in this plan (Step 3 names the folder)
+- scope-ok: web/content/items/together/yahadutechnologia-28.md creation date from the table in this plan (Step 3 names the folder)
+- scope-ok: web/content/items/together/yahadutechnologia-29.md creation date from the table in this plan (Step 3 names the folder)
+- scope-ok: web/src/app/(philosopher)/philosopher/category/[slug]/page.tsx needed by the step that changed it: an intro or label that no longer applies
+- scope-ok: web/src/components/developer/read/copy.ts needed by the step that changed it: an intro or label that no longer applies
+- scope-ok: web/src/components/philosopher/copy.ts needed by the step that changed it: an intro or label that no longer applies
+- scope-ok: web/src/lib/agents/exporter.ts an estimated date must not read as an exact day in the agent pages
+- scope-ok: web/src/lib/agents/markdown.ts an estimated date must not read as an exact day in the agent pages
+- scope-ok: web/tests/unit/agents-approx-date.test.ts an estimated date must not read as an exact day in the agent pages
+- scope-ok: web/tests/unit/publish.test.ts one estimate falls on the old shared date, so the test expects the estimate note
+- New items take the earlier of today and their publication date; cause: plan fault (an old text added today would have read as created today).
+- The browser tests run on the bare server with mocked view counts; cause: new fact (openers.spec.ts does not run on the stub server).
 
 ## Insights
-- none yet
+- Project cards, not posts, were the visible fault: nine of ten showed one edit date, and they ordered by the day their page was added.
 
 ## Assumptions
 - proven: one comparator orders everything and a second helper re-sorts by publishedAt (web/src/lib/items.ts:80, web/src/components/ui/ItemGridSections.ts:10).
