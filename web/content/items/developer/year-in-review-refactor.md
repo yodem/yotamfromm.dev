@@ -15,7 +15,7 @@ tags:
   - knowledge-management
   - measurement
 lang: en
-status: draft
+status: published
 aiAssisted: true
 publishedAt: '2027-01-01'
 image:
@@ -132,8 +132,8 @@ source:
   note: נוצר בצינור התוכן; ממתין לעריכה ולאישור של יותם
 comments: false
 sample: false
+updatedAt: '2027-01-01'
 ---
-
 What should a developer do with a year of work? Every platform has an answer ready: it counts your songs, your commits or your hours, and hands you a card to share. A developer's Wrapped is a bit of fun, but it is not meaningful. What is meaningful is to look at your whole year and then run workflows on what you find, so that next year you work better.
 
 Here is how I did that at the end of December, what came out of it, what did not work, and two prompts you can adapt for your own 2027.
