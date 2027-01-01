@@ -20,7 +20,7 @@ import "./search.css";
 
 export type SearchLabels = Record<
   | "field" | "hint" | "clear" | "privacy" | "topics" | "results" | "foundOne" | "found" | "countOne" | "count" | "placesOne"
-  | "places" | "moreOne" | "more" | "noneHere" | "nothing" | "nothingHelp" | "mean" | "relaxed" | "loading" | "partial"
+  | "places" | "moreOne" | "more" | "noneHere" | "nothing" | "nothingHelp" | "mean" | "relaxed" | "loading" | "searching" | "partial"
   | "failed" | "failedHelp" | "retry" | "parts",
   string
 >;
@@ -29,8 +29,8 @@ const FIRST_WIDE = 4;
 const FIRST_NARROW = 3;
 const STEP = 8;
 const TYPING = 120;
-/** An answer slower than this shows as loading. */
-const SLOW = 400;
+/** About a frame: a new answer slower than this shows as loading, so the old one is not read as it. */
+const SLOW = 50;
 
 type Load = "loading" | "ready" | "failed";
 type Answer = Found & { query: string; titlesOnly: boolean };
@@ -202,8 +202,8 @@ export default function SearchPage({
     input.current?.focus();
   };
 
-  // The answer on screen may be of the words before these: its results can stay for a moment, but nothing may say
-  // that it is the answer to the new ones.
+  // The answer on screen may be of the words before these. For a frame it stays as it was, so typing does not flicker;
+  // after that the panels show as loading. The timer runs on through further typing, until an answer is current.
   const stale = asked && answer !== null && answer.query !== words;
   const [slow, setSlow] = useState(false);
   useEffect(() => {
@@ -213,7 +213,7 @@ export default function SearchPage({
       window.clearTimeout(later);
       setSlow(false);
     };
-  }, [stale, words]);
+  }, [stale]);
 
   const hits = asked && answer ? answer.hits : [];
   // Nothing by title while the text is missing is not "nothing found".
@@ -221,7 +221,7 @@ export default function SearchPage({
     meta === "failed" ? "failed"
     : !mounted ? "loading"
     : !asked ? "start"
-    : !answer || (stale && (slow || !hits.length)) ? "loading"
+    : !answer || (stale && slow) ? "loading"
     : hits.length ? "results"
 : !answer.titlesOnly ? "nothing"
     : text === "failed" ? "failed"
@@ -229,8 +229,9 @@ export default function SearchPage({
   const textLost = view !== "failed" && text === "failed" && meta === "ready";
 
   let status: ReactNode = "";
-  if (view === "loading" && asked && (meta !== "ready" || text === "loading" || slow)) status = L.loading;
-  else if (view === "results" && !stale) {
+  if (view === "loading" && asked && stale && meta === "ready") status = L.searching;
+  else if (view === "loading" && asked && (meta !== "ready" || text === "loading")) status = L.loading;
+  else if (view === "results") {
     const found = count(L.foundOne, L.found, hits.length);
     const more = [answer!.relaxed ? L.relaxed : "", answer!.titlesOnly && text === "loading" ? L.partial : ""].filter(Boolean);
     status = more.length ? [`${found}.`, ...more].join(" ") : found;
@@ -283,7 +284,7 @@ export default function SearchPage({
   const byPart = parts.map((part) => ({ part, own: hits.filter((h) => h.piece.mode === part.mode) }));
   const panels = (
     <>
-      {view === "results" && !stale ? <PartCounts label={L.parts} parts={byPart.map(({ part, own }) => ({ ...part, count: own.length }))} /> : null}
+      {view === "results" ? <PartCounts label={L.parts} parts={byPart.map(({ part, own }) => ({ ...part, count: own.length }))} /> : null}
       <div
         className="sides"
         aria-busy={stale || view === "loading" ? true : undefined}
@@ -318,7 +319,7 @@ export default function SearchPage({
           const n = shown[part.mode] ?? first;
           const rest = Math.min(STEP, own.length - n);
           return (
-            <SidePanel key={part.mode} part={part} empty={!own.length} count={own.length && !stale ? count(L.countOne, L.count, own.length) : undefined}>
+            <SidePanel key={part.mode} part={part} empty={!own.length} count={own.length ? count(L.countOne, L.count, own.length) : undefined}>
               {own.length ? (
                 <ul className="hits">
                   {own.slice(0, n).map((h) => (
@@ -334,7 +335,7 @@ export default function SearchPage({
               ) : (
                 <p className="side-none">{L.noneHere}</p>
               )}
-              {rest > 0 && !stale ? (
+              {rest > 0 ? (
                 <button type="button" className="btn side-more" onClick={() => showMore(part.mode, n)}>
                   {count(L.moreOne, L.more, rest)}
                 </button>

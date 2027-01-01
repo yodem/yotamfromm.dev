@@ -13,7 +13,7 @@ import SceneLead from "@/components/scene/SceneLead";
 import TogetherPost from "@/components/together/TogetherPost";
 import { itemCard } from "@/components/ui/Card";
 import ItemRow from "@/components/ui/ItemRow";
-import { readerDate } from "@/lib/created";
+import { publishedExact, publishedReader, readerDate } from "@/lib/created";
 import type { Item } from "@/lib/schema";
 
 vi.mock("next-intl/server", () => ({
@@ -117,5 +117,13 @@ describe("item pages", () => {
     expect(new Set(times(html))).toEqual(new Set(["2026-03-06", "2026-11-04"]));
     expect(html).toContain("Created");
     expect(html).toContain("Updated");
+  });
+});
+
+describe("an estimate with no createdAt", () => {
+  it("is an estimate everywhere: the publication day is the creation day", () => {
+    const i = { publishedAt: "2026-03-14", createdApprox: true };
+    expect(publishedReader(i).dateTime).toBe("2026-03");
+    expect(publishedExact(i)).toBeUndefined();
   });
 });

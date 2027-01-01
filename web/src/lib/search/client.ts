@@ -66,14 +66,17 @@ export function createSearchClient(options: ClientOptions = {}): SearchClient {
 
   /** The worker did not start or broke: go on here, with the files it had already read. */
   function fallBack() {
-    if (local) return;
+    if (local || closed) return;
     worker?.terminate();
     worker = undefined;
     local = createSession(options);
     for (const req of had) {
       ready = ready.then(async () => {
         const { result } = await local!(req);
-        if (!result.ok) text = undefined; // so that loadText tries again
+        if (result.ok) return;
+        // so that a retry reads again: without the facts the session starts over, without the text only that
+        if (req.type === "meta") meta = undefined;
+        text = undefined;
       });
     }
     for (const { req } of waiting.values()) run(req);
@@ -92,6 +95,7 @@ export function createSearchClient(options: ClientOptions = {}): SearchClient {
 
   function ask<T>(wire: Wire): Promise<T> {
     const req = { ...wire, id: ++ids } as Request;
+    if (closed) return Promise.resolve({ ok: false, reason: "network" } as T);
     return new Promise<T>((done) => {
       // The session aborts a slow file itself; this also covers a worker that never answers.
       const timer = setTimeout(() => {
@@ -142,6 +146,9 @@ export function createSearchClient(options: ClientOptions = {}): SearchClient {
     close() {
       closed = true;
       worker?.terminate();
+      // nobody will answer these now; each done() also ends its timer
+      for (const { done } of waiting.values()) done({ ok: false, reason: "network" });
+      waiting.clear();
     },
   };
 }

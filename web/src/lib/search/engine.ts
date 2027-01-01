@@ -43,7 +43,7 @@ export interface Hit {
   places: number;
   /** Offsets into piece.title. */
   titleRanges: Range[];
-  /** The tags and series that matched, when neither title, summary nor text did: else nothing shown says why. */
+  /** The tags and series holding a query word found nowhere else: without them nothing shown says why. */
   labels?: { text: string; ranges: Range[] }[];
   passage: Passage;
 }
@@ -174,17 +174,18 @@ export class Engine {
   indexText(text: TextFile["text"], from = 0, to = this.size): void {
     for (let i = from; i < Math.min(to, this.size); i++) {
       const id = pieceId(this.docs[i].piece);
-      const src = Object.hasOwn(text, id) ? text[id] : "";
+      const src: unknown = Object.hasOwn(text, id) ? text[id] : undefined;
+      if (typeof src !== "string") throw new Error(`no text for ${id}`);
       this.pending[i] = { text: src, body: field(src) };
     }
   }
 
   commitText(): void {
     if (this.hasText) return;
+    for (let i = 0; i < this.size; i++) if (!this.pending[i]) throw new Error(`no text for ${pieceId(this.docs[i].piece)}`);
     let n = 0;
     this.docs.forEach((d, i) => {
-      const p = this.pending[i];
-      if (!p) return;
+      const p = this.pending[i]!;
       d.text = p.text;
       d.body = p.body;
       n += p.body.toks.length;
@@ -262,7 +263,8 @@ export class Engine {
         const b = this.scan(q, d.body);
         if (!t.best && !g.best && !x.best && !b.best) return;
         matched++;
-        if (g.best) byLabel.push(q);
+        // a word found only in a tag or series: neither the title nor the passage can show it
+        if (g.best && !t.best && !x.best && !b.best) byLabel.push(q);
         const long = d.body ? d.body.toks.length / this.avg : 1;
         const tf = b.sum / (b.sum + 3 * (0.3 + 0.7 * long)); // below 1, and lower in a long text
         score += t.best * WEIGHT.title + g.best * WEIGHT.label + x.best * WEIGHT.summary + 3 * tf * WEIGHT.body;
@@ -274,14 +276,13 @@ export class Engine {
         }
       });
       if (matched < need || !matched) continue;
-      const onlyLabel = byLabel.length > 0 && !titleRanges.length && !inSummary.length && !inBody.length;
       const useText = inBody.length > 0 || (!d.piece.summary && d.text !== "");
       out.push({
         piece: d.piece,
         score: score * (matched / qs.length),
         places: places.size,
         titleRanges: titleRanges.sort((a, b) => a[0] - b[0]),
-        ...(onlyLabel ? { labels: this.matchedLabels(d.piece, byLabel) } : {}),
+        ...(byLabel.length ? { labels: this.matchedLabels(d.piece, byLabel) } : {}),
         passage: useText ? passage(d.text, "text", inBody) : passage(d.piece.summary, "summary", inSummary),
       });
     }

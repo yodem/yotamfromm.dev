@@ -106,7 +106,7 @@
    "q": "What is logged?",
    "today": "Nothing.",
    "why": "Queries can show private interests.",
-   "pick": "Nothing; the query stays in the part of the address that is not sent.",
+   "pick": "Nothing; the words live in history.state, not in the address, and #q= is only read on arrival.",
    "get": "The privacy line on the page is true.",
    "skip": "A log needs care and a notice.",
    "options": [
@@ -283,7 +283,7 @@
   {
    "id": "interfaces",
    "before": "None.",
-   "after": "The index files and the address form #q=.",
+   "after": "The index files, and the words in history.state; #q= is only read on arrival.",
    "files": [
     "web/src/app/search-index"
    ],

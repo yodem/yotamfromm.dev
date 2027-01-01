@@ -102,6 +102,13 @@ describe("the words never stay in the address", () => {
   });
 });
 
+it("the plan page says where the words live", () => {
+  const plan = readFileSync(path.resolve(SRC, "../../docs/plans/2027-01-01-site-search/page.json"), "utf8");
+  expect(plan).not.toMatch(/stays in the part of the address|address form #q=/);
+  expect(plan.match(/history\.state/g)).toHaveLength(2);
+  expect(JSON.parse(plan)).not.toHaveProperty("permissions");
+});
+
 describe("GA4 is off on a search page", () => {
   function tag() {
     const added: string[] = [];

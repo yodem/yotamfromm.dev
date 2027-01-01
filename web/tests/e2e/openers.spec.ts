@@ -287,6 +287,21 @@ test("a two-item category offers most read when one item has a view", async ({ p
   await expect.poll(() => order(page, "#category-list")).toEqual([...newest].reverse());
 });
 
+test("/together/posts/: counts that never answer are given up after 8 seconds, and ?sort=read falls back", async ({ page }) => {
+  await page.clock.install();
+  await page.route(
+    (url) => url.pathname === "/together/posts/",
+    (route) => (route.request().method() === "HEAD" ? route.fulfill({ status: 200, headers: { "x-views": "1" } }) : route.fallback()),
+  );
+  let asked = 0;
+  await page.route((url) => url.pathname.startsWith("/api/views"), () => void asked++);
+  await page.goto("/together/posts/?sort=read");
+  await expect.poll(() => asked).toBeGreaterThan(0);
+  await page.clock.runFor(9000);
+  await expect(page).toHaveURL(/\/together\/posts\/$/);
+  await expect(radio(page, "החדשים")).toBeChecked();
+});
+
 test("/together/posts/: counts that did not load count as zero, and most read is still offered", async ({ page }) => {
   const { newest } = await withViews(page, "/together/posts/", { 3: 7 }, [0, 5]);
   await radio(page, "הנקראים ביותר").click();
@@ -547,12 +562,30 @@ test("search: an answer still on the way is never shown as the answer to the new
   await page.goto("/developer/search/");
   await field(page, "en").fill("worktree");
   await expect(status(page)).toHaveText(SEARCH.en.found);
+  const counts = await main(page).locator(".side-head p").count();
+  expect(counts).toBeGreaterThan(0);
+  // what the panels showed when they first turned busy, and how long until they stopped showing the old results
+  await page.evaluate(() => {
+    const seen = ((window as unknown as { seen: { counts?: number; bars?: number; after?: number } }).seen = {} as { counts?: number; bars?: number; after?: number });
+    const panels = document.querySelector(".sides")!;
+    let from = 0;
+    new MutationObserver(() => {
+      if (!from && panels.getAttribute("aria-busy") === "true") {
+        from = performance.now();
+        seen.counts = panels.querySelectorAll(".side-head p").length;
+        seen.bars = panels.querySelectorAll(".bars").length;
+      }
+      if (from && seen.after === undefined && panels.querySelector(".bars")) seen.after = performance.now() - from;
+    }).observe(panels, { attributes: true, childList: true, subtree: true });
+  });
   await field(page, "en").fill("agent");
-  await expect.poll(() => held(page)).toEqual(["agent", ""]);
-  await expect(main(page).locator(".sides")).toHaveAttribute("aria-busy", "true");
-  await expect(status(page)).not.toHaveText(SEARCH.en.found);
+  await expect(main(page).locator(".bars")).toHaveCount(3);
+  await expect(main(page).locator(".hit")).toHaveCount(0);
   await expect(main(page).locator(".side-head p")).toHaveCount(0);
-  await expect(status(page)).toContainText(SEARCH.en.loading);
+  await expect(status(page)).toHaveText("Searching…");
+  const seen = await page.evaluate(() => (window as unknown as { seen: { counts: number; bars: number; after: number } }).seen);
+  expect([seen.bars, seen.counts], "nothing moves for the first frame").toEqual([0, counts]);
+  expect(seen.after, "then the old results give way at once").toBeLessThan(300);
   await expect(status(page)).toHaveText(SEARCH.en.found);
   await expect(main(page).locator(".sides")).not.toHaveAttribute("aria-busy");
 });

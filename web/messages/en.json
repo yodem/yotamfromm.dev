@@ -585,6 +585,7 @@
     "mean": "Did you mean:",
     "relaxed": "No text has all of these words. These results have some of them.",
     "loading": "Loading the texts…",
+    "searching": "Searching…",
     "partial": "Titles and summaries only for now. The full text is still loading.",
     "failed": "The search did not load",
     "failedHelp": "The connection may have dropped. Try again, or go to one of the parts of the site.",

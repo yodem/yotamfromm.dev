@@ -87,6 +87,8 @@ describe("ranking and passages", () => {
     expect(why("אהבה")).toEqual([["אהבה", ["אהבה"]]]);
     expect(why("portion")).toEqual([["Weekly portion", ["portion"]]]);
     expect(why("טקסט")).toBeUndefined();
+    // one word from the text, the other from the tag only: the tag is still said
+    expect(why("טקסט שלום")).toEqual([["שלום", ["שלום"]]]);
     const t = built([piece("t", { title: "אהבה", tags: ["אהבה"] })]);
     expect(t.search("אהבה").hits[0].labels).toBeUndefined();
   });
@@ -131,6 +133,16 @@ describe("ranking and passages", () => {
     expect(slugs(s, "אור")).toEqual(["a"]);
     s.commitText();
     expect(slugs(s, "אור")).toEqual(["a", "b"]);
+  });
+
+  it("a body that is missing or no string is an error, not an empty text", () => {
+    const pieces = [piece("a"), piece("b")];
+    for (const bad of [{ "together/a": "x" }, { "together/a": "x", "together/b": 7 as unknown as string }] as Record<string, string>[])
+      expect(() => new Engine(pieces).addText(bad)).toThrow("together/b");
+    const half = new Engine(pieces);
+    half.indexText({ "together/a": "x" }, 0, 1);
+    expect(() => half.commitText()).toThrow("together/b");
+    expect(half.hasText).toBe(false);
   });
 
   it("caps the query and takes any characters literally", () => {
@@ -262,5 +274,43 @@ describe("the client (on the page, as when workers are missing)", () => {
     } finally {
       vi.useRealTimers();
     }
+  });
+
+  /** A worker that answers the facts, then breaks. */
+  const worker = (answers: boolean) => {
+    const on: Record<string, (e?: unknown) => void> = {};
+    const w = {
+      postMessage(req: { id: number; type: string }) {
+        if (answers && req.type === "meta") queueMicrotask(() => on.message({ data: { id: req.id, result: { ok: true, pieces: [] } } }));
+      },
+      addEventListener: (type: string, f: (e?: unknown) => void) => void (on[type] = f),
+      terminate() {},
+    };
+    return { make: () => w as unknown as Worker, fail: () => on.error() };
+  };
+
+  it("close settles what waits, and nothing falls back to the page after it", async () => {
+    const fetched = vi.fn(serve(new Set()));
+    const w = worker(false);
+    const c = createSearchClient({ createWorker: w.make, fetch: fetched });
+    const waiting = c.loadMeta();
+    c.close();
+    expect(await waiting).toMatchObject({ ok: false });
+    w.fail();
+    expect(await c.loadText()).toMatchObject({ ok: false });
+    await new Promise((r) => setTimeout(r, 10));
+    expect(fetched).not.toHaveBeenCalled();
+  });
+
+  it("a replaced worker whose facts cannot be read again: a retry starts from them", async () => {
+    const broken = new Set(["meta.json"]);
+    const w = worker(true);
+    const c = createSearchClient({ createWorker: w.make, fetch: serve(broken) });
+    expect(await c.loadMeta()).toMatchObject({ ok: true });
+    w.fail();
+    await new Promise((r) => setTimeout(r, 10));
+    broken.clear();
+    expect(await c.loadText()).toEqual({ ok: true });
+    expect(count(await c.search("אור"))).toBe(2);
   });
 });

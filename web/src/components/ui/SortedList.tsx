@@ -17,6 +17,9 @@ export interface SortLabels {
   now: Record<Sort, string>;
 }
 
+/** Counts that have not come by now count as not loaded. */
+const COUNTS_WAIT = 8000;
+
 const writeSort = (sort: Sort) => window.history.replaceState(null, "", withSort(window.location.href, sort));
 
 export default function SortedList({
@@ -50,14 +53,23 @@ export default function SortedList({
   // The same cached reads as the cards' own view counts, so this asks the server for nothing more.
   const ids = cards.map((c) => c.id).join(",");
   useEffect(() => {
-    let live = true;
+    let open = true;
+    const keys = ids.split(",");
+    const got: (number | null)[] = keys.map(() => null);
+    // once only: a count arriving later must not move the cards under the reader
+    const settle = (all: (number | null)[] | null) => {
+      if (!open) return;
+      open = false;
+      window.clearTimeout(late);
+      setViews(loadedViews(all));
+    };
+    const late = window.setTimeout(() => settle(got), COUNTS_WAIT);
     viewsOn()
-      .then((on) => (on ? Promise.all(ids.split(",").map(readViews)) : null))
-      .then((all) => {
-        if (live) setViews(loadedViews(all));
-      });
+      .then((on) => (on ? Promise.all(keys.map((key, i) => readViews(key).then((n) => (got[i] = n)))) : null))
+      .then(settle);
     return () => {
-      live = false;
+      open = false;
+      window.clearTimeout(late);
     };
   }, [ids]);
 
