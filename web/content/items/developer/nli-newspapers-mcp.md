@@ -9,6 +9,7 @@ lang: en
 status: published
 outcome: paused
 publishedAt: "2026-05-13"
+createdAt: "2026-05-11"
 updatedAt: "2026-11-04"
 comments: false
 sample: false

@@ -31,6 +31,7 @@ describe("G12 publish", () => {
 
   it("the Drive-modified dates are recorded in the source note", () => {
     for (const i of all.filter((x) => x.source?.ref?.startsWith("1NI5-Vpd") && x.publishedAt === "2026-09-18"))
-      expect(i.source?.note, i.slug).toMatch(/date-from-drive-modified/);
+      // an estimate that falls on that day says it is an estimate instead
+      expect(i.source?.note, i.slug).toMatch(i.createdApprox ? /date estimated from the text and the series order/ : /date-from-drive-modified/);
   });
 });

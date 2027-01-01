@@ -79,7 +79,7 @@ ideate → sources → thesis (his words, verbatim) → evidence (word for word)
 | file | written by | content |
 |---|---|---|
 | `idea.md` | ideate | his words, the proposed mode and type |
-| `meta.json` | ideate, label, image | mode, type, slug, title, category, tags, series, publishedAt, run, image |
+| `meta.json` | ideate, label, image | mode, type, slug, title, category, tags, series, publishedAt, createdAt (optional: else the earlier of today and publishedAt), run, image |
 | `sources.md` | sources | candidate sources with exact refs |
 | `thesis.md` | thesis | his thesis between `<!-- thesis:start -->` and `<!-- thesis:end -->` |
 | `evidence.json` / `quote-results.json` | evidence | quotes with their source; the checker's verdicts |

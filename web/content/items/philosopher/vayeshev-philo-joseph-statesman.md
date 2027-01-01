@@ -19,6 +19,7 @@ tags:
 lang: he
 status: published
 publishedAt: '2026-12-04'
+createdAt: '2026-12-03'
 image:
   src: /media/vayeshev-philo-joseph-statesman/cover.webp
   alt: >-

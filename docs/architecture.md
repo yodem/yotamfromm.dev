@@ -24,9 +24,10 @@ Draft. Facts come from README.md, web/package.json, web/vercel.json and the tree
 ## Data flow
 1. Content is Markdown in git. The admin saves become one commit on `main` through the GitHub API (docs/setup/publishing.md); Vercel redeploys in about 2 minutes.
 2. Relations (tags, series, links) are computed at build time from files; Neon holds runtime data only (plan 2026-11-19, ADR 0001).
-3. Vercel crons (`web/vercel.json`): `/api/cron/digest/` Sundays 05:00 UTC, `/api/cron/indexing/` daily 06:00 UTC (IndexNow, Search Console report). Guarded by CRON_SECRET.
-4. The weekly content job has no timer and no "run now" listener, so nothing starts it on its own (ADR 0006). Its code, admin pages and run table remain; its model step has no shell or network (ADR 0002).
-5. Newsletter digest renders table-based inline-style HTML (ADR 0003) and sends through Resend.
+3. Lists are ordered by creation date (`createdAt`, ADR 0007) at build time. A section, category or mode tag index can be re-sorted in the browser (`components/ui/SortedList.tsx`, `?sort=`); most read reuses the cards' view counts.
+4. Vercel crons (`web/vercel.json`): `/api/cron/digest/` Sundays 05:00 UTC, `/api/cron/indexing/` daily 06:00 UTC (IndexNow, Search Console report). Guarded by CRON_SECRET.
+5. The weekly content job has no timer and no "run now" listener, so nothing starts it on its own (ADR 0006). Its code, admin pages and run table remain; its model step has no shell or network (ADR 0002).
+6. Newsletter digest renders table-based inline-style HTML (ADR 0003) and sends through Resend.
 
 ## Constraints
 - `prebuild` runs message and token checks; the build does not run the public-safety scan, the admin runs it before every save and publish (docs/setup/publishing.md).

@@ -8,6 +8,7 @@ import path from "node:path";
 import matter from "gray-matter";
 import { z } from "zod";
 import { isStubEnabled } from "./config";
+import { createdOnCreate } from "./day";
 import { ContentStoreError, fileVersion, getContentStore, githubStoreConfig, itemPath, MEDIA_PREFIX, STAGING_PREFIX, type Change, type ContentStore } from "./content-store";
 import { promoteCover, PROPOSED_DIR } from "./images/generate";
 import { getItems, unregisteredTags } from "./items";
@@ -98,6 +99,9 @@ export async function saveItem(f: ItemForm, store: ContentStore = getContentStor
     publishedAt: f.publishedAt,
     updatedAt: new Date().toISOString().slice(0, 10),
     comments: f.comments,
+    // Set once: a new item the earlier of today and its publication date (an old text added today was not made today);
+    // an edit keeps it, else pins the old publication date, so a new date never moves a piece.
+    createdAt: exists ? (old.createdAt ?? old.publishedAt) : createdOnCreate(f.publishedAt),
   };
   if (f.seriesSlug) data.series = { slug: f.seriesSlug, order: Number(f.seriesOrder) };
   else delete data.series;

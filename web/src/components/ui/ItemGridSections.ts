@@ -1,17 +1,16 @@
 // R6: each mode's home shows only the newest few of every section; the full index of each section lists them all.
 // Pure helpers, so the pages and the unit tests (tests/unit/cards.test.tsx) share one rule.
 
+import { byCreated } from "@/lib/created";
+
 /** How many items (or series) each home section shows. */
 export const HOME_LIMIT = 3;
 
-type Dated = { slug: string; publishedAt: string };
+type Dated = { slug: string; publishedAt: string; createdAt?: string; series?: { order: number } };
 
-/** Newest first by publishedAt; ties keep the incoming order (the content loader's order). */
+/** Newest creation day first, in the site's one order (lib/created.ts). */
 export function newestFirst<T extends Dated>(items: readonly T[]): T[] {
-  return items
-    .map((item, idx) => ({ item, idx }))
-    .sort((a, b) => b.item.publishedAt.localeCompare(a.item.publishedAt) || a.idx - b.idx)
-    .map((x) => x.item);
+  return [...items].sort(byCreated);
 }
 
 /** The newest `n` items of a section. */

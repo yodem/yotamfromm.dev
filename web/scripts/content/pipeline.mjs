@@ -211,7 +211,7 @@ switch (cmd) {
     } catch (e) {
       usage(e instanceof Error ? e.message : String(e));
     }
-    const { path: itemPath, markdown } = built;
+    let { path: itemPath, markdown } = built;
     const mode = pinned.mode ?? meta.mode;
     const slug = pinned.slug ?? meta.slug;
     const expected = `web/content/items/${mode}/${slug}.md`;
@@ -235,6 +235,11 @@ switch (cmd) {
       const { data } = matter(existing);
       const ours = data?.status === "draft" && data?.source?.kind === "pipeline" && data?.source?.ref === `content-runs/${slug}`;
       if (!ours) usage(`${itemPath} is not this run's pipeline draft (status: draft, source: pipeline content-runs/${slug}); refusing to overwrite`);
+      // A rewrite of the draft is not a new piece: it keeps the day it was made (an unquoted YAML date parses as a Date).
+      const day = data.createdAt ?? data.publishedAt;
+      const createdAt = day instanceof Date ? day.toISOString().slice(0, 10) : day;
+      const createdApprox = data.createdApprox ?? meta.createdApprox;
+      ({ markdown } = buildDraftItem({ ...meta, ...pinned, body: read(files[1]), createdAt, createdApprox }, ContentItem, registry));
     }
     fs.mkdirSync(path.dirname(target), { recursive: true });
     fs.writeFileSync(target, markdown);

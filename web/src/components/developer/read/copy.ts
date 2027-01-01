@@ -14,7 +14,6 @@ export const READ = {
   info: { post: "Post info", project: "Project info" },
   agentCard: "Copy to your agent",
   published: "Published",
-  updated: "Updated",
   readTime: "Read time",
   minutes: (n: number) => `${n} min`,
   category: "Category",

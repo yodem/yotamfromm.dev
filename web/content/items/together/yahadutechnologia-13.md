@@ -12,16 +12,16 @@ tags:
   - ענן
 lang: he
 status: published
-publishedAt: '2026-09-18'
+publishedAt: '2025-06-15'
+createdAt: '2025-06-15'
+createdApprox: true
 source:
   kind: drive
   ref: 1NI5-VpdFkgcOrhXjDvbBsqg5TSUbeotJjCzRI4-TJ_8
   note: >-
     exact Google Drive export (text/markdown) via the connector's
     download_file_content; LinkedIn series; section: יהדוטכנולוגיה #13 – רגל
-    שנייה, שרידות וילדים בעולם הענן; publishedAt is the Drive doc's
-    last-modified date (2026-09-18), not the post's own date
-    (date-from-drive-modified)
+    שנייה, שרידות וילדים בעולם הענן; date estimated from the text and the series order
 sample: false
 image:
   src: /media/yahadutechnologia-13/cover.webp

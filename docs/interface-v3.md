@@ -7,6 +7,9 @@ goes through its owner below.
 ## Content contract (Phase 1 owns the schema)
 - `web/src/lib/schema.ts`: the `ContentItem` zod schema, `MODES` (`developer`, `together`, `philosopher`), `TYPES`
   (`post`, `article`, `study`, `project`), `IMAGE_PROVIDERS`, `SOURCE_KINDS`, `Item`.
+- Dates: `publishedAt` (required) and `updatedAt` drive feeds, digest, sitemap and metadata. `createdAt` (optional,
+  quoted `YYYY-MM-DD`; falls back to `publishedAt`) orders every list and is the date on cards; `createdApprox: true`
+  marks an estimate, shown as month and year (ADR 0007).
 - `web/src/lib/items.ts`: `getItems`, `getPublished`, `getItem`. **`getPublished()` is the only entry point for
   every public output**: RSS (`lib/rss.ts`), the sitemap (`lib/routes.ts publicRoutes`), and the weekly digest (`api/cron/digest`, `api/admin/newsletter`). It never returns a draft,
   with or without any flag.

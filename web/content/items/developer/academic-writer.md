@@ -9,6 +9,7 @@ lang: en
 status: published
 outcome: active
 publishedAt: "2026-10-22"
+createdAt: "2026-03-06"
 updatedAt: "2026-11-04"
 comments: false
 source: { kind: manual, ref: "GH yodem/academic-writer at 283e0cc (README, CLAUDE.md, skills, thresholds.json, proofread.ts, evals, scripts/)", note: "Current state, checked 2026-11-04 on a fresh clone: pytest 1836 passed 1 skipped; plugin structure 31 tests OK; privacy gate clean; version-sync 8 locations agree; both typechecks clean; smoke script SMOKE PASS (with dev packages); aw CLI tests 407-408 of 409 (one symlink test fails on Node 24.4.1). Not re-run: proofread recall eval (needs Gemini key), Playwright dashboard tests." }

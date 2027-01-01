@@ -2,6 +2,7 @@
 // plus one per mode. Hebrew, except the developer section: its feed is English (`<language>en`) and, in the feed of
 // everything, each developer item says `<dc:language>en</dc:language>`. Items come from getPublished() only. No email address anywhere.
 import { localeOfMode, type Locale } from "@/i18n/routing";
+import { publishedExact } from "./created";
 import { getPublished } from "./items";
 import { itemPath } from "./routes";
 import { MODES, type Item, type Mode } from "./schema";
@@ -30,13 +31,14 @@ export const feedLocale = (feed: Feed): Locale => localeOfMode(feed === "develop
 function item(i: Item): string {
   const link = `${siteUrl()}${itemPath(i)}`;
   const lang = i.lang;
+  const day = publishedExact(i); // pubDate is optional: none for an estimated day
   const summary = i.sample ? `${sampleLabel(lang)}. ${i.summary}` : i.summary;
   return [
     "    <item>",
     `      <title>${esc(i.title)}</title>`,
     `      <link>${esc(link)}</link>`,
     `      <guid isPermaLink="true">${esc(link)}</guid>`,
-    `      <pubDate>${new Date(`${i.publishedAt}T12:00:00Z`).toUTCString()}</pubDate>`,
+    ...(day ? [`      <pubDate>${new Date(`${day}T12:00:00Z`).toUTCString()}</pubDate>`] : []),
     `      <description>${esc(summary)}</description>`,
     ...i.tags.map((t) => `      <category>${esc(t)}</category>`),
     `      <dc:language>${lang}</dc:language>`,
@@ -45,7 +47,10 @@ function item(i: Item): string {
 }
 
 export function renderFeed(feed: Feed = "all"): string {
-  const items = getPublished(feed === "all" ? {} : { mode: feed });
+  // A feed is ordered by publication (publishedAt), not by the site's creation order.
+  const items = getPublished(feed === "all" ? {} : { mode: feed }).sort(
+    (a, b) => b.publishedAt.localeCompare(a.publishedAt) || (b.series?.order ?? 0) - (a.series?.order ?? 0) || a.slug.localeCompare(b.slug),
+  );
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">',

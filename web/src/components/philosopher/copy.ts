@@ -34,7 +34,6 @@ export const partLabel = (n: number) => t()("partLabel", { n });
 
 /** The articles index and the label pages: a short line under the title. */
 export const SERIES_LEAD = U.seriesLead;
-export const CATEGORY_LEAD = U.categoryLead;
 export const TAG_LEAD = U.tagLead;
 
 /** The heading of the next reading, in the chapters column (r8 P2). */

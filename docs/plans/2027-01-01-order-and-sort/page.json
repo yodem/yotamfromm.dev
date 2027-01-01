@@ -1,0 +1,343 @@
+{
+ "title": "Creation order and sorting",
+ "slug": "2027-01-01-order-and-sort",
+ "stage": "Approved",
+ "version": 1,
+ "versions": [
+  {
+   "n": 1,
+   "date": "2027-01-01",
+   "label": "Settled by the lead (e2e)"
+  }
+ ],
+ "headline": "Lists follow the day a piece was created, and readers can choose another order.",
+ "plain": "Every item gets a creation date that an edit or a publish never changes. Lists use it, cards show it, and a row of pills lets a reader choose newest, oldest or most read.",
+ "need": [
+  "Nothing"
+ ],
+ "assumes": [
+  "View totals come from the existing endpoint"
+ ],
+ "flow": [
+  {
+   "title": "Open a list",
+   "text": "Newest created first."
+  },
+  {
+   "title": "Pick an order",
+   "text": "The cards move in place and the address keeps the choice."
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "q": "Which sort control?",
+   "today": "No list can be sorted.",
+   "why": "The reader must see what is possible on a phone.",
+   "pick": "A row of pills above the cards.",
+   "get": "Every order is visible and one tap away.",
+   "skip": "Readers only ever see one order.",
+   "options": [
+    {
+     "l": "A",
+     "t": "Segmented row of radio buttons"
+    },
+    {
+     "l": "B",
+     "t": "The sentence in the page head becomes the control"
+    },
+    {
+     "l": "C",
+     "t": "Small select menu"
+    },
+    {
+     "l": "D",
+     "t": "Writing line by month"
+    }
+   ],
+   "recommended": "A",
+   "touches": [],
+   "status": "settled",
+   "answer": {
+    "choice": "A",
+    "note": "",
+    "at": "2027-01-01T12:30:00Z",
+    "by": "lead (e2e)"
+   },
+   "measure": "sort choices per week on list pages",
+   "review": "2027-04-01"
+  },
+  {
+   "id": "Q2",
+   "q": "Which orders?",
+   "today": "Newest only.",
+   "why": "Each extra order costs room on a phone.",
+   "pick": "Newest, oldest, most read.",
+   "get": "The two orders Yotam named plus reading from the start.",
+   "skip": "The row wraps or hides choices.",
+   "options": [
+    {
+     "l": "A",
+     "t": "Newest, oldest, most read"
+    },
+    {
+     "l": "B",
+     "t": "Also shortest read and recently updated"
+    }
+   ],
+   "recommended": "A",
+   "touches": [],
+   "status": "settled",
+   "answer": {
+    "choice": "A",
+    "note": "",
+    "at": "2027-01-01T12:30:00Z",
+    "by": "lead (e2e)"
+   },
+   "measure": "share of sort choices per order",
+   "review": "2027-04-01"
+  },
+  {
+   "id": "Q3",
+   "q": "Which date does a card show?",
+   "today": "Publication date; projects show the last edit.",
+   "why": "A date that differs from the order looks like a fault.",
+   "pick": "The creation date; a project page also keeps its update date.",
+   "get": "Dates and order always agree.",
+   "skip": "Cards look out of order.",
+   "options": [
+    {
+     "l": "A",
+     "t": "Creation date"
+    },
+    {
+     "l": "B",
+     "t": "Publication date"
+    }
+   ],
+   "recommended": "A",
+   "touches": [],
+   "status": "settled",
+   "answer": {
+    "choice": "A",
+    "note": "",
+    "at": "2027-01-01T12:30:00Z",
+    "by": "lead (e2e)"
+   },
+   "measure": "reports of a list that looks out of order",
+   "review": "2027-04-01"
+  },
+  {
+   "id": "Q4",
+   "q": "What is the creation date of a project?",
+   "today": "The day its page was added.",
+   "why": "Jewish Philosophy began in July 2025 and sits among October 2026 projects.",
+   "pick": "The day its repository was created.",
+   "get": "Projects follow the order they were begun.",
+   "skip": "Projects stay bunched on one week.",
+   "options": [
+    {
+     "l": "A",
+     "t": "Repository creation day"
+    },
+    {
+     "l": "B",
+     "t": "Day the page was added"
+    }
+   ],
+   "recommended": "A",
+   "touches": [],
+   "status": "settled",
+   "answer": {
+    "choice": "A",
+    "note": "",
+    "at": "2027-01-01T12:30:00Z",
+    "by": "lead (e2e)"
+   },
+   "measure": "projects whose card date differs from the repository date",
+   "review": "2027-04-01"
+  },
+  {
+   "id": "Q5",
+   "q": "What does most read count?",
+   "today": "All-time totals exist; no list uses them.",
+   "why": "Old pieces gain by age, but counts are only months old.",
+   "pick": "All views since the start, ties newest first.",
+   "get": "No new endpoint.",
+   "skip": "A new endpoint for almost the same order today.",
+   "options": [
+    {
+     "l": "A",
+     "t": "All views since the start"
+    },
+    {
+     "l": "B",
+     "t": "Last 90 days"
+    }
+   ],
+   "recommended": "A",
+   "touches": [],
+   "status": "settled",
+   "answer": {
+    "choice": "A",
+    "note": "",
+    "at": "2027-01-01T12:30:00Z",
+    "by": "lead (e2e)"
+   },
+   "measure": "age of the top five per list",
+   "review": "2027-04-01"
+  },
+  {
+   "id": "Q6",
+   "q": "Where does the control appear?",
+   "today": "Nowhere.",
+   "why": "Category and tag pages use the same grid.",
+   "pick": "Section lists, category pages and mode tag pages; never series pages or homes.",
+   "get": "One behaviour everywhere.",
+   "skip": "A reader loses the control on a category page.",
+   "options": [
+    {
+     "l": "A",
+     "t": "Sections, categories and mode tags"
+    },
+    {
+     "l": "B",
+     "t": "Sections only"
+    }
+   ],
+   "recommended": "A",
+   "touches": [],
+   "status": "settled",
+   "answer": {
+    "choice": "A",
+    "note": "",
+    "at": "2027-01-01T12:30:00Z",
+    "by": "lead (e2e)"
+   },
+   "measure": "pages with more than one item and no control",
+   "review": "2027-04-01"
+  },
+  {
+   "id": "Q7",
+   "q": "Dates for yahadutechnologia 10 to 29?",
+   "today": "All show 2026-09-18, the last edit of the source file.",
+   "why": "No export with the real dates exists.",
+   "pick": "Estimate from the texts and show month and year only.",
+   "get": "An honest, approximate date.",
+   "skip": "Twenty posts keep a false date.",
+   "options": [
+    {
+     "l": "A",
+     "t": "Estimates shown as month and year"
+    },
+    {
+     "l": "B",
+     "t": "Keep the false date"
+    }
+   ],
+   "recommended": "A",
+   "touches": [],
+   "status": "settled",
+   "answer": {
+    "choice": "A",
+    "note": "Yotam in chat: estimate them, no export",
+    "at": "2027-01-01T12:30:00Z",
+    "by": "lead (e2e)"
+   },
+   "measure": "estimates later replaced by a real date",
+   "review": "2027-04-01"
+  }
+ ],
+ "defaults": [],
+ "challenge": {
+  "does": "gives items their own creation date and adds a sort control",
+  "alternatives": "only fix the dates of ten projects; sorting was asked for as well",
+  "consequences": "wrong if readers never sort; then the control goes and the date rule stays"
+ },
+ "history": [],
+ "steps": [
+  {
+   "n": 1,
+   "title": "Commit the plan",
+   "plain": "Record it."
+  },
+  {
+   "n": 2,
+   "title": "Creation date in code",
+   "plain": "Field, order, writers."
+  },
+  {
+   "n": 3,
+   "title": "Real dates in the content",
+   "plain": "Fill the dates."
+  },
+  {
+   "n": 4,
+   "title": "Dates a reader sees",
+   "plain": "Creation dates on cards."
+  },
+  {
+   "n": 5,
+   "title": "Sort control",
+   "plain": "The pills."
+  },
+  {
+   "n": 6,
+   "title": "Docs",
+   "plain": "Write it down."
+  }
+ ],
+ "test": "Unit, build and browser tests",
+ "ships": "One pull request",
+ "out": [
+  {
+   "item": "Site search",
+   "reason": "Its own ticket, #18",
+   "revisit_if": "This one is merged"
+  }
+ ],
+ "opener": {
+  "after": "You and your readers see lists in the order you wrote things.",
+  "day": "Nothing changes in how you write or publish.",
+  "cost": "No new service and no new cost."
+ },
+ "aspects": [
+  {
+   "id": "ui",
+   "before": "One fixed order; project cards show the last edit.",
+   "after": "Three orders; cards show the creation date.",
+   "files": [
+    "web/src/components/ui"
+   ],
+   "risks": [
+    "The show more fold hides the wrong cards after a sort."
+   ],
+   "check": "Browser test of sort plus fold"
+  },
+  {
+   "id": "interfaces",
+   "before": "Two date fields.",
+   "after": "An optional creation date and an estimate mark.",
+   "files": [
+    "web/src/lib/schema.ts"
+   ],
+   "risks": [
+    "A writer that drops the field"
+   ],
+   "check": "Writer tests"
+  },
+  {
+   "id": "product",
+   "before": "No rule for dates.",
+   "after": "Creation date is the order rule.",
+   "files": [
+    "docs",
+    "DESIGN.md"
+   ],
+   "risks": [
+    "None known"
+   ],
+   "check": "docs read-back"
+  }
+ ]
+}

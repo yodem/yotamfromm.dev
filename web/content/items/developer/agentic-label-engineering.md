@@ -9,6 +9,7 @@ lang: en
 status: published
 outcome: failed
 publishedAt: "2026-10-22"
+createdAt: "2026-09-20"
 updatedAt: "2026-11-04"
 comments: false
 source: { kind: manual, ref: "GH yodem/agentic-label-engineering at bafa860 (README, CHANGELOG, EXECUTOR.md, analyze_thresholds.json, bin/ale-exec); trial figures from site page hidden-tests-trial", note: "Archived and not maintained. Describes the design as of that commit; trial figures from the hidden-tests-trial page." }

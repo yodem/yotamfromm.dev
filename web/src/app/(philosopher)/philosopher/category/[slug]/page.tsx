@@ -3,7 +3,6 @@ import { getTranslations } from "next-intl/server";
 import { labelNames } from "@/components/labels";
 import ListHead from "@/components/philosopher/ListHead";
 import ItemGrid from "@/components/ui/ItemGrid";
-import { CATEGORY_LEAD } from "@/components/philosopher/copy";
 import { LOCALE } from "@/i18n/routing";
 import { categoriesOf, categoryItems } from "@/lib/content";
 import { pageMetadata } from "@/lib/metadata";
@@ -29,7 +28,7 @@ export default async function Page({ params }: P) {
   const names = await labelNames();
   return (
     <div className="ph-list">
-      <ListHead title={t("categoryTitle", { name: names.category(slug) })} lead={CATEGORY_LEAD} />
+      <ListHead title={t("categoryTitle", { name: names.category(slug) })} />
       <ItemGrid items={items} look="philosopher" headingLevel={2} priority moreId="category-list" />
     </div>
   );

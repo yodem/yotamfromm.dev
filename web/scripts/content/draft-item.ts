@@ -3,6 +3,8 @@
 // only when Yotam clicks publish in the admin panel. The shared ContentItem schema is injected (the CLI and
 // the tests pass the real one) so this file needs no runtime import of another .ts file.
 import matter from "gray-matter";
+// with its extension: the pipeline runs this file with plain Node
+import { createdOnCreate } from "../../src/lib/day.ts";
 import type { ContentItem as ContentItemData, ItemType, Mode } from "../../src/lib/schema";
 
 export interface DraftInput {
@@ -16,6 +18,9 @@ export interface DraftInput {
   tags?: string[];
   body: string;
   publishedAt: string;
+  /** The day the piece was made (default: the earlier of today and publishedAt). */
+  createdAt?: string;
+  createdApprox?: boolean;
   abstract?: string;
   /** The run folder, e.g. content-runs/<slug>; becomes source.ref. */
   run: string;
@@ -67,6 +72,8 @@ export function buildDraftItem(
     lang: input.mode === "developer" ? "en" : "he",
     status: "draft",
     publishedAt: input.publishedAt,
+    createdAt: input.createdAt ?? createdOnCreate(input.publishedAt),
+    ...(input.createdApprox ? { createdApprox: true } : {}),
     ...(input.image ? { image: input.image } : {}),
     source: { kind: "pipeline", ref: input.run, note: "נוצר בצינור התוכן; ממתין לעריכה ולאישור של יותם" },
     comments: input.mode !== "developer",

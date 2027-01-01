@@ -9,6 +9,7 @@ lang: en
 status: published
 outcome: paused
 publishedAt: "2026-10-22"
+createdAt: "2026-01-11"
 updatedAt: "2026-11-04"
 comments: false
 source: { kind: manual, ref: "GH yodem/anki, branch feat/bake-gemini-and-claude-skill at b96706f (main at 50dd05b is the first prototype); README, ARCHITECTURE.md, CLAUDE.md, .env.example, .claude/skills/generate-cards", note: "Current state, checked 2026-11-04 on a fresh clone: bun install ok; bun run check clean; bun test 41 pass 0 fail; mock dry run processed 9 files, 287 paragraphs, 371 cards, 0 added. Not re-run: Gemini and Claude providers, AnkiConnect writes, the generate-cards skill. The private course-anki-deck skill and plugin are not in the repo and were not checked." }

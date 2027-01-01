@@ -20,7 +20,7 @@ let enabled: Promise<boolean> | null = null;
 
 /** Whether view counts are on: the proxy marks page responses with x-views: 1 (asked once per page load, HEAD on
  * the page itself), so a site without a database never makes a failing /api/views request. */
-function viewsOn(): Promise<boolean> {
+export function viewsOn(): Promise<boolean> {
   enabled ??= fetch(window.location.pathname, { method: "HEAD", credentials: "same-origin" })
     .then((r) => r.headers.get("x-views") === "1")
     .catch(() => false);
@@ -46,7 +46,7 @@ function flush() {
 }
 
 /** Read one item's total; reads from the same tick are merged into one GET. */
-function read(key: string): Promise<Result> {
+export function readViews(key: string): Promise<Result> {
   let p = known.get(key);
   if (!p) {
     p = new Promise<Result>((resolve) => {
@@ -95,7 +95,7 @@ export function ViewCount({ mode, slug, track: count = false, className, locale 
   useEffect(() => {
     let live = true;
     viewsOn()
-      .then((on): Promise<Result> => (!on ? Promise.resolve(null) : count ? track(mode, slug) : read(`${mode}/${slug}`)))
+      .then((on): Promise<Result> => (!on ? Promise.resolve(null) : count ? track(mode, slug) : readViews(`${mode}/${slug}`)))
       .then((n) => {
         if (live) setViews(n);
       });

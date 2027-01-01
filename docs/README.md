@@ -9,7 +9,7 @@ Valid for: the tree as of the page's last-reviewed date. Past 14 days, a page wh
 
 - [product.md](product.md): what the site is, for whom, success, non-goals, quality bar. last-reviewed: 2026-11-24
 - [architecture.md](architecture.md): parts, data flow, constraints, known debt. last-reviewed: 2026-11-24
-- [adr/](adr/): decisions already recorded in plans, decisions.md or commits. last-reviewed: 2026-11-24
+- [adr/](adr/): decisions already recorded in plans, decisions.md or commits (latest: 0007, the creation date orders lists). last-reviewed: 2026-11-24
 - [spec.md](spec.md): v2 spec from the design phase (2026-10-21), partly superseded by v3. last-reviewed: 2026-11-24
 - [plan.md](plan.md): the original 2026-10-21 spec and plan. last-reviewed: 2026-11-24
 - [decisions.md](decisions.md): design decisions with Yotam's verbatim answers (newsletter email). last-reviewed: 2026-11-24

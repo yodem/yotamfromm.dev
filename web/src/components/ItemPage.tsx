@@ -1,9 +1,10 @@
 import { getTranslations } from "next-intl/server";
 import { langAttrs, localeOfMode, type Locale } from "@/i18n/routing";
 import { nextToRead } from "@/lib/content";
+import { createdOf, publishedReader, readerDate } from "@/lib/created";
 import { backlinksOf } from "@/lib/graph";
 import { renderMarkdown } from "@/lib/markdown";
-import { formatDate, readingMinutes } from "@/lib/paths";
+import { readingMinutes } from "@/lib/paths";
 import { categoryPath, itemPath, seriesPath, modeTagPath } from "@/lib/routes";
 import type { Item } from "@/lib/schema";
 import AppLink from "./AppLink";
@@ -57,6 +58,10 @@ export default async function ItemPage({ item }: { item: Item }) {
   const cat = categoryPath(item.mode, item.category);
   const ser = item.series ? (seriesPath(item.mode, item.series.slug) ?? developerSeriesPath(item.series.slug)) : undefined;
   const next = item.type === "project" ? [] : nextToRead(item);
+  const published = publishedReader(item, locale);
+  // a project page shows when it was created and when it was last brought up to date
+  const created = readerDate(createdOf(item), item.createdApprox, locale);
+  const updated = (item.updatedAt ? readerDate(item.updatedAt, false, locale) : publishedReader(item, locale));
   return (
     // An item written in another language than its section's (a Hebrew developer item) says so on its own article.
     // data-ga-* is the page context GA4 events read at send time (lib/analytics/ga-events.ts); a draft sends nothing.
@@ -77,11 +82,20 @@ export default async function ItemPage({ item }: { item: Item }) {
           {item.type !== "project" ? (
             <>
               <span>
-                {c("published")} <time dateTime={item.publishedAt}>{formatDate(item.publishedAt, locale)}</time>
+                {c("published")} <time dateTime={published.dateTime}>{published.text}</time>
               </span>
               <span>{c("readingTime", { count: readingMinutes(item.body) })}</span>
             </>
-          ) : null}
+          ) : (
+            <>
+              <span>
+                {c("created")} <time dateTime={created.dateTime}>{created.text}</time>
+              </span>
+              <span>
+                {c("updated")} <time dateTime={updated.dateTime}>{updated.text}</time>
+              </span>
+            </>
+          )}
           <ViewCount mode={item.mode} slug={item.slug} track locale={locale} />
           {item.sample ? <span className="chip-sample">{c("sample")}</span> : null}
         </p>

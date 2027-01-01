@@ -4,8 +4,9 @@ import ViewCount from "@/components/engagement/ViewCount";
 import { DraftTag, SampleTag } from "@/components/ui";
 import { cardSummary } from "@/components/ui/Card";
 import { langAttrs, localeOfMode } from "@/i18n/routing";
+import { createdOf, readerDate } from "@/lib/created";
 import type { Mode } from "@/lib/modes";
-import { formatDate, readingMinutes } from "@/lib/paths";
+import { readingMinutes } from "@/lib/paths";
 import { itemPath } from "@/lib/routes";
 import type { Item } from "@/lib/schema";
 
@@ -15,6 +16,7 @@ export default async function SceneLead({ item, mode, cta, opening }: { item: It
   const c = await getTranslations({ locale, namespace: "content" });
   const own = langAttrs(item.lang, locale);
   const id = `scene-lead-${mode}`;
+  const day = readerDate(createdOf(item), item.createdApprox, locale);
   return (
     <article className="scene-lead" aria-labelledby={id}>
       <h2 className="scene-lead-title" id={id} {...own}>
@@ -25,7 +27,7 @@ export default async function SceneLead({ item, mode, cta, opening }: { item: It
       </p>
       <p className="scene-lead-meta">
         <span className="read-type">{c(`type.${item.type}`)}</span>
-        <time dateTime={item.publishedAt}>{formatDate(item.publishedAt, locale)}</time>
+        <time dateTime={day.dateTime}>{day.text}</time>
         <span>{c("readingTime", { count: readingMinutes(item.body) })}</span>
         <ViewCount mode={item.mode} slug={item.slug} locale={locale} />
         {item.sample ? <SampleTag locale={locale} /> : null}

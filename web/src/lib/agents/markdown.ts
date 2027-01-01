@@ -10,6 +10,8 @@ import { localeOfMode, type Locale } from "@/i18n/routing";
 import { loadHowComponents, type HowComponent } from "../../components/developer/how-i-work/components";
 import { loadHowIWork } from "../../components/developer/howIWork";
 import { getPage } from "../content";
+import { publishedReader } from "../created";
+import { itemModified } from "../seo/routes";
 import { developerSeriesParts } from "./dev-series";
 import { getPublished } from "../items";
 import { categoryPath, howComponentPath, itemPath, modeTagPath, publicRoutes, seriesPath, tagPath } from "../routes";
@@ -68,9 +70,12 @@ function itemLine(i: Item): string {
   return `- [${linkText(i.title)}](${absoluteMd(itemPath(i))}): ${oneLine(itemDescription(i))}${txtLink(itemPath(i), localeOfMode(i.mode), i.lang)}`;
 }
 
+/** The publication date a twin prints: month only (YYYY-MM) when it is the item's estimated creation day. */
+export const printedDate = (i: Item): string => publishedReader(i).dateTime;
+
 export function itemDescription(i: Item): string {
   const s = oneLine(i.summary || i.abstract || "");
-  return s || `${agentsCopy(localeOfMode(i.mode)).types[i.type]}, ${i.publishedAt}`;
+  return s || `${agentsCopy(localeOfMode(i.mode)).types[i.type]}, ${printedDate(i)}`;
 }
 
 /** The public cover URL, only when the file is really published under public/ (never a staged cover). */
@@ -91,7 +96,7 @@ export function itemMarkdown(i: Item): string {
     `author: ${yamlStr(C.meta.author)}`,
     `mode: ${i.mode}`,
     `type: ${i.type}`,
-    `date: ${i.publishedAt}`,
+    `date: ${printedDate(i)}`,
     ...(i.updatedAt ? [`updated: ${i.updatedAt}`] : []),
     `url: ${url}`,
     `category: ${yamlStr(categoryName(i.category, loc))}`,
@@ -126,7 +131,7 @@ function listPage(p: string, title: string, description: string, items: Item[] |
     lines.length ? lines.join("\n") : items && extra.length === 0 ? C.lines.empty : "",
     `${C.lines.htmlPage}: ${absolute(p)}`,
   ].filter(Boolean);
-  const updated = (items ?? []).map((i) => i.updatedAt ?? i.publishedAt).sort().pop();
+  const updated = (items ?? []).map(itemModified).filter(Boolean).sort().pop();
   return { path: p, title, description, markdown: `${body.join("\n\n")}\n`, ...(updated ? { updated } : {}) };
 }
 
@@ -234,7 +239,7 @@ function resolveWith(c: Ctx, rawPath: string): PageDoc | null {
   const C = agentsCopy(loc);
   const t = (ns: string, key: string) => msg(ns, key, loc);
   const item = c.published.find((i) => itemPath(i) === p);
-  if (item) return { path: p, title: item.title, description: itemDescription(item), markdown: itemMarkdown(item), item, updated: item.updatedAt ?? item.publishedAt };
+  if (item) return { path: p, title: item.title, description: itemDescription(item), markdown: itemMarkdown(item), item, updated: itemModified(item) };
 
   const byMode = (m: Mode) => c.published.filter((i) => i.mode === m);
   switch (p) {

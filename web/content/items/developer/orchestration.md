@@ -9,6 +9,7 @@ lang: en
 status: published
 outcome: failed
 publishedAt: "2026-10-25"
+createdAt: "2026-08-27"
 updatedAt: "2026-11-04"
 comments: false
 source: { kind: manual, ref: "GH yodem/orchestration at 4b85cfe (private; README, src/, scripts/behavior-test.mjs); the /drive skill rule", note: "Current state, checked 2026-11-04: npm install, build and typecheck pass; behavior-test 110 passed, 0 failed; mutation check detects 3 of 3 planted breaks; claude plugin validate passes with 2 warnings. verify.sh and live runs not re-run. Trial results not re-verified (evidence folder not available). Repository is private and not linked." }
