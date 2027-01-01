@@ -43,6 +43,7 @@
     "sample": "Sample: Yotam writes the real version",
     "tags": "Tags",
     "published": "Published",
+    "created": "Created",
     "updated": "Updated",
     "readingTime": "{count, plural, one {# min read} other {# min read}}",
     "seriesPartOf": "Part {n} of the series",

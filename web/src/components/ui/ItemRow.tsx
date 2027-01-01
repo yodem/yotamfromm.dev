@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import AppLink from "@/components/AppLink";
 import { langAttrs, LOCALE, type Locale } from "@/i18n/routing";
-import { formatDate } from "@/lib/paths";
+import { createdOf, readerDate } from "@/lib/created";
 import { itemPath } from "@/lib/routes";
 import type { Item } from "@/lib/schema";
 import DraftTag from "./DraftTag";
@@ -34,6 +34,7 @@ export default async function ItemRow({
   const c = await getTranslations({ locale, namespace: "content" });
   const m = await getTranslations({ locale, namespace: "modes" });
   const H = `h${headingLevel}` as "h2" | "h3" | "h4";
+  const day = readerDate(createdOf(item), item.createdApprox, locale);
   return (
     <article className="item-row" data-type={item.type}>
       <p className="item-row-type">
@@ -47,7 +48,7 @@ export default async function ItemRow({
         <AppLink href={itemPath(item)}>{item.title}</AppLink>
       </H>
       <p className="item-row-meta">
-        {item.type !== "project" && item.publishedAt ? <time dateTime={item.publishedAt}>{formatDate(item.publishedAt, locale)}</time> : null}
+        <time dateTime={day.dateTime}>{day.text}</time>
         <ViewCount mode={item.mode} slug={item.slug} locale={locale} />
         {item.sample ? <SampleTag locale={locale} /> : null}
         <DraftTag item={item} locale={locale} />

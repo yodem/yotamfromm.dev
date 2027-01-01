@@ -5,6 +5,7 @@ import { Stagger } from "@/components/motion";
 import { LATEST_PART, partsCount } from "@/components/together/copy";
 import { LOCALE, localeOfMode } from "@/i18n/routing";
 import { seriesItems } from "@/lib/content";
+import { byCreated, createdOf } from "@/lib/created";
 import { seriesPath } from "@/lib/routes";
 import type { Item } from "@/lib/schema";
 import Card, { itemCard, type CardLook } from "./Card";
@@ -75,7 +76,7 @@ export async function SeriesGrid({ mode, slugs, look, headingLevel = 3 }: { mode
   return (
     <Stagger as="ul" className="card-grid" data-look={look}>
       {series.map(({ slug, parts }) => {
-        const latest = [...parts].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))[0];
+        const latest = [...parts].sort(byCreated)[0];
         return (
           <li key={slug}>
             <Card
@@ -84,7 +85,8 @@ export async function SeriesGrid({ mode, slugs, look, headingLevel = 3 }: { mode
               title={names.series(slug)}
               cover={parts[0]}
               typeLabel={c("series")}
-              date={latest.publishedAt}
+              date={createdOf(latest)}
+              approx={latest.createdApprox}
               summary={`${partsCount(parts.length)}. ${LATEST_PART}: ${latest.title}`}
               tab={`${slug}/`}
               tags={<DraftTag item={latest} />}

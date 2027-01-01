@@ -1,6 +1,7 @@
 // The developer series (r10 F304, R-SS-27), generated from the posts' own front matter (`series: { slug, order }`).
 // Nothing here names a series: a slug exists exactly while a published developer post carries it. Server code only.
 import { posts } from "@/components/developer/data";
+import { createdOf } from "@/lib/created";
 import type { Item } from "@/lib/schema";
 
 /** The page of one developer series. */
@@ -30,4 +31,4 @@ export function developerSeries(): DeveloperSeries[] {
     .sort((a, b) => latest(b).localeCompare(latest(a)));
 }
 
-const latest = (s: DeveloperSeries): string => s.parts.map((p) => p.publishedAt).sort().at(-1) ?? "";
+const latest = (s: DeveloperSeries): string => s.parts.map(createdOf).sort().at(-1) ?? "";

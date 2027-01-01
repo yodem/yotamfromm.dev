@@ -5,7 +5,7 @@ import { openingLines } from "@/components/philosopher/body";
 import ImageSlot from "@/components/slots/ImageSlot";
 import type { Locale } from "@/i18n/routing";
 import { langAttrs, localeOfMode } from "@/i18n/routing";
-import { formatDate } from "@/lib/paths";
+import { createdOf, readerDate } from "@/lib/created";
 import { itemPath } from "@/lib/routes";
 import type { Item, Mode } from "@/lib/schema";
 import DraftTag from "./DraftTag";
@@ -32,8 +32,10 @@ export interface CardProps {
   cover: Pick<Item, "image">;
   /** The type word: post, article, study, project, series (in the page's language). */
   typeLabel: string;
-  /** ISO date: the item's publishedAt (R2: every card shows its date, projects included). */
+  /** ISO date: the item's creation day (R2: every card shows its date, projects included). */
   date?: string;
+  /** The date is an estimate: month and year only. */
+  approx?: boolean;
   summary?: string;
   /** The file tab of the developer and together looks. */
   tab?: string;
@@ -52,11 +54,12 @@ export interface CardProps {
   contentLang?: Locale;
 }
 
-export default function Card({ look, href, title, cover, typeLabel, date, summary, tab, views, mark, tags, headingLevel = 3, priority = false, locale, contentLang }: CardProps) {
+export default function Card({ look, href, title, cover, typeLabel, date, approx, summary, tab, views, mark, tags, headingLevel = 3, priority = false, locale, contentLang }: CardProps) {
   const lang = locale ?? localeOfMode(look);
   // An item in another language than its page (a Hebrew item on the English developer pages) says so on its own text.
   const own = contentLang ? langAttrs(contentLang, lang) : {};
   const H = `h${headingLevel}` as "h2" | "h3";
+  const day = date ? readerDate(date, approx, lang) : undefined;
   return (
     <article className="card" data-look={look}>
       {tab && look === "developer" ? (  // r6 G22: no file tab on the together look
@@ -71,7 +74,7 @@ export default function Card({ look, href, title, cover, typeLabel, date, summar
         {mark ? <div className="card-mark">{mark}</div> : null}
         <p className="card-meta">
           <span className="card-type">{typeLabel}</span>
-          {date ? <time dateTime={date}>{formatDate(date, lang)}</time> : null}
+          {day ? <time dateTime={day.dateTime}>{day.text}</time> : null}
         </p>
         <H className="card-title" {...own}>
           <TransitionLink href={href}>{title}</TransitionLink>
@@ -111,8 +114,9 @@ export function itemCard(item: Item, look: CardLook, typeLabel: string, locale?:
     title: item.title,
     cover: item,
     typeLabel,
-    // a project card shows its last update: the page is the tool's current state
-    date: (item.type === "project" ? item.updatedAt || item.publishedAt : item.publishedAt) || undefined,
+    // every card shows the day the piece was created, the day the lists are ordered by
+    date: createdOf(item),
+    approx: item.createdApprox,
     summary: cardSummary(item),
     locale: lang,
     contentLang: item.lang,

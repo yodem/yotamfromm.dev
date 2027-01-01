@@ -134,6 +134,13 @@ describe("R2 card", () => {
     expect(html).not.toContain("card-tab"); // r6 G22: the together look has no .md file tab
   });
 
+  it("shows the creation date, and an estimated one as month and year", async () => {
+    const dated = await render(<Card {...itemCard({ ...item, createdAt: "2026-03-06" }, "together", "רשומה")} />);
+    expect(dated).toContain('<time dateTime="2026-03-06">');
+    const estimate = await render(<Card {...itemCard({ ...item, createdAt: "2025-09-30", createdApprox: true }, "together", "רשומה")} />);
+    expect(estimate).toContain('<time dateTime="2025-09">ספטמבר 2025</time>');
+  });
+
   it("without a summary, the card shows the item's own opening text (an article: its abstract)", async () => {
     const bare = { ...item, summary: "", body: "שְׁנֵי טקסטים \\-\nהפסקה הראשונה של **הרשומה** עצמה.[^1]\n\nעוד." } as Item;
     const html = await render(<Card {...itemCard(bare, "together", "רשומה")} />);

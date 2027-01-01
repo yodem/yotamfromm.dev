@@ -9,6 +9,7 @@ lang: en
 status: published
 outcome: shipped
 publishedAt: "2026-08-27"
+createdAt: "2026-08-27"
 updatedAt: "2026-11-04"
 comments: false
 sample: false

@@ -261,8 +261,15 @@ export interface Frontmatter {
 
 /** Frontmatter as JSON-valued YAML (unambiguous: dates stay strings). Status is always draft, lang always he. */
 /** `imageLine`: an existing item's `image: {...}` line (set at integration / by the image pipeline), kept as is. */
-/** The status and publishedAt of an existing item's frontmatter head, however they are quoted (the CMS writes `status: published` unquoted). */
-export function keptFields(head: string): { status?: string; publishedAt?: string } {
+/** The status, publishedAt and creation date of an existing item's frontmatter head, however they are quoted (the CMS writes `status: published` unquoted). */
+export interface Kept {
+  status?: string;
+  publishedAt?: string;
+  createdAt?: string;
+  createdApprox?: boolean;
+}
+
+export function keptFields(head: string): Kept {
   let data: Record<string, unknown> = {};
   try {
     data = matter(`${head}\n---\n`).data;
@@ -270,13 +277,14 @@ export function keptFields(head: string): { status?: string; publishedAt?: strin
     return {};
   }
   const status = data.status === "draft" || data.status === "published" ? data.status : undefined;
-  const raw = data.publishedAt;
-  const publishedAt = raw instanceof Date ? raw.toISOString().slice(0, 10) : typeof raw === "string" && /^\d{4}-\d{2}-\d{2}$/.test(raw) ? raw : undefined;
-  return { status, publishedAt };
+  const day = (raw: unknown) =>
+    raw instanceof Date ? raw.toISOString().slice(0, 10) : typeof raw === "string" && /^\d{4}-\d{2}-\d{2}$/.test(raw) ? raw : undefined;
+  const createdApprox = typeof data.createdApprox === "boolean" ? data.createdApprox : undefined;
+  return { status, publishedAt: day(data.publishedAt), createdAt: day(data.createdAt), createdApprox };
 }
 
-/** `keep`: an existing item's status and publishedAt (G12 published the content; a re-import must not undo it). */
-export function renderItem(fm: Frontmatter, body: string, imageLine?: string, keep?: { status?: string; publishedAt?: string }): string {
+/** `keep`: an existing item's status and dates (G12 published the content; a re-import must not undo it). */
+export function renderItem(fm: Frontmatter, body: string, imageLine?: string, keep?: Kept): string {
   const ordered: [string, unknown][] = [
     ["mode", fm.mode],
     ["type", fm.type],
@@ -288,6 +296,8 @@ export function renderItem(fm: Frontmatter, body: string, imageLine?: string, ke
     ["lang", "he"],
     ["status", keep?.status ?? "draft"],
     ["publishedAt", keep?.publishedAt ?? fm.publishedAt],
+    ...(keep?.createdAt ? ([["createdAt", keep.createdAt]] as [string, unknown][]) : []),
+    ...(keep?.createdApprox === undefined ? [] : ([["createdApprox", keep.createdApprox]] as [string, unknown][])),
     ["source", fm.source.note ? fm.source : { kind: fm.source.kind, ref: fm.source.ref }],
     ...(fm.abstract ? ([["abstract", fm.abstract]] as [string, unknown][]) : []),
     ["sample", false],

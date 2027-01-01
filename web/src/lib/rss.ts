@@ -45,7 +45,10 @@ function item(i: Item): string {
 }
 
 export function renderFeed(feed: Feed = "all"): string {
-  const items = getPublished(feed === "all" ? {} : { mode: feed });
+  // A feed is ordered by publication (its pubDate), not by the site's creation order.
+  const items = getPublished(feed === "all" ? {} : { mode: feed }).sort(
+    (a, b) => b.publishedAt.localeCompare(a.publishedAt) || (b.series?.order ?? 0) - (a.series?.order ?? 0) || a.slug.localeCompare(b.slug),
+  );
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">',

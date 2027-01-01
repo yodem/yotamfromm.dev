@@ -37,6 +37,7 @@
     "sample": "טקסט לדוגמה. את הגרסה האמיתית אני עוד כותב.",
     "tags": "תגיות",
     "published": "פורסם",
+    "created": "נוצר",
     "updated": "עודכן",
     "readingTime": "{count, plural, one {דקת קריאה} other {# דקות קריאה}}",
     "seriesPartOf": "חלק {n} בסדרה",

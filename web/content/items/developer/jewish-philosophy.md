@@ -9,6 +9,7 @@ lang: en
 status: published
 outcome: active
 publishedAt: "2026-10-22"
+createdAt: "2025-07-04"
 updatedAt: "2026-11-04"
 comments: false
 source: { kind: manual, ref: "GH yodem/jewish-philosophy at 1b9d756 (README, CLAUDE.md, client/src/utils/fetchApi.ts, client/src/data/loaders.ts, client/src/app/api/revalidate/route.ts, server comment lifecycle and controllers, server/scripts READMEs, backup/README.md); live site religousphilosophy.com", note: "Current state, checked 2026-11-04: fetch-error mapping check 7 assertions pass (on an inlined copy), backup alert test 12 ok, backup redirect test 33 requests none carried Authorization, home page and /playlists HTTP 200. Build, Playwright e2e and the chat not re-run." }

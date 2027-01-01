@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { contentDir } from "./content";
+import { byCreated } from "./created";
 import { ContentItem, MODES, TagRegistry, slugOf, type Item, type ItemType, type Mode } from "./schema";
 
 export interface ItemQuery {
@@ -71,13 +72,12 @@ function readMode(mode: Mode): Item[] {
     });
 }
 
-/** Every item matching the query, newest first. Drafts only with includeDrafts. */
+/** Every item matching the query, newest creation day first. Drafts only with includeDrafts. */
 export function getItems(q: ItemQuery = {}): Item[] {
   return (q.mode ? [q.mode] : [...MODES])
     .flatMap(readMode)
     .filter((i) => (q.includeDrafts || i.status === "published") && (!q.type || i.type === q.type))
-    // Same date: a later part of a series first (the newest part leads), then by slug.
-    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || (b.series?.order ?? 0) - (a.series?.order ?? 0) || a.slug.localeCompare(b.slug));
+    .sort(byCreated);
 }
 
 /** Published items only: the one entry point for pages, RSS, sitemap, search and the digest. */

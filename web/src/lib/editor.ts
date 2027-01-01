@@ -98,6 +98,8 @@ export async function saveItem(f: ItemForm, store: ContentStore = getContentStor
     publishedAt: f.publishedAt,
     updatedAt: new Date().toISOString().slice(0, 10),
     comments: f.comments,
+    // Set once: a new item today; an edit keeps it, else pins the old publication date, so a new date never moves a piece.
+    createdAt: exists ? (old.createdAt ?? old.publishedAt) : new Date().toISOString().slice(0, 10),
   };
   if (f.seriesSlug) data.series = { slug: f.seriesSlug, order: Number(f.seriesOrder) };
   else delete data.series;

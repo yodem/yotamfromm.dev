@@ -16,10 +16,11 @@ import SubscribeSlot from "@/components/slots/SubscribeSlot";
 import DraftBanner from "@/components/ui/DraftBanner";
 import { langAttrs, localeOfMode } from "@/i18n/routing";
 import { developerSeriesPath } from "@/lib/agents/dev-series";
+import { createdOf, readerDate } from "@/lib/created";
 import { nextToRead } from "@/lib/content";
 import { LinkedFrom } from "@/components/ItemPage";
 import { renderMarkdown } from "@/lib/markdown";
-import { formatDate, readingMinutes } from "@/lib/paths";
+import { readingMinutes } from "@/lib/paths";
 import { categoryPath, itemPath, modeTagPath, seriesPath } from "@/lib/routes";
 import type { Item } from "@/lib/schema";
 import { outcomeOf } from "../data";
@@ -45,8 +46,15 @@ export default async function DevReadPage({ item }: { item: Item }) {
   const d = await getTranslations({ locale, namespace: "developer" });
   const names = await labelNames(locale);
   const isProject = item.type === "project";
-  // A project page is the tool's current state, so it shows when it was last brought up to date (Yotam, 2026-11-04).
-  const shownDate = isProject ? item.updatedAt || item.publishedAt : item.publishedAt;
+  // A post shows its publication date. A project page shows when it was created and, because it is the tool's current
+  // state, when it was last brought up to date (Yotam, 2026-11-04).
+  const published = readerDate(item.publishedAt, item.createdApprox, locale);
+  const dates = isProject
+    ? [
+        { label: c("created"), ...readerDate(createdOf(item), item.createdApprox, locale) },
+        { label: c("updated"), ...readerDate(item.updatedAt || item.publishedAt, false, locale) },
+      ]
+    : [{ label: READ.published, ...published }];
 
   // a project's bullet links (code, live site) leave the body and sit in the project-info card
   const links: { label: string; href: string }[] = [];
@@ -118,7 +126,12 @@ export default async function DevReadPage({ item }: { item: Item }) {
               <p className="dr-author">{READ.author}</p>
               <p className="meta">
                 <span className="type">{c(`type.${item.type}`)}</span>
-                <time dateTime={shownDate}>{isProject ? `${READ.updated} ` : ""}{formatDate(shownDate, locale)}</time>
+                {dates.map((d) => (
+                  <time key={d.label} dateTime={d.dateTime}>
+                    {isProject ? `${d.label} ` : ""}
+                    {d.text}
+                  </time>
+                ))}
                 <span>{c("readingTime", { count: minutes })}</span>
                 <ViewCount mode={item.mode} slug={item.slug} track locale={locale} />
               </p>
@@ -166,14 +179,14 @@ export default async function DevReadPage({ item }: { item: Item }) {
               {READ.info[kind]}
             </h2>
             <dl className="dr-info-list">
-              {shownDate ? (
-                <div>
-                  <dt>{isProject ? READ.updated : READ.published}</dt>
+              {dates.map((d) => (
+                <div key={d.label}>
+                  <dt>{d.label}</dt>
                   <dd>
-                    <time dateTime={shownDate}>{formatDate(shownDate, locale)}</time>
+                    <time dateTime={d.dateTime}>{d.text}</time>
                   </dd>
                 </div>
-              ) : null}
+              ))}
               <div>
                 <dt>{READ.readTime}</dt>
                 <dd>{READ.minutes(minutes)}</dd>

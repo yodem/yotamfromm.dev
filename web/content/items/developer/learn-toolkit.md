@@ -9,6 +9,7 @@ lang: en
 status: published
 outcome: active
 publishedAt: "2026-10-22"
+createdAt: "2026-03-17"
 updatedAt: "2026-11-19"
 comments: false
 source: { kind: manual, ref: "GH yodem/learn-toolkit at abd6a37 (plugin README, SKILL.md, domains/*.md, references/firecrawl.md, references/web-research.md, infra/web-research README, lint-skill.sh, maintainer/); live run ~/dev/learn-research/learn-fastapi-dependency-injection", note: "Current state, checked 2026-11-19: lint 13/13, maintainer check clean offline, 14 maintainer tests OK, claude plugin validate passes, clean install connects exa and firecrawl keyless; firecrawl CLI scrape and search OK; server smoke 9 cases, launcher 20 tests (2026-11-04); hooks.json PostToolUse matcher Write." }

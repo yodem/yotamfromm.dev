@@ -13,8 +13,9 @@ import SubscribeSlot from "@/components/slots/SubscribeSlot";
 import { DraftBanner, SampleTag } from "@/components/ui";
 import { LOCALE } from "@/i18n/routing";
 import { nextToRead } from "@/lib/content";
+import { readerDate } from "@/lib/created";
 import { renderMarkdown } from "@/lib/markdown";
-import { formatDate, readingMinutes } from "@/lib/paths";
+import { readingMinutes } from "@/lib/paths";
 import { itemPath, seriesPath } from "@/lib/routes";
 import type { Item } from "@/lib/schema";
 import { NEXT_PART, SERIES_DONE, SERIES_PAGE } from "./copy";
@@ -42,6 +43,7 @@ import ReadProgress from "@/components/engagement/ReadProgress";
 export default async function TogetherPost({ item }: { item: Item }) {
   const c = await getTranslations({ locale: LOCALE, namespace: "content" });
   const names = await labelNames();
+  const published = readerDate(item.publishedAt, item.createdApprox);
   const body = shapeBody(await renderMarkdown(item.body, "he"), item.title);
   const place = placeInSeries(item);
   const ser = item.series ? seriesPath(item.mode, item.series.slug) : undefined;
@@ -80,7 +82,7 @@ export default async function TogetherPost({ item }: { item: Item }) {
         {item.summary ? <p className="bt-post-lead">{item.summary}</p> : null}
         <p className="read-meta">
           <span>
-            {c("published")} <time dateTime={item.publishedAt}>{formatDate(item.publishedAt)}</time>
+            {c("published")} <time dateTime={published.dateTime}>{published.text}</time>
           </span>
           <span>{c("readingTime", { count: readingMinutes(item.body) })}</span>
           <ViewCount mode={item.mode} slug={item.slug} track />

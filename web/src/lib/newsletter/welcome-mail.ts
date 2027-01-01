@@ -1,6 +1,7 @@
 // The welcome mail: one email at sign-up. Built from the digest's own blocks (masthead, hero, portrait + intro,
 // footer and unsubscribe link); the body is a short thank-you, the weekly promise, and one compact door per mode with
 // that mode's newest item. Physical CSS only, no <style>, like the digest.
+import { byCreated } from "../created";
 import type { Item } from "../schema";
 import { heT } from "../../i18n/he";
 import { esc, mailSubject } from "../mail/layout";
@@ -74,12 +75,8 @@ function door(mode: SectionMode, item: Item | undefined, baseUrl: string): strin
   return `<tr><td${mark(mode)} style="${dirCss(mode)}padding:0 0 18px 0;">${card}</td></tr>`;
 }
 
-/** The site's own order (getItems): newest first, a later part of a series first on the same date, then by slug. */
-const bySiteOrder = (a: Item, b: Item): number =>
-  b.publishedAt.localeCompare(a.publishedAt) || (b.series?.order ?? 0) - (a.series?.order ?? 0) || a.slug.localeCompare(b.slug);
-
 /** Newest published item of a mode, by the same comparator the site uses. */
-const newestOf = (items: Item[], mode: SectionMode): Item | undefined => items.filter((i) => i.mode === mode).sort(bySiteOrder)[0];
+const newestOf = (items: Item[], mode: SectionMode): Item | undefined => items.filter((i) => i.mode === mode).sort(byCreated)[0];
 
 export function renderWelcomeMail(opts: { baseUrl: string; unsubscribeUrl: string; items: Item[]; now?: Date }): { subject: string; html: string; text: string } {
   const t = heT("notify.welcome");

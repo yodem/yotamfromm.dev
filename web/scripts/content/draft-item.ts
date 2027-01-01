@@ -16,6 +16,9 @@ export interface DraftInput {
   tags?: string[];
   body: string;
   publishedAt: string;
+  /** The day the piece was made (default: today). */
+  createdAt?: string;
+  createdApprox?: boolean;
   abstract?: string;
   /** The run folder, e.g. content-runs/<slug>; becomes source.ref. */
   run: string;
@@ -67,6 +70,8 @@ export function buildDraftItem(
     lang: input.mode === "developer" ? "en" : "he",
     status: "draft",
     publishedAt: input.publishedAt,
+    createdAt: input.createdAt ?? new Date().toISOString().slice(0, 10),
+    ...(input.createdApprox ? { createdApprox: true } : {}),
     ...(input.image ? { image: input.image } : {}),
     source: { kind: "pipeline", ref: input.run, note: "נוצר בצינור התוכן; ממתין לעריכה ולאישור של יותם" },
     comments: input.mode !== "developer",
