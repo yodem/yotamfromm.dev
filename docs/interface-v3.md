@@ -44,8 +44,9 @@ goes through its owner below.
 - `components/slots/ImageSlot({ item, priority?, reveal?, className? })`: a 16:9 box (`--image-ratio`). The file
   comes from `lib/images/staged.ts coverUrl()`: `public/media/<slug>/cover.webp` when it exists; in the local preview
   only, the staged cover via `/preview-media/<slug>/`; otherwise the folio placeholder.
-- There is no site search (r7 S1): no `/search/` page (404), no header icon, no `search.json`, no query log. `lib/search/normalize.ts`
-  stays only for the CMS's own list and media search.
+- Site search (2027-01-01, ADR 0008): `/search/` and `/developer/search/` (noindex, not in the sitemap), a header link
+  from 64rem, a field in the phone menu and Ctrl or Cmd and K. It runs in the browser over `/search-index/*.json`; no query
+  is sent or logged. `lib/search/normalize.ts` serves it and the CMS's own list and media search.
 - `components/ui/DraftTag`, `components/ui/DraftBanner`: preview-only marks.
 - Home (2026-12-23): `components/home/HomeHero`, then `HomeModes` (one section per mode). The mode homes and indexes open with
   `components/scene/SceneHead`. The guide character: `components/guide/Guide.tsx` (`GuideHint`, `ModeFigure`),
@@ -56,7 +57,7 @@ goes through its owner below.
 ## Phase 2: content, labels
 Owns `web/content/items/**` (except the `image` line), `cv-facts.json`, `areas.json`, `labels.proposed.json`
 (proposals only, not applied), `import-report.md`, `web/scripts/import/**` (the importer keeps an existing `image`
-line on a re-run), `web/src/lib/search/normalize.ts` (CMS search only).
+line on a re-run), `web/src/lib/search/normalize.ts` (CMS and site search).
 
 ## Phase 3: engagement and admin
 Owns `web/src/lib/{comments,newsletter}/**`, `email.ts`, `contact.ts`, `notify.ts`, `admin-guard.ts`, `editor.ts`

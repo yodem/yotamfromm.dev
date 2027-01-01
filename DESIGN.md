@@ -153,11 +153,21 @@ and `--verse` (fluid).
   only for an inner edge that sits flush inside a rounded parent that clips it. `tests/unit/radius.test.ts` fails
   when a card, button or newsletter rule sets a zero radius.
 - **Header (every page, r2):** the name **יותם פרום** at the top right → `/`; 5-7 section links with two-cue
-  you-are-here (weight + a 2px underline); there is no site search (removed in r7 S1);
+  you-are-here (weight + a 2px underline); the search link (below);
   the mode toggle collapsed to the current mode's name, the other two shrunk to a dot and an initial (a hovered one
   opens in place; keyboard focus opens all three) (every link stays labelled; `aria-current` on the current one); the theme toggle as
   an icon only (moon/sun, name in `aria-label`, state in `aria-pressed`). Mobile: a "תפריט" button with text, icon
   and border.
+- **Search in the header (2027-01-01, ADR 0008):** from 80rem an icon and the word, a `--r-control` pill between the mode
+  switch and the theme button, `aria-current` on a search page. From 64 to 80rem the row is full: the icon only (named
+  "חיפוש" / "Search"), section links `--step--1` with an `--sp-1` gap, mode names `--sp-2` padding, panel gap `--sp-2`, the
+  name `--step-0`. Below 64rem it leaves the row: the field is the first thing in the menu after its close button.
+- **Search field:** a `--r-control` pill on `--raised` with a `--hair` `--muted` border and `--shadow-soft`, at most
+  `--measure-wide`, `--step-1` text (`--step-0` in the menu), `--ring` `--accent` when focused.
+- **Search pages (three panels):** one panel for each part, side by side from 64rem in one column each, stacked below it
+  under a row of three counts. A panel is `--raised`, `--r-block`, `--shadow-soft` under its own `data-mode`, with its seat
+  picture on `--band`, `--seat-lamp` or `--seat-night`. A part without results keeps its place and narrows. A matched word
+  is `<mark>`: `--sel` ground and a `--rule` `--mark` line. Results do not move or stagger.
 - **Footer (r2):** the links, then the no-tracking line. No epigraph: Ecclesiastes 7:18 appears once, in the home hero.
 - Images: lists and the Philosopher lead `--image-ratio` 16:9; the post and article head image `--image-ratio-wide`
   21:9 (v1.1, Task 4 philosopher). The ratio is reserved before the image loads.

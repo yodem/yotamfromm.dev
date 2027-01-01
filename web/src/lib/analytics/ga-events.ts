@@ -4,8 +4,9 @@
 //     when gtag is a function and that flag is false, so a reader who withdrew consent sends nothing, and blocked
 //     storage does not silence a reader who accepted.
 //   - Context (mode, type, series, language) always wins over what a caller passes.
+//   - page_location is the address without its fragment, not cut to 100 characters.
 //   - Pages marked [data-ga-skip] (drafts) send nothing. Nothing here throws.
-import { CONSENT_KEY, configuredGaId, type StorageLike, type WindowLike } from "@/components/engagement/AnalyticsCore";
+import { CONSENT_KEY, configuredGaId, withoutFragment, type StorageLike, type WindowLike } from "@/components/engagement/AnalyticsCore";
 import { modeOfPath } from "@/lib/modes";
 
 export type GaContext = {
@@ -27,6 +28,8 @@ export interface GaEnv {
   storage: StorageLike | null;
   doc: DocLike;
   pathname: string;
+  /** The full address; its fragment is never sent. */
+  href?: string;
   /** The measurement id; default is the build's NEXT_PUBLIC_GA_ID. */
   id?: string | null;
 }
@@ -110,7 +113,7 @@ function defaultEnv(): GaEnv {
   } catch {
     /* blocked */
   }
-  return { win: window as unknown as WindowLike, storage, doc: document as unknown as DocLike, pathname: location.pathname };
+  return { win: window as unknown as WindowLike, storage, doc: document as unknown as DocLike, pathname: location.pathname, href: location.href };
 }
 
 /** Sends a GA4 event with page context. Only after consent is loaded in this page; never throws. Returns true when
@@ -128,6 +131,8 @@ export function gaEvent(name: string, params: Record<string, string> = {}, env?:
     } as Record<string, string>;
     const out: Record<string, string> = {};
     for (const [k, v] of Object.entries(merged)) if (v !== undefined) out[k] = String(v).slice(0, MAX_VALUE);
+    // set on every event, so the tag never fills it from the address itself (the words of a search are in the fragment)
+    if (e.href) out.page_location = withoutFragment(e.href);
     e.win.gtag("event", name, out);
     return true;
   } catch {

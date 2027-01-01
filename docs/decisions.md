@@ -19,3 +19,10 @@ Before the round he rejected the first sectioned build: "it still looks similar 
 Round: `~/dev/artifacts/design/2027-01-01-order-and-sort-r1/` (options A segmented row, B the sentence is the control,
 C select menu, D writing line by month).
 Option A was chosen. The lead decided it in an end-to-end run; it is not Yotam's own pick, and he may swap it.
+
+## 2027-01-01 · Site search, design round 1
+
+Round: `~/dev/artifacts/design/2027-01-01-site-search-r1/` (options A one ranked list, B dialog over any page, C a field
+in each index, D three panels side by side).
+Option D was chosen. The lead decided it in an end-to-end run; it is not Yotam's own pick, and he may swap it.
+It replaces the 2026-10 decision to have no search on the site, on his request of 2027-01-01.
