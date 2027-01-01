@@ -90,7 +90,7 @@ describe("sitemap", { timeout: 30_000 }, () => {
     const entries = sitemap();
     for (const e of entries) {
       const item = published.get(new URL(e.url).pathname);
-      if (item) expect(e.lastModified).toBe(item.updatedAt ?? item.publishedAt);
+      if (item) expect(e.lastModified).toBe(item.updatedAt ?? (item.createdApprox && item.publishedAt === item.createdAt ? undefined : item.publishedAt));
       expect(e.url).not.toMatch(/\/(admin|api|preview)/);
     }
     expect(entries.filter((e) => published.has(new URL(e.url).pathname)).length).toBe(published.size);

@@ -19,6 +19,10 @@ export function withSort(href: string, sort: Sort): string {
   return url.href;
 }
 
+/** The counts to order by: one that did not load counts as 0. Null when none loaded. */
+export const loadedViews = (all: readonly (number | null)[] | null): number[] | null =>
+  all?.some((n) => n !== null) ? all.map((n) => n ?? 0) : null;
+
 /** "Most read" is offered once the counts (one per item, in list order) are loaded and one item has a view. */
 export const canSortByRead = (views: readonly number[] | null | undefined): boolean => views?.some((n) => n > 0) ?? false;
 

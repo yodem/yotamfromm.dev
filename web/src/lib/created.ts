@@ -23,3 +23,8 @@ export function readerDate(iso: string, approx?: boolean, locale = "he"): { date
  * only when it is that same estimated day; a day of its own is exact. */
 export const publishedReader = (i: Dated & { createdApprox?: boolean }, locale = "he") =>
   readerDate(i.publishedAt, i.createdApprox && i.publishedAt === i.createdAt, locale);
+
+/** The publication day as a full date for feeds and metadata that need one; none when it is an estimate
+ * (publishedReader's rule), so an estimate never goes out as an exact day. */
+export const publishedExact = (i: Dated & { createdApprox?: boolean }): string | undefined =>
+  publishedReader(i).dateTime === i.publishedAt ? i.publishedAt : undefined;

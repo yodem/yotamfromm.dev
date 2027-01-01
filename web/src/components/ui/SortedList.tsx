@@ -7,7 +7,7 @@ import { useEffect, useId, useLayoutEffect, useState, type ReactNode } from "rea
 import { readViews, viewsOn } from "@/components/engagement/ViewCount";
 import { INDEX_STEP } from "./index-step";
 import MoreItems from "./MoreItems";
-import { canSortByRead, orderOf, parseSort, withSort, type Sort } from "./sort-order";
+import { canSortByRead, loadedViews, orderOf, parseSort, withSort, type Sort } from "./sort-order";
 import "./sorted-list.css";
 
 export interface SortLabels {
@@ -54,7 +54,7 @@ export default function SortedList({
     viewsOn()
       .then((on) => (on ? Promise.all(ids.split(",").map(readViews)) : null))
       .then((all) => {
-        if (live) setViews(all?.every((n) => n !== null) ? (all as number[]) : null);
+        if (live) setViews(loadedViews(all));
       });
     return () => {
       live = false;

@@ -16,6 +16,9 @@ Section, category and mode tag indexes let a reader choose newest, oldest or mos
 static and newest first; the browser reorders. Most read uses all-time view counts, with no new endpoint.
 
 `publishedAt` and `updatedAt` keep their jobs: feeds, digest, sitemap, IndexNow and page metadata.
+A publication day that is the estimated creation day never goes out as an exact date: no RSS `pubDate`, no sitemap
+`lastModified` without `updatedAt`, and `YYYY-MM` or nothing in JSON-LD, `publishedTime` and the Markdown and text
+twins. The feed order, IndexNow and the digest still use `publishedAt`.
 
 ## Rejected options
 - Ordering by publication date and only correcting the dates: an edit of that date would still move a piece.

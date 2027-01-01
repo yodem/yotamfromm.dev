@@ -116,11 +116,13 @@ const order = (page: Page, list: string) => page.locator(`${list} > li .card-tit
 const visible = (page: Page, list: string) => page.locator(`${list} > li:visible .card-title a`).evaluateAll((as) => as.map((a) => a.getAttribute("href")!));
 const radio = (page: Page, name: string) => page.getByRole("radio", { name, exact: true });
 
-/** View counts on, with these numbers (by position in the newest-first list). Returns the count requests made. */
-async function withViews(page: Page, path: string, views: Record<number, number>) {
+/** View counts on, with these numbers (by position in the newest-first list); the positions in `failed` get none back.
+ * Returns the count requests made. */
+async function withViews(page: Page, path: string, views: Record<number, number>, failed: number[] = []) {
   await page.goto(path);
   const newest = await page.locator("main .card-grid[id] > li .card-title a").evaluateAll((as) => as.map((a) => a.getAttribute("href")!));
   const counts = new Map(newest.map((href, i) => [href.split("/").filter(Boolean).pop()!, views[i] ?? 0]));
+  const missing = new Set(failed.map((i) => newest[i].split("/").filter(Boolean).pop()!));
   const requests: string[] = [];
   await page.route(
     (url) => url.pathname === path,
@@ -132,7 +134,7 @@ async function withViews(page: Page, path: string, views: Record<number, number>
       const keys = new URL(route.request().url()).searchParams.get("items")?.split(",") ?? [];
       if (route.request().method() !== "GET") return route.fulfill({ json: { views: 1 } });
       requests.push(route.request().url());
-      return route.fulfill({ json: { counts: Object.fromEntries(keys.map((k) => [k, counts.get(k.split("/")[1]) ?? 0])) } });
+      return route.fulfill({ json: { counts: Object.fromEntries(keys.filter((k) => !missing.has(k.split("/")[1])).map((k) => [k, counts.get(k.split("/")[1]) ?? 0])) } });
     },
   );
   await page.reload();
@@ -248,8 +250,7 @@ for (const s of SORTS) {
 }
 
 test("/together/posts/: a sort folds the list back to the first cards of the new order", async ({ page }) => {
-  const total = togetherPosts().length;
-  test.skip(total <= 2 * INDEX_STEP, "the index is short");
+  expect(togetherPosts().length, "this test needs more than two steps of together posts").toBeGreaterThan(2 * INDEX_STEP);
   await page.goto("/together/posts/");
   const newest = await order(page, "#posts-list");
   await page.locator(".more-items button").click();
@@ -279,11 +280,17 @@ test("/together/posts/: cards that move do not play the entrance again", async (
 
 test("a two-item category offers most read when one item has a view", async ({ page }) => {
   const category = categoriesOf("philosopher").find((c) => categoryItems("philosopher", c).length === 2);
-  test.skip(!category, "no category with two items");
+  expect(category, "this test needs a philosopher category with exactly two items").toBeDefined();
   const path = categoryPath("philosopher", category!)!;
   const { newest } = await withViews(page, path, { 1: 4 });
   await radio(page, "הנקראים ביותר").click();
   await expect.poll(() => order(page, "#category-list")).toEqual([...newest].reverse());
+});
+
+test("/together/posts/: counts that did not load count as zero, and most read is still offered", async ({ page }) => {
+  const { newest } = await withViews(page, "/together/posts/", { 3: 7 }, [0, 5]);
+  await radio(page, "הנקראים ביותר").click();
+  await expect.poll(() => order(page, "#posts-list")).toEqual([newest[3], ...newest.filter((_, i) => i !== 3)]);
 });
 
 test("the sort control is on section, category and mode tag indexes, and nowhere else", async ({ page }) => {

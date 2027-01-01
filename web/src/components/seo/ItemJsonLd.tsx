@@ -2,6 +2,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import { localeOfMode } from "@/i18n/routing";
 import { crumbLabels } from "@/lib/breadcrumb-labels";
 import { trailFor } from "@/lib/breadcrumbs";
+import { publishedReader } from "@/lib/created";
 import { articleNode, breadcrumbList, pageGraph } from "@/lib/seo/jsonld";
 import { itemPath } from "@/lib/routes";
 import type { Item } from "@/lib/schema";
@@ -22,7 +23,7 @@ export default function ItemJsonLd({ item }: { item: Item }) {
           description: item.summary || undefined,
           type: item.type === "article" ? "Article" : "BlogPosting",
           inLanguage: item.lang,
-          datePublished: item.publishedAt,
+          datePublished: publishedReader(item).dateTime, // month only when estimated
           dateModified: item.updatedAt,
           image: item.image?.src,
           tags: item.tags,

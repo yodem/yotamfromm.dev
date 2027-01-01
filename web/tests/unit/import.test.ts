@@ -254,6 +254,32 @@ describe("build (fixture)", () => {
     return root;
   }
 
+  it("a new item file gets createdAt from its publication date; a re-import keeps what the file has", () => {
+    const root = fixture();
+    const out = path.join(root, "content");
+    const run = () => build({ scriptsDir: path.join(root, "scripts"), contentDir: out });
+    const file = path.join(out, "items/together/yahadutechnologia-01.md");
+    const data = () => matter(fs.readFileSync(file, "utf8"), {}).data;
+    run();
+    expect(data().createdAt).toBe(data().publishedAt);
+    fs.writeFileSync(file, fs.readFileSync(file, "utf8").replace(/^createdAt: .*\n/m, ""));
+    run();
+    expect(data().createdAt).toBeUndefined();
+    // a publication date still to come: the piece was not made later than today
+    fs.rmSync(file);
+    const doc = path.join(root, "scripts/manifest.json");
+    const manifest = JSON.parse(fs.readFileSync(doc, "utf8"));
+    const item = manifest.items[0];
+    item.publishedAt = "2999-01-01";
+    delete item.meta;
+    item.title = "T";
+    fs.writeFileSync(doc, JSON.stringify(manifest));
+    const later = path.join(out, `items/${item.mode}/${item.slug}.md`);
+    fs.rmSync(later);
+    run();
+    expect(matter(fs.readFileSync(later, "utf8"), {}).data.createdAt).toBe(new Date().toISOString().slice(0, 10));
+  });
+
   it("writes drafts, cv facts and a report, and a second run is byte-identical", () => {
     const root = fixture();
     const out = path.join(root, "content");

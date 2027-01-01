@@ -87,6 +87,16 @@ Decider: Yotam
 - scope-ok: web/tsconfig.json lets the schema import a file with its extension, which plain Node needs
 - scope-ok: web/tests/unit/schema.test.ts impossible days are refused
 - Most read shows once one item has a view, not three; cause: plan fault (a category of two pieces never offered it).
+- scope-ok: web/src/app/(developer)/developer/blog/[slug]/page.tsx an estimated day must not go out as an exact date (code review)
+- scope-ok: web/src/app/(developer)/developer/projects/[slug]/page.tsx an estimated day must not go out as an exact date (code review)
+- scope-ok: web/src/app/(philosopher)/philosopher/articles/[slug]/page.tsx an estimated day must not go out as an exact date (code review)
+- scope-ok: web/src/app/(philosopher)/philosopher/posts/[slug]/page.tsx an estimated day must not go out as an exact date (code review)
+- scope-ok: web/src/app/(together)/together/posts/[slug]/page.tsx an estimated day must not go out as an exact date (code review)
+- scope-ok: web/src/components/seo/ItemJsonLd.tsx an estimated day must not go out as an exact date (code review)
+- scope-ok: web/src/lib/seo/routes.ts an estimated day must not go out as an exact date (code review)
+- scope-ok: web/tests/unit/estimated-date-outputs.test.ts an estimated day must not go out as an exact date (code review)
+- scope-ok: web/tests/unit/import.test.ts an estimated day must not go out as an exact date (code review)
+- scope-ok: web/tests/unit/seo.test.ts an estimated day must not go out as an exact date (code review)
 
 ## Insights
 - Project cards, not posts, were the visible fault: nine of ten showed one edit date, and they ordered by the day their page was added.
