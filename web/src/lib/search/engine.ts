@@ -43,6 +43,8 @@ export interface Hit {
   places: number;
   /** Offsets into piece.title. */
   titleRanges: Range[];
+  /** The tags and series that matched, when neither title, summary nor text did: else nothing shown says why. */
+  labels?: { text: string; ranges: Range[] }[];
   passage: Passage;
 }
 export interface Found {
@@ -252,6 +254,7 @@ export class Engine {
       const inBody: { q: number; r: Range }[] = [];
       const inSummary: { q: number; r: Range }[] = [];
       const places = new Set<number>();
+      const byLabel: string[] = [];
       qs.forEach((q, qi) => {
         const t = this.scan(q, d.title);
         const g = this.scan(q, d.label);
@@ -259,6 +262,7 @@ export class Engine {
         const b = this.scan(q, d.body);
         if (!t.best && !g.best && !x.best && !b.best) return;
         matched++;
+        if (g.best) byLabel.push(q);
         const long = d.body ? d.body.toks.length / this.avg : 1;
         const tf = b.sum / (b.sum + 3 * (0.3 + 0.7 * long)); // below 1, and lower in a long text
         score += t.best * WEIGHT.title + g.best * WEIGHT.label + x.best * WEIGHT.summary + 3 * tf * WEIGHT.body;
@@ -270,18 +274,30 @@ export class Engine {
         }
       });
       if (matched < need || !matched) continue;
+      const onlyLabel = byLabel.length > 0 && !titleRanges.length && !inSummary.length && !inBody.length;
       const useText = inBody.length > 0 || (!d.piece.summary && d.text !== "");
       out.push({
         piece: d.piece,
         score: score * (matched / qs.length),
         places: places.size,
         titleRanges: titleRanges.sort((a, b) => a[0] - b[0]),
+        ...(onlyLabel ? { labels: this.matchedLabels(d.piece, byLabel) } : {}),
         passage: useText ? passage(d.text, "text", inBody) : passage(d.piece.summary, "summary", inSummary),
       });
     }
     return out.sort(
       (a, b) => b.score - a.score || b.piece.created.localeCompare(a.piece.created) || a.piece.slug.localeCompare(b.piece.slug),
     );
+  }
+
+  /** Which of the piece's tags and series names hold a query word, with the matches. */
+  private matchedLabels(piece: Facts, qs: string[]) {
+    const names = new Set([...piece.tags, piece.series?.he ?? "", piece.series?.en ?? ""]);
+    return [...names].flatMap((text) => {
+      const f = field(text);
+      const ranges = qs.flatMap((q) => this.scan(q, f).at.map((i): Range => [f.toks[i].start, f.toks[i].end]));
+      return ranges.length ? [{ text, ranges: ranges.sort((a, b) => a[0] - b[0]) }] : [];
+    });
   }
 
   /** For words of four letters or more that match nothing: the most used word one letter away. */

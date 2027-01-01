@@ -28,7 +28,7 @@ Draft. Facts come from README.md, web/package.json, web/vercel.json and the tree
 4. Vercel crons (`web/vercel.json`): `/api/cron/digest/` Sundays 05:00 UTC, `/api/cron/indexing/` daily 06:00 UTC (IndexNow, Search Console report). Guarded by CRON_SECRET.
 5. The weekly content job has no timer and no "run now" listener, so nothing starts it on its own (ADR 0006). Its code, admin pages and run table remain; its model step has no shell or network (ADR 0002).
 6. Newsletter digest renders table-based inline-style HTML (ADR 0003) and sends through Resend.
-7. Search runs in the browser (ADR 0008): the build writes `/search-index/meta.json` and `text.json` from `getPublished`, and `/search/` and `/developer/search/` match them in a Web Worker. The words stay after `#q=` in the address and are cut from every measurement request.
+7. Search runs in the browser (ADR 0008): the build writes `/search-index/meta.json` and `text.json` from `getPublished`, and `/search/` and `/developer/search/` match them in a Web Worker. The words live in `history.state`, never in the address, and GA4 is off on those pages.
 
 ## Constraints
 - `prebuild` runs message and token checks; the build does not run the public-safety scan, the admin runs it before every save and publish (docs/setup/publishing.md).

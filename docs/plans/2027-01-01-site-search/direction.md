@@ -148,8 +148,11 @@ Arrival without words: the field, only with a fine pointer. Arrival with words: 
 closes a phone's keyboard; Tab then reaches the first result. Clear: the field. "More": the first new result. A count: its panel. A topic: the results heading.
 
 ### Address and privacy
-`#q=…` through `history.replaceState`, so a search can be shared and Back works. Nothing is logged. Before launch check in the network panel that GA4, Vercel
-Analytics and Speed Insights do not send the fragment; the privacy line is true only then. Strip it in `beforeSend` and in the GA page location.
+The words live in `history.state`, not in the address, so a reload and Back bring them again. A link may still arrive with
+`#q=…` (the phone menu, an old shared address): the page reads it and clears the address at once. GA4 is off on search
+pages; Vercel's `beforeSend` and the GA page location drop any fragment. Nothing is logged. The cost: the address bar
+shows no search to copy. (Changed 2027-01-01 after review; before, the words stayed after `#q=`.) Check the network
+panel on the preview: the privacy line is true only if no request carries a word.
 
 ### Motion
 None for results: they change on every key. The stagger of lists is off here. The header link joins the header's view transition. Hover `--dur-hover`.

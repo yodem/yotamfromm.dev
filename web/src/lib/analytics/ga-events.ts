@@ -131,7 +131,7 @@ export function gaEvent(name: string, params: Record<string, string> = {}, env?:
     } as Record<string, string>;
     const out: Record<string, string> = {};
     for (const [k, v] of Object.entries(merged)) if (v !== undefined) out[k] = String(v).slice(0, MAX_VALUE);
-    // set on every event, so the tag never fills it from the address itself (the words of a search are in the fragment)
+    // set on every event, so the tag never fills it from the address itself: a second layer, no fragment is ever sent
     if (e.href) out.page_location = withoutFragment(e.href);
     e.win.gtag("event", name, out);
     return true;

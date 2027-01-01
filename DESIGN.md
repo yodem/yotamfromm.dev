@@ -167,7 +167,9 @@ and `--verse` (fluid).
 - **Search pages (three panels):** one panel for each part, side by side from 64rem in one column each, stacked below it
   under a row of three counts. A panel is `--raised`, `--r-block`, `--shadow-soft` under its own `data-mode`, with its seat
   picture on `--band`, `--seat-lamp` or `--seat-night`. A part without results keeps its place and narrows. A matched word
-  is `<mark>`: `--sel` ground and a `--rule` `--mark` line. Results do not move or stagger.
+  is `<mark>`: `--sel` ground and a `--rule` `--mark` line. Results do not move or stagger. A part with no result is plain
+  text in the row of counts, and a tag or series that alone matched shows in the result's facts with the same mark. The
+  words are kept out of the address (ADR 0008).
 - **Footer (r2):** the links, then the no-tracking line. No epigraph: Ecclesiastes 7:18 appears once, in the home hero.
 - Images: lists and the Philosopher lead `--image-ratio` 16:9; the post and article head image `--image-ratio-wide`
   21:9 (v1.1, Task 4 philosopher). The ratio is reserved before the image loads.

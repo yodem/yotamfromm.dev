@@ -1,12 +1,15 @@
 "use client";
 
 // The search page's live half: loading, the words, the address, the status line and every state. Everything runs in the
-// browser (lib/search/client); the words live after the # of the address, which is never sent to a server.
+// browser (lib/search/client). The words live in history.state, never in the address (lib/search/address), and GA4 is
+// off while this page is on screen.
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 import AppLink from "@/components/AppLink";
+import { configuredGaId, holdGa } from "@/components/engagement/AnalyticsCore";
 import type { Locale } from "@/i18n/routing";
 import { MODE_HOME } from "@/lib/modes";
+import { keepWords, keptWords, takeWords, tellRouter } from "@/lib/search/address";
 import { createSearchClient, type SearchClient } from "@/lib/search/client";
 import type { Found, Mode } from "@/lib/search/engine";
 import PartCounts from "./PartCounts";
@@ -26,22 +29,13 @@ const FIRST_WIDE = 4;
 const FIRST_NARROW = 3;
 const STEP = 8;
 const TYPING = 120;
+/** An answer slower than this shows as loading. */
+const SLOW = 400;
 
 type Load = "loading" | "ready" | "failed";
 type Answer = Found & { query: string; titlesOnly: boolean };
 
 const count = (one: string, many: string, n: number) => (n === 1 ? one : many.replace("{n}", String(n)));
-
-function wordsInAddress(): string {
-  const raw = /^#q=(.*)$/.exec(window.location.hash)?.[1] ?? "";
-  try {
-    return decodeURIComponent(raw).slice(0, 200);
-  } catch {
-    return "";
-  }
-}
-const writeAddress = (words: string) =>
-  window.history.replaceState(null, "", words ? `#q=${encodeURIComponent(words)}` : window.location.pathname + window.location.search);
 
 export default function SearchPage({
   locale,
@@ -69,7 +63,6 @@ export default function SearchPage({
   const [query, setQuery] = useState("");
   const [meta, setMeta] = useState<Load>("loading");
   const [text, setText] = useState<Load>("loading");
-  const [attempt, setAttempt] = useState(0);
   const [answer, setAnswer] = useState<Answer | null>(null);
   const [first, setFirst] = useState(FIRST_WIDE);
   const [shown, setShown] = useState<Partial<Record<Mode, number>>>({});
@@ -93,25 +86,47 @@ export default function SearchPage({
   const search = useCallback(
     (words: string, fromField?: boolean) => {
       apply(words, fromField);
-      writeAddress(words.trim());
+      keepWords(words.trim());
     },
     [apply],
   );
 
+  // before any effect of the analytics can load the tag or send
+  useLayoutEffect(() => {
+    const gaId = configuredGaId();
+    return gaId ? holdGa(gaId, window as never) : undefined;
+  }, []);
+
   useLayoutEffect(() => {
     setFirst(window.matchMedia("(min-width: 64rem)").matches ? FIRST_WIDE : FIRST_NARROW);
-    const shared = wordsInAddress();
+    const shared = takeWords();
+    const sync = shared === null ? 0 : window.setTimeout(tellRouter);
+    const held = shared ?? keptWords();
     const early = input.current?.value ?? ""; // typed before the script arrived
-    if (shared) apply(shared);
+    if (held) apply(held);
     else if (early) search(early, true);
     else if (window.matchMedia("(pointer: fine)").matches) input.current?.focus({ preventScroll: true });
     setMounted(true);
+    return () => window.clearTimeout(sync);
   }, [apply, search]);
 
+  // a word typed just before leaving must not be written into the next page's history
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
   useEffect(() => {
-    const onHash = () => {
-      // another fragment (the skip link) says nothing about the words
-      if (window.location.hash === "" || window.location.hash.startsWith("#q=")) apply(wordsInAddress());
+    // An address that gets "#q=" while the page is open. Capture, and the event stops here: a tag listening on the same
+    // events would read the words (a hashchange carries both addresses).
+    const onArrive = (e: Event) => {
+      const { oldURL = "", newURL = "" } = e as HashChangeEvent;
+      const words = takeWords();
+      if (words === null && !`${oldURL} ${newURL}`.includes("#q=")) return;
+      e.stopImmediatePropagation();
+      if (words !== null) apply(words);
+    };
+    // Back and forward between entries of this page
+    const onPop = () => {
+      const held = keptWords();
+      if (held !== null) apply(held);
     };
     let later = 0;
     const onSent = (e: Event) => {
@@ -120,11 +135,15 @@ export default function SearchPage({
       // after the phone menu has closed
       later = window.setTimeout(() => (words ? heading.current?.focus() : focusSearchField()));
     };
-    window.addEventListener("hashchange", onHash);
+    window.addEventListener("popstate", onArrive, true);
+    window.addEventListener("hashchange", onArrive, true);
+    window.addEventListener("popstate", onPop);
     window.addEventListener(SEARCH_EVENT, onSent);
     return () => {
       window.clearTimeout(later);
-      window.removeEventListener("hashchange", onHash);
+      window.removeEventListener("popstate", onArrive, true);
+      window.removeEventListener("hashchange", onArrive, true);
+      window.removeEventListener("popstate", onPop);
       window.removeEventListener(SEARCH_EVENT, onSent);
     };
   }, [apply, search]);
@@ -136,21 +155,28 @@ export default function SearchPage({
     });
   }, []);
 
+  const load = useCallback(
+    (c: SearchClient) => {
+      setMeta("loading");
+      setText("loading");
+      void c.loadMeta().then((r) => {
+        if (client.current !== c) return;
+        setMeta(r.ok ? "ready" : "failed");
+        if (r.ok) loadText(c);
+      });
+    },
+    [loadText],
+  );
+
   useEffect(() => {
     const c = createSearchClient();
     client.current = c;
-    setMeta("loading");
-    setText("loading");
-    void c.loadMeta().then((r) => {
-      if (client.current !== c) return;
-      setMeta(r.ok ? "ready" : "failed");
-      if (r.ok) loadText(c);
-    });
+    load(c);
     return () => {
       client.current = null;
       c.close();
     };
-  }, [attempt, loadText]);
+  }, [load]);
 
   const words = query.trim();
   const asked = words.length > 1;
@@ -170,10 +196,24 @@ export default function SearchPage({
   }, [words, asked, meta, text]);
 
   const retry = () => {
-    if (meta === "ready" && client.current) loadText(client.current);
-    else setAttempt((n) => n + 1);
+    // the same client: one whose worker stopped answering goes on in the page
+    const c = client.current;
+    if (c) (meta === "ready" ? loadText : load)(c);
     input.current?.focus();
   };
+
+  // The answer on screen may be of the words before these: its results can stay for a moment, but nothing may say
+  // that it is the answer to the new ones.
+  const stale = asked && answer !== null && answer.query !== words;
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    if (!stale) return;
+    const later = window.setTimeout(() => setSlow(true), SLOW);
+    return () => {
+      window.clearTimeout(later);
+      setSlow(false);
+    };
+  }, [stale, words]);
 
   const hits = asked && answer ? answer.hits : [];
   // Nothing by title while the text is missing is not "nothing found".
@@ -181,7 +221,7 @@ export default function SearchPage({
     meta === "failed" ? "failed"
     : !mounted ? "loading"
     : !asked ? "start"
-    : !answer ? "loading"
+    : !answer || (stale && (slow || !hits.length)) ? "loading"
     : hits.length ? "results"
 : !answer.titlesOnly ? "nothing"
     : text === "failed" ? "failed"
@@ -189,8 +229,8 @@ export default function SearchPage({
   const textLost = view !== "failed" && text === "failed" && meta === "ready";
 
   let status: ReactNode = "";
-  if (view === "loading" && asked && (meta !== "ready" || text === "loading")) status = L.loading;
-  else if (view === "results") {
+  if (view === "loading" && asked && (meta !== "ready" || text === "loading" || slow)) status = L.loading;
+  else if (view === "results" && !stale) {
     const found = count(L.foundOne, L.found, hits.length);
     const more = [answer!.relaxed ? L.relaxed : "", answer!.titlesOnly && text === "loading" ? L.partial : ""].filter(Boolean);
     status = more.length ? [`${found}.`, ...more].join(" ") : found;
@@ -243,8 +283,12 @@ export default function SearchPage({
   const byPart = parts.map((part) => ({ part, own: hits.filter((h) => h.piece.mode === part.mode) }));
   const panels = (
     <>
-      {view === "results" ? <PartCounts label={L.parts} parts={byPart.map(({ part, own }) => ({ ...part, count: own.length }))} /> : null}
-      <div className="sides" data-full={view === "results" ? byPart.filter((p) => p.own.length).length : undefined}>
+      {view === "results" && !stale ? <PartCounts label={L.parts} parts={byPart.map(({ part, own }) => ({ ...part, count: own.length }))} /> : null}
+      <div
+        className="sides"
+        aria-busy={stale || view === "loading" ? true : undefined}
+        data-full={view === "results" ? byPart.filter((p) => p.own.length).length : undefined}
+      >
         {byPart.map(({ part, own }) => {
           if (view === "loading")
             return (
@@ -274,7 +318,7 @@ export default function SearchPage({
           const n = shown[part.mode] ?? first;
           const rest = Math.min(STEP, own.length - n);
           return (
-            <SidePanel key={part.mode} part={part} empty={!own.length} count={own.length ? count(L.countOne, L.count, own.length) : undefined}>
+            <SidePanel key={part.mode} part={part} empty={!own.length} count={own.length && !stale ? count(L.countOne, L.count, own.length) : undefined}>
               {own.length ? (
                 <ul className="hits">
                   {own.slice(0, n).map((h) => (
@@ -290,7 +334,7 @@ export default function SearchPage({
               ) : (
                 <p className="side-none">{L.noneHere}</p>
               )}
-              {rest > 0 ? (
+              {rest > 0 && !stale ? (
                 <button type="button" className="btn side-more" onClick={() => showMore(part.mode, n)}>
                   {count(L.moreOne, L.more, rest)}
                 </button>

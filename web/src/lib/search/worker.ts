@@ -1,6 +1,6 @@
 // The search session: fetches, parses and indexes the two index files and answers queries. This file is the Web
 // Worker's entry; client.ts also runs the same session on the page, in slices, when workers are not available.
-import { Engine, type Facts, type Found, type MetaFile, type TextFile } from "./engine";
+import { Engine, pieceId, type Facts, type Found, type MetaFile, type TextFile } from "./engine";
 
 export type FailReason = "timeout" | "network" | "bad-file";
 export type Failure = { ok: false; reason: FailReason };
@@ -26,7 +26,7 @@ export interface SessionOptions {
 const pause = () => new Promise<void>((r) => setTimeout(r, 0));
 const isObject = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 
-async function load(url: string, options: SessionOptions): Promise<{ ok: true; data: unknown } | Failure> {
+async function load(url: string, options: SessionOptions, cache?: RequestCache): Promise<{ ok: true; data: unknown } | Failure> {
   const abort = new AbortController();
   let timer: ReturnType<typeof setTimeout> | undefined;
   const late = new Promise<Failure>((r) => {
@@ -38,7 +38,7 @@ async function load(url: string, options: SessionOptions): Promise<{ ok: true; d
   const get = async (): Promise<{ ok: true; data: unknown } | Failure> => {
     let body: string;
     try {
-      const res = await (options.fetch ?? fetch)(url, { signal: abort.signal });
+      const res = await (options.fetch ?? fetch)(url, { signal: abort.signal, ...(cache ? { cache } : {}) });
       if (!res.ok) return { ok: false, reason: "network" };
       body = await res.text();
     } catch {
@@ -59,6 +59,7 @@ async function load(url: string, options: SessionOptions): Promise<{ ok: true; d
 
 export function createSession(options: SessionOptions = {}) {
   let engine: Engine | undefined;
+  let ids: string[] = [];
 
   async function meta(url: string): Promise<MetaResult> {
     const got = await load(url, options);
@@ -67,6 +68,7 @@ export function createSession(options: SessionOptions = {}) {
     try {
       if (file?.v !== 1 || !Array.isArray(file.pieces) || !file.pieces.length) return { ok: false, reason: "bad-file" };
       engine = new Engine(file.pieces);
+      ids = file.pieces.map(pieceId);
     } catch {
       return { ok: false, reason: "bad-file" };
     }
@@ -74,11 +76,14 @@ export function createSession(options: SessionOptions = {}) {
   }
 
   async function text(url: string): Promise<TextResult> {
-    const got = await load(url, options);
+    const whole = (f: TextFile) => f?.v === 1 && isObject(f.text) && ids.every((id) => Object.hasOwn(f.text, id));
+    let got = await load(url, options);
+    // a text that lacks a piece the facts have is an older file from the cache: ask once past it
+    if (got.ok && !whole(got.data as TextFile)) got = await load(url, options, "reload");
     if (!got.ok) return got;
     const file = got.data as TextFile;
     const target = engine;
-    if (!target || file?.v !== 1 || !isObject(file.text)) return { ok: false, reason: "bad-file" };
+    if (!target || !whole(file)) return { ok: false, reason: "bad-file" };
     try {
       for (let i = 0; i < target.size; i += SLICE) {
         target.indexText(file.text, i, i + SLICE);

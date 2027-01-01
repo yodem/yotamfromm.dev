@@ -38,7 +38,8 @@ Decider: Yotam
 - scope-ok: web/src/lib/analytics/ga-events.ts our GA4 events are built there
 - scope-ok: web/src/lib/search/client.ts the page side of the worker, kept apart so the worker file does not start itself
 - scope-ok: web/src/lib/search/paths.ts one place that says where search lives, for the header and the proxy
-- The guard on outgoing measurement requests; cause: new fact (the GA4 tag sends page views of its own that our code cannot reach).
+- scope-ok: web/src/lib/search/address.ts keeps the words out of the address
+- The words live in history.state and not after #q=, and GA4 is off on search pages; cause: new fact (two reviews found ways round a guard on requests).
 
 ## Insights
 - The header of the developer side already overflowed between 1024 and 1100 on the live site; the search link could only go in once that was fixed.

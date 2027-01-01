@@ -4,6 +4,7 @@
 import { usePathname } from "next/navigation";
 import { useId, useRef } from "react";
 import AppLink from "@/components/AppLink";
+import { configuredGaId, holdGa } from "@/components/engagement/AnalyticsCore";
 import { isSearchPath } from "@/lib/search/paths";
 import SearchField, { focusSearchField, onSearchPage, SEARCH_EVENT, SearchIcon } from "./SearchField";
 
@@ -16,8 +17,12 @@ export default function SearchEntry({ href, label }: { href: string; label: stri
       aria-label={label}
       aria-current={here ? "page" : undefined}
       onClick={(e) => {
-        // On a search page the link only goes to the field: a navigation would drop the words from the address.
-        if (e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && focusSearchField()) e.preventDefault();
+        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        // On a search page the link only goes to the field: a navigation would start it afresh.
+        if (focusSearchField()) return e.preventDefault();
+        // GA4 is off before the router changes the address; the search page switches it back when it leaves.
+        const gaId = configuredGaId();
+        if (gaId) holdGa(gaId, window as never);
       }}
     >
       <SearchIcon />

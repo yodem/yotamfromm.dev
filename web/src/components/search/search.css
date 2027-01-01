@@ -57,8 +57,8 @@ a.search-pill:focus-visible, button.search-pill:focus-visible { border-radius: v
 /* ---- the three counts, below 64rem ---- */
 .jump ul { list-style: none; display: flex; flex-wrap: wrap; gap: var(--sp-1); margin: var(--sp-0) var(--sp-0) var(--sp-4); padding: var(--sp-1); border-radius: var(--r-block); background-color: var(--surface); box-shadow: var(--shadow-soft); }
 .jump li { flex: 1 1 auto; }
-.jump a { display: flex; align-items: center; justify-content: center; gap: var(--sp-1); min-block-size: var(--tap); padding-inline: var(--sp-2); border-radius: var(--r-control); color: var(--text); font-family: var(--font-body); font-size: var(--step--1); text-decoration: none; white-space: nowrap; }
-.jump a[data-empty] { color: var(--muted); }
+.jump a, .jump span[data-empty] { display: flex; align-items: center; justify-content: center; gap: var(--sp-1); min-block-size: var(--tap); padding-inline: var(--sp-2); border-radius: var(--r-control); color: var(--text); font-family: var(--font-body); font-size: var(--step--1); text-decoration: none; white-space: nowrap; }
+.jump span[data-empty] { color: var(--muted); }
 .jump a:focus-visible { border-radius: var(--r-control); color: var(--on-accent); }
 
 /* ---- notes, loading, no script ---- */

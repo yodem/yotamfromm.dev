@@ -303,7 +303,8 @@ test("the sort control is on section, category and mode tag indexes, and nowhere
   }
 });
 
-// The site search (components/search): the words live after the # and never leave the browser.
+// The site search (components/search): the words live in history.state, never in the address, and never leave the browser.
+// An address may arrive with #q=; the page takes it off at once.
 
 const SEARCH = {
   he: { path: "/search/", field: "חיפוש באתר", results: "תוצאות החיפוש", found: /נמצאו \d+ תוצאות|נמצאה תוצאה אחת/, failed: "החיפוש לא נטען", retry: "לנסות שוב", partial: "בינתיים רק לפי כותרות", loading: "טוען את הטקסטים", clear: "ניקוי החיפוש", nothing: "לא מצאתי" },
@@ -316,9 +317,11 @@ const status = (page: Page) => main(page).getByRole("status");
 const hitLinks = (page: Page) => main(page).locator(".hit-title a");
 const failure = (page: Page) => main(page).getByRole("alert");
 const address = (words: string) => `#q=${encodeURIComponent(words)}`;
+/** The words the page holds, and what the address shows of them. */
+const held = (page: Page) => page.evaluate(() => [(history.state as { siteSearch?: string } | null)?.siteSearch ?? "", location.hash]);
 
 for (const [l, word] of [["he", "תשובה"], ["en", "agent"]] as const) {
-  test(`${SEARCH[l].path}: search shows results by part, announces the count and keeps the words in the address`, async ({ page }) => {
+  test(`${SEARCH[l].path}: search shows results by part, announces the count and keeps the words out of the address`, async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(SEARCH[l].path);
     await expect(main(page).locator(".topics")).toHaveCount(3);
@@ -327,7 +330,7 @@ for (const [l, word] of [["he", "תשובה"], ["en", "agent"]] as const) {
     await expect(main(page).locator(".side")).toHaveCount(3);
     await expect(main(page).locator(".hit mark").first()).toBeVisible();
     await expect(field(page, l)).toBeFocused();
-    expect(new URL(page.url()).hash).toBe(address(word));
+    expect(await held(page)).toEqual([word, ""]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     // links to results carry nothing of the search
     for (const href of await hitLinks(page).evaluateAll((as) => as.map((a) => a.getAttribute("href")!))) expect(href).toMatch(/^\/[a-z]+\/[a-z]+\/[^?#]+\/$/);
@@ -340,7 +343,7 @@ test("/search/: a Hebrew search ignores points and finds the word behind a prefi
   const plain = await status(page).innerText();
   await expect(main(page).locator(".hit mark", { hasText: /^התשובה$/ }).first()).toBeAttached();
   await field(page, "he").fill("תְּשׁוּבָה");
-  await expect.poll(() => new URL(page.url()).hash).toBe(address("תְּשׁוּבָה"));
+  await expect.poll(() => held(page)).toEqual(["תְּשׁוּבָה", ""]);
   await expect(status(page)).toHaveText(plain);
 });
 
@@ -360,7 +363,7 @@ test("search by keyboard: field, Enter to the results heading, Tab to the first 
   await page.goBack();
   await expect(field(page, "he")).toHaveValue("קאנט");
   await expect(hitLinks(page).first()).toHaveAttribute("href", href);
-  expect(new URL(page.url()).hash).toBe(address("קאנט"));
+  expect(await held(page)).toEqual(["קאנט", ""]);
 });
 
 test("a shared search address shows the words, survives a reload, follows the hash and ignores another anchor", async ({ page }) => {
@@ -368,6 +371,7 @@ test("a shared search address shows the words, survives a reload, follows the ha
   await expect(field(page, "en")).toHaveValue("worktree");
   await expect(status(page)).toHaveText(SEARCH.en.found);
   await expect(field(page, "en")).not.toBeFocused();
+  await expect.poll(() => held(page)).toEqual(["worktree", ""]);
   await page.reload();
   await expect(field(page, "en")).toHaveValue("worktree");
   await expect(status(page)).toHaveText(SEARCH.en.found);
@@ -376,6 +380,7 @@ test("a shared search address shows the words, survives a reload, follows the ha
   await page.evaluate((h) => (location.hash = h), address("zzzzqqq"));
   await expect(field(page, "en")).toHaveValue("zzzzqqq");
   await expect(status(page)).toContainText(SEARCH.en.nothing);
+  await expect.poll(() => held(page)).toEqual(["zzzzqqq", ""]);
 });
 
 test("search clear, topics and show more move the focus where the reader goes on", async ({ page }) => {
@@ -388,7 +393,7 @@ test("search clear, topics and show more move the focus where the reader goes on
   await expect(field(page, "en")).toBeFocused();
   await expect(field(page, "en")).toHaveValue("");
   await expect(main(page).locator(".topics")).toHaveCount(3);
-  expect(new URL(page.url()).hash).toBe("");
+  expect(await held(page)).toEqual(["", ""]);
   await field(page, "en").fill("agent");
   const own = main(page).locator("#side-developer .hit-title a");
   await expect(own).toHaveCount(4);
@@ -403,7 +408,7 @@ test("search on a phone: one column, three counts that jump to a part and leave 
   await expect(main(page).locator("#side-philosopher .hit-title a")).toHaveCount(3);
   await main(page).locator(".jump a").nth(1).click();
   await expect(main(page).locator("#side-together")).toBeFocused();
-  expect(new URL(page.url()).hash).toBe(address("תשובה"));
+  expect(await held(page)).toEqual(["תשובה", ""]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
 
@@ -521,6 +526,44 @@ test("no request of a search carries the words", async ({ page, context }) => {
   await page.waitForLoadState("networkidle");
   expect(seen.some((s) => s.includes("/search-index/text.json"))).toBe(true);
   expect(seen.filter((s) => s.includes("zzqqx"))).toEqual([]);
+});
+
+test("search: an answer still on the way is never shown as the answer to the new words", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.addInitScript(() => {
+    const send = Worker.prototype.postMessage;
+    Worker.prototype.postMessage = function (this: Worker, message: { type?: string; query?: string }) {
+      if (message.type === "search" && message.query === "agent") setTimeout(() => send.call(this, message), 2000);
+      else send.call(this, message);
+    } as typeof send;
+  });
+  await page.goto("/developer/search/");
+  await field(page, "en").fill("worktree");
+  await expect(status(page)).toHaveText(SEARCH.en.found);
+  await field(page, "en").fill("agent");
+  await expect.poll(() => held(page)).toEqual(["agent", ""]);
+  await expect(main(page).locator(".sides")).toHaveAttribute("aria-busy", "true");
+  await expect(status(page)).not.toHaveText(SEARCH.en.found);
+  await expect(main(page).locator(".side-head p")).toHaveCount(0);
+  await expect(status(page)).toContainText(SEARCH.en.loading);
+  await expect(status(page)).toHaveText(SEARCH.en.found);
+  await expect(main(page).locator(".sides")).not.toHaveAttribute("aria-busy");
+});
+
+test("search: words typed just before leaving are not written into the next page", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.clock.install();
+  await page.goto("/developer/search/");
+  await field(page, "en").fill("agent");
+  await page.clock.runFor(500);
+  await expect(hitLinks(page).first()).toBeVisible();
+  await page.clock.pauseAt(new Date(Date.now() + 60_000));
+  await field(page, "en").fill("worktree");
+  await hitLinks(page).first().click();
+  await page.clock.runFor(60);
+  await expect(page).not.toHaveURL(/\/search\//);
+  await page.clock.runFor(1000);
+  expect(await held(page)).toEqual(["", ""]);
 });
 
 for (const path of ["/search/", "/developer/search/"]) {

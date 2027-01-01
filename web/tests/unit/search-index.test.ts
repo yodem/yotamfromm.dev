@@ -87,6 +87,7 @@ describe("the two files of the real site", () => {
     const [meta, text] = [await (await get("meta.json")).text(), await (await get("text.json")).text()];
     const pieces = JSON.parse(meta).pieces as { mode: string; slug: string }[];
     expect(pieces.length).toBeGreaterThan(50);
+    expect(Object.keys(JSON.parse(text).text)).toHaveLength(pieces.length);
     expect(Object.keys(JSON.parse(text).text).sort()).toEqual(pieces.map((p) => `${p.mode}/${p.slug}`).sort());
     expect(Buffer.byteLength(text)).toBeLessThan(2.5 * 1024 * 1024);
   });

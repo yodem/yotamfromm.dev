@@ -6,6 +6,8 @@
 //     stay denied, Google signals and ad personalisation are off.
 //   - Withdrawing is as easy as accepting: it sets the consent back to denied, disables the tag and deletes _ga cookies.
 
+import { isSearchPath } from "../../lib/search/paths";
+
 export const GA_SRC = "https://www.googletagmanager.com/gtag/js";
 export const CONSENT_KEY = "analytics-consent";
 /** A choice is asked again after a year. */
@@ -68,82 +70,8 @@ export function actionFor(choice: ConsentChoice | null): "load" | "ask" | "nothi
   return choice === "granted" ? "load" : choice == null ? "ask" : "nothing";
 }
 
-// ---------- the search words ----------
-// They live after "#q=" in the address (components/search). The browser never sends a fragment itself; a script that
-// reads the address can. So no measurement request may carry it.
-
 /** The address without its fragment. */
 export const withoutFragment = (url: string): string => url.split("#")[0];
-
-/** Cuts "#q=…" out of a request's address or body, plain or URL-encoded. */
-export const scrubWords = (sent: string): string => sent.replace(/%23q(?:=|%3D)[^&"\s]*|#q(?:=|%3D)[^"\s]*/gi, "");
-
-/** Google's hosts, and Vercel's own measurement paths on this site. */
-function isMeasurement(url: string): boolean {
-  try {
-    const u = new URL(url, "http://site.invalid/");
-    return /(^|\.)(google-analytics\.com|analytics\.google\.com|googletagmanager\.com|google\.com|doubleclick\.net)$/.test(u.hostname) || u.pathname.startsWith("/_vercel/");
-  } catch {
-    return false;
-  }
-}
-
-const scrubBody = <T,>(body: T): T =>
-  (typeof body === "string" ? scrubWords(body) : body instanceof URLSearchParams ? new URLSearchParams(scrubWords(body.toString())) : body) as T;
-
-type Send = (url: string | URL, body?: unknown) => boolean;
-type Fetch = (input: unknown, init?: { body?: unknown }) => unknown;
-interface XhrProto {
-  open: (method: string, url: string | URL, ...rest: unknown[]) => void;
-  send: (body?: unknown) => void;
-}
-const guarded = new WeakSet<object>();
-
-/**
- * gtag.js sends events of its own (a page view on every history change, with the address and the previous one), which
- * no setting in this code can reach. So the words are cut where a request leaves: sendBeacon, fetch and XMLHttpRequest,
- * for measurement addresses only. Installed before the tag's script is added, once per window.
- */
-export function guardTransport(target: object): void {
-  if (guarded.has(target)) return;
-  guarded.add(target);
-  const win = target as { navigator?: { sendBeacon?: Send }; fetch?: Fetch; XMLHttpRequest?: { prototype: XhrProto } };
-
-  const nav = win.navigator;
-  const beacon = nav?.sendBeacon;
-  if (nav && beacon) {
-    nav.sendBeacon = (url, body) => {
-      const to = String(url);
-      return isMeasurement(to) ? beacon.call(nav, scrubWords(to), scrubBody(body)) : beacon.call(nav, url, body);
-    };
-  }
-
-  const send = win.fetch;
-  if (send) {
-    win.fetch = (input, init) => {
-      const request = typeof Request !== "undefined" && input instanceof Request ? input : null;
-      const to = request ? request.url : String(input);
-      if (!isMeasurement(to)) return send.call(target, input, init);
-      const clean = scrubWords(to);
-      return send.call(target, request ? (clean === to ? request : new Request(clean, request)) : clean, init && "body" in init ? { ...init, body: scrubBody(init.body) } : init);
-    };
-  }
-
-  const xhr = win.XMLHttpRequest?.prototype;
-  if (xhr) {
-    const { open, send: post } = xhr;
-    const measured = new WeakSet<object>();
-    xhr.open = function (this: XhrProto, method, url, ...rest) {
-      const to = String(url);
-      if (isMeasurement(to)) measured.add(this);
-      else measured.delete(this);
-      open.call(this, method, measured.has(this) ? scrubWords(to) : url, ...rest);
-    };
-    xhr.send = function (this: XhrProto, body) {
-      post.call(this, measured.has(this) ? scrubBody(body) : body);
-    };
-  }
-}
 
 type Gtag = (...args: unknown[]) => void;
 
@@ -182,14 +110,37 @@ function ensureGtag(win: WindowLike): Gtag {
   return win.gtag;
 }
 
+// The tag's own switch, ga-disable-<id>, follows two things: the reader's consent on this page, and whether a search
+// page is on screen (there GA4 is off: what a reader types is not measured, and the privacy line says so).
+const consentKey = (gaId: string) => `ga-consent-${gaId}`;
+const HELD = "ga-held";
+const setSwitch = (gaId: string, win: WindowLike): void => {
+  win[`ga-disable-${gaId}`] = win[HELD] === true || win[consentKey(gaId)] !== true;
+};
+
+/** Keeps the tag off until the returned function is called, which puts back what consent then says. */
+export function holdGa(gaId: string, win: WindowLike): () => void {
+  win[HELD] = true;
+  setSwitch(gaId, win);
+  return () => {
+    win[HELD] = false;
+    setSwitch(gaId, win);
+  };
+}
+
+/** loadGa, except on a search page: there the tag is not even loaded; it loads on the next page. */
+export function loadGaOn(pathname: string, gaId: string, win: WindowLike, doc: DocumentLike, opts?: { internal?: boolean }): void {
+  if (!isSearchPath(pathname)) loadGa(gaId, win, doc, opts);
+}
+
 /**
  * After consent only: Consent Mode defaults (all denied), the analytics grant, the config, then gtag.js itself.
  * Idempotent: a second call does not add a second script. `internal` marks this browser's traffic (Yotam's own).
  */
 export function loadGa(gaId: string, win: WindowLike, doc: DocumentLike, opts?: { internal?: boolean }): void {
   if (!gaIdFrom(gaId)) return;
-  guardTransport(win); // before gtag.js is on the page, so nothing of it sends around the guard
-  win[`ga-disable-${gaId}`] = false;
+  win[consentKey(gaId)] = true;
+  setSwitch(gaId, win);
   const gtag = ensureGtag(win);
   if (doc.getElementById(SCRIPT_ID)) {
     gtag("consent", "update", { analytics_storage: "granted" });
@@ -213,7 +164,8 @@ export function loadGa(gaId: string, win: WindowLike, doc: DocumentLike, opts?: 
 
 /** Withdrawal: consent back to denied, the tag disabled for the rest of the page, and the _ga cookies deleted. */
 export function revokeGa(gaId: string, win: WindowLike, doc: DocumentLike): void {
-  win[`ga-disable-${gaId}`] = true;
+  win[consentKey(gaId)] = false;
+  setSwitch(gaId, win);
   if (win.gtag) win.gtag("consent", "update", { ...CONSENT_DEFAULT });
   const host = doc.location?.hostname ?? "";
   const parts = host.split(".");

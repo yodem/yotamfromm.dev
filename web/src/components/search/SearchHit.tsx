@@ -34,6 +34,11 @@ export default function SearchHit({ hit, locale, type, places }: { hit: Hit; loc
         <p className="hit-meta" lang={locale} dir={dirOf(locale)}>
           <span className="card-type">{type}</span>
           <time dateTime={date.dateTime}>{date.text}</time>
+          {hit.labels?.map((l) => (
+            <bdi key={l.text} className="hit-label">
+              {marked(l.text, l.ranges)}
+            </bdi>
+          ))}
           {places ? <span>{places}</span> : null}
         </p>
       </div>

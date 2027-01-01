@@ -1,13 +1,14 @@
-// The search page says "your words are not sent anywhere". The words live after "#q=" in the address, so every path
-// that could carry them out of the browser is checked here.
+// The search page says "your words are not sent anywhere". The words never stay in the address (history.state holds
+// them) and GA4 is off on a search page; every other path that could carry them out is checked here too.
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { guardTransport, loadGa, scrubWords, writeConsent, type DocumentLike, type WindowLike } from "../../src/components/engagement/AnalyticsCore";
+import { holdGa, loadGa, loadGaOn, revokeGa, writeConsent, type DocumentLike, type WindowLike } from "../../src/components/engagement/AnalyticsCore";
 import { beforeSend } from "../../src/components/engagement/VercelInsights";
 import { clickEvent, type ElLike } from "../../src/lib/analytics/click-map";
 import { gaEvent, type GaEnv } from "../../src/lib/analytics/ga-events";
 import { INITIAL_READ_STATE, nextReadEvents } from "../../src/lib/analytics/read-depth";
+import { keepWords, keptWords, takeWords, tellRouter } from "../../src/lib/search/address";
 
 const SRC = path.resolve(__dirname, "../../src");
 const source = (file: string) => readFileSync(path.join(SRC, file), "utf8");
@@ -25,80 +26,145 @@ const carries = (s: string) => [WORD, encodeURIComponent(WORD), encodeURICompone
 
 afterEach(() => vi.unstubAllGlobals());
 
-/** A window that records what really leaves through each transport. */
-function network() {
-  const out: string[] = [];
-  class Xhr {
-    url = "";
-    open(_method: string, url: string | URL) {
-      this.url = String(url);
-    }
-    send(body?: unknown) {
-      out.push(`${this.url}\n${String(body ?? "")}`);
-    }
-  }
-  const win = {
-    navigator: {
-      sendBeacon: (url: string | URL, body?: unknown) => (out.push(`${url}\n${String(body ?? "")}`), true),
-    },
-    fetch: (input: unknown, init?: { body?: unknown }) => {
-      out.push(`${input instanceof Request ? input.url : String(input)}\n${String(init?.body ?? "")}`);
-      return Promise.resolve();
-    },
-    XMLHttpRequest: Xhr,
+/** A window with an address and a history: `heard` is what a tag that wraps history.replaceState is told. */
+function browser(href: string, state: Record<string, unknown> | null) {
+  const heard: unknown[][] = [];
+  const native = function (this: { state: unknown }, data: unknown, _unused: string, url: string) {
+    this.state = data;
+    location.href = new URL(url, location.href).href;
   };
-  return { win, out };
+  const location = {
+    href,
+    get hash() {
+      return new URL(this.href).hash;
+    },
+    get pathname() {
+      return new URL(this.href).pathname;
+    },
+    get search() {
+      return new URL(this.href).search;
+    },
+  };
+  const history = {
+    state,
+    replaceState(data: unknown, unused: string, url: string) {
+      heard.push([data, url]);
+      native.call(this, data, unused, url);
+    },
+  };
+  vi.stubGlobal("window", { location, history });
+  vi.stubGlobal("History", { prototype: { replaceState: native } });
+  return { location, history, heard };
 }
 
-const COLLECT = "https://region1.google-analytics.com/g/collect";
-// What gtag.js builds for its own page view after a history change: the address and the previous one.
-const hit = new URLSearchParams({ v: "2", tid: ID, en: "page_view", dl: PAGE, dr: `${SITE}/developer/search/#q=${WORD}` }).toString();
+describe("the words never stay in the address", () => {
+  const next = { __NA: true, __PRIVATE_NEXTJS_INTERNALS_TREE: { tree: 1 } };
 
-describe("GA4: nothing the tag sends carries the words", () => {
-  const through = {
-    sendBeacon: (w: ReturnType<typeof network>["win"]) => w.navigator.sendBeacon(`${COLLECT}?${hit}`, hit),
-    fetch: (w: ReturnType<typeof network>["win"]) => w.fetch(`${COLLECT}?${hit}`, { body: hit }),
-    "fetch with a Request": (w: ReturnType<typeof network>["win"]) => w.fetch(new Request(`${COLLECT}?${hit}`)),
-    XMLHttpRequest: (w: ReturnType<typeof network>["win"]) => {
-      const x = new w.XMLHttpRequest();
-      x.open("POST", `${COLLECT}?${hit}`);
-      x.send(new URLSearchParams(hit));
-    },
-  };
-  for (const [name, send] of Object.entries(through)) {
-    it(`${name}, once GA is loaded (also on another page, before the search)`, () => {
-      const { win, out } = network();
-      const added: unknown[] = [];
-      const doc: DocumentLike = {
-        createElement: () => ({ async: false, src: "", id: "" }),
-        getElementById: () => null,
-        head: { appendChild: (n) => added.push(n) },
-        cookie: "",
-      };
-      loadGa(ID, win as unknown as WindowLike, doc);
-      expect(added).toHaveLength(1);
-      send(win);
-      expect(out).toHaveLength(1);
-      expect(carries(out[0])).toBe(false);
-      // the rest of the hit still arrives
-      expect(out[0]).toContain("en=page_view");
-      expect(out[0]).toContain(encodeURIComponent(`${SITE}/search/`));
-    });
-  }
-
-  it("leaves the site's own requests as they are, and is installed once", () => {
-    const { win, out } = network();
-    guardTransport(win);
-    const first = win.fetch;
-    guardTransport(win);
-    expect(win.fetch).toBe(first);
-    void win.fetch("/api/contact/", { body: "see #q=abc" });
-    expect(out[0]).toBe("/api/contact/\nsee #q=abc");
+  it("an address that arrives with #q= loses it, and the words sit beside what Next keeps", () => {
+    const b = browser(`${PAGE}`, { ...next });
+    expect(takeWords()).toBe(WORD);
+    expect(b.location.href).toBe(`${SITE}/search/`);
+    expect(b.history.state).toEqual({ ...next, siteSearch: WORD });
+    expect(b.heard).toEqual([]); // no wrapped replaceState saw it, so no tag did
+    expect(keptWords()).toBe(WORD);
+    expect(takeWords()).toBeNull();
   });
 
-  it("cuts a hand-written address too, and a JSON body", () => {
-    expect(carries(scrubWords(`{"o":"${SITE}/search/#q=a&b=${WORD}"}`))).toBe(false);
-    expect(scrubWords(`{"o":"${SITE}/search/#q=${WORD}"}`)).toBe(`{"o":"${SITE}/search/"}`);
+  it("typing writes the state only", () => {
+    const b = browser(`${SITE}/search/?x=1`, { ...next });
+    keepWords(WORD);
+    expect(b.location.href).toBe(`${SITE}/search/?x=1`);
+    expect(b.history.state).toEqual({ ...next, siteSearch: WORD });
+    expect(b.heard).toEqual([]);
+  });
+
+  it("another anchor or a broken address is not a search", () => {
+    const b = browser(`${SITE}/search/#main`, null);
+    expect(takeWords()).toBeNull();
+    expect(b.location.hash).toBe("#main");
+    b.location.href = `${SITE}/search/#q=%E0%A4%A`;
+    expect(takeWords()).toBe("");
+    expect(b.location.href).toBe(`${SITE}/search/`);
+  });
+
+  it("the router is handed the clean address without its own keys, which it adds back", () => {
+    const b = browser(`${SITE}/search/`, { ...next, siteSearch: WORD });
+    tellRouter();
+    expect(b.heard).toEqual([[{ siteSearch: WORD }, "/search/"]]);
+  });
+
+  it("the search page takes them before any effect of the analytics, and keeps them out of the address", () => {
+    const page = source("components/search/SearchPage.tsx");
+    expect(page).toMatch(/useLayoutEffect\(\(\) => \{\s*setFirst[\s\S]{0,200}takeWords\(\)/);
+    expect(page).not.toMatch(/`#q=|replaceState|location\.hash/);
+    // the two ways in that still arrive with an address
+    expect(source("components/search/SearchEntry.tsx")).toContain("`${href}#q=${encodeURIComponent(words)}`");
+  });
+});
+
+describe("GA4 is off on a search page", () => {
+  function tag() {
+    const added: string[] = [];
+    const win: WindowLike = {};
+    const doc: DocumentLike = {
+      createElement: () => ({ async: false, src: "", id: "" }),
+      getElementById: (id) => (added.includes(id) ? {} : null),
+      head: { appendChild: (n) => added.push(n.id) },
+      cookie: "",
+    };
+    const off = () => win[`ga-disable-${ID}`];
+    return { win, doc, added, off };
+  }
+
+  it("is not even loaded on one, and loads on the next page", () => {
+    const t = tag();
+    for (const path of ["/search/", "/developer/search/"]) loadGaOn(path, ID, t.win, t.doc);
+    expect(t.added).toEqual([]);
+    loadGaOn("/developer/", ID, t.win, t.doc);
+    expect(t.added).toHaveLength(1);
+    expect(t.off()).toBe(false);
+  });
+
+  it("loaded elsewhere, it is switched off while the page is held and back on after", () => {
+    const t = tag();
+    loadGa(ID, t.win, t.doc);
+    const release = holdGa(ID, t.win);
+    expect(t.off()).toBe(true);
+    release();
+    expect(t.off()).toBe(false);
+  });
+
+  it("consent given on a search page: still off there, on after leaving", () => {
+    const t = tag();
+    const release = holdGa(ID, t.win);
+    loadGa(ID, t.win, t.doc);
+    expect(t.off()).toBe(true);
+    release();
+    expect(t.off()).toBe(false);
+  });
+
+  it("consent withdrawn on a search page: off there and off after", () => {
+    const t = tag();
+    loadGa(ID, t.win, t.doc);
+    const release = holdGa(ID, t.win);
+    revokeGa(ID, t.win, t.doc);
+    release();
+    expect(t.off()).toBe(true);
+  });
+
+  it("without consent, leaving a search page does not switch it on", () => {
+    const t = tag();
+    holdGa(ID, t.win)();
+    expect(t.off()).toBe(true);
+  });
+
+  it("the search page holds it before it can load, and Back to a search page holds it at once", () => {
+    expect(source("components/search/SearchPage.tsx")).toMatch(/useLayoutEffect\(\(\) => \{\s*const gaId = configuredGaId\(\);\s*return gaId \? holdGa\(/);
+    const client = source("components/engagement/AnalyticsClient.tsx");
+    expect(client).not.toMatch(/\bloadGa\(/);
+    expect(client).toContain('window.addEventListener("popstate", onPop, true)');
+    // the header link is the one client navigation into a search page: off before the router pushes the address
+    expect(source("components/search/SearchEntry.tsx")).toContain("holdGa(gaId, window as never)");
   });
 
   it("every event of our own carries the address without its fragment, whole", () => {
@@ -131,15 +197,6 @@ describe("Vercel Analytics and Speed Insights", () => {
     const direct = allSource().filter((f) => /from "@vercel\/(analytics|speed-insights)/.test(readFileSync(f, "utf8")));
     expect(direct.map((f) => path.relative(SRC, f))).toEqual(["components/engagement/VercelInsights.tsx"]);
     expect(source("components/engagement/VercelInsights.tsx").match(/beforeSend=\{beforeSend\}/g)).toHaveLength(2);
-  });
-
-  it("whatever else their scripts send to /_vercel/ is cut too", () => {
-    const { win, out } = network();
-    guardTransport(win);
-    win.navigator.sendBeacon("/_vercel/insights/view", JSON.stringify({ o: PAGE, r: PAGE }));
-    void win.fetch("/_vercel/speed-insights/vitals", { body: JSON.stringify({ href: PAGE }) });
-    expect(out).toHaveLength(2);
-    expect(carries(out.join())).toBe(false);
   });
 });
 
@@ -200,10 +257,7 @@ describe("the other ways out", () => {
     expect(source("components/search/SearchHit.tsx")).toContain("href={piece.url}");
   });
 
-  it("the server: the words are written after the # only, and the field has no name to submit", () => {
-    const page = source("components/search/SearchPage.tsx");
-    expect(page).toContain("`#q=${encodeURIComponent(words)}`");
-    expect(source("components/search/SearchEntry.tsx")).toContain("`${href}#q=${encodeURIComponent(words)}`");
-    expect(page + source("components/search/SearchField.tsx")).not.toMatch(/\?q=|\bname="q"/);
+  it("the server: the field has no name to submit, and no query string carries the words", () => {
+    expect(source("components/search/SearchPage.tsx") + source("components/search/SearchField.tsx")).not.toMatch(/\?q=|\bname="q"/);
   });
 });

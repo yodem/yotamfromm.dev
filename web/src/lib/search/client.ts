@@ -97,6 +97,7 @@ export function createSearchClient(options: ClientOptions = {}): SearchClient {
       const timer = setTimeout(() => {
         waiting.delete(req.id);
         done({ ok: false, reason: "timeout" } as T);
+        if (worker) fallBack(); // it stopped answering: end it, so that a retry is answered
       }, timeoutMs + 10_000); // room for indexing after a slow download
       waiting.set(req.id, {
         req,

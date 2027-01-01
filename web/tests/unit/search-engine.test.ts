@@ -1,4 +1,4 @@
-import { beforeAll, describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vitest";
 import { createSearchClient, type Answer } from "../../src/lib/search/client";
 import { Engine, MAX_WORDS, pieceId, splitHits, type Facts } from "../../src/lib/search/engine";
 import { searchMeta, searchText } from "../../src/lib/search/index-data";
@@ -79,6 +79,16 @@ describe("ranking and passages", () => {
 
   it("ranks title, then tags, then summary, then body", () => {
     expect(slugs(e, "אהבה")).toEqual(["title", "tag", "summary", "body"]);
+  });
+
+  it("says which tag or series matched when nothing else shows why", () => {
+    const s = built([piece("p", { tags: ["אהבה", "שלום"], series: { he: "פרשת שבוע", en: "Weekly portion" } })], { p: "טקסט" });
+    const why = (q: string) => s.search(q).hits[0].labels?.map((l) => [l.text, marked(l.text, l.ranges)]);
+    expect(why("אהבה")).toEqual([["אהבה", ["אהבה"]]]);
+    expect(why("portion")).toEqual([["Weekly portion", ["portion"]]]);
+    expect(why("טקסט")).toBeUndefined();
+    const t = built([piece("t", { title: "אהבה", tags: ["אהבה"] })]);
+    expect(t.search("אהבה").hits[0].labels).toBeUndefined();
   });
 
   it("finds a series by either name", () => {
@@ -214,5 +224,43 @@ describe("the client (on the page, as when workers are missing)", () => {
     expect(count(await c.search("אור"))).toBe(1);
     expect(await c.loadText()).toEqual({ ok: true });
     expect(count(await c.search("אור"))).toBe(2);
+  });
+
+  it("a text file that lacks a piece is asked for once past the cache, then is a failed file", async () => {
+    const asked: (RequestCache | undefined)[] = [];
+    const old = JSON.stringify({ v: 1, text: { "together/a": "" } });
+    const serving = (fresh: string) =>
+      (async (url: unknown, init?: RequestInit) => {
+        if (String(url).endsWith("meta.json")) return new Response(meta);
+        asked.push(init?.cache);
+        return new Response(init?.cache === "reload" ? fresh : old);
+      }) as typeof fetch;
+
+    const healed = createSearchClient({ createWorker: null, fetch: serving(text) });
+    expect(await healed.loadText()).toEqual({ ok: true });
+    expect(asked).toEqual([undefined, "reload"]);
+    expect(count(await healed.search("אור"))).toBe(2);
+
+    const stuck = createSearchClient({ createWorker: null, fetch: serving(old) });
+    expect(await stuck.loadText()).toEqual({ ok: false, reason: "bad-file" });
+    expect(await stuck.search("אור")).toMatchObject({ state: "found", titlesOnly: true });
+  });
+
+  it("ends a worker that never answers and goes on in the page, so a retry is answered", async () => {
+    vi.useFakeTimers();
+    try {
+      let ended = 0;
+      const silent = () => ({ postMessage() {}, addEventListener() {}, terminate: () => void ended++ }) as unknown as Worker;
+      const c = createSearchClient({ createWorker: silent, fetch: serve(new Set()), timeoutMs: 100 });
+      const first = c.loadMeta();
+      await vi.advanceTimersByTimeAsync(20_000);
+      expect(await first).toEqual({ ok: false, reason: "timeout" });
+      expect(ended).toBe(1);
+      const again = c.loadMeta();
+      await vi.advanceTimersByTimeAsync(20_000);
+      expect(await again).toMatchObject({ ok: true });
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

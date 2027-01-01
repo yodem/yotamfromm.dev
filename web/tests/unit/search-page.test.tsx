@@ -10,6 +10,7 @@ const nav = vi.hoisted(() => ({ pathname: "/search/" }));
 vi.mock("next/navigation", () => ({ usePathname: () => nav.pathname}));
 
 import sitemap from "@/app/sitemap";
+import PartCounts from "@/components/search/PartCounts";
 import SearchEntry, { DrawerSearch } from "@/components/search/SearchEntry";
 import SearchHit, { flowOf } from "@/components/search/SearchHit";
 import SearchRoute from "@/components/search/SearchRoute";
@@ -90,6 +91,20 @@ describe("one result", () => {
   it("shows the creation day, and month and year for an estimate", () => {
     expect(html()).toContain('<time dateTime="2026-03-14">March 14, 2026</time>');
     expect(html({ approx: true })).toContain('<time dateTime="2026-03">March 2026</time>');
+  });
+  it("shows the tag or series that matched, with the same mark", () => {
+    const found: Hit = { ...hit(), labels: [{ text: "Weekly portion", ranges: [[7, 14]] }] };
+    const out = renderToStaticMarkup(h(SearchHit, { hit: found, locale: "en", type: "Post" }));
+    expect(out).toContain('<bdi class="hit-label">Weekly <mark>portion</mark></bdi>');
+  });
+  it("a part with no result is no link in the phone row: its panel is hidden there", () => {
+    const out = renderToStaticMarkup(
+      h(PartCounts, { label: "Parts", parts: [{ mode: "developer", name: "Developer", count: 2 }, { mode: "together", name: "Together", count: 0 }] }),
+    );
+    expect(out.match(/<a /g)).toHaveLength(1);
+    expect(out).toContain('href="#side-developer"');
+    expect(out).not.toContain('href="#side-together"');
+    expect(out).toContain('<span data-empty="">');
   });
   it("a passage runs in the direction of most of its letters", () => {
     expect(flowOf("Rosenzweig writes about תשובה").dir).toBe("ltr");

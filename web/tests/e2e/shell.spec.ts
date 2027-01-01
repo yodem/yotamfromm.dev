@@ -93,8 +93,9 @@ for (const size of [
           await expect(input).not.toBeFocused();
           await input.fill("agent");
           await input.press("Enter");
-          await expect(page).toHaveURL(new RegExp(`${to}#q=agent$`));
           await expect(page.locator("main .hit").first()).toBeVisible();
+          await expect(page).toHaveURL(new RegExp(`${to}$`)); // the words leave the address on arrival
+          await expect(page.locator("input[data-search-page-field]")).toHaveValue("agent");
         } else {
           await expect(page.locator(".menu-panel .drawer-search")).toBeHidden();
           const entry = page.locator(".site-header .search-entry");
@@ -134,13 +135,13 @@ for (const size of [
         await input.press("Enter");
         await expect(page.locator(".menu-panel")).toBeHidden();
         await expect(page.locator("input[data-search-page-field]")).toHaveValue("קאנט");
-        await expect(page).toHaveURL(new RegExp(`#q=${encodeURIComponent("קאנט")}$`));
+        await expect(page).toHaveURL(/\/search\/$/);
         await expect(page.locator("main .hit-title", { hasText: "קאנט" }).first()).toBeVisible();
         await expect(page.getByRole("heading", { name: "תוצאות החיפוש" })).toBeFocused();
       } else {
         await page.locator(".site-header .search-entry").click();
         await expect(page.locator("input[data-search-page-field]")).toBeFocused();
-        await expect(page).toHaveURL(/#q=agent$/);
+        await expect(page.locator("input[data-search-page-field]")).toHaveValue("agent");
         // the mode switch still leads to a mode's home
         await expect(page.locator('.mode-toggle a[data-target="developer"]')).toHaveAttribute("href", "/developer/");
       }

@@ -46,7 +46,7 @@ goes through its owner below.
   only, the staged cover via `/preview-media/<slug>/`; otherwise the folio placeholder.
 - Site search (2027-01-01, ADR 0008): `/search/` and `/developer/search/` (noindex, not in the sitemap), a header link
   from 64rem, a field in the phone menu and Ctrl or Cmd and K. It runs in the browser over `/search-index/*.json`; no query
-  is sent or logged. `lib/search/normalize.ts` serves it and the CMS's own list and media search.
+  is sent or logged. The words stay in `history.state`, not in the address; GA4 is off there. `lib/search/normalize.ts` serves it and the CMS's own list and media search.
 - `components/ui/DraftTag`, `components/ui/DraftBanner`: preview-only marks.
 - Home (2026-12-23): `components/home/HomeHero`, then `HomeModes` (one section per mode). The mode homes and indexes open with
   `components/scene/SceneHead`. The guide character: `components/guide/Guide.tsx` (`GuideHint`, `ModeFigure`),
