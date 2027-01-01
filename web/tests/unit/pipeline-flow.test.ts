@@ -1,5 +1,7 @@
 // The deterministic steps of the /content pipeline: mode routing, the thesis gate, the rewrite-once rule for
 // citations, the Developer fact check, the drafting provider switch, the draft writer and publish-check.
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { ContentItem } from "@/lib/schema";
 import {
@@ -15,7 +17,7 @@ import { selectDraftingProvider, geminiAdapter } from "../../scripts/content/pro
 import { buildDraftItem, unregisteredDraftTags } from "../../scripts/content/draft-item";
 import { publishCheck } from "../../scripts/content/publish-check";
 import { diffParagraphs } from "../../scripts/content/revise";
-import { checkVoiceProfile } from "../../scripts/content/voice-check";
+import { VOICE_MODES, checkVoiceProfile, readVoiceBook, voiceFile } from "../../scripts/content/voice-book";
 import { extractQuotes, normalizeHebrew } from "../../scripts/content/quote-check";
 
 const deps = { extract: extractQuotes, normalize: (s: string) => normalizeHebrew(s) };
@@ -285,30 +287,49 @@ describe("diffParagraphs (revise learns from Yotam's rewrites)", () => {
   });
 });
 
-describe("checkVoiceProfile (stub check, after academic-writer's definition)", () => {
-  const real = [
-    "# Voice profile: philosopher",
-    "",
-    "## Core voice",
-    "He opens with a puzzle and states his thesis in the first paragraph of the post.",
-    "",
-    "## Exemplars",
-    '- "ואף על פי כן, אותה מסורת שמרה את שמו" (source: https://religousphilosophy.com/blog/bilaam_and_moses)',
-    '- "בלעם ידע; לא עשה." (source: https://religousphilosophy.com/blog/bilaam_and_moses)',
-    '- "הנבואה אינה מנותקת מהעולם אלא נולדת מתוכו." (source: https://religousphilosophy.com/blog/prophecy-as-a-reflection-of-the-soul-ezekiel)',
-  ].join("\n");
-  it("accepts a profile with content and at least three sourced exemplars", () => {
-    expect(checkVoiceProfile(real)).toEqual({ populated: true, reasons: [], exemplars: 3 });
+describe("the voice files are copies of the voice book", () => {
+  const page = (title: string, body: string) => `# Voice · ${title}\n\n> Load this page when: x.\n\n${body}\n`;
+  const titles = ["Start here: which page", "Shared ground", "Hebrew posts", "Facebook and LinkedIn", "English developer posts", "Books"];
+  const book = titles.map((t) => page(t, `text of ${t}\n\n## Inner\n\n- rule`)).join("\n");
+
+  it("each file has the ground first and the pages of its kind, one level down, without load lines or other kinds", () => {
+    const file = voiceFile("developer", book);
+    expect(file.match(/^## .+$/gm)).toEqual(["## Shared ground", "## English developer posts", "## Facebook and LinkedIn"]);
+    expect(file).toContain("### Inner");
+    expect(file).not.toContain("Load this page");
+    expect(file).not.toContain("text of Books");
+    for (const mode of VOICE_MODES) expect(checkVoiceProfile(mode, voiceFile(mode, book))).toEqual({ populated: true, reasons: [] });
   });
-  it("flags a missing file, an empty template and unsourced exemplars", () => {
-    expect(checkVoiceProfile(undefined).reasons).toEqual(["missing"]);
-    expect(checkVoiceProfile("# Voice profile: x\n\n## Core voice\n_Empty._\n").reasons).toContain("all_sections_empty");
-    const unsourced = real.replace(/ \(source: [^)]+\)/g, "");
-    expect(checkVoiceProfile(unsourced).reasons).toContain("too_few_sourced_exemplars");
+  it("a missing page stops the pull", () => {
+    expect(() => voiceFile("philosopher", book.replace("Voice · Hebrew posts", "Voice · Posts"))).toThrow('no page "Voice · Hebrew posts"');
+  });
+  it("a missing, hand-made or cut file is no profile", () => {
+    expect(checkVoiceProfile("together", undefined).reasons).toEqual(["missing"]);
+    expect(checkVoiceProfile("together", "# Voice profile: x\n").reasons).toEqual(["not_a_copy_of_the_voice_book", "missing_part"]);
+    expect(checkVoiceProfile("together", voiceFile("developer", book)).reasons).toEqual(["missing_part"]);
+    expect(checkVoiceProfile("together", voiceFile("together", book).replace("- rule", "- another rule")).reasons).toEqual(["changed_by_hand"]);
+  });
+  it("reads every page, and every part of a long one", () => {
+    const calls: string[] = [];
+    const text = readVoiceBook((args) => {
+      calls.push(args.slice(3, -2).join(" "));
+      const n = Number(args[4]);
+      const part = args.includes("--part") ? Number(args[6]) : 1;
+      return JSON.stringify({
+        items: [{ pageCount: 2, pages: [{ pageNum: n, content: `${n}.${part} `, part, parts: n === 2 ? 2 : 1 }], next: n === 2 && part === 1 ? { pages: "2", part: 2 } : null }],
+      });
+    });
+    expect(text).toBe("1.1 \n2.1 2.2 ");
+    expect(calls).toEqual(["--pages 1", "--pages 2", "--pages 2 --part 2"]);
+    expect(() => readVoiceBook(() => JSON.stringify({ items: [{ pageCount: 1, pages: [{ pageNum: 1, content: "x", part: 1, parts: 2 }], next: null }] }))).toThrow("wrong part");
+  });
+  it("the committed copies are full copies", () => {
+    for (const mode of VOICE_MODES) {
+      expect(checkVoiceProfile(mode, readFileSync(path.resolve(__dirname, `../../../voice/${mode}.md`), "utf8")).populated).toBe(true);
+    }
   });
 });
 
-// Regression tests for the 2026-10-23 review findings (cite-pass, publish-check, fact-check).
 describe("review fixes: elision boundaries in verified evidence", () => {
   const ev = [{ quote: "אבג דהו [...] זחט יכל", verified: true }];
   const failing = (md: string) => paragraphVerdicts(md, ev, deps)[0].failing;

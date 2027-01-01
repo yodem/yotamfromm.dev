@@ -1,85 +1,63 @@
-# Voice profile: developer (המפתח)
+# Voice: developer
 
-> Updated 2026-10-22 by the Phase 4 overnight agent (site v3). **Status: provisional.** Yotam has not reviewed it yet.
-> **Developer posts are written in English, left to right (R-DW-01).** The LinkedIn post that points to one is in
-> Hebrew.
-> Evidence strength: **thin.**
-> - The evidence is the English READMEs of his public repos, which he probably co-wrote with Claude, plus his own
->   typed requests.
-> - His first Developer posts are the calibration set:
->   run `/content revise` on each one.
+> A copy of the voice book in Trove. Do not edit it here: change the book through the `trove:book-writer` agent, then run
+> `node web/scripts/content/pipeline.mjs voice-pull`. Where a later part differs from "Shared ground", the later part wins.
+> Digest: 47c9a81d674b8efe
 
-## Sources
-- **The READMEs of his public repos** (github.com/yodem), read on 2026-10-22: `academic-writer`,
-  `agentic-label-engineering`, `hebrew-book-producer`, `maagarim-reader`, `learn-toolkit`.
-- **His own typed request for this site,** verbatim in `~/dev/ops-2026-10-22-yotam-site-v3/goal.md`. It is chat
-  register, kept as evidence of directness, not as a register to imitate.
-- **Not used:**
-  - the sample Developer posts in `web/content/posts/dev` (`sample: true`, English, written for him);
-  - his Trove journals (Projects & Journals, Way of Work), which are agent-written session summaries. Only the facts
-    they record may be cited, through the fact check, never as his prose.
+## Shared ground
 
-## Core voice
-- **The problem comes first, and it is the reader's problem too:** open with the general question anyone in his
-  place has ("how do I use every allowance I pay for each month without spending more money or time?"), not with
-  an anecdote; the story comes later, as evidence. Then the mechanism.
-- **Method before build:** the general method he took, as a few short steps, then the specifics of what he built.
-- **A review of a concept sets out the options, then his pick (Yotam, 2026-11-27):** when a post reviews a concept
-  or a practice, show several options from several sources, including where they disagree, and only then what he
-  would choose. No single talk or podcast carries the section. Every named person or episode gets a link.
-  Not every post: a project story or a how-I-built-it post keeps its own shape.
-- **Tools in prose, not listings:** say what the CLI does and how Claude runs the work. At most one real prompt as
-  an example; no config files, flag lists or terminal output. This rule is for posts: "How I work" pages and project
-  pages carry the commands to copy.
-- **About 1,500 prose words** is the target (prose-shape still enforces 1,200 to 3,000).
-- **The mechanism is shown, not claimed.** He names the actual command, the file or the exit code (`ale verify`,
-  `code-review-x`) and says what decides the outcome.
-- **The reader is a non-expert.** He defines jargon in parentheses the first time it appears, as in "a plugin (an
-  add-on)", and keeps the step-by-step concrete ("Each step says what you should see").
-- **He bounds his claims.** He writes "only X can do Y" and gives conditions. Numbers appear only when measured,
-  with what was measured. The fact check enforces this.
-- **He is shown, not selling.** There is no "hire me" and no services pitch (design doc). The page may end with a
-  quiet "want to talk about this? get in touch".
-- **He is direct about what he does not want.** His own requests name dislikes plainly ("I dont like the
-  philosopher font"). Prose may do the same: say what was retired and why.
+A rule stands here only when at least two kinds of writing show it.
 
-## Facts (the Developer check, instead of citations)
-- **Every number, percentage or multiplier must trace** to an approved fact in `web/content/cv-facts.json` (status
-  `approved`) or to a repo file the draft cites. Anything else is flagged (`/content cite-check`).
-- **Facts from the 2026-10-04 AI-enablement CV are disputed** (design doc) until Yotam approves them, so they are
-  never used unapproved.
-- **His current role and credibility come from Sefaria, never as a client.**
+### How Yotam argues
 
-## Refusals (never)
-- Invented numbers, titles, clients or results.
-- Hype words that claim instead of showing: מהפכני, חסר תקדים, game-changer.
-- Decorative terminal theatre in prose: mono is for real commands only.
-- The word "phil" in any copy.
+- **The main figure is "not X but Y".** לא הרשעה אלא חקירה; לא בגלל חטא, אלא פשוט כשאנחנו עסוקים. Counted: about 30 times in 10,000 words in papers, in the book and on Facebook. Use it where the contrast is real, at most once in a paragraph.
+- **Yotam says which claim is their own, once and modestly:** לדעתי, אני חושב, אני תומך יותר ב. Counted in all three. No stronger announcement, and no apology next to it.
+- **The source speaks first, then Yotam says what it means.** Quote word for word, give the place, then one or two sentences of reading. When an agent shortened a quotation with [...], Yotam put the whole passage back (vayeshev-philo-joseph-statesman).
+- **Say what the source shows and no more.** A reading that goes beyond it is marked as a guess: "זו סברה יותר מהוכחה" (Yotam, 2026-11-05).
+- **The thesis is Yotam's.** Ask for it; never invent it, and never invent an event, a feeling or a view.
 
-## Exemplars (verbatim)
-These are checked word for word with `pipeline.mjs verify-exemplars`. All 8 lines matched on 2026-10-22.
-- “When several coding agents work from one plan, the weak point is the word "done".” (source: https://github.com/yodem/agentic-label-engineering)
-- “An agent can say it finished while the tests fail, drift outside the files it was meant to touch, or stall without anyone noticing.” (source: https://github.com/yodem/agentic-label-engineering)
-- “ALE moves those judgments out of the agents and into code” (source: https://github.com/yodem/agentic-label-engineering)
-- “You talk with Claude in plain language.” (source: https://github.com/yodem/academic-writer)
-- “The plugin takes you from a rough topic to a footnoted Word file: it reads the sources you choose, helps you settle a thesis and an outline, drafts in your own style, checks every citation against your sources, and then folds your Word comments back into the text.” (source: https://github.com/yodem/academic-writer)
-- “You install once.” (source: https://github.com/yodem/academic-writer)
-- “Each step says what you should see.” (source: https://github.com/yodem/academic-writer)
-- “I think the developer part should have way more signs of AI/terminal and developer stuff” (source: ~/dev/ops-2026-10-22-yotam-site-v3/goal.md)
+### How it sounds
 
-## Partial: not known yet
-- How long a Developer post should be, and whether it uses headings.
-- Whether he writes "I" or a neutral voice for a project story (problem → what I built → what changed).
+- **The plain word, not the lofty one.** תשובה ברורה, not תשובה סגורה; עבודה, not עמל (Yotam, 2026-11-13 and 2026-12-04).
+- **Sentences of ordinary length, uneven.** Counted: the middle sentence has 20 words in papers and 15 in the book, and about one in ten passes 30. A short one closes a long run: "לא קורבנות, הזדמנות אמיתית."
+- **אך and אבל carry the contrasts, לכן and כלומר the steps.** Counted: אך is the commonest of them in papers and in the book. On Facebook it is אבל. ברם is in none of them.
+- **No kitsch:** no closing lesson, no circle back to the opening, no image that decorates ("קיטשי וזה לא הדרך שלי", Yotam, 2026-10-30).
+- **No praise for one's own claim:** "תיאור", not "תיאור מדויק" (Yotam, 2026-12-15).
 
-## For Yotam to answer
-1. Name one claim about AI work that you refuse to make publicly.
-2. Which of your repos tells its story best, and why?
-3. Are there numbers you are comfortable publishing (trial results, test counts)? Approve them in `cv-facts.json`.
+### How it is built
 
-## Changelog
-- 2026-10-22: created (v0, provisional) from the repo READMEs and his request text.
-- 2026-11-05 (google-ai-pro-hub, /content revise): open with the reader's general problem; method before build;
-  tools in prose with at most one prompt; ~1,500 words target. Replaces the narrower "problem comes first" line.
-  Approved by Yotam ("b - all four").
-- 2026-11-27 (software-factory-foundations): concept reviews set out several sourced options, then his pick.
-- 2026-12-23: posts are English, left to right (R-DW-01); Hebrew register notes removed; commands to copy belong on "How I work" and project pages (yotam-site-2, option A).
+- **Tell the reader where the text goes, in one plain sentence,** and then keep that order.
+- **One step in each paragraph.** Cut a sentence that repeats the one before it.
+- **Vary the shape.** "זה לא אמור להיות תבנית" (Yotam, 2026-11-10). Never copy the opening or the ending of the last piece.
+- **What Yotam says in an interview or a chat is raw material, not text.** Outline first, then write connected prose (Yotam, 2026-12-30).
+
+## English developer posts
+
+- **Open with the reader's general problem,** not with an anecdote. The story comes later, as evidence (Yotam, 2026-11-05).
+- **The method first, in a few short steps; then what was built.**
+- **When you review an idea, show several options from several sources and where they disagree, then Yotam's choice** (2026-11-27). A story of a project keeps its own shape.
+- **Tools in prose.** At most one real prompt; no settings, lists of flags or terminal output. Pages under "How I work" and project pages do carry the commands.
+- **Show the mechanism:** name the command, the file or the exit code that decides.
+- **Explain a term the first time:** "a plugin (an add-on)".
+- **Limit each claim.** A number only when it was measured, with what was measured. No invented titles, clients or results.
+- **Say plainly what did not work and what was dropped.**
+- **Do not sell.** No "hire me". Sefaria is where Yotam works, never a client.
+- **Declare an interest:** "Sahar Carmel, co-founder and CTO of Trove (where I keep this research, so weigh that)".
+- About 1,500 words.
+
+The rules on form and commands are on the page "Web · Developer writing: posts, project pages and How I work" of "Yotam's Website Rules". In questions of voice, the voice book wins.
+
+## Facebook and LinkedIn
+
+Two or three paragraphs in Hebrew. No headings, hashtags, emoji or places in brackets. Everything in it already stands in the piece.
+
+- **The first sentence catches the reader:** a sharp claim or a surprising detail. "העם היהודי התחיל מכד מים שנערה נתנה לזר בצד הדרך." Never "פרשת X נפתחת ב…" and never "בפוסט חדש".
+- **No staged question that you promise to answer later** ("i dont like these questions at all", Yotam, 2026-12-15). An objection is stated as a claim: "אבל זה דיי מוזר כי אי אפשר לבנות חברה על בסיס חסד".
+- **The middle gives the thinkers and their main move, one sentence each,** in plain words.
+- **The last paragraph is Yotam's position in its sharpest form.** Do not open it with "לכן" (2026-12-15).
+- **Spoken Hebrew is welcome:** תכלס, ממש, דיי, "(להבדיל כמובן)". A set phrase becomes its plain meaning.
+- **One short line sends readers to the first comment,** each time a little different: "כהרגלי בקודש יש הרחבה למעוניינים בתגובה הראשונה." Name the full article plainly; no list of sources.
+- A post on the weekly portion ends with "שבת שלום!" on its own line.
+- **These are moves to choose from, not a form to fill:** "nothing strict, it should be varient" (2026-11-10).
+
+LinkedIn posts that point to an English developer post are in Hebrew. There is no published example with Yotam's edits yet, so show the draft.

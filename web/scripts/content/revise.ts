@@ -1,6 +1,6 @@
 // /content revise: learn from Yotam's rewrites. Deterministic part: pair the pipeline's draft with his edited
 // version paragraph by paragraph and list what he rewrote, deleted or added. The command turns these records
-// into proposed voice rules; he approves each before it enters voice/<mode>.md.
+// into proposed voice rules; he approves each before the book-writer agent files it in his voice book in Trove.
 
 export type ParagraphChange =
   | { kind: "rewritten"; before: string; after: string }

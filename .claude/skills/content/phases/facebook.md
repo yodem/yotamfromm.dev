@@ -3,9 +3,7 @@
 Run: `content-runs/$ARGUMENTS/`. Use this for a piece that is already a site item (draft or published). It is not
 for drafting the piece itself (`/content draft`) or learning from his edits (`/content revise`).
 
-0. **Read the voice first:** the "Posts-specific" section of the Trove Voice Store
-   (`trove --no-session items read cmueh5b770twep80i9ivuhuh9 --pages 1`, section `## Posts-specific`) and
-   `voice/<mode>.md`. Where they disagree, `voice/<mode>.md` wins.
+0. **Read the voice first:** `voice/<mode>.md`, whose part "Facebook and LinkedIn" wins over the rest of it.
 1. **Read the piece as it is now:** `web/content/items/<mode>/$ARGUMENTS.md` (his edits included, not `draft.md`),
    plus `meta.json`, `thesis.md` and `quote-results.json`.
 2. **Write `content-runs/$ARGUMENTS/facebook.md`:** Hebrew, **2-3 paragraphs**, no headings, no hashtags, no emoji.
