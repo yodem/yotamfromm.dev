@@ -15,7 +15,7 @@ tags:
   - knowledge-management
   - measurement
 lang: en
-status: draft
+status: published
 aiAssisted: true
 publishedAt: '2027-01-01'
 image:

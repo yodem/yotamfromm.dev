@@ -16,7 +16,7 @@ tags:
   - רמב״ם
   - ריפקטור
 lang: he
-status: draft
+status: published
 publishedAt: '2027-01-01'
 image:
   src: /media/wrapped-or-teshuva/cover.webp
