@@ -16,7 +16,7 @@ import SubscribeSlot from "@/components/slots/SubscribeSlot";
 import DraftBanner from "@/components/ui/DraftBanner";
 import { langAttrs, localeOfMode } from "@/i18n/routing";
 import { developerSeriesPath } from "@/lib/agents/dev-series";
-import { createdOf, readerDate } from "@/lib/created";
+import { createdOf, publishedReader, readerDate } from "@/lib/created";
 import { nextToRead } from "@/lib/content";
 import { LinkedFrom } from "@/components/ItemPage";
 import { renderMarkdown } from "@/lib/markdown";
@@ -48,11 +48,11 @@ export default async function DevReadPage({ item }: { item: Item }) {
   const isProject = item.type === "project";
   // A post shows its publication date. A project page shows when it was created and, because it is the tool's current
   // state, when it was last brought up to date (Yotam, 2026-11-04).
-  const published = readerDate(item.publishedAt, item.createdApprox, locale);
+  const published = publishedReader(item, locale);
   const dates = isProject
     ? [
         { label: c("created"), ...readerDate(createdOf(item), item.createdApprox, locale) },
-        { label: c("updated"), ...readerDate(item.updatedAt || item.publishedAt, false, locale) },
+        { label: c("updated"), ...(item.updatedAt ? readerDate(item.updatedAt, false, locale) : publishedReader(item, locale)) },
       ]
     : [{ label: READ.published, ...published }];
 

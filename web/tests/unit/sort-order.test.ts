@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { canSortByRead, orderOf, parseSort, READ_FLOOR, withSort } from "@/components/ui/sort-order";
+import { canSortByRead, orderOf, parseSort, withSort } from "@/components/ui/sort-order";
 import { byCreated } from "@/lib/created";
 
 describe("?sort=", () => {
@@ -29,10 +29,11 @@ describe("the orders", () => {
     expect(orderOf(3, "read", null)).toEqual([0, 1, 2]);
   });
 
-  it(`offers most read only with counts and ${READ_FLOOR} viewed items`, () => {
+  it("offers most read once the counts are loaded and one item has a view, a two-item list too", () => {
     expect(canSortByRead(undefined)).toBe(false);
     expect(canSortByRead(null)).toBe(false);
-    expect(canSortByRead([5, 5, 0, 0])).toBe(false);
-    expect(canSortByRead([1, 0, 1, 1])).toBe(true);
+    expect(canSortByRead([0, 0, 0])).toBe(false);
+    expect(canSortByRead([0, 1])).toBe(true);
+    expect(canSortByRead([5, 5, 0, 0])).toBe(true);
   });
 });

@@ -36,7 +36,7 @@ drawing, and hands over at once to what was written there. This section override
 - **The card date** is the day the piece was created, the day the lists are ordered by; an estimate shows month and year.
 - **The sort control** sits above a section, category or mode tag index with more than one item: a "sort" label and
   native radios in one pill row (`--r-control` on `--surface` with `--shadow-soft`, the chosen one filled `--accent`),
-  targets `--tap`, one line on a phone. Newest, oldest, most read (only with view counts). Without script there is none.
+  targets `--tap`, one line on a phone. Newest, oldest, most read (once an item of the list has a view). Without script there is none.
   Cards that move do not replay the entrance.
 
 ## Picks per surface (v1)

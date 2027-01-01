@@ -18,3 +18,8 @@ export function readerDate(iso: string, approx?: boolean, locale = "he"): { date
   const text = new Intl.DateTimeFormat(locale, { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T12:00:00Z`));
   return { dateTime: iso.slice(0, 7), text };
 }
+
+/** The publication day as a reader sees it. createdApprox is about createdAt, so the publication day is month and year
+ * only when it is that same estimated day; a day of its own is exact. */
+export const publishedReader = (i: Dated & { createdApprox?: boolean }, locale = "he") =>
+  readerDate(i.publishedAt, i.createdApprox && i.publishedAt === i.createdAt, locale);

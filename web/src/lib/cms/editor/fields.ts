@@ -2,6 +2,7 @@
 // server (the same rules run again before lib/editor.ts's itemForm and ContentItem). MODES and TYPES are copied from
 // lib/schema.ts because that module imports node:path; tests/unit/cms-editor.test.ts asserts they stay equal, and that
 // entryPath() matches lib/routes.ts itemPath().
+import { isRealDay } from "../../day";
 import { EDITOR_COPY } from "./copy";
 
 export const ENTRY_MODES = ["developer", "together", "philosopher"] as const;
@@ -72,12 +73,6 @@ export interface FieldContext {
 }
 
 const v = EDITOR_COPY.v;
-
-const isRealDay = (s: string): boolean => {
-  if (!DAY_RE.test(s)) return false;
-  const d = new Date(`${s}T00:00:00Z`);
-  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === s;
-};
 
 /** One field's error, or undefined. Pure: the same function runs on blur, on submit and on the server. */
 export function validateField(name: FieldName, d: EntryDraft, ctx: FieldContext = {}): string | undefined {

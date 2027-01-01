@@ -82,6 +82,11 @@ Decider: Yotam
 - scope-ok: web/tests/unit/publish.test.ts one estimate falls on the old shared date, so the test expects the estimate note
 - New items take the earlier of today and their publication date; cause: plan fault (an old text added today would have read as created today).
 - The browser tests run on the bare server with mocked view counts; cause: new fact (openers.spec.ts does not run on the stub server).
+- scope-ok: web/src/lib/day.ts one shared check for a real calendar day, from the code review
+- scope-ok: web/src/lib/cms/editor/fields.ts uses that shared check
+- scope-ok: web/tsconfig.json lets the schema import a file with its extension, which plain Node needs
+- scope-ok: web/tests/unit/schema.test.ts impossible days are refused
+- Most read shows once one item has a view, not three; cause: plan fault (a category of two pieces never offered it).
 
 ## Insights
 - Project cards, not posts, were the visible fault: nine of ten showed one edit date, and they ordered by the day their page was added.

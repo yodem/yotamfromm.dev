@@ -3,9 +3,6 @@
 
 export type Sort = "newest" | "oldest" | "read";
 
-/** "Most read" is offered only when at least this many items of the list have a view. */
-export const READ_FLOOR = 3;
-
 const PARAM = "sort";
 
 /** The order a query string asks for; anything else means newest. */
@@ -22,9 +19,8 @@ export function withSort(href: string, sort: Sort): string {
   return url.href;
 }
 
-/** Whether the counts (one per item, in list order) are worth ordering by. */
-export const canSortByRead = (views: readonly number[] | null | undefined): boolean =>
-  (views?.filter((n) => n > 0).length ?? 0) >= READ_FLOOR;
+/** "Most read" is offered once the counts (one per item, in list order) are loaded and one item has a view. */
+export const canSortByRead = (views: readonly number[] | null | undefined): boolean => views?.some((n) => n > 0) ?? false;
 
 /** The positions of the newest-first list in the chosen order. Oldest is its exact reverse; in most read, ties stay newest first. */
 export function orderOf(length: number, sort: Sort, views?: readonly number[] | null): number[] {

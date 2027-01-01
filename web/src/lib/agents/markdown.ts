@@ -10,7 +10,7 @@ import { localeOfMode, type Locale } from "@/i18n/routing";
 import { loadHowComponents, type HowComponent } from "../../components/developer/how-i-work/components";
 import { loadHowIWork } from "../../components/developer/howIWork";
 import { getPage } from "../content";
-import { readerDate } from "../created";
+import { publishedReader } from "../created";
 import { developerSeriesParts } from "./dev-series";
 import { getPublished } from "../items";
 import { categoryPath, howComponentPath, itemPath, modeTagPath, publicRoutes, seriesPath, tagPath } from "../routes";
@@ -69,8 +69,8 @@ function itemLine(i: Item): string {
   return `- [${linkText(i.title)}](${absoluteMd(itemPath(i))}): ${oneLine(itemDescription(i))}${txtLink(itemPath(i), localeOfMode(i.mode), i.lang)}`;
 }
 
-/** The publication date a twin prints: month only (YYYY-MM) when the item's date is an estimate. */
-export const printedDate = (i: Item): string => readerDate(i.publishedAt, i.createdApprox).dateTime;
+/** The publication date a twin prints: month only (YYYY-MM) when it is the item's estimated creation day. */
+export const printedDate = (i: Item): string => publishedReader(i).dateTime;
 
 export function itemDescription(i: Item): string {
   const s = oneLine(i.summary || i.abstract || "");
