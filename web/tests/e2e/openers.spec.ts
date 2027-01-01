@@ -211,8 +211,8 @@ for (const s of SORTS) {
     await expect.poll(() => order(page, s.list)).toEqual(read);
   });
 
-  test(`${s.path}: with fewer than three viewed items most read is not offered`, async ({ page }) => {
-    const { newest, requests } = await withViews(page, s.path, { 2: 5, 4: 9 });
+  test(`${s.path}: with no viewed item most read is not offered`, async ({ page }) => {
+    const { newest, requests } = await withViews(page, s.path, {});
     await page.goto(`${s.path}?sort=read`);
     await expect.poll(() => requests.length).toBeGreaterThan(1);
     await expect(page).toHaveURL(new RegExp(`${s.path}$`));
@@ -274,6 +274,15 @@ test("/together/posts/: cards that move do not play the entrance again", async (
   });
   await expect(radio(page, "הישנים")).toBeChecked();
   expect(after).toBe(0);
+});
+
+test("a two-item category offers most read when one item has a view", async ({ page }) => {
+  const category = categoriesOf("philosopher").find((c) => categoryItems("philosopher", c).length === 2);
+  test.skip(!category, "no category with two items");
+  const path = categoryPath("philosopher", category!)!;
+  const { newest } = await withViews(page, path, { 1: 4 });
+  await radio(page, "הנקראים ביותר").click();
+  await expect.poll(() => order(page, "#category-list")).toEqual([...newest].reverse());
 });
 
 test("the sort control is on section, category and mode tag indexes, and nowhere else", async ({ page }) => {

@@ -13,7 +13,7 @@ import SubscribeSlot from "@/components/slots/SubscribeSlot";
 import { DraftBanner, SampleTag } from "@/components/ui";
 import { LOCALE } from "@/i18n/routing";
 import { nextToRead } from "@/lib/content";
-import { readerDate } from "@/lib/created";
+import { publishedReader } from "@/lib/created";
 import { renderMarkdown } from "@/lib/markdown";
 import { readingMinutes } from "@/lib/paths";
 import { categoryPath, itemPath, seriesPath, modeTagPath } from "@/lib/routes";
@@ -45,7 +45,7 @@ import ReadProgress from "@/components/engagement/ReadProgress";
 export default async function Reader({ item }: { item: Item }) {
   const c = await getTranslations({ locale: LOCALE, namespace: "content" });
   const names = await labelNames();
-  const published = readerDate(item.publishedAt, item.createdApprox);
+  const published = publishedReader(item);
   const body = shapeBody(await renderMarkdown(item.body, "he"), item.title);
   const cat = categoryPath(item.mode, item.category);
   const ser = item.series ? seriesPath(item.mode, item.series.slug) : undefined;

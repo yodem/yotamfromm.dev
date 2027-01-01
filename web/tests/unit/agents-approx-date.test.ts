@@ -18,6 +18,12 @@ describe("an estimated date", () => {
     expect(metaLines({ path: "/together/posts/x/", title: "T", description: "", markdown: md, item })[0]).toMatch(/ 2025-02$/);
   });
 
+  it("a publication day that differs from the estimated creation date prints in full", () => {
+    const later = { ...item, publishedAt: "2026-10-22" };
+    expect(itemMarkdown(later)).toMatch(/^date: 2026-10-22$/m);
+    expect(itemDescription(later)).toMatch(/, 2026-10-22$/);
+  });
+
   it("an exact date prints in full", () => {
     expect(itemMarkdown(exact)).toMatch(/^date: 2025-02-15$/m);
   });

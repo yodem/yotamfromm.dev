@@ -103,3 +103,11 @@ describe("items loader", () => {
     fs.rmSync(path.join(tmp, "items/developer/bad.md"));
   });
 });
+
+describe("date fields", () => {
+  const base = { mode: "together", type: "post", title: "t", category: "c", lang: "he", status: "draft", publishedAt: "2026-01-31" };
+  it.each(["publishedAt", "createdAt", "updatedAt"])("%s must be a real calendar day", (field) => {
+    for (const day of ["2026-13-01", "2026-02-30", "2025-02-29", "2026-00-10"]) expect(ContentItem.safeParse({ ...base, [field]: day }).success, day).toBe(false);
+    expect(ContentItem.safeParse({ ...base, [field]: "2028-02-29" }).success).toBe(true);
+  });
+});

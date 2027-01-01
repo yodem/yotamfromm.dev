@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { langAttrs, localeOfMode, type Locale } from "@/i18n/routing";
 import { nextToRead } from "@/lib/content";
-import { createdOf, readerDate } from "@/lib/created";
+import { createdOf, publishedReader, readerDate } from "@/lib/created";
 import { backlinksOf } from "@/lib/graph";
 import { renderMarkdown } from "@/lib/markdown";
 import { readingMinutes } from "@/lib/paths";
@@ -58,10 +58,10 @@ export default async function ItemPage({ item }: { item: Item }) {
   const cat = categoryPath(item.mode, item.category);
   const ser = item.series ? (seriesPath(item.mode, item.series.slug) ?? developerSeriesPath(item.series.slug)) : undefined;
   const next = item.type === "project" ? [] : nextToRead(item);
-  const published = readerDate(item.publishedAt, item.createdApprox, locale);
+  const published = publishedReader(item, locale);
   // a project page shows when it was created and when it was last brought up to date
   const created = readerDate(createdOf(item), item.createdApprox, locale);
-  const updated = readerDate(item.updatedAt || item.publishedAt, false, locale);
+  const updated = (item.updatedAt ? readerDate(item.updatedAt, false, locale) : publishedReader(item, locale));
   return (
     // An item written in another language than its section's (a Hebrew developer item) says so on its own article.
     // data-ga-* is the page context GA4 events read at send time (lib/analytics/ga-events.ts); a draft sends nothing.

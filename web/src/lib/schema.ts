@@ -2,6 +2,8 @@
 // carries this frontmatter. Phases 2-4 write items; only the schema's owner (Phase 1) changes this file.
 import path from "node:path";
 import { z } from "zod";
+// with its extension: the pipeline scripts load this file with plain Node
+import { isRealDay } from "./day.ts";
 
 export const MODES = ["developer", "together", "philosopher"] as const;
 export const TYPES = ["post", "article", "study", "project"] as const;
@@ -11,7 +13,7 @@ export const SOURCE_KINDS = ["drive", "religousphilosophy", "manual", "pipeline"
 export type Mode = (typeof MODES)[number];
 export type ItemType = (typeof TYPES)[number];
 
-const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "a date must be YYYY-MM-DD");
+const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "a date must be YYYY-MM-DD").refine(isRealDay, "no such day in the calendar");
 
 export const ContentItem = z.object({
   mode: z.enum(MODES),

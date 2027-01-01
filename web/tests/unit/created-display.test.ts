@@ -107,6 +107,11 @@ describe("item pages", () => {
     expect(html).not.toMatch(/>(30 בספטמבר|September 30)/);
   });
 
+  it.each(pages)("%s: an estimated creation date leaves a different publication day exact", async (_name, page, over) => {
+    const html = await head(page, estimated({ ...over, publishedAt: "2026-10-22" }));
+    expect(new Set(times(html))).toEqual(new Set(["2026-10-22"]));
+  });
+
   it.each(pages.slice(0, 2))("%s: a project shows both its creation date and its last update", async (_name, page) => {
     const html = await head(page, item({ type: "project" }));
     expect(new Set(times(html))).toEqual(new Set(["2026-03-06", "2026-11-04"]));
