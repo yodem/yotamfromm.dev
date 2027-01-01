@@ -1,8 +1,8 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
-// r2 shell in a real browser: S2 the collapsed mode toggle, S3 the icon-only theme toggle, S4 the search popover
-// (keyboard: open, type, Esc returns focus), at desktop and at 375px, in both themes and with reduced motion.
+// r2 shell in a real browser: S2 the collapsed mode toggle, S3 the icon-only theme toggle, the ways into the search
+// page (header link, phone menu, Ctrl or Cmd and K) and the header's fit, at desktop and at 375px, in both themes and with reduced motion.
 // Meant for the bare server (no env): run it in the "bare" project. It sets its own viewports (1280 and 375).
 
 const axe = async (page: Page) => {
@@ -79,10 +79,71 @@ for (const size of [
       await expect(button).toHaveAttribute("aria-pressed", before === "dark" ? "false" : "true");
     });
 
-    test("S1: there is no site search: no icon, no search field in the header", async ({ page }) => {
-      await page.goto("/philosopher/");
-      await expect(page.locator(".search-trigger, .search-popover, [role=searchbox]")).toHaveCount(0);
-      expect((await page.request.get("/search/", { failOnStatusCode: false })).status()).toBe(404);
+    test("S1: search is reached from the header or the phone menu, in the language of the section", async ({ page }) => {
+      for (const [from, to, menu, name] of [
+        ["/philosopher/", "/search/", "תפריט", "חיפוש באתר"],
+        ["/developer/", "/developer/search/", "Menu", "Search the site"],
+      ]) {
+        await page.goto(from);
+        if (size.name === "phone") {
+          await expect(page.locator(".site-header .search-entry")).toBeHidden();
+          await expect(page.locator('.menu-panel[data-ready="true"]')).toBeAttached();
+          await page.getByRole("button", { name: menu }).click();
+          const input = page.locator(".menu-panel").getByRole("textbox", { name });
+          await expect(input).not.toBeFocused();
+          await input.fill("agent");
+          await input.press("Enter");
+          await expect(page).toHaveURL(new RegExp(`${to}#q=agent$`));
+          await expect(page.locator("main .hit").first()).toBeVisible();
+        } else {
+          await expect(page.locator(".menu-panel .drawer-search")).toBeHidden();
+          const entry = page.locator(".site-header .search-entry");
+          await expect(entry).not.toHaveAttribute("aria-current");
+          await entry.click();
+          await expect(page).toHaveURL(new RegExp(`${to}$`));
+          await expect(entry).toHaveAttribute("aria-current", "page");
+        }
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+      }
+    });
+
+    test("search opens with Ctrl or Cmd and K, by the key's place, and goes to the field on a search page", async ({ page }) => {
+      for (const [from, to, keys] of [["/developer/blog/", "/developer/search/", "Control+KeyK"], ["/about/", "/search/", "Meta+KeyK"]]) {
+        await page.goto(from);
+        await expect(page.locator('.menu-panel[data-ready="true"]')).toBeAttached();
+        await page.keyboard.press(keys);
+        await expect(page).toHaveURL(new RegExp(`${to}$`));
+        await expect(page.locator('.menu-panel[data-ready="true"]')).toBeAttached();
+        const input = page.locator("input[data-search-page-field]");
+        await input.fill("agent");
+        await input.blur();
+        // a Hebrew layout gives another letter for the same key
+        await page.evaluate(() => window.dispatchEvent(new KeyboardEvent("keydown", { code: "KeyK", key: "ל", ctrlKey: true })));
+        await expect(input).toBeFocused();
+        await expect(input).toHaveValue("agent");
+      }
+    });
+
+    test("search from the header on a search page keeps the words", async ({ page }) => {
+      await page.goto("/search/#q=agent");
+      await expect(page.locator("main .hit").first()).toBeVisible();
+      if (size.name === "phone") {
+        await page.getByRole("button", { name: "תפריט" }).click();
+        const input = page.locator(".menu-panel").getByRole("textbox", { name: "חיפוש באתר" });
+        await input.fill("קאנט");
+        await input.press("Enter");
+        await expect(page.locator(".menu-panel")).toBeHidden();
+        await expect(page.locator("input[data-search-page-field]")).toHaveValue("קאנט");
+        await expect(page).toHaveURL(new RegExp(`#q=${encodeURIComponent("קאנט")}$`));
+        await expect(page.locator("main .hit-title", { hasText: "קאנט" }).first()).toBeVisible();
+        await expect(page.getByRole("heading", { name: "תוצאות החיפוש" })).toBeFocused();
+      } else {
+        await page.locator(".site-header .search-entry").click();
+        await expect(page.locator("input[data-search-page-field]")).toBeFocused();
+        await expect(page).toHaveURL(/#q=agent$/);
+        // the mode switch still leads to a mode's home
+        await expect(page.locator('.mode-toggle a[data-target="developer"]')).toHaveAttribute("href", "/developer/");
+      }
     });
 
     for (const route of ["/", "/developer/", "/together/", "/philosopher/"]) {
@@ -118,3 +179,27 @@ test("S5: the footer has no quote", async ({ page }) => {
   await page.goto("/developer/");
   await expect(page.locator(".site-footer blockquote, .site-footer figure")).toHaveCount(0);
 });
+
+for (const width of [1024, 1100, 1152, 1279, 1280, 1440, 2000]) {
+  test(`the header with search is one row with nothing overlapping at ${width}`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    for (const path of ["/", "/developer/", "/developer/search/", "/developer/blog/", "/together/", "/philosopher/", "/search/"]) {
+      await page.goto(path);
+      await expect(page.locator(".site-header .search-entry"), path).toBeVisible();
+      const g = await page.evaluate(async () => {
+        await document.fonts.ready;
+        const boxes = [...document.querySelectorAll(".site-header :is(.brand, .section-nav li, .mode-toggle, .search-entry, .theme-toggle)")]
+          .map((e) => e.getBoundingClientRect())
+          .sort((a, b) => a.left - b.left);
+        const row = document.querySelector(".header-inner")!.getBoundingClientRect();
+        return {
+          inside: boxes[0].left >= row.left && boxes.at(-1)!.right <= row.right,
+          apart: boxes.slice(1).every((b, i) => b.left >= boxes[i].right),
+          oneRow: row.height < 60,
+          noScroll: document.documentElement.scrollWidth <= window.innerWidth,
+        };
+      });
+      expect(g, path).toEqual({ inside: true, apart: true, oneRow: true, noScroll: true });
+    }
+  });
+}

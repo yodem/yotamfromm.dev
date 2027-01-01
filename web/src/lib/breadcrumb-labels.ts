@@ -21,6 +21,7 @@ export function crumbLabels(locale: Locale = "he"): CrumbLabels {
     about: M.nav.about,
     contact: M.nav.contact,
     privacy: b.privacy,
+    search: M.search.title,
     tag: M.labels.tagTitle,
   };
 }

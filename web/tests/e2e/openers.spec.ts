@@ -1,3 +1,4 @@
+import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { INDEX_STEP } from "../../src/components/ui/index-step";
 import { categoriesOf, categoryItems, developerWriting, modeTagItems, philosopherPosts, seriesOf, tagsOf, togetherPosts } from "../../src/lib/content";
@@ -301,3 +302,253 @@ test("the sort control is on section, category and mode tag indexes, and nowhere
     await expect(page.locator(".sort"), path).toHaveCount(0);
   }
 });
+
+// The site search (components/search): the words live after the # and never leave the browser.
+
+const SEARCH = {
+  he: { path: "/search/", field: "חיפוש באתר", results: "תוצאות החיפוש", found: /נמצאו \d+ תוצאות|נמצאה תוצאה אחת/, failed: "החיפוש לא נטען", retry: "לנסות שוב", partial: "בינתיים רק לפי כותרות", loading: "טוען את הטקסטים", clear: "ניקוי החיפוש", nothing: "לא מצאתי" },
+  en: { path: "/developer/search/", field: "Search the site", results: "Search results", found: /\d+ results? found/, failed: "The search did not load", retry: "Try again", partial: "Titles and summaries only", loading: "Loading the texts", clear: "Clear the search", nothing: "Nothing found" },
+} as const;
+
+const main = (page: Page) => page.locator("main");
+const field = (page: Page, l: keyof typeof SEARCH) => main(page).getByRole("textbox", { name: SEARCH[l].field });
+const status = (page: Page) => main(page).getByRole("status");
+const hitLinks = (page: Page) => main(page).locator(".hit-title a");
+const failure = (page: Page) => main(page).getByRole("alert");
+const address = (words: string) => `#q=${encodeURIComponent(words)}`;
+
+for (const [l, word] of [["he", "תשובה"], ["en", "agent"]] as const) {
+  test(`${SEARCH[l].path}: search shows results by part, announces the count and keeps the words in the address`, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(SEARCH[l].path);
+    await expect(main(page).locator(".topics")).toHaveCount(3);
+    await field(page, l).pressSequentially(word);
+    await expect(status(page)).toHaveText(SEARCH[l].found);
+    await expect(main(page).locator(".side")).toHaveCount(3);
+    await expect(main(page).locator(".hit mark").first()).toBeVisible();
+    await expect(field(page, l)).toBeFocused();
+    expect(new URL(page.url()).hash).toBe(address(word));
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    // links to results carry nothing of the search
+    for (const href of await hitLinks(page).evaluateAll((as) => as.map((a) => a.getAttribute("href")!))) expect(href).toMatch(/^\/[a-z]+\/[a-z]+\/[^?#]+\/$/);
+  });
+}
+
+test("/search/: a Hebrew search ignores points and finds the word behind a prefix", async ({ page }) => {
+  await page.goto(`/search/${address("תשובה")}`);
+  await expect(status(page)).toHaveText(SEARCH.he.found);
+  const plain = await status(page).innerText();
+  await expect(main(page).locator(".hit mark", { hasText: /^התשובה$/ }).first()).toBeAttached();
+  await field(page, "he").fill("תְּשׁוּבָה");
+  await expect.poll(() => new URL(page.url()).hash).toBe(address("תְּשׁוּבָה"));
+  await expect(status(page)).toHaveText(plain);
+});
+
+test("search by keyboard: field, Enter to the results heading, Tab to the first result, and back from it", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/search/");
+  await expect(field(page, "he")).toBeFocused();
+  await page.keyboard.type("קאנט");
+  await page.keyboard.press("Enter");
+  await expect(main(page).getByRole("heading", { name: SEARCH.he.results })).toBeFocused();
+  await expect(status(page)).toHaveText(SEARCH.he.found);
+  await page.keyboard.press("Tab");
+  await expect(hitLinks(page).first()).toBeFocused();
+  const href = (await hitLinks(page).first().getAttribute("href"))!;
+  await page.keyboard.press("Enter");
+  await expect.poll(() => decodeURIComponent(new URL(page.url()).pathname)).toBe(decodeURIComponent(href));
+  await page.goBack();
+  await expect(field(page, "he")).toHaveValue("קאנט");
+  await expect(hitLinks(page).first()).toHaveAttribute("href", href);
+  expect(new URL(page.url()).hash).toBe(address("קאנט"));
+});
+
+test("a shared search address shows the words, survives a reload, follows the hash and ignores another anchor", async ({ page }) => {
+  await page.goto(`/developer/search/${address("worktree")}`);
+  await expect(field(page, "en")).toHaveValue("worktree");
+  await expect(status(page)).toHaveText(SEARCH.en.found);
+  await expect(field(page, "en")).not.toBeFocused();
+  await page.reload();
+  await expect(field(page, "en")).toHaveValue("worktree");
+  await expect(status(page)).toHaveText(SEARCH.en.found);
+  await page.evaluate(() => (location.hash = "#main"));
+  await expect(field(page, "en")).toHaveValue("worktree");
+  await page.evaluate((h) => (location.hash = h), address("zzzzqqq"));
+  await expect(field(page, "en")).toHaveValue("zzzzqqq");
+  await expect(status(page)).toContainText(SEARCH.en.nothing);
+});
+
+test("search clear, topics and show more move the focus where the reader goes on", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/developer/search/");
+  await main(page).locator("#side-developer .topics button").first().click();
+  await expect(main(page).getByRole("heading", { name: SEARCH.en.results })).toBeFocused();
+  await expect(status(page)).toHaveText(SEARCH.en.found);
+  await main(page).getByRole("button", { name: SEARCH.en.clear }).click();
+  await expect(field(page, "en")).toBeFocused();
+  await expect(field(page, "en")).toHaveValue("");
+  await expect(main(page).locator(".topics")).toHaveCount(3);
+  expect(new URL(page.url()).hash).toBe("");
+  await field(page, "en").fill("agent");
+  const own = main(page).locator("#side-developer .hit-title a");
+  await expect(own).toHaveCount(4);
+  await main(page).locator("#side-developer .side-more").click();
+  await expect(own).toHaveCount(12);
+  await expect(own.nth(4)).toBeFocused();
+});
+
+test("search on a phone: one column, three counts that jump to a part and leave the address alone", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`/search/${address("תשובה")}`);
+  await expect(main(page).locator("#side-philosopher .hit-title a")).toHaveCount(3);
+  await main(page).locator(".jump a").nth(1).click();
+  await expect(main(page).locator("#side-together")).toBeFocused();
+  expect(new URL(page.url()).hash).toBe(address("תשובה"));
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});
+
+test("search answers by titles while the text is on its way, and says so", async ({ page, context }) => {
+  let release = () => {};
+  const held = new Promise<void>((r) => (release = r));
+  await context.route("**/search-index/text.json", async (route) => {
+    await held;
+    await route.continue();
+  });
+  await page.goto(`/search/${address("תשובה")}`);
+  await expect(status(page)).toContainText(SEARCH.he.partial);
+  await expect(hitLinks(page).first()).toBeVisible();
+  await field(page, "he").fill("placeholders"); // only inside texts
+  await expect(status(page)).toContainText(SEARCH.he.loading);
+  await expect(main(page)).not.toContainText(SEARCH.he.nothing);
+  release();
+  await expect(status(page)).toHaveText(SEARCH.he.found);
+});
+
+test("search with a slow file shows still panels and a loading line, then the results", async ({ page, context }) => {
+  let release = () => {};
+  const held = new Promise<void>((r) => (release = r));
+  await context.route("**/search-index/meta.json", async (route) => {
+    await held;
+    await route.continue();
+  });
+  await page.goto(`/search/${address("תשובה")}`);
+  await expect(main(page).locator(".bars")).toHaveCount(3);
+  await expect(status(page)).toContainText(SEARCH.he.loading);
+  release();
+  await expect(status(page)).toHaveText(SEARCH.he.found);
+  await expect(main(page).locator(".bars")).toHaveCount(0);
+});
+
+test("search with a failed file says it failed, never that nothing was found, and a retry recovers", async ({ page, context }) => {
+  await context.route("**/search-index/meta.json", (route) => route.abort());
+  await page.goto(`/search/${address("תשובה")}`);
+  await expect(failure(page)).toContainText(SEARCH.he.failed);
+  await expect(main(page)).not.toContainText(SEARCH.he.nothing);
+  await expect(field(page, "he")).toHaveValue("תשובה");
+  await context.unroute("**/search-index/meta.json");
+  await failure(page).getByRole("button", { name: SEARCH.he.retry }).click();
+  await expect(status(page)).toHaveText(SEARCH.he.found);
+  await expect(failure(page)).toHaveCount(0);
+});
+
+test("search with only the text file failed keeps the title results and offers the retry", async ({ page, context }) => {
+  await context.route("**/search-index/text.json", (route) => route.fulfill({ status: 500 }));
+  await page.goto(`/search/${address("תשובה")}`);
+  await expect(failure(page)).toContainText(SEARCH.he.failed);
+  await expect(hitLinks(page).first()).toBeVisible();
+  await expect(status(page)).not.toContainText(SEARCH.he.partial);
+  await field(page, "he").fill("placeholders");
+  await expect(hitLinks(page)).toHaveCount(0);
+  await expect(failure(page)).toContainText(SEARCH.he.failed);
+  await expect(main(page)).not.toContainText(SEARCH.he.nothing);
+  await context.unroute("**/search-index/text.json");
+  await failure(page).getByRole("button", { name: SEARCH.he.retry }).click();
+  await expect(status(page)).toHaveText(SEARCH.he.found);
+  await expect(failure(page)).toHaveCount(0);
+});
+
+test("a search that finds nothing suggests the near word, and the suggestion runs", async ({ page }) => {
+  await page.goto(`/search/${address("שלוום")}`);
+  await expect(status(page)).toHaveText("לא מצאתי ״שלוום״");
+  await main(page).locator(".note-row button").click();
+  await expect(field(page, "he")).toHaveValue("שלום");
+  await expect(status(page)).toHaveText(SEARCH.he.found);
+});
+
+test("search without script: the words say so, the indexes and tags are there, and nothing is sent", async ({ browser, baseURL }) => {
+  const ctx = await browser.newContext({ baseURL, javaScriptEnabled: false });
+  const page = await ctx.newPage();
+  await page.goto("/search/");
+  await expect(main(page).locator(".search-noscript p")).toHaveText(/החיפוש צריך JavaScript/);
+  await expect(main(page).locator(".lead")).toBeVisible();
+  await expect(main(page).locator('.search-noscript a[href="/together/posts/"]')).toBeVisible();
+  await expect(main(page).locator('.search-noscript a[href*="/tags/"]').first()).toBeVisible();
+  await expect(main(page).locator("input")).toBeHidden();
+  await expect(main(page).locator(".side").first()).toBeHidden();
+  await ctx.close();
+});
+
+test("search: Enter before the script has loaded sends nothing and stays on the page", async ({ page }) => {
+  await page.route("**/*.js", (route) => route.abort());
+  await page.goto("/search/");
+  const requests: string[] = [];
+  page.on("request", (r) => requests.push(r.url()));
+  await field(page, "he").fill("תשובה");
+  await field(page, "he").press("Enter");
+  await page.waitForTimeout(500);
+  expect(requests).toEqual([]);
+  expect(page.url()).toMatch(/\/search\/$/);
+  await expect(field(page, "he")).toHaveValue("תשובה");
+});
+
+test("no request of a search carries the words", async ({ page, context }) => {
+  const seen: string[] = [];
+  context.on("request", (r) => {
+    // what goes over the wire: the address without its fragment, the body and the headers
+    seen.push([r.url().split("#")[0], r.postData() ?? "", JSON.stringify(r.headers())].join(" "));
+  });
+  // a mark that is in no text, so only the query could carry it (an article's own words reach the Sefaria linker)
+  const words = "רוזנצווייג zzqqx";
+  await page.goto("/search/");
+  await field(page, "he").pressSequentially(words);
+  await field(page, "he").press("Enter");
+  await expect(status(page)).toHaveText(SEARCH.he.found);
+  await hitLinks(page).first().click();
+  await expect(page).not.toHaveURL(/\/search\//);
+  await page.waitForLoadState("networkidle");
+  await page.goBack();
+  await expect(field(page, "he")).toHaveValue(words);
+  await page.waitForLoadState("networkidle");
+  expect(seen.some((s) => s.includes("/search-index/text.json"))).toBe(true);
+  expect(seen.filter((s) => s.includes("zzqqx"))).toEqual([]);
+});
+
+for (const path of ["/search/", "/developer/search/"]) {
+  test(`${path}: the search page is not for indexes or agents`, async ({ page, request }) => {
+    const res = await page.goto(path);
+    expect(res!.status()).toBe(200);
+    expect(res!.headers()["link"] ?? "").not.toMatch(/text\/(markdown|plain)/);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+    await expect(page.locator('link[rel="alternate"][type="text/markdown"], link[rel="alternate"][type="text/plain"]')).toHaveCount(0);
+    await expect(page.locator(".guide-avatar")).toHaveCount(0);
+    await expect(page.locator(".crumbs")).toBeVisible();
+    expect(await (await request.get("/sitemap.xml")).text()).not.toContain("/search/");
+  });
+}
+
+for (const theme of ["light", "dark"] as const) {
+  test(`search pages: axe 0 at start, with results and with nothing, in ${theme}`, async ({ browser, baseURL }) => {
+    const ctx = await browser.newContext({ baseURL, viewport: { width: 1280, height: 900 }, reducedMotion: "reduce" });
+    await ctx.addInitScript((t) => localStorage.setItem("theme", t), theme);
+    const page = await ctx.newPage();
+    for (const path of ["/search/", `/search/${address("תשובה")}`, `/developer/search/${address("agent")}`, `/developer/search/${address("zzzzqqq")}`]) {
+      await page.goto(path);
+      await page.reload();
+      await expect(page.locator(".bars")).toHaveCount(0);
+      if (path.includes("#")) await expect(status(page)).not.toHaveText("");
+      const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
+      expect(r.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`), path).toEqual([]);
+    }
+    await ctx.close();
+  });
+}
