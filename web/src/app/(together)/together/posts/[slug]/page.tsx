@@ -2,6 +2,7 @@ import ItemJsonLd from "@/components/seo/ItemJsonLd";
 import { notFound } from "next/navigation";
 import TogetherPost from "@/components/together/TogetherPost";
 import { togetherPosts } from "@/lib/content";
+import { publishedReader } from "@/lib/created";
 import { pageMetadata } from "@/lib/metadata";
 import { itemPath } from "@/lib/routes";
 import "@/styles/together.css";
@@ -15,7 +16,7 @@ const find = (slug: string) => togetherPosts().find((i) => i.slug === slug);
 export async function generateMetadata({ params }: P) {
   const item = find((await params).slug);
   if (!item) return {};
-  return pageMetadata(itemPath(item), item.title, item.summary, { type: "article", publishedTime: item.publishedAt, modifiedTime: item.updatedAt });
+  return pageMetadata(itemPath(item), item.title, item.summary, { type: "article", publishedTime: publishedReader(item).dateTime, modifiedTime: item.updatedAt });
 }
 
 export default async function Page({ params }: P) {

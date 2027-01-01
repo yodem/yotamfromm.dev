@@ -12,6 +12,7 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { fileURLToPath } from "node:url";
+import { createdOnCreate } from "../../src/lib/day.ts";
 
 export const MODES = ["developer", "together", "philosopher"] as const;
 export type Mode = (typeof MODES)[number];
@@ -401,7 +402,8 @@ export function build({ scriptsDir, contentDir }: BuildOptions): { items: number
     const file = path.join(contentDir, rel);
     const imageLine = fs.existsSync(file) ? /^image: \{.*\}$/m.exec(fs.readFileSync(file, "utf8").split("\n---")[0])?.[0] : undefined;
     const head = fs.existsSync(file) ? fs.readFileSync(file, "utf8").split("\n---")[0] : "";
-    const keep = keptFields(head);
+    // a new file gets its creation day once; a re-import keeps what the file has
+    const keep = head ? keptFields(head) : { createdAt: createdOnCreate(fm.publishedAt) };
     writeIfChanged(file, renderItem(fm, body, imageLine, keep));
     rows.push({ file: rel, title: fm.title, kind: fm.source.kind, ref: fm.source.ref, flags: [...new Set(flags)].sort() });
   };

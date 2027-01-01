@@ -6,3 +6,7 @@ export const isRealDay = (s: string): boolean => {
   const d = new Date(`${s}T00:00:00Z`);
   return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === s;
 };
+
+/** A new item's creation day: the earlier of today and its publication date (an old text added today was not made today). */
+export const createdOnCreate = (publishedAt: string, today = new Date().toISOString().slice(0, 10)): string =>
+  publishedAt < today ? publishedAt : today;

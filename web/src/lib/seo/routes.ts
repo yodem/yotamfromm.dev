@@ -1,4 +1,5 @@
 // Route -> content lookups for the sitemap and metadata (r7 O5). Published items only, via getPublished().
+import { publishedExact } from "@/lib/created";
 import { getPublished } from "@/lib/items";
 import { categoryPath, itemPath, modeTagPath, seriesPath, tagPath } from "@/lib/routes";
 import type { Item } from "@/lib/schema";
@@ -8,14 +9,14 @@ export function itemAt(path: string): Item | undefined {
   return getPublished().find((i) => itemPath(i) === path);
 }
 
-/** An item's honest last-modified date: its updatedAt, else its publishedAt (YYYY-MM-DD). */
-export const itemModified = (i: Pick<Item, "updatedAt" | "publishedAt">): string => i.updatedAt ?? i.publishedAt;
+/** An item's honest last-modified date (YYYY-MM-DD): its updatedAt, else its publishedAt unless that day is an estimate. */
+export const itemModified = (i: Pick<Item, "updatedAt" | "publishedAt" | "createdAt" | "createdApprox">): string | undefined => i.updatedAt ?? publishedExact(i);
 
 /** Path -> newest member date for list-like pages built from items (series, category, tag). Other pages are absent. */
 export function listModified(): Map<string, string> {
   const m = new Map<string, string>();
-  const bump = (p: string | undefined, d: string) => {
-    if (p && (!m.has(p) || d > m.get(p)!)) m.set(p, d);
+  const bump = (p: string | undefined, d: string | undefined) => {
+    if (p && d && (!m.has(p) || d > m.get(p)!)) m.set(p, d);
   };
   for (const i of getPublished()) {
     const d = itemModified(i);

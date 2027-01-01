@@ -11,6 +11,7 @@ import { loadHowComponents, type HowComponent } from "../../components/developer
 import { loadHowIWork } from "../../components/developer/howIWork";
 import { getPage } from "../content";
 import { publishedReader } from "../created";
+import { itemModified } from "../seo/routes";
 import { developerSeriesParts } from "./dev-series";
 import { getPublished } from "../items";
 import { categoryPath, howComponentPath, itemPath, modeTagPath, publicRoutes, seriesPath, tagPath } from "../routes";
@@ -130,7 +131,7 @@ function listPage(p: string, title: string, description: string, items: Item[] |
     lines.length ? lines.join("\n") : items && extra.length === 0 ? C.lines.empty : "",
     `${C.lines.htmlPage}: ${absolute(p)}`,
   ].filter(Boolean);
-  const updated = (items ?? []).map((i) => i.updatedAt ?? i.publishedAt).sort().pop();
+  const updated = (items ?? []).map(itemModified).filter(Boolean).sort().pop();
   return { path: p, title, description, markdown: `${body.join("\n\n")}\n`, ...(updated ? { updated } : {}) };
 }
 
@@ -238,7 +239,7 @@ function resolveWith(c: Ctx, rawPath: string): PageDoc | null {
   const C = agentsCopy(loc);
   const t = (ns: string, key: string) => msg(ns, key, loc);
   const item = c.published.find((i) => itemPath(i) === p);
-  if (item) return { path: p, title: item.title, description: itemDescription(item), markdown: itemMarkdown(item), item, updated: item.updatedAt ?? item.publishedAt };
+  if (item) return { path: p, title: item.title, description: itemDescription(item), markdown: itemMarkdown(item), item, updated: itemModified(item) };
 
   const byMode = (m: Mode) => c.published.filter((i) => i.mode === m);
   switch (p) {

@@ -8,6 +8,7 @@ import path from "node:path";
 import matter from "gray-matter";
 import { z } from "zod";
 import { isStubEnabled } from "./config";
+import { createdOnCreate } from "./day";
 import { ContentStoreError, fileVersion, getContentStore, githubStoreConfig, itemPath, MEDIA_PREFIX, STAGING_PREFIX, type Change, type ContentStore } from "./content-store";
 import { promoteCover, PROPOSED_DIR } from "./images/generate";
 import { getItems, unregisteredTags } from "./items";
@@ -68,12 +69,6 @@ export async function readItemFrom(store: ContentStore, mode: Mode, slug: string
   if (!parsed.success) throw new Error(`items/${mode}/${slug}.md: ${parsed.error.message}`);
   if (parsed.data.mode !== mode) throw new Error(`${slug}.md: mode ${parsed.data.mode} filed under items/${mode}`);
   return { ...parsed.data, slug, body: content };
-}
-
-/** A new item's creation day: today, or the publication date given when that is earlier. */
-function createdOnCreate(publishedAt: string): string {
-  const today = new Date().toISOString().slice(0, 10);
-  return publishedAt < today ? publishedAt : today;
 }
 
 /** `tags` is set when the save was refused for tags the mode's registry (content/tags.json) does not list. */
