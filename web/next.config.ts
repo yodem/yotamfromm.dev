@@ -71,6 +71,8 @@ const nextConfig: NextConfig = {
   // panel and the admin editor list items). Without these the files are missing on Vercel: comments 404 and the
   // weekly digest is silently empty.
   outputFileTracingIncludes: {
+    // The search index files are static, and an admin save revalidates everything, so they are rebuilt at request time.
+    "/search-index/[part]": ["./content/items/**", "./content/tags.json", "./content/labels.json"],
     "/api/comments": ["./content/items/**", "./content/tags.json"],
     "/api/views": ["./content/items/**", "./content/tags.json"],
     "/api/comments/[id]": ["./content/items/**", "./content/tags.json"],
