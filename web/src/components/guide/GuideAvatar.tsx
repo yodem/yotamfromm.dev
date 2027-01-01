@@ -12,6 +12,7 @@ import type { AgentActionsLabels } from "@/lib/agents/export-copy";
 import { CHARACTER } from "./character-manifest";
 import { guideModeOfPath, hintPose } from "./characters";
 import { gaEvent } from "@/lib/analytics/ga-events";
+import { isSearchPath } from "@/lib/search/paths";
 import { closeHint, isHintClosed } from "./guideState";
 import AgentRows from "../export/AgentRows";
 import "../export/agent-block.css";
@@ -80,7 +81,7 @@ export default function GuideAvatar({ labels: L, siteUrl = "" }: { labels: Agent
   // The reminder shows after a short delay on a page that is not admin, never over the open menu, only when due, and
   // never while the consent banner is up (it waits, checking every 2 s, until the visitor has chosen).
   useEffect(() => {
-    if (pathname.startsWith("/admin")) return;
+    if (pathname.startsWith("/admin") || isSearchPath(pathname)) return;
     let t = window.setTimeout(function check() {
       if (document.querySelector("[data-consent-banner]")) {
         t = window.setTimeout(check, 2000);
@@ -103,7 +104,8 @@ export default function GuideAvatar({ labels: L, siteUrl = "" }: { labels: Agent
     setTip(false);
   };
 
-  if (!face) return null;
+  // A search page has no twin to hand to an agent.
+  if (!face || isSearchPath(pathname)) return null;
 
   const onKey = (e: React.KeyboardEvent) => {
     if (e.key === "Escape" && open) {

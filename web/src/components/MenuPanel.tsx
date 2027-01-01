@@ -9,9 +9,9 @@ import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent, ty
 // button is hidden. Before hydration the panel is closed (one row at any width); without JavaScript a <noscript> rule keeps it in the
 // flow, so the nav stays reachable.
 const DESKTOP = "(min-width: 64rem)";
-const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+const FOCUSABLE = 'a[href], input:not([disabled]), button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-export default function MenuPanel({ label, close, children }: { label: string; close: string; children: ReactNode }) {
+export default function MenuPanel({ label, close, search, children }: { label: string; close: string; search?: ReactNode; children: ReactNode }) {
   const [ready, setReady] = useState(false);
   const [open, setOpen] = useState(false);
   const id = useId();
@@ -100,6 +100,8 @@ export default function MenuPanel({ label, close, children }: { label: string; c
           // activating any link inside the panel closes the drawer at once (the pathname effect covers the rest)
           if ((e.target as HTMLElement).closest?.("a[href]")) shut(false);
         }}
+        // a search sent from the menu closes it: on a search page the results change under it
+        onSubmit={() => shut(false)}
       >
         {ready && (
           <button type="button" className="menu-close" onClick={() => shut(true)} aria-label={close}>
@@ -108,6 +110,7 @@ export default function MenuPanel({ label, close, children }: { label: string; c
             </svg>
           </button>
         )}
+        {ready && search}
         {children}
       </div>
     </>

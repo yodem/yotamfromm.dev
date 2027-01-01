@@ -26,6 +26,7 @@ export interface CrumbLabels {
   about: string;
   contact: string;
   privacy: string;
+  search: string;
   tag: string;
 }
 
@@ -43,6 +44,7 @@ const SECTIONS: Record<Mode, Record<string, Section>> = {
     projects: { name: "projects", href: "/developer/projects/", index: true },
     cv: { name: "cv", href: "/developer/cv/", index: true },
     "how-i-work": { name: "howIWork", href: "/developer/how-i-work/", index: true },
+    search: { name: "search", href: "/developer/search/", index: true },
   },
   together: {
     posts: { name: "blog", href: "/together/posts/", index: true },
@@ -61,7 +63,7 @@ const UNDER: Partial<Record<Mode, Record<string, Section>>> = {
   developer: { series: SECTIONS.developer.blog },
   philosopher: { category: SECTIONS.philosopher.blog },
 };
-const SHARED: Record<string, keyof CrumbLabels> = { about: "about", contact: "contact", privacy: "privacy" };
+const SHARED: Record<string, keyof CrumbLabels> = { about: "about", contact: "contact", privacy: "privacy", search: "search" };
 
 const decode = (s: string): string => {
   try {

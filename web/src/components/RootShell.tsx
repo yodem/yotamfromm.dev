@@ -11,8 +11,7 @@ import JsonLd from "./seo/JsonLd";
 import { siteGraph } from "@/lib/seo/jsonld";
 import GuideAvatarServer from "./guide/GuideAvatarServer";
 import Analytics from "./engagement/Analytics";
-import { Analytics as VercelAnalytics } from "@vercel/analytics/next";
-import { SpeedInsights } from "@vercel/speed-insights/next";
+import VercelInsights from "./engagement/VercelInsights";
 import "../app/globals.css";
 
 // The visible page: skip link, header, <main>, footer. Shared by the mode groups' <html> and by the 404 that the
@@ -50,12 +49,7 @@ export async function ShellBody({ mode = "home", children }: { mode?: HeaderMode
       {/* P7: renders nothing unless the build has NEXT_PUBLIC_GA_ID; with it, Google loads only after consent. */}
       <Analytics locale={locale} />
       {/* Vercel Web Analytics and Speed Insights: first-party and cookieless, only on Vercel (never in tests or the studio). */}
-      {process.env.VERCEL ? (
-        <>
-          <VercelAnalytics />
-          <SpeedInsights />
-        </>
-      ) : null}
+      {process.env.VERCEL ? <VercelInsights /> : null}
     </>
   );
 }

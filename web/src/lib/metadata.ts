@@ -16,6 +16,8 @@ export interface PageMetaOptions {
   type?: "website" | "article";
   publishedTime?: string;
   modifiedTime?: string;
+  /** A page of its own that is not for search engines or agents: noindex, and no Markdown or text twin named. */
+  unlisted?: boolean;
 }
 
 /**
@@ -41,7 +43,11 @@ export function pageMetadata(pathname: string, rawTitle: string, rawDescription?
     title: url === "/" ? { absolute: title } : title,
     description,
     // r6 G26: every page names its Markdown twin (and keeps the RSS alternate a page-level `alternates` would replace).
-    alternates: { canonical: url, types: { "text/markdown": markdownPath(url), "text/plain": textPath(url), "application/rss+xml": "/rss/all.xml" } },
+    alternates: {
+      canonical: url,
+      types: { ...(opts.unlisted ? {} : { "text/markdown": markdownPath(url), "text/plain": textPath(url) }), "application/rss+xml": "/rss/all.xml" },
+    },
+    ...(opts.unlisted ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       title: fullTitle,
       description,

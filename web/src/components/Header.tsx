@@ -4,11 +4,14 @@ import { MODE_HOME, MODES, type Mode } from "@/lib/modes";
 import AppLink from "./AppLink";
 import MenuPanel from "./MenuPanel";
 import ModeToggle from "./ModeToggle";
+import SearchEntry, { DrawerSearch } from "./search/SearchEntry";
+import SearchShortcut from "./search/SearchShortcut";
 import SectionNav, { type NavItem } from "./SectionNav";
 import ThemeToggle from "./ThemeToggle";
 import SiteMark from "./SiteMark";
 import RouteSettled from "./motion/RouteSettled";
 import { NAV_DATA, type NavData } from "@/lib/nav-data";
+import { searchHref } from "@/lib/search/paths";
 
 export type HeaderMode = Mode | "home";
 
@@ -31,8 +34,8 @@ export async function navItems(mode: HeaderMode, navData: NavData = NAV_DATA): P
 }
 
 // The one persistent header, on every public page (DESIGN.md, r8 G1): one row across the whole viewport. In reading
-// order: the name (links home), the mode's 5-7 sections (two-cue you-are-here), the mode switch, the icon-only theme
-// toggle. The header exposes its height as --header-h (shell.css). Below 64rem the sections and the mode switch
+// order: the name (links home), the mode's 5-7 sections (two-cue you-are-here), the mode switch, the search link, the
+// icon-only theme toggle. The header exposes its height as --header-h (shell.css). Below 64rem the sections and the mode switch
 // fold into a drawer behind a "תפריט" button. The header keeps its place through View Transitions (view-transition-name
 // in motion.css).
 export default async function Header({ mode }: { mode: HeaderMode }) {
@@ -40,6 +43,8 @@ export default async function Header({ mode }: { mode: HeaderMode }) {
   const t = await getTranslations({ locale, namespace: "header" });
   const m = await getTranslations({ locale, namespace: "modes" });
   const items = await navItems(mode);
+  const s = await getTranslations({ locale, namespace: "search" });
+  const search = searchHref(mode);
   // r14 (reader): "יחד" and "פילוסוף" are Hebrew names, kept Hebrew in the English menu (lang="he" on them); "Developer" is English.
   const he = await getTranslations({ locale: "he", namespace: "modes" });
   const hebrew: Mode[] = locale === "he" ? [] : ["together", "philosopher"];
@@ -50,12 +55,14 @@ export default async function Header({ mode }: { mode: HeaderMode }) {
           <SiteMark className="brand-mark" size={28} />
           {t("name")}
         </AppLink>
+        <SearchEntry href={search} label={s("entry")} />
         <ThemeToggle label={t("theme")} />
-        <MenuPanel label={t("menu")} close={t("closeMenu")}>
+        <MenuPanel label={t("menu")} close={t("closeMenu")} search={<DrawerSearch href={search} label={s("field")} hint={s("entry")} />}>
           <SectionNav items={items} label={t("sections")} />
           <ModeToggle group={t("modeGroup")} labels={{ developer: m("developer"), together: he("together"), philosopher: he("philosopher") }} hebrew={hebrew} />
         </MenuPanel>
       </div>
+      <SearchShortcut href={search} />
       <RouteSettled />
     </header>
   );

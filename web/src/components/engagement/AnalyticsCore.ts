@@ -6,6 +6,8 @@
 //     stay denied, Google signals and ad personalisation are off.
 //   - Withdrawing is as easy as accepting: it sets the consent back to denied, disables the tag and deletes _ga cookies.
 
+import { isSearchPath } from "../../lib/search/paths";
+
 export const GA_SRC = "https://www.googletagmanager.com/gtag/js";
 export const CONSENT_KEY = "analytics-consent";
 /** A choice is asked again after a year. */
@@ -68,6 +70,9 @@ export function actionFor(choice: ConsentChoice | null): "load" | "ask" | "nothi
   return choice === "granted" ? "load" : choice == null ? "ask" : "nothing";
 }
 
+/** The address without its fragment. */
+export const withoutFragment = (url: string): string => url.split("#")[0];
+
 type Gtag = (...args: unknown[]) => void;
 
 export interface WindowLike {
@@ -105,13 +110,37 @@ function ensureGtag(win: WindowLike): Gtag {
   return win.gtag;
 }
 
+// The tag's own switch, ga-disable-<id>, follows two things: the reader's consent on this page, and whether a search
+// page is on screen (there GA4 is off: what a reader types is not measured, and the privacy line says so).
+const consentKey = (gaId: string) => `ga-consent-${gaId}`;
+const HELD = "ga-held";
+const setSwitch = (gaId: string, win: WindowLike): void => {
+  win[`ga-disable-${gaId}`] = win[HELD] === true || win[consentKey(gaId)] !== true;
+};
+
+/** Keeps the tag off until the returned function is called, which puts back what consent then says. */
+export function holdGa(gaId: string, win: WindowLike): () => void {
+  win[HELD] = true;
+  setSwitch(gaId, win);
+  return () => {
+    win[HELD] = false;
+    setSwitch(gaId, win);
+  };
+}
+
+/** loadGa, except on a search page: there the tag is not even loaded; it loads on the next page. */
+export function loadGaOn(pathname: string, gaId: string, win: WindowLike, doc: DocumentLike, opts?: { internal?: boolean }): void {
+  if (!isSearchPath(pathname)) loadGa(gaId, win, doc, opts);
+}
+
 /**
  * After consent only: Consent Mode defaults (all denied), the analytics grant, the config, then gtag.js itself.
  * Idempotent: a second call does not add a second script. `internal` marks this browser's traffic (Yotam's own).
  */
 export function loadGa(gaId: string, win: WindowLike, doc: DocumentLike, opts?: { internal?: boolean }): void {
   if (!gaIdFrom(gaId)) return;
-  win[`ga-disable-${gaId}`] = false;
+  win[consentKey(gaId)] = true;
+  setSwitch(gaId, win);
   const gtag = ensureGtag(win);
   if (doc.getElementById(SCRIPT_ID)) {
     gtag("consent", "update", { analytics_storage: "granted" });
@@ -135,7 +164,8 @@ export function loadGa(gaId: string, win: WindowLike, doc: DocumentLike, opts?: 
 
 /** Withdrawal: consent back to denied, the tag disabled for the rest of the page, and the _ga cookies deleted. */
 export function revokeGa(gaId: string, win: WindowLike, doc: DocumentLike): void {
-  win[`ga-disable-${gaId}`] = true;
+  win[consentKey(gaId)] = false;
+  setSwitch(gaId, win);
   if (win.gtag) win.gtag("consent", "update", { ...CONSENT_DEFAULT });
   const host = doc.location?.hostname ?? "";
   const parts = host.split(".");

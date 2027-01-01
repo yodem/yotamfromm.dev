@@ -1,7 +1,7 @@
 {
   "_scope": [
     "header", "modes", "nav", "footer", "content", "labels", "developer", "writing", "cv",
-    "employer", "breadcrumbs", "notFound", "howIWork", "guide", "slots", "export", "agents", "seo",
+    "employer", "breadcrumbs", "search", "notFound", "howIWork", "guide", "slots", "export", "agents", "seo",
     "home.doors.developer", "home.explain.developer", "philosopher.ui.contents", "philosopher.ui.chapterTime",
     "philosopher.ui.nextReading", "errors.developer", "mail.sentFrom", "share", "notify.digest"
   ],
@@ -560,5 +560,37 @@
       "portraitAlt": "Yotam Fromm",
       "author": "Yotam Fromm"
     }
+  },
+  "search": {
+    "entry": "Search",
+    "title": "Search",
+    "lead": "Everything I wrote, in English and in Hebrew.",
+    "field": "Search the site",
+    "hint": "A word, a tool or a name",
+    "clear": "Clear the search",
+    "privacy": "The search runs in your browser. Your words are not sent anywhere.",
+    "topics": "Topics I wrote about",
+    "results": "Search results",
+    "foundOne": "1 result found",
+    "found": "{n} results found",
+    "countOne": "1 result",
+    "count": "{n} results",
+    "placesOne": "once in the text",
+    "places": "{n} times in the text",
+    "moreOne": "Show 1 more",
+    "more": "Show {n} more",
+    "noneHere": "No results here.",
+    "nothing": "Nothing found for “{q}”",
+    "nothingHelp": "Try one word, or a close one. The other two parts of the site are in Hebrew, so search there in Hebrew.",
+    "mean": "Did you mean:",
+    "relaxed": "No text has all of these words. These results have some of them.",
+    "loading": "Loading the texts…",
+    "searching": "Searching…",
+    "partial": "Titles and summaries only for now. The full text is still loading.",
+    "failed": "The search did not load",
+    "failedHelp": "The connection may have dropped. Try again, or go to one of the parts of the site.",
+    "retry": "Try again",
+    "parts": "Part of the site",
+    "noScript": "Search needs JavaScript. Every post can be reached from the parts of the site."
   }
 }

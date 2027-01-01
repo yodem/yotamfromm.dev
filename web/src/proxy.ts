@@ -4,6 +4,7 @@ import { viewsEnabled } from "./lib/views/config";
 import { TWIN_FORMAT_HEADER, textPath } from "./lib/agents/twin";
 import { agentLinkHeader } from "./lib/seo/jsonld";
 import { SITE_PATH_HEADER } from "./components/errors/copy";
+import { isSearchPath } from "./lib/search/paths";
 
 // v3 is Hebrew only with no locale prefix, so the proxy no longer routes locales (see src/i18n/routing.ts).
 // No auth import here: Auth.js throws MissingSecret (a 500) when AUTH_SECRET is unset, and the proxy is not an
@@ -39,7 +40,8 @@ export default function proxy(_req: NextRequest) {
   // r8 G3: and its plain-text twin.
   // Pages only: a dotted path (a twin itself, "/philosopher/x.md") would announce "/philosopher/x.md.md", whose answer
   // announces "x.md.md.md", an endless chain of junk URLs for crawlers (Search Console, 2026-11-09).
-  if (!/\.[^/]*$/.test(pathname)) {
+  // The search pages have no twin.
+  if (!/\.[^/]*$/.test(pathname) && !isSearchPath(pathname)) {
     res.headers.set("Link", `${agentLinkHeader(pathname)}, <${textPath(pathname)}>; rel="alternate"; type="text/plain"`);
   }
   return res;

@@ -170,6 +170,53 @@
   .section-nav a { white-space: nowrap; }
 }
 
+/* ---------- search: the header link, the field (a soft pill) and its place in the phone menu ---------- */
+.site-header .search-entry {
+  display: none; align-items: center; justify-content: center; gap: var(--sp-2); flex: none;
+  min-block-size: var(--tap); min-inline-size: var(--tap); padding-inline: var(--sp-3);
+  border: var(--hair) solid var(--line); border-radius: var(--r-control); background-color: transparent; color: var(--text);
+  text-decoration: none; transition: background-color var(--dur-hover) var(--ease);
+}
+.site-header .search-entry:hover, .site-header .search-entry[aria-current="page"] { background-color: var(--soft); }
+.site-header .search-entry[aria-current="page"] span { font-weight: var(--w-bold); text-decoration: underline; text-decoration-thickness: var(--rule); text-underline-offset: var(--sp-1); }
+.site-header .search-entry:focus-visible { border-radius: var(--r-control); background-color: var(--accent); color: var(--on-accent); }
+.search-form {
+  position: relative; display: flex; align-items: center; gap: var(--sp-2);
+  inline-size: 100%; max-inline-size: var(--measure-wide); min-block-size: calc(var(--sp-7) + var(--sp-2));
+  padding-inline: var(--sp-4) var(--sp-2); border: var(--hair) solid var(--muted); border-radius: var(--r-control);
+  background-color: var(--raised); color: var(--text); box-shadow: var(--shadow-soft);
+}
+.search-form:focus-within { outline: var(--ring) solid var(--accent); outline-offset: var(--sp-0); border-color: transparent; }
+.search-form .icon { color: var(--muted); }
+.search-form .search-input { flex: 1; min-inline-size: 0; min-block-size: var(--tap); padding: var(--sp-0); border: 0; background-color: transparent; color: var(--text); font-family: var(--font-body); font-size: var(--step-1); line-height: var(--lh-body); }
+.search-form .search-input:focus-visible { outline: none; background-color: transparent; }
+.search-input::placeholder { color: var(--muted); opacity: 1; }
+.search-clear { display: inline-flex; align-items: center; justify-content: center; flex: none; inline-size: var(--tap); block-size: var(--tap); padding: var(--sp-0); border: 0; border-radius: var(--r-control); background-color: transparent; cursor: pointer; }
+.search-clear:hover { background-color: var(--soft); }
+.search-clear .icon { color: var(--text); }
+.search-clear:focus-visible .icon { color: inherit; }
+@media (min-width: 48rem) { .search-form { min-block-size: var(--sp-8); padding-inline-start: var(--sp-5); } }
+.menu-panel .drawer-search .search-form { min-block-size: var(--tap); padding-inline-start: var(--sp-4); box-shadow: none; }
+.menu-panel .drawer-search .search-input { font-size: var(--step-0); }
+
+/* From 64rem the link is in the row, between the mode switch and the theme button, and the menu's field goes. */
+@media (min-width: 64rem) {
+  .site-header .search-entry { order: 3; display: inline-flex; }
+  .site-header .theme-toggle { order: 4; }
+  .menu-panel .drawer-search { display: none; }
+}
+/* 64 to 80rem: the row is full, so the link is its icon and the sections and the mode switch tighten. */
+@media (min-width: 64rem) and (max-width: 79.999rem) {
+  .search-entry span { display: none; }
+  .site-header .search-entry { inline-size: var(--tap); padding: var(--sp-0); }
+  .site-header .section-nav ul { gap: var(--sp-0) var(--sp-1); }
+  .site-header .section-nav a { font-size: var(--step--1); }
+  .site-header .menu-panel { gap: var(--sp-2); }
+  .site-header .mode-toggle a { padding-inline: var(--sp-2); gap: var(--sp-1); }
+  .site-header .mode-toggle ul { gap: var(--sp-0); }
+  .site-header .brand { font-size: var(--step-0); }
+}
+
 /* ---------- footer ---------- */
 .site-footer {
   margin-block-start: var(--sp-8); padding-block: var(--sp-7) var(--sp-6);

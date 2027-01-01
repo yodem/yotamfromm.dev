@@ -4,10 +4,11 @@
 // "לאשר", and reopens on CONSENT_OPEN_EVENT (ConsentSettings) so the choice can be changed at any time.
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { actionFor, CONSENT_OPEN_EVENT, loadGa, mayAsk, readConsent, revokeGa, visitOf, watchPastHero, writeConsent, type ConsentChoice, type StorageLike, type Visit } from "./AnalyticsCore";
+import { actionFor, CONSENT_OPEN_EVENT, holdGa, loadGaOn, mayAsk, readConsent, revokeGa, visitOf, watchPastHero, writeConsent, type ConsentChoice, type StorageLike, type Visit } from "./AnalyticsCore";
 import { ConsentBanner } from "./ConsentBanner";
 import { clickEvent, type ElLike } from "@/lib/analytics/click-map";
 import { nextScrollMilestones } from "@/lib/analytics/scroll-depth";
+import { isSearchPath } from "@/lib/search/paths";
 import { clearInternal, consentChangeRevokes, gaEvent, internalParamOf, isInternal, rssFeedOf } from "@/lib/analytics/ga-events";
 
 function storage(): StorageLike | null {
@@ -38,9 +39,7 @@ export function AnalyticsClient({ gaId, locale = "he" }: { gaId: string; locale?
       const g = (window as unknown as { gtag?: unknown }).gtag;
       if (typeof g === "function") g("set", { traffic_type: undefined });
     }
-    const action = actionFor(readConsent(storage()));
-    if (action === "load") loadGa(gaId, window as never, document as never, { internal: isInternal(storage()) });
-    else if (action === "ask") setOpen(true);
+    if (actionFor(readConsent(storage())) === "ask") setOpen(true);
     const reopen = () => {
       returnFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       setOpen(true);
@@ -63,6 +62,21 @@ export function AnalyticsClient({ gaId, locale = "he" }: { gaId: string; locale?
       window.removeEventListener(CONSENT_OPEN_EVENT, reopen);
       window.removeEventListener("storage", onStorage);
     };
+  }, [gaId]);
+
+  // Load on arrival, or on the first page after a search page (which loads nothing).
+  useEffect(() => {
+    if (actionFor(readConsent(storage())) === "load") loadGaOn(window.location.pathname, gaId, window as never, document as never, { internal: isInternal(storage()) });
+  }, [gaId, pathname]);
+
+  // Back or forward to a search page: off before the tag hears of it (capture runs first), not only once the page is
+  // mounted. The page puts the switch back when it leaves.
+  useEffect(() => {
+    const onPop = () => {
+      if (isSearchPath(window.location.pathname)) holdGa(gaId, window as never);
+    };
+    window.addEventListener("popstate", onPop, true);
+    return () => window.removeEventListener("popstate", onPop, true);
   }, [gaId]);
 
   useEffect(() => {
@@ -123,7 +137,7 @@ export function AnalyticsClient({ gaId, locale = "he" }: { gaId: string; locale?
   const decide = useCallback(
     (choice: ConsentChoice) => {
       writeConsent(storage(), choice);
-      if (choice === "granted") loadGa(gaId, window as never, document as never, { internal: isInternal(storage()) });
+      if (choice === "granted") loadGaOn(window.location.pathname, gaId, window as never, document as never, { internal: isInternal(storage()) });
       else revokeGa(gaId, window as never, document as never);
       setOpen(false);
       returnFocus.current?.focus();
