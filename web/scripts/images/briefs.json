@@ -990,6 +990,36 @@
       "why": "before meeting Esau, Jacob divides everything he has into two camps, so that a failure in one place does not bring down the whole",
       "anchor": "לחלק את כל מה שיש לו לשני מחנות",
       "alt": "שני מחנות קטנים ונפרדים של אוהלים וכבשים משני צדיו של נחל צר בשעת דמדומים, ומקל רועים נעוץ באדמה ליד המחנה הקרוב"
+    },
+    "year-in-review-refactor": {
+      "mode": "developer",
+      "source": "content/items/developer/year-in-review-refactor.md",
+      "title": "Your Wrapped won't make you better next year. A review might.",
+      "centralIdea": "A count of the year tells you what happened; reading the log of the year and repairing what keeps failing makes the next year better.",
+      "concreteImage": "an open paper logbook with blank ruled lines on a workbench, a small screwdriver lying across it, and beside it a single shiny blank card standing on its edge",
+      "why": "the card ends with sharing, the review ends with changes",
+      "anchor": "The card ends with sharing. The review ends with changes",
+      "alt": "An open logbook with blank ruled lines and a small screwdriver across it on a workbench, beside one glossy blank card standing on its edge"
+    },
+    "wrapped-or-teshuva": {
+      "mode": "together",
+      "source": "content/items/together/wrapped-or-teshuva.md",
+      "title": "יהדוטכנולוגיה #34 – Wrapped או תשובה?",
+      "centralIdea": "Publishing what happened is half the act; teshuva is examining it at a fixed time, like a serious merchant, and changing.",
+      "concreteImage": "a merchant's brass balance scale on a wooden counter beside an open account book with blank ruled pages and a plain ram's horn",
+      "why": "the Ramchal compares daily self-examination to great merchants who constantly weigh their business",
+      "anchor": "סוחר רציני אינו מחכה לסוף השנה כדי לפתוח את הספרים",
+      "alt": "מאזני פליז של סוחר על דלפק עץ, לצד פנקס חשבונות פתוח עם דפים ריקים ושופר פשוט"
+    },
+    "what-unites-jews": {
+      "mode": "philosopher",
+      "source": "content/items/philosopher/what-unites-jews.md",
+      "title": "מה מאחד את היהודים? על זהות, הלכה והר סיני",
+      "centralIdea": "Jewish law keeps changing until Moses himself does not recognise it, yet it still rests on the covenant at Sinai.",
+      "concreteImage": "eight rows of empty low wooden study benches facing a reading stand, with one plain shepherd staff leaning against the last bench, and a bare desert mountain seen through the window",
+      "why": "Moses sits at the end of the rows in Rabbi Akiva’s study house and does not understand what is said",
+      "anchor": "ויושב בסוף השורות בבית מדרשו",
+      "alt": "שורות של ספסלי לימוד ריקים מעץ מול עמוד קריאה, מקל רועים נשען על הספסל האחרון, ומבעד לחלון הר מדברי חשוף"
     }
   }
 }
