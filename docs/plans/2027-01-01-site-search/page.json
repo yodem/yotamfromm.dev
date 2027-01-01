@@ -1,0 +1,296 @@
+{
+ "title": "Site search",
+ "slug": "2027-01-01-site-search",
+ "stage": "Approved",
+ "version": 1,
+ "versions": [
+  {
+   "n": 1,
+   "date": "2027-01-01",
+   "label": "Settled by the lead (e2e)"
+  }
+ ],
+ "headline": "One word, and each part of the site answers it side by side.",
+ "plain": "A search page in Hebrew and English. Results appear while you type, with the sentence the word stands in. It runs in the browser and nothing is logged.",
+ "need": [
+  "Nothing"
+ ],
+ "assumes": [
+  "About 100 pieces; the text index stays under 1 MB compressed"
+ ],
+ "flow": [
+  {
+   "title": "Open search",
+   "text": "From the header, the phone menu, or Ctrl or Cmd and K."
+  },
+  {
+   "title": "Type",
+   "text": "Three panels fill, one for each part of the site."
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q1",
+   "q": "What shape does search take?",
+   "today": "No search; the first one was removed in October 2026.",
+   "why": "A plain result list repeats what the menu does.",
+   "pick": "A page where the three parts of the site answer a word side by side.",
+   "get": "One view across all three parts, each in its own direction.",
+   "skip": "Readers find a piece only by browsing.",
+   "options": [
+    {
+     "l": "A",
+     "t": "One ranked list"
+    },
+    {
+     "l": "B",
+     "t": "Dialog over any page"
+    },
+    {
+     "l": "C",
+     "t": "Field inside each index"
+    },
+    {
+     "l": "D",
+     "t": "Three panels side by side"
+    }
+   ],
+   "recommended": "D",
+   "touches": [],
+   "status": "settled",
+   "answer": {
+    "choice": "D",
+    "note": "",
+    "at": "2027-01-01T13:00:00Z",
+    "by": "lead (e2e)"
+   },
+   "measure": "searches that end in a click",
+   "review": "2027-04-01"
+  },
+  {
+   "id": "Q2",
+   "q": "Where does the search run?",
+   "today": "Nowhere.",
+   "why": "Hebrew needs its own rules for points, final letters and prefixes, and words people search are private.",
+   "pick": "In the browser, over a small index built with the site.",
+   "get": "No new service, no query leaves the device.",
+   "skip": "A server would see every query and still lack Hebrew rules.",
+   "options": [
+    {
+     "l": "A",
+     "t": "Own index in the browser"
+    },
+    {
+     "l": "B",
+     "t": "Pagefind"
+    },
+    {
+     "l": "C",
+     "t": "Postgres on Neon"
+    }
+   ],
+   "recommended": "A",
+   "touches": [],
+   "status": "settled",
+   "answer": {
+    "choice": "A",
+    "note": "",
+    "at": "2027-01-01T13:00:00Z",
+    "by": "lead (e2e)"
+   },
+   "measure": "size of the text index and time to first result on a phone",
+   "review": "2027-04-01"
+  },
+  {
+   "id": "Q3",
+   "q": "What is logged?",
+   "today": "Nothing.",
+   "why": "Queries can show private interests.",
+   "pick": "Nothing; the query stays in the part of the address that is not sent.",
+   "get": "The privacy line on the page is true.",
+   "skip": "A log needs care and a notice.",
+   "options": [
+    {
+     "l": "A",
+     "t": "Log nothing"
+    },
+    {
+     "l": "B",
+     "t": "Count queries without results"
+    }
+   ],
+   "recommended": "A",
+   "touches": [],
+   "status": "settled",
+   "answer": {
+    "choice": "A",
+    "note": "",
+    "at": "2027-01-01T13:00:00Z",
+    "by": "lead (e2e)"
+   },
+   "measure": "requests that carry a query",
+   "review": "2027-04-01"
+  },
+  {
+   "id": "Q4",
+   "q": "What can be found?",
+   "today": "Nothing.",
+   "why": "Only published pieces may ever appear.",
+   "pick": "Every published, visible piece: posts, articles, studies and projects.",
+   "get": "One clear rule, the same as the feeds.",
+   "skip": "Static pages would need their own text source.",
+   "options": [
+    {
+     "l": "A",
+     "t": "Published pieces"
+    },
+    {
+     "l": "B",
+     "t": "Also the CV and static pages"
+    }
+   ],
+   "recommended": "A",
+   "touches": [],
+   "status": "settled",
+   "answer": {
+    "choice": "A",
+    "note": "",
+    "at": "2027-01-01T13:00:00Z",
+    "by": "lead (e2e)"
+   },
+   "measure": "queries for the CV that find nothing",
+   "review": "2027-04-01"
+  },
+  {
+   "id": "Q5",
+   "q": "What happens to the browser test that says there is no search?",
+   "today": "It asserts a 404 on the search page.",
+   "why": "The new feature makes it false.",
+   "pick": "Replace it with tests of the new behaviour and name the removal in the pull request.",
+   "get": "The test list stays honest.",
+   "skip": "The check stops the release.",
+   "options": [
+    {
+     "l": "A",
+     "t": "Replace it openly"
+    },
+    {
+     "l": "B",
+     "t": "Keep its name and turn its meaning"
+    }
+   ],
+   "recommended": "A",
+   "touches": [],
+   "status": "settled",
+   "answer": {
+    "choice": "A",
+    "note": "",
+    "at": "2027-01-01T13:00:00Z",
+    "by": "lead (e2e)"
+   },
+   "measure": "tests removed by this change",
+   "review": "2027-04-01"
+  }
+ ],
+ "defaults": [],
+ "challenge": {
+  "does": "builds a search page with its own Hebrew matching",
+  "alternatives": "a list of titles that filters as you type; it misses words inside the texts",
+  "consequences": "wrong if readers do not open it; then it goes, as the first one did"
+ },
+ "history": [],
+ "steps": [
+  {
+   "n": 1,
+   "title": "Commit the plan",
+   "plain": "Record it."
+  },
+  {
+   "n": 2,
+   "title": "Index and engine",
+   "plain": "What is searched and how."
+  },
+  {
+   "n": 3,
+   "title": "Search page",
+   "plain": "The three panels."
+  },
+  {
+   "n": 4,
+   "title": "Ways in",
+   "plain": "Header, phone menu, shortcut."
+  },
+  {
+   "n": 5,
+   "title": "Privacy and docs",
+   "plain": "Keep the promise and write it down."
+  }
+ ],
+ "test": "Unit, build and browser tests, and a list of real queries",
+ "ships": "One pull request",
+ "out": [
+  {
+   "item": "Dialog, filters, typo correction beyond one letter, cross-language word pairs, semantic search",
+   "reason": "Each waits for evidence",
+   "revisit_if": "The query list or readers show a gap"
+  }
+ ],
+ "opener": {
+  "after": "Anyone can find a piece by a word inside it.",
+  "day": "New pieces become searchable with the next deploy, with no extra step.",
+  "cost": "No new service and no new cost."
+ },
+ "aspects": [
+  {
+   "id": "ui",
+   "before": "No search.",
+   "after": "A search page, a header link, a field in the phone menu.",
+   "files": [
+    "web/src/components/search",
+    "web/src/components/Header.tsx"
+   ],
+   "risks": [
+    "The header overflows between 1024 and 1280"
+   ],
+   "check": "Browser test of the header at six widths"
+  },
+  {
+   "id": "product",
+   "before": "Browsing only.",
+   "after": "Search across three parts.",
+   "files": [
+    "docs/product.md",
+    "DESIGN.md"
+   ],
+   "risks": [
+    "Few use it, as before"
+   ],
+   "check": "Review on 2027-04-01"
+  },
+  {
+   "id": "architecture",
+   "before": "No index.",
+   "after": "Two static files per build and an engine in the browser.",
+   "files": [
+    "web/src/app/search-index",
+    "web/src/lib/search"
+   ],
+   "risks": [
+    "The text file grows"
+   ],
+   "check": "Size test"
+  },
+  {
+   "id": "interfaces",
+   "before": "None.",
+   "after": "The index files and the address form #q=.",
+   "files": [
+    "web/src/app/search-index"
+   ],
+   "risks": [
+    "A draft leaks into the index"
+   ],
+   "check": "Test that no draft or hidden piece is in the files"
+  }
+ ]
+}
