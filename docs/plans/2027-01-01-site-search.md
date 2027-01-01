@@ -32,10 +32,16 @@ Decider: Yotam
 - Challenge: builds a search page with its own Hebrew matching Alternatives: a list of titles that filters as you type; it misses words inside the texts Consequences: wrong if readers do not open it; then it goes, as the first one did
 
 ## Changes
-- none yet
+- scope-ok: docs/plans/2027-01-01-site-search/direction.md the settled design, committed with the plan
+- scope-ok: web/src/components/guide/GuideAvatar.tsx its agent menu offered a twin that search pages do not have
+- scope-ok: web/src/components/search/SearchRoute.tsx the server half both pages share
+- scope-ok: web/src/lib/analytics/ga-events.ts our GA4 events are built there
+- scope-ok: web/src/lib/search/client.ts the page side of the worker, kept apart so the worker file does not start itself
+- scope-ok: web/src/lib/search/paths.ts one place that says where search lives, for the header and the proxy
+- The guard on outgoing measurement requests; cause: new fact (the GA4 tag sends page views of its own that our code cannot reach).
 
 ## Insights
-- none yet
+- The header of the developer side already overflowed between 1024 and 1100 on the live site; the search link could only go in once that was fixed.
 
 ## Assumptions
 - proven: the Hebrew matcher with offsets exists and is tested (web/src/lib/search/normalize.ts:46).
